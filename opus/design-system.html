@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bloom 设计系统 · 深圳花牌 Opus</title>
+<meta name="description" content="深圳花牌 Bloom 设计系统 v4：三层令牌、牌面组件、对局组件与动效规范。">
+<link rel="icon" href="../brand-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/base.css">
+<link rel="stylesheet" href="ds/components.css">
+<link rel="stylesheet" href="pages/dsdoc.css">
+<script src="ds/ds.js"></script>
+</head>
+<body data-title-key="ds.title">
+<header data-o-nav data-page="ds"></header>
+
+<main>
+  <section class="ds-hero">
+    <div class="o-container ds-hero__inner">
+      <div class="o-stack" style="--stack-gap:18px">
+        <span class="o-eyebrow" data-i18n="ds.eyebrow"></span>
+        <h1 data-i18n="ds.h1"></h1>
+        <p class="ds-lead" data-i18n="ds.lead"></p>
+        <div class="o-row">
+          <div class="o-seg" data-o-theme-seg role="group" data-i18n-attr="aria-label:nav.themeLabel"><button value="system" data-i18n="theme.system"></button><button value="light" data-i18n="theme.light"></button><button value="dark" data-i18n="theme.dark"></button></div>
+          <span class="o-chip o-chip--outline" data-i18n="ds.chipLayers"></span>
+          <span class="o-chip o-chip--outline" data-i18n="ds.chipComp"></span>
+        </div>
+      </div>
+      <div class="ds-hero__cards" aria-hidden="true" id="hero-cards"></div>
+    </div>
+    <nav class="o-container ds-toc" aria-label="Sections">
+      <a href="#principles" data-i18n="ds.s.principles"></a><a href="#color" data-i18n="ds.s.color"></a><a href="#type" data-i18n="ds.s.type"></a><a href="#space" data-i18n="ds.s.space"></a><a href="#motion" data-i18n="ds.s.motion"></a><a href="#controls" data-i18n="ds.s.controls"></a><a href="#cards" data-i18n="ds.s.cards"></a><a href="#game" data-i18n="ds.s.game"></a><a href="#changes" data-i18n="ds.s.changes"></a>
+    </nav>
+  </section>
+
+  <!-- 01 Principles -->
+  <section class="ds-section" id="principles">
+    <div class="o-container">
+      <header class="ds-head"><span class="ds-num">01</span><h2 data-i18n="ds.s.principles"></h2></header>
+      <div class="ds-grid ds-grid--4">
+        <article class="o-panel o-panel--pad ds-principle"><span class="ds-principle__icon" id="pr-1"></span><h3 data-i18n="ds.p1.t"></h3><p data-i18n="ds.p1.d"></p></article>
+        <article class="o-panel o-panel--pad ds-principle"><span class="ds-principle__icon" id="pr-2"></span><h3 data-i18n="ds.p2.t"></h3><p data-i18n="ds.p2.d"></p></article>
+        <article class="o-panel o-panel--pad ds-principle"><span class="ds-principle__icon" id="pr-3"></span><h3 data-i18n="ds.p3.t"></h3><p data-i18n="ds.p3.d"></p></article>
+        <article class="o-panel o-panel--pad ds-principle"><span class="ds-principle__icon" id="pr-4"></span><h3 data-i18n="ds.p4.t"></h3><p data-i18n="ds.p4.d"></p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Color -->
+  <section class="ds-section ds-section--alt" id="color">
+    <div class="o-container">
+      <header class="ds-head"><span class="ds-num">02</span><h2 data-i18n="ds.s.color"></h2><p data-i18n="ds.color.d"></p></header>
+      <h3 class="ds-sub" data-i18n="ds.color.brand"></h3>
+      <div class="ds-brand" id="brand-swatches"></div>
+      <h3 class="ds-sub" data-i18n="ds.color.ramps"></h3>
+      <div class="ds-ramps" id="ramps"></div>
+      <h3 class="ds-sub" data-i18n="ds.color.semantic"></h3>
+      <p class="o-muted ds-note" data-i18n="ds.color.semanticD"></p>
+      <div class="ds-semantic" id="semantic"></div>
+    </div>
+  </section>
+
+  <!-- 03 Type -->
+  <section class="ds-section" id="type">
+    <div class="o-container">
+      <header class="ds-head"><span class="ds-num">03</span><h2 data-i18n="ds.s.type"></h2><p data-i18n="ds.type.d"></p></header>
+      <div class="ds-type" id="type-scale"></div>
+      <div class="ds-rankfont o-panel o-panel--pad">
+        <div><span class="o-eyebrow" data-i18n="ds.type.rank"></span><p class="o-muted" data-i18n="ds.type.rankD"></p></div>
+        <div class="ds-rankfont__glyphs o-num">2 3 4 5 6 7 8 9 10 J Q K A</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Space -->
+  <section class="ds-section ds-section--alt" id="space">
+    <div class="o-container">
+      <header class="ds-head"><span class="ds-num">04</span><h2 data-i18n="ds.s.space"></h2><p data-i18n="ds.space.d"></p></header>
+      <div class="ds-grid ds-grid--3">
+        <div class="o-panel o-panel--pad"><h3 class="ds-sub ds-sub--in" data-i18n="ds.space.spacing"></h3><div id="spacing" class="ds-spacing"></div></div>
+        <div class="o-panel o-panel--pad"><h3 class="ds-sub ds-sub--in" data-i18n="ds.space.radius"></h3><div id="radius" class="ds-radius"></div></div>
+        <div class="o-panel o-panel--pad"><h3 class="ds-sub ds-sub--in" data-i18n="ds.space.elev"></h3><div id="elev" class="ds-elev"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Motion -->
+  <section class="ds-section" id="motion">
+    <div class="o-container">
+      <header class="ds-head"><span class="ds-num">05</span><h2 data-i18n="ds.s.motion"></h2><p data-i18n="ds.motion.d"></p></header>
+      <div class="o-panel o-panel--pad ds-motion">
+        <div class="ds-motion__lanes" id="motion-lanes"></div>
+        <div class="o-row"><button class="o-btn o-btn--primary" id="play-motion" data-i18n="ds.motion.play"></button><span class="o-muted" style="font-size:14px" data-i18n="ds.motion.reduce"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Controls -->
+  <section class="ds-section ds-section--alt" id="controls">
+    <div class="o-container">
+      <header class="ds-head"><span class="ds-num">06</span><h2 data-i18n="ds.s.controls"></h2><p data-i18n="ds.controls.d"></p></header>
+      <div class="ds-grid ds-grid--2">
+        <div class="o-panel o-panel--pad ds-demo">
+          <h3 class="ds-sub ds-sub--in" data-i18n="ds.c.buttons"></h3>
+          <div class="o-row"><button class="o-btn o-btn--primary" data-i18n="ds.c.primary"></button><button class="o-btn o-btn--secondary" data-i18n="ds.c.secondary"></button><button class="o-btn" data-i18n="ds.c.default"></button><button class="o-btn o-btn--ghost" data-i18n="ds.c.ghost"></button><button class="o-btn o-btn--gold" data-i18n="ds.c.gold"></button></div>
+          <div class="o-row"><button class="o-btn o-btn--primary o-btn--lg" data-i18n="ds.c.large"></button><button class="o-btn o-btn--primary o-btn--sm" data-i18n="ds.c.small"></button><button class="o-btn o-btn--primary" disabled data-i18n="ds.c.disabled"></button><button class="o-btn o-btn--secondary is-loading" data-i18n="ds.c.loading"></button></div>
+          <div class="o-row" id="icon-row"></div>
+        </div>
+        <div class="o-panel o-panel--pad ds-demo">
+          <h3 class="ds-sub ds-sub--in" data-i18n="ds.c.inputs"></h3>
+          <div class="o-row"><div class="o-seg" id="seg-demo" role="group"><button aria-pressed="true" data-i18n="ds.c.easy"></button><button aria-pressed="false" data-i18n="ds.c.standard"></button><button aria-pressed="false" data-i18n="ds.c.fast"></button></div></div>
+          <div class="o-row"><select class="o-select" aria-label="Select"><option data-i18n="ds.c.opt1"></option><option data-i18n="ds.c.opt2"></option></select><select class="o-select" disabled aria-label="Disabled select"><option data-i18n="ds.c.disabled"></option></select></div>
+          <div class="o-field"><div><div class="o-field__label" data-i18n="ds.c.sw"></div><div class="o-field__help" data-i18n="ds.c.swHelp"></div></div><label class="o-switch"><input type="checkbox" role="switch" checked><span class="o-switch__track"></span></label></div>
+          <div class="o-row"><span class="o-chip" data-i18n="ds.c.chip"></span><span class="o-chip o-chip--accent"><span class="o-dot"></span><span data-i18n="ds.c.yourTurn"></span></span><span class="o-chip o-chip--gold" data-i18n="ds.c.oppTurn"></span><span class="o-chip o-chip--success" data-i18n="ds.c.win"></span><span class="o-kbd">H</span><span class="o-kbd">Enter</span></div>
+        </div>
+        <div class="o-panel o-panel--pad ds-demo">
+          <h3 class="ds-sub ds-sub--in" data-i18n="ds.c.nav"></h3>
+          <div class="o-tabs" role="tablist" id="tabs-demo"><button role="tab" aria-selected="true" data-i18n="ds.c.tab1"></button><button role="tab" aria-selected="false" data-i18n="ds.c.tab2"></button><button role="tab" aria-selected="false" data-i18n="ds.c.tab3"></button></div>
+          <details class="o-acc" open><summary data-i18n="ds.c.acc1"></summary><div class="o-acc__body" data-i18n="ds.c.acc1d"></div></details>
+          <details class="o-acc"><summary data-i18n="ds.c.acc2"></summary><div class="o-acc__body" data-i18n="ds.c.acc2d"></div></details>
+        </div>
+        <div class="o-panel o-panel--pad ds-demo">
+          <h3 class="ds-sub ds-sub--in" data-i18n="ds.c.feedback"></h3>
+          <p class="o-muted" data-i18n="ds.c.feedbackD"></p>
+          <div class="o-row"><button class="o-btn o-btn--secondary" id="toast-demo" data-i18n="ds.c.toast"></button><button class="o-btn o-btn--secondary" id="sheet-demo" data-i18n="ds.c.sheet"></button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 Cards -->
+  <section class="ds-section" id="cards">
+    <div class="o-container">
+      <header class="ds-head"><span class="ds-num">07</span><h2 data-i18n="ds.s.cards"></h2><p data-i18n="ds.cards.d"></p></header>
+      <div class="ds-grid ds-grid--2">
+        <div class="o-panel o-panel--pad"><h3 class="ds-sub ds-sub--in" data-i18n="ds.cards.sizes"></h3><div class="ds-cardrow ds-cardrow--end" id="card-sizes"></div></div>
+        <div class="o-panel o-panel--pad"><h3 class="ds-sub ds-sub--in" data-i18n="ds.cards.states"></h3><div class="ds-cardrow ds-cardrow--labeled" id="card-states"></div></div>
+      </div>
+      <div class="o-panel o-panel--pad ds-try">
+        <div class="ds-try__head"><div><h3 class="ds-sub ds-sub--in" data-i18n="ds.cards.try"></h3><p class="o-muted" data-i18n="ds.cards.tryD"></p></div><div id="try-eval"></div></div>
+        <div class="ds-try__felt"><div class="ds-try__hand" id="try-hand"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 Game components -->
+  <section class="ds-section ds-section--alt" id="game">
+    <div class="o-container">
+      <header class="ds-head"><span class="ds-num">08</span><h2 data-i18n="ds.s.game"></h2><p data-i18n="ds.game.d"></p></header>
+      <div class="ds-grid ds-grid--2">
+        <div class="o-panel o-panel--pad ds-demo"><h3 class="ds-sub ds-sub--in" data-i18n="ds.g.petals"></h3><div class="o-stack" id="petals-demo" style="--stack-gap:10px"></div></div>
+        <div class="o-panel o-panel--pad ds-demo"><h3 class="ds-sub ds-sub--in" data-i18n="ds.g.track"></h3><div class="o-track" id="track-demo"></div><p class="o-muted" style="font-size:14px" data-i18n="ds.g.trackD"></p></div>
+        <div class="o-panel o-panel--pad ds-demo"><h3 class="ds-sub ds-sub--in" data-i18n="ds.g.eval"></h3><div class="o-row" id="eval-demo"></div></div>
+        <div class="o-panel o-panel--pad ds-demo"><h3 class="ds-sub ds-sub--in" data-i18n="ds.g.outcome"></h3><div class="o-row" id="outcome-demo"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 Changes -->
+  <section class="ds-section" id="changes">
+    <div class="o-container">
+      <header class="ds-head"><span class="ds-num">09</span><h2 data-i18n="ds.s.changes"></h2><p data-i18n="ds.changes.d"></p></header>
+      <div class="ds-table-wrap"><table class="ds-table" id="changes-table"></table></div>
+    </div>
+  </section>
+</main>
+
+<footer data-o-footer></footer>
+
+<dialog class="o-sheet" id="demo-sheet"><div class="o-sheet__inner">
+  <div class="o-sheet__head"><span class="o-sheet__title" data-i18n="ds.c.sheetT"></span><button class="o-icon-btn" data-o-close data-i18n-attr="aria-label:close"></button></div>
+  <div class="o-sheet__body"><p class="o-muted" data-i18n="ds.c.sheetD"></p></div>
+  <div class="o-sheet__foot"><button class="o-btn o-btn--ghost" data-o-close data-i18n="close"></button><button class="o-btn o-btn--primary" data-o-close data-i18n="ds.c.confirm"></button></div>
+</div></dialog>
+
+<script src="../gamecore.js"></script>
+<script src="pages/dsdoc.js"></script>
+</body>
+</html>

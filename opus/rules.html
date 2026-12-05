@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>规则 · 深圳花牌 Opus</title>
+<meta name="description" content="深圳花牌标准规则 1.0：花样、攻防、换牌、补牌与升级。">
+<link rel="icon" href="../brand-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/base.css">
+<link rel="stylesheet" href="ds/components.css">
+<link rel="stylesheet" href="pages/rules.css">
+<script src="ds/ds.js"></script>
+</head>
+<body data-title-key="r.title">
+<header data-o-nav data-page="rules"></header>
+<main>
+  <section class="r-hero">
+    <div class="o-container">
+      <span class="o-eyebrow" data-i18n="r.eyebrow"></span>
+      <h1 data-i18n="r.h1"></h1>
+      <p class="r-lead" data-i18n="r.lead"></p>
+      <ol class="r-three" role="list">
+        <li><b>1</b><span data-i18n="r.t1"></span></li>
+        <li><b>2</b><span data-i18n="r.t2"></span></li>
+        <li><b>3</b><span data-i18n="r.t3"></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="o-container r-layout">
+    <nav class="r-toc" aria-label="Contents" id="toc">
+      <a href="#goal" data-i18n="r.s1"></a><a href="#flower" data-i18n="r.s2"></a><a href="#hands" data-i18n="r.s3"></a><a href="#compare" data-i18n="r.s4"></a>
+      <a href="#swap" data-i18n="r.s5"></a><a href="#round" data-i18n="r.s6"></a><a href="#climb" data-i18n="r.s7"></a><a href="#faq" data-i18n="r.s8"></a>
+    </nav>
+    <article class="r-body">
+      <section id="goal" class="r-sec">
+        <h2><span>01</span><b data-i18n="r.s1"></b></h2>
+        <p data-i18n="r.goal1"></p>
+        <div class="r-facts">
+          <div class="o-panel"><b class="o-num">52</b><span data-i18n="r.f1"></span></div>
+          <div class="o-panel"><b class="o-num">8</b><span data-i18n="r.f2"></span></div>
+          <div class="o-panel"><b class="o-num">5</b><span data-i18n="r.f3"></span></div>
+          <div class="o-panel"><b class="o-num">2→A</b><span data-i18n="r.f4"></span></div>
+        </div>
+        <p class="o-muted" data-i18n="r.goal2"></p>
+      </section>
+
+      <section id="flower" class="r-sec">
+        <h2><span>02</span><b data-i18n="r.s2"></b></h2>
+        <div class="r-split">
+          <div class="o-stack"><p data-i18n="r.fl1"></p><p data-i18n="r.fl2"></p><p class="o-muted" data-i18n="r.fl3"></p></div>
+          <div class="r-flower-demo r-felt" id="flower-demo"></div>
+        </div>
+      </section>
+
+      <section id="hands" class="r-sec">
+        <h2><span>03</span><b data-i18n="r.s3"></b></h2>
+        <p data-i18n="r.h1p"></p>
+        <div class="r-hands" id="hands-table"></div>
+        <p class="o-muted" data-i18n="r.h2p"></p>
+      </section>
+
+      <section id="compare" class="r-sec">
+        <h2><span>04</span><b data-i18n="r.s4"></b></h2>
+        <p data-i18n="r.c1"></p>
+        <div class="r-calc o-panel o-panel--raised">
+          <div class="r-calc__head"><b data-i18n="r.calc"></b><span class="o-muted" data-i18n="r.calcD"></span></div>
+          <div class="r-calc__grid">
+            <label class="r-calc__side"><span class="o-chip o-chip--gold" data-i18n="r.calcA"></span><select class="o-select" id="calc-a"></select></label>
+            <div class="r-calc__vs">VS</div>
+            <label class="r-calc__side"><span class="o-chip o-chip--accent" data-i18n="r.calcD2"></span><select class="o-select" id="calc-d"></select></label>
+          </div>
+          <div class="r-calc__tie" id="calc-tie" hidden><span data-i18n="r.calcTie"></span><div class="o-seg" id="calc-tie-seg"></div></div>
+          <div class="r-calc__out" id="calc-out"></div>
+        </div>
+        <p class="o-muted" data-i18n="r.c2"></p>
+      </section>
+
+      <section id="swap" class="r-sec">
+        <h2><span>05</span><b data-i18n="r.s5"></b></h2>
+        <p data-i18n="r.sw1"></p>
+        <div class="r-swap">
+          <div class="o-panel o-panel--pad"><span class="o-chip o-chip--accent" data-i18n="r.swGiveHand"></span><ul id="sw-hand"></ul></div>
+          <div class="o-panel o-panel--pad"><span class="o-chip o-chip--accent" data-i18n="r.swGiveWound"></span><ul id="sw-wound"></ul></div>
+        </div>
+        <p class="o-muted" data-i18n="r.sw2"></p>
+      </section>
+
+      <section id="round" class="r-sec">
+        <h2><span>06</span><b data-i18n="r.s6"></b></h2>
+        <ol class="r-flow" id="flow" role="list"></ol>
+        <p data-i18n="r.rd1"></p>
+        <p class="o-muted" data-i18n="r.rd2"></p>
+      </section>
+
+      <section id="climb" class="r-sec">
+        <h2><span>07</span><b data-i18n="r.s7"></b></h2>
+        <p data-i18n="r.cl1"></p>
+        <div class="o-panel o-panel--pad r-climb"><div class="o-track" id="climb-track"></div><p class="o-muted" data-i18n="r.clEx"></p></div>
+        <p data-i18n="r.cl2"></p>
+      </section>
+
+      <section id="faq" class="r-sec">
+        <h2><span>08</span><b data-i18n="r.s8"></b></h2>
+        <div id="faq-list"></div>
+      </section>
+
+      <div class="r-cta o-panel o-panel--raised"><div><b data-i18n="r.ctaT"></b><p class="o-muted" data-i18n="r.ctaD"></p></div><a class="o-btn o-btn--primary o-btn--lg" href="play.html" data-i18n="nav.play"></a></div>
+    </article>
+  </div>
+</main>
+<footer data-o-footer></footer>
+<script src="../gamecore.js"></script>
+<script src="pages/rules.js"></script>
+</body>
+</html>
