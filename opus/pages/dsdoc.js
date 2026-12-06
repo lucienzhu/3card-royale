@@ -10,7 +10,7 @@
     'ds.chipComp': ['21 个组件', '21 components'],
     'ds.s.principles': ['原则', 'Principles'], 'ds.s.color': ['色彩', 'Colour'], 'ds.s.type': ['字体', 'Type'], 'ds.s.space': ['间距 · 圆角 · 阴影', 'Space · radius · elevation'], 'ds.s.motion': ['动效', 'Motion'],
     'ds.s.controls': ['控件', 'Controls'], 'ds.s.cards': ['牌', 'Playing cards'], 'ds.s.game': ['对局组件', 'Game components'], 'ds.s.changes': ['v3 → v4 变化', 'What changed from v3'],
-    'ds.p1.t': ['牌是主角', 'Cards lead'], 'ds.p1.d': ['界面退后，牌向前。牌面更大、角标双向、中心花色清晰；桌面用毡面纵深托住牌，而不是平铺色块。', 'Chrome recedes, cards advance. Bigger faces, mirrored indices, a clear centre pip, and a felt surface with depth instead of flat fills.'],
+    'ds.p1.t': ['牌是主角', 'Cards lead'], 'ds.p1.d': ['界面退后，牌向前。牌值更大、一眼可读；桌上的牌平贴，只有手里的牌浮起。', 'Chrome recedes, cards advance. Bigger ranks you read at a glance; cards on the table lie flat, only your hand floats.'],
     'ds.p2.t': ['一眼读懂局势', 'Read the table at a glance'], 'ds.p2.d': ['选牌时立刻显示花样与分数，防守时直接预告结果：受几伤、得几次换牌。不用心算，也不用翻规则。', 'Selecting shows hand type and score instantly; defending previews the result — damage taken or swaps earned. No mental arithmetic.'],
     'ds.p3.t': ['动作有回应', 'Every action answers'], 'ds.p3.d': ['牌从手里飞向桌面、伤牌落下时苞片绽开、按钮按下有回弹。动效讲清因果，并完整尊重“减少动态效果”。', 'Cards fly from hand to table, bracts pop as wounds land, buttons spring back. Motion explains cause and effect and fully respects reduced-motion.'],
     'ds.p4.t': ['一套令牌，两种光线', 'One token set, two lights'], 'ds.p4.d': ['原始色阶 → 语义令牌 → 组件变量。明暗主题只切换语义层，组件代码零分支。', 'Primitive ramps → semantic tokens → component variables. Themes only swap the semantic tier; components never branch.'],
@@ -51,10 +51,10 @@
   const CHANGES = [
     [['令牌结构', 'Token structure'], ['牌桌页加载 36 个样式表（约 390 KB），靠加载顺序与 :root body :is() 提权层层覆盖；tokens.css 注明“最后加载，覆盖所有早期调色层”', 'The table page loads 36 stylesheets (~390 KB) layered by load order and :root body :is() specificity; tokens.css is “loaded last, supersedes every earlier palette”'], ['原始 → 语义 → 组件三层，@layer 控制级联；每页 4 个样式表，全站合计约 83 KB', 'Primitive → semantic → component, cascade governed by @layer; 4 stylesheets per page, ~83 KB for the whole site']],
     [['色彩', 'Colour'], ['组件页展示 7 个色块', 'Component page shows 7 swatches'], ['品牌锚点不变，扩展为 3 条色阶共 35 阶 + 40 余个语义令牌', 'Same anchors, expanded to 3 ramps (35 steps) and 40+ semantic tokens']],
-    [['牌面', 'Card face'], ['单角标，花色为右下水印', 'Single index, suit as a corner watermark'], ['双向角标 + 中心花色（md/lg），纸面渐变与印刷内框；花牌带金面与花形角标', 'Mirrored indices + centre pip (md/lg), paper gradient and print frame; flower card gets a gold face and flower tag']],
-    [['牌桌', 'Table'], ['平铺浅绿面板', 'Flat pale-green panel'], ['毡面径向纵深 + 细纹理，暗色为主板夜色', 'Radial felt with fine texture; board-green night in dark']],
+    [['牌面', 'Card face'], ['单角标，花色为右下水印', 'Single index, suit as a corner watermark'], ['保留单角标 + 水印的读法（叠放时也能看清），牌值放大到 0.4 倍牌宽；花牌金面 + 花形角标；10 种状态', 'Keeps the single index + watermark (readable when overlapped), rank enlarged to 0.4× card width; gold flower-card face with a flower tag; 10 states']],
+    [['牌桌', 'Table'], ['分隔线划出对手 / 对战区 / 你三段', 'Divider lines split opponent / battle / you'], ['同样三段，对战区加底色；空位用等大的虚线牌位占住，出牌后不跳动；桌上的牌平贴，手牌浮起', 'Same three bands, battle band tinted; empty slots hold same-size ghost cards so nothing jumps; table cards flat, hand cards float']],
     [['选牌反馈', 'Selection feedback'], ['选中后在操作条显示花样与分数（如“高牌 · 0 分”）', 'Shows hand and score in the action bar (e.g. “High card · 0”)'], ['同时在对战区实时亮出、防守时预告受几伤或得几次换牌、主按钮文案同步，H 一键选中建议', 'Also previews in the battle slot, forecasts wounds or swaps when defending, mirrors it on the main button; H selects the suggestion']],
-    [['动效', 'Motion'], ['分散在多个 motion 文件', 'Spread across several motion files'], ['4 档时长 + 3 条曲线；FLIP 统一处理所有牌的移动', '4 durations + 3 curves; a single FLIP layer moves every card']],
+    [['动效', 'Motion'], ['分散在多个 motion 文件', 'Spread across several motion files'], ['一套规则：换区的牌飞过去、新牌从牌库来、离桌的牌回到牌堆；纯布局变化不做动画', 'One rule set: cards changing zone fly, new cards come from the deck, leaving cards return to the pile; pure layout shifts never animate']],
     [['效率', 'Efficiency'], ['空格 / Enter / 方向键操作焦点牌', 'Space / Enter / arrows on the focused card'], ['数字键直选、Enter 出牌、H 提示（再按选中）、S 排序、L 记录', 'Number keys pick directly, Enter plays, H hints (again to select), S sorts, L log']],
     [['多语言', 'Languages'], ['5 种语言', '5 languages'], ['2 种语言（简中 / English），字典式扩展', '2 languages (zh / en), dictionary-based and extendable']],
   ];

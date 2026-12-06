@@ -127,7 +127,7 @@
   /* ---------------- Pacing ---------------- */
   function step() {
     clearTimeout(ui.timer);
-    sync(); render(); save(); schedule();
+    sync(); render({ motion: true }); save(); schedule();
   }
   function anyDialogOpen() { return $$('dialog[open]').some(d => d.id !== 'sheet-result'); }
   function later(fn, ms) {
@@ -193,11 +193,12 @@
   }
 
   /* ---------------- Render ---------------- */
-  function render() {
-    const rects = capture();
-    renderStatus(); renderTrack(); renderSeats(); renderArena(); renderLog(); renderDock(); renderCoach();
+  // motion: animate cards that changed zone / arrived / left. UI-only renders (selection, hints) never move cards.
+  function render(opts = {}) {
+    const rects = opts.motion ? capture() : null;
+    renderStatus(); renderSeats(); renderArena(); renderLog(); renderDock();
     layoutHand();
-    flip(rects);
+    if (rects) flip(rects, opts);
     ui.fresh.clear();
   }
 
@@ -212,9 +213,6 @@
       '<span class="o-chip pl-hide-sm">' + O.t('pl.gameRound', { g: game.game, r: game.round }) + '</span>' +
       '<span class="o-flower-chip" title="' + O.t('pl.flower') + '"><small>' + O.t('pl.flower') + '</small>' + lvl(flower()) + O.suitSvg(1) + '</span>' +
       '<span class="o-chip pl-phase' + (tone ? ' o-chip--' + tone : '') + (m === 'wait' ? ' is-thinking' : '') + '"><span class="o-dot"></span>' + O.t(key) + '</span>';
-  }
-
-  function renderTrack() {
     const me = game.players[0].level, op = game.players[1].level;
     $('#track').innerHTML = Array.from({ length: 13 }, (_, i) => { const l = i + 2; return '<span class="' + (l === me ? 'is-me ' : '') + (l === op ? 'is-opp' : '') + '"><em>' + lvl(l) + '</em></span>'; }).join('');
   }
@@ -236,7 +234,7 @@
     const m = mode(), a = game.currentActor();
     const src = ui.src, tg = targetsFor(src);
     $('#who-opp').innerHTML = whoRow(1); $('#who-me').innerHTML = whoRow(0);
-    $('#seat-opp').classList.toggle('is-active', a === 1); $('#seat-me').classList.toggle('is-active', a === 0);
+    $('#who-opp').classList.toggle('is-active', a === 1); $('#who-me').classList.toggle('is-active', a === 0);
 
     // Opponent hand (backs). Blind-swap target when allowed.
     const blind = tg.find(o => o.exchange === 'opponent');
@@ -245,12 +243,10 @@
     $('#opp-hand').innerHTML = Array.from({ length: oh }, () => O.back({ size: 'sm', tag: blind ? 'button' : 'div', attrs: blind ? ' data-target="opponent" aria-label="' + O.t('pl.a.blind') + '"' : '' })).join('');
 
     // Opponent wounds (public)
-    const ow = game.players[1].table;
-    $('#opp-wounds').dataset.empty = O.t('pl.noWounds');
-    $('#opp-wounds').innerHTML = ow.map((x, index) => {
+    $('#opp-wounds').innerHTML = game.players[1].table.map((x, index) => {
       if (x.card === null) return '';
       const t = tg.find(o => o.exchange === 'card' && o.who === 1 && o.zone === 'table' && o.index === index);
-      return O.card(x.card, { size: 'sm', tag: t ? 'button' : 'div', wild: isWild(x.card), cls: (t ? 'is-target' : '') + (ui.fresh.has(x.card) ? ' is-new' : ''), attrs: t ? ' data-target="wound" data-index="' + index + '"' : '' });
+      return O.card(x.card, { size: 'sm', tag: t ? 'button' : 'div', wild: isWild(x.card), cls: (t ? 'is-target' : '') + (ui.fresh.has(x.card) ? ' is-fresh' : ''), attrs: t ? ' data-target="wound" data-index="' + index + '"' : '' });
     }).join('');
 
     // My cards
@@ -266,28 +262,36 @@
         if (src && src.zone === c.zone && src.index === c.index) cls += ' is-source';
         else if (src && tg.some(o => o.exchange === 'card' && o.who === 0 && o.zone === c.zone && o.index === c.index)) { cls += ' is-target'; attrs += ' data-target="own"'; }
       }
-      if (ui.fresh.has(c.id)) cls += ' is-new';
+      if (ui.fresh.has(c.id)) cls += ' is-fresh';
       const key = interactive ? keyFor() : null;
-      if (interactive) attrs += ' aria-pressed="' + (sel.has(c.id) || (src && src.zone === c.zone && src.index === c.index)) + '"';
+      if (interactive) attrs += ' aria-pressed="' + (sel.has(c.id) || !!(src && src.zone === c.zone && src.index === c.index)) + '"';
       let html = O.card(c.id, { size, tag: interactive ? 'button' : 'div', wild: isWild(c.id), cls: cls.trim(), attrs });
       if (key !== null && interactive) html = html.replace(/<\/button>$/, '<span class="pl-key">' + key + '</span></button>');
       return html;
     };
     $('#my-hand').innerHTML = hand.map(c => mk(c, 'lg')).join('');
-    $('#my-wounds').dataset.empty = O.t('pl.noWounds');
-    // Keep wound order stable by table index; include empty slots (played this battle) as gaps
     $('#my-wounds').innerHTML = wounds.map(c => mk(c, 'sm')).join('');
     ui.prevWounds = [game.players[0].table.length, game.players[1].table.length];
   }
 
-  function slotHTML(role, move, owner, extra) {
-    const label = '<div class="pl-slot__label">' + O.t(role === 'a' ? 'pl.slot.attack' : 'pl.slot.defend') + ' · ' + who(owner) + '</div>';
+  /* A slot always shows: label · kind/score line · a row of cards (or same-size ghosts), so nothing jumps when cards land. */
+  function slotHTML(role, owner, move, preview) {
+    const label = O.t(role === 'a' ? 'pl.slot.attack' : 'pl.slot.defend') + ' · ' + who(owner);
+    let kind = '&nbsp;', kcls = '', cards;
     if (move) {
-      const e = { score: move.score, label: O.kindName(move.kind) };
-      return label + '<div class="pl-slot__cards is-' + move.cards.length + '">' + move.cards.map(id => O.card(id, { size: 'sm', wild: isWild(id) })).join('') + '</div>' +
-        '<span class="o-eval"' + (owner === 1 ? ' data-tone="opp"' : '') + '><span class="o-eval__score">' + e.score + '</span>' + e.label + '</span>';
+      kind = O.t('pl.a.score', { k: O.kindName(move.kind), s: move.score }); kcls = owner === 0 ? ' is-me' : ' is-opp';
+      cards = '<div class="pl-slot__cards is-' + move.cards.length + '">' + move.cards.map(id => O.card(id, { size: 'sm', wild: isWild(id) })).join('') + '</div>';
+    } else if (preview && preview.cards.length) {
+      // Faded copies of your current pick (no data-cid: they are not the real cards).
+      kind = preview.e ? O.t('pl.a.score', { k: preview.e.label, s: preview.e.score }) : O.t('pl.a.pick', { n: Math.max(0, 3 - preview.cards.length) });
+      kcls = ' is-preview';
+      const n = preview.cards.length;
+      cards = '<div class="pl-slot__cards is-' + Math.max(3, n) + '">' + preview.cards.map(id => O.card(id, { size: 'sm', wild: isWild(id), cls: 'is-preview' }).replace(/ data-cid="\d+"/, '')).join('') +
+        Array.from({ length: Math.max(0, 3 - n) }, () => '<span class="pl-ghost"></span>').join('') + '</div>';
+    } else {
+      cards = '<div class="pl-slot__cards">' + '<span class="pl-ghost"></span>'.repeat(3) + '</div>';
     }
-    return label + '<div class="pl-slot__cards"><div class="pl-slot__empty' + (extra?.live ? ' is-live' : '') + '">' + (extra?.text || '') + '</div></div><span class="o-eval" data-tone="muted" style="visibility:' + (extra?.live ? 'visible' : 'hidden') + '"><span class="o-eval__score">' + (extra?.score ?? '·') + '</span>' + (extra?.label || '—') + '</span>';
+    return '<div class="pl-slot__head"><div class="pl-slot__label">' + label + '</div><div class="pl-slot__kind' + kcls + '">' + kind + '</div></div>' + cards;
   }
 
   function renderArena() {
@@ -296,24 +300,22 @@
     let aMove = null, dMove = null, result = null;
     if (lc && lc.moves) { aMove = lc.moves[atk]; dMove = lc.moves[def]; result = lc; }
     else { aMove = game.active[atk]; dMove = game.active[def]; }
-    const e = m === 'play' ? evalSel() : null;
+    const pick = selection(), e = m === 'play' ? evalSel() : null;
     const liveA = !aMove && m === 'play' && atk === 0, liveD = !dMove && m === 'play' && def === 0;
-    const extra = (live, owner) => live
-      ? (e ? { live: true, text: O.t('pl.a.score', { k: e.label, s: e.score }), score: e.score, label: e.label } : { text: O.t('pl.slot.waitYou') })
-      : { text: owner === 1 ? O.t('pl.slot.waitOpp') : O.t('pl.slot.waitYou') };
-    const slotA = $('#slot-a'), slotD = $('#slot-d');
-    slotA.innerHTML = slotHTML('a', aMove, atk, extra(liveA, atk));
-    slotD.innerHTML = slotHTML('d', dMove, def, extra(liveD, def));
-    slotA.classList.toggle('is-winner', !!result && result.action === 'damage');
-    slotD.classList.toggle('is-winner', !!result && result.action === 'refresh');
+    const preview = { cards: [...myCards().hand, ...myCards().wounds].filter(c => sel.has(c.id)).map(c => c.id), e };
+    $('#slot-a').innerHTML = slotHTML('a', atk, aMove, liveA ? preview : null);
+    $('#slot-d').innerHTML = slotHTML('d', def, dMove, liveD ? preview : null);
+    $('#slot-a').classList.toggle('is-winner', !!result && result.action === 'damage');
+    $('#slot-d').classList.toggle('is-winner', !!result && result.action === 'refresh');
 
-    // VS
+    // Center: score, then one outcome line.
     const sa = aMove ? aMove.score : (liveA && e ? e.score : null), sd = dMove ? dMove.score : (liveD && e ? e.score : null);
     const col = i => i === 0 ? 'var(--accent-text)' : 'var(--opponent-text)';
     let html = '<div class="pl-vs__score" style="--vs-a:' + col(atk) + ';--vs-d:' + col(def) + '"><span class="is-a' + (aMove ? '' : ' is-pending') + '">' + (sa ?? '–') + '</span><i>VS</i><span class="is-d' + (dMove ? '' : ' is-pending') + '">' + (sd ?? '–') + '</span></div>';
     if (result) {
-      const o = outcomeOf(result);
-      html += '<span class="o-outcome" data-tone="' + o.tone + '">' + o.text + '</span><span class="pl-vs__reason">' + o.reason + '</span>';
+      const o = outcomeOf(result), key = result.moves.map(x => x.cards.join(',')).join('|');
+      const pop = ui.resultKey !== key; ui.resultKey = key;
+      html += '<span class="o-outcome' + (pop ? ' is-pop' : '') + '" data-tone="' + o.tone + '">' + o.text + '</span><span class="pl-vs__reason">' + o.reason + '</span>';
     } else if (liveD && e && aMove) {
       const p = O.predict(aMove, e);
       html += '<span class="o-outcome" data-tone="' + (p.kind === 'damage' ? 'bad' : p.kind === 'swap' ? 'good' : 'neutral') + '">' + (p.kind === 'damage' ? O.t('pl.o.predDamage', { n: p.n }) : p.kind === 'swap' ? O.t('pl.o.predSwap', { n: p.n }) : O.t('pl.o.none')) + '</span>';
@@ -323,7 +325,9 @@
     // Deck
     const deckTarget = targetsFor(ui.src).find(o => o.exchange === 'deck');
     $('#deck').classList.toggle('is-target', !!deckTarget);
-    $('#deck').innerHTML = O.back({ size: 'sm', tag: deckTarget ? 'button' : 'div', attrs: deckTarget ? ' data-target="deck" aria-label="' + O.t('pl.a.deck') + '"' : '' }) + '<span>' + O.t('pl.deck') + ' <b>' + game.stock.length + '</b></span><span>' + O.t('pl.discard') + ' <b>' + game.discard.length + '</b></span>';
+    $('#deck').innerHTML = O.back({ size: 'sm', tag: deckTarget ? 'button' : 'div', attrs: deckTarget ? ' data-target="deck" aria-label="' + O.t('pl.a.deck') + '"' : '' }) +
+      '<span class="pl-deck__nums"><span>' + O.t('pl.deck') + ' <b>' + game.stock.length + '</b></span><span>' + O.t('pl.discard') + ' <b>' + game.discard.length + '</b></span></span>';
+    void pick;
   }
 
   function outcomeOf(lc) {
@@ -335,15 +339,27 @@
     return { tone, text, reason };
   }
 
+  /* First-game tip key for the current moment, or null. Shown inside the dock's second line (no extra row, no layout shift). */
+  function coachKey() {
+    if (!S.coach || game.game > 1) return null;
+    const m = mode();
+    let key = null;
+    if (m === 'play') key = game.phase === 'defend' ? 'defend' : 'attack';
+    if (m === 'swap') key = 'swap';
+    if (m === 'play' && game.players[0].table.some(x => x.card !== null) && !ui.coachSeen.has('wound')) key = 'wound';
+    return key && !ui.coachSeen.has(key) ? key : null;
+  }
+
   function renderDock() {
     const m = mode(), info = $('#prompt'), act = $('#actions');
     let iHTML = '', aHTML = '';
-    const prompt = (t, s) => '<div class="pl-prompt">' + t + (s ? '<small>' + s + '</small>' : '') + '</div>';
+    const ck = coachKey();
+    const sub = s => ck ? '<small class="is-coach">' + O.t('pl.c.' + ck + 'D') + '<button data-act="coach-ok">' + O.t('pl.c.ok') + '</button></small>' : '<small>' + (s || '&nbsp;') + '</small>';
+    const prompt = (t, s) => '<div class="pl-prompt">' + t + sub(s) + '</div>';
     if (m === 'play') {
       const e = evalSel(), n = sel.size, defending = game.phase === 'defend';
       const am = attackMove();
       iHTML = defending ? prompt(O.t('pl.p.defend', { k: O.kindName(am.kind), s: am.score }), O.t('pl.p.defendS')) : prompt(O.t('pl.p.attack'), O.t('pl.p.attackS'));
-      if (e) iHTML += '<span class="o-eval"><span class="o-eval__score">' + e.score + '</span>' + e.label + '</span>';
       if (n) aHTML += '<button class="o-btn o-btn--ghost" data-act="clear">' + O.t('pl.a.clear') + '</button>';
       const verb = O.t(defending ? 'pl.a.defend' : 'pl.a.attack');
       const label = e ? verb + ' <span class="o-btn__meta">· ' + O.t('pl.a.score', { k: e.label, s: e.score }) + '</span>' : n < 3 ? verb + ' <span class="o-btn__meta">· ' + O.t('pl.a.pick', { n: 3 - n }) + '</span>' : O.t('pl.a.invalid');
@@ -357,30 +373,17 @@
       aHTML += '<button class="o-btn o-btn--secondary o-btn--lg" data-act="skip">' + O.t('pl.a.skip') + '</button>';
     } else if (m === 'result') {
       const o = outcomeOf(game.lastCombat);
-      iHTML = '<span class="o-outcome" data-tone="' + o.tone + '">' + o.text + '</span><span class="o-muted" style="font-size:13px">' + o.reason + '</span>';
+      iHTML = '<div class="pl-prompt">' + o.text + '<small>' + o.reason + '</small></div>';
       aHTML = '<button class="o-btn o-btn--primary o-btn--lg" data-act="continue">' + O.t('pl.a.continue') + ' <span class="o-kbd" style="background:transparent;color:inherit;border-color:rgb(255 255 255 / .4)">Enter</span></button>';
     } else if (m === 'over') {
       iHTML = prompt(O.t('pl.p.over'));
       aHTML = '<button class="o-btn o-btn--primary o-btn--lg" data-act="result">' + O.t('pl.a.result') + '</button>';
     } else {
-      iHTML = prompt(O.t('pl.p.think') + '<span class="pl-dots"><i></i><i></i><i></i></span>', O.t('pl.p.thinkS'));
+      iHTML = '<div class="pl-prompt">' + O.t('pl.p.think') + '<span class="pl-dots"><i></i><i></i><i></i></span><small>' + O.t('pl.p.thinkS') + '</small></div>';
     }
     info.innerHTML = iHTML; act.innerHTML = aHTML;
     let bar = $('.pl-progress'); if (!bar) { bar = document.createElement('div'); bar.className = 'pl-progress'; $('#dock').prepend(bar); }
     bar.classList.remove('is-run'); void bar.offsetWidth;
-  }
-
-  function renderCoach() {
-    const el = $('#coach');
-    if (!S.coach || game.game > 1) { el.hidden = true; return; }
-    const m = mode();
-    let key = null;
-    if (m === 'play') key = game.phase === 'defend' ? 'defend' : 'attack';
-    if (m === 'swap') key = 'swap';
-    if ((m === 'play' || m === 'wait') && game.players[0].table.some(x => x.card !== null) && !ui.coachSeen.has('wound')) key = 'wound';
-    if (!key || ui.coachSeen.has(key)) { el.hidden = true; return; }
-    el.hidden = false; el.dataset.key = key;
-    el.innerHTML = '<span class="pl-coach__icon">' + O.ICON.sparkle + '</span><p><b>' + O.t('pl.c.' + key) + '</b>' + O.t('pl.c.' + key + 'D') + '</p><button data-act="coach-ok">' + O.t('pl.c.ok') + '</button>';
   }
 
   function logText(x) {
@@ -400,15 +403,19 @@
     }
     return '';
   }
-  function renderLog() {
-    // Group by game, newest game first; within a game newest entry first.
-    const groups = [];
-    for (const x of LOG.slice(-160)) { if (x.k === 'game' || !groups.length) groups.push({ head: x.k === 'game' ? x : null, items: [] }); if (x.k !== 'game') groups.at(-1).items.push(x); }
-    const items = groups.reverse().map(g => (g.head ? '<li class="is-sep">' + logText(g.head) + '</li>' : '') + g.items.slice().reverse().map(x => {
+  // Rebuild only when the log actually grew (or language changed); only new rows animate.
+  function renderLog(force) {
+    const sig = LOG.length + ':' + O.lang;
+    if (!force && ui.logSig === sig) return;
+    const fresh = ui.logLen === undefined ? 0 : Math.max(0, LOG.length - ui.logLen);
+    ui.logSig = sig; ui.logLen = LOG.length;
+    const groups = [], start = Math.max(0, LOG.length - 160);
+    LOG.slice(start).forEach((x, i) => { const idx = start + i; if (x.k === 'game' || !groups.length) groups.push({ head: x.k === 'game' ? x : null, items: [] }); if (x.k !== 'game') groups.at(-1).items.push([x, idx]); });
+    const items = groups.reverse().map(g => (g.head ? '<li class="is-sep">' + logText(g.head) + '</li>' : '') + g.items.slice().reverse().map(([x, idx]) => {
       const side = x.who === 0 ? 'is-me' : x.who === 1 ? 'is-opp' : '';
       const icon = x.k === 'damage' ? '<i></i>' : x.k === 'refresh' || x.k === 'choice' ? O.ICON.swap : x.k === 'end' ? O.ICON.sparkle : x.k === 'round' || x.k === 'deal' ? O.ICON.deck : O.ICON.arrow;
       const cards = x.cards ? '<div class="pl-log__cards">' + x.cards.map(id => O.card(id, { size: 'xs' })).join('') + '</div>' : '';
-      return '<li><span class="pl-log__dot ' + side + '">' + icon + '</span><div>' + logText(x) + cards + '</div></li>';
+      return '<li' + (idx >= LOG.length - fresh ? ' class="is-new"' : '') + '><span class="pl-log__dot ' + side + '">' + icon + '</span><div>' + logText(x) + cards + '</div></li>';
     }).join('')).join('');
     $('#log').innerHTML = items; $('#log-sheet').innerHTML = items;
   }
@@ -422,31 +429,60 @@
   }
   addEventListener('resize', () => game && layoutHand());
 
-  /* ---------------- FLIP motion ---------------- */
+  /* ---------------- Motion ----------------
+   * One rule set, so the table reads as cause → effect:
+   *  - a card that changes zone flies from where it was (hand → battle slot, wound ↔ hand, opponent wound → yours);
+   *  - a card that appears comes from the deck (or the opponent's hand when the opponent plays it);
+   *  - a card that leaves the table drifts to the deck/discard and fades;
+   *  - inside a zone, cards only glide when that zone gained or lost cards (or you re-sorted).
+   *    Pure layout shifts (e.g. the dock text wrapping) never animate. */
+  const zoneOf = el => el.closest('[data-zone-id]')?.dataset.zoneId || '';
   function capture() {
-    const m = new Map();
-    $$('#table [data-cid]').forEach(el => m.set(el.dataset.cid, el.getBoundingClientRect()));
-    const box = s => { const el = $(s); return el ? el.getBoundingClientRect() : null; };
-    m.deck = box('#deck .o-pc'); m.opp = box('#opp-hand'); m.oppW = box('#opp-wounds');
-    return m;
-  }
-  function flip(prev) {
-    if (reduceMotion.matches || !prev) return;
-    const deck = prev.deck, opp = prev.opp;
+    const m = new Map(), members = {};
     $$('#table [data-cid]').forEach(el => {
+      const z = zoneOf(el);
+      m.set(el.dataset.cid, { r: el.getBoundingClientRect(), z, html: el.outerHTML });
+      (members[z] = members[z] || []).push(el.dataset.cid);
+    });
+    const box = s => { const el = $(s); return el ? el.getBoundingClientRect() : null; };
+    return { m, members, deck: box('#deck .o-pc'), opp: box('#opp-hand') };
+  }
+  function flip(prev, opts) {
+    if (reduceMotion.matches) return;
+    const now = new Map(), members = {};
+    $$('#table [data-cid]').forEach(el => { const z = zoneOf(el); now.set(el.dataset.cid, el); (members[z] = members[z] || []).push(el.dataset.cid); });
+    const changed = z => (prev.members[z] || []).join() !== (members[z] || []).join();
+    const EASE = 'cubic-bezier(.2,.75,.25,1)';
+    let stagger = 0;
+    now.forEach((el, cid) => {
       const r = el.getBoundingClientRect(); if (!r.width) return;
-      let p = prev.get(el.dataset.cid), fade = false;
-      if (!p) {
-        const origin = el.closest('#arena') && isOppCard(el) ? opp : deck;
-        if (!origin) return; p = origin; fade = true;
-      }
-      const dx = (p.left + p.width / 2) - (r.left + r.width / 2), dy = (p.top + p.height / 2) - (r.top + r.height / 2);
-      const sc = p.width / r.width;
+      const p = prev.m.get(cid), z = zoneOf(el);
+      let from = null, enter = false;
+      if (!p) { from = (z === 'slot-a' || z === 'slot-d') && isOppCard(el) ? prev.opp : prev.deck; enter = true; }
+      else if (p.z !== z || opts.reorder || changed(z)) from = p.r;
+      if (!from) return;
+      const dx = (from.left + from.width / 2) - (r.left + r.width / 2), dy = (from.top + from.height / 2) - (r.top + r.height / 2);
+      const sc = from.width / r.width;
       if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sc - 1) < 0.02) return;
+      const moving = enter || (p && p.z !== z);
+      const delay = moving ? Math.min(stagger++, 6) * 40 : 0;
       el.animate([
-        { translate: dx + 'px ' + dy + 'px', scale: String(fade ? Math.min(sc, 1) : sc), opacity: fade ? 0.2 : 1 },
+        { translate: dx + 'px ' + dy + 'px', scale: String(enter ? Math.min(sc, 1) : sc), opacity: enter ? 0 : 1 },
         { translate: '0 0', scale: '1', opacity: 1 }
-      ], { duration: fade ? 520 : 460, easing: 'cubic-bezier(.16,1,.3,1)' });
+      ], { duration: moving ? 420 : 260, delay, easing: EASE, fill: 'backwards' });
+    });
+    // Cards that left the table: a ghost drifts to the deck and fades out.
+    const to = $('#deck .o-pc')?.getBoundingClientRect();
+    if (!to) return;
+    prev.m.forEach((p, cid) => {
+      if (now.has(cid)) return;
+      const g = document.createElement('div'); g.className = 'pl-fly'; g.innerHTML = p.html;
+      const card = g.firstElementChild; card.style.setProperty('--pc-w', p.r.width + 'px'); card.style.boxShadow = 'none';
+      Object.assign(g.style, { left: p.r.left + 'px', top: p.r.top + 'px' });
+      document.body.appendChild(g);
+      const dx = (to.left + to.width / 2) - (p.r.left + p.r.width / 2), dy = (to.top + to.height / 2) - (p.r.top + p.r.height / 2);
+      g.animate([{ translate: '0 0', scale: '1', opacity: 1 }, { translate: dx + 'px ' + dy + 'px', scale: String(to.width / p.r.width), opacity: 0 }],
+        { duration: 360, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' }).onfinish = () => g.remove();
     });
   }
   function isOppCard(el) {
@@ -489,7 +525,7 @@
     O.toast(O.ICON.bulb.replace('<svg', '<svg width="16" height="16"') + O.t('pl.t.hint', { k: e.label, s: e.score }));
     render();
   }
-  function sortToggle() { ui.sort = ui.sort === 'rank' ? 'suit' : 'rank'; store.set('opus-sort', ui.sort); O.toast(O.t(ui.sort === 'rank' ? 'pl.t.sortRank' : 'pl.t.sortSuit')); render(); }
+  function sortToggle() { ui.sort = ui.sort === 'rank' ? 'suit' : 'rank'; store.set('opus-sort', ui.sort); O.toast(O.t(ui.sort === 'rank' ? 'pl.t.sortRank' : 'pl.t.sortSuit')); render({ motion: true, reorder: true }); }
   function primary() {
     const m = mode();
     if (m === 'play') commitPlay();
@@ -507,7 +543,7 @@
     if (act === 'continue') return advance();
     if (act === 'result') return showResult();
     if (act === 'deck') return doSwap(targetsFor(ui.src).find(o => o.exchange === 'deck'));
-    if (act === 'coach-ok') { ui.coachSeen.add($('#coach').dataset.key); store.set('opus-coach-seen', JSON.stringify([...ui.coachSeen])); return renderCoach(); }
+    if (act === 'coach-ok') { const k = coachKey(); if (k) ui.coachSeen.add(k); store.set('opus-coach-seen', JSON.stringify([...ui.coachSeen])); return renderDock(); }
     if (act === 'next') { $('#sheet-result').close(); game.nextGame(); sel.clear(); ui.hint = null; return step(); }
     if (act === 'again') { $('#sheet-result').close(); return newMatch(); }
 
@@ -540,7 +576,7 @@
   });
   document.addEventListener('change', e => {
     if (e.target.id === 'set-auto') { S.auto = e.target.checked; store.set('opus-auto', S.auto ? '1' : '0'); if (game?.phase === 'resolved') schedule(); }
-    if (e.target.id === 'set-coach') { S.coach = e.target.checked; store.set('opus-coach', S.coach ? '1' : '0'); if (S.coach) { ui.coachSeen.clear(); store.set('opus-coach-seen', '[]'); } renderCoach(); }
+    if (e.target.id === 'set-coach') { S.coach = e.target.checked; store.set('opus-coach', S.coach ? '1' : '0'); if (S.coach) { ui.coachSeen.clear(); store.set('opus-coach-seen', '[]'); } renderDock(); }
   });
   document.addEventListener('keydown', e => {
     if (!game || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -607,6 +643,6 @@
     else newMatch();
   }
   document.addEventListener('o:ready', boot);
-  document.addEventListener('o:lang', () => { if (game) { render(); renderRules(); } });
+  document.addEventListener('o:lang', () => { if (game) { render(); renderLog(true); renderRules(); } });
   window.__opus = { get game() { return game; }, step, sel };
 })();

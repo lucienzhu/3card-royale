@@ -29,24 +29,23 @@
 
 <main class="pl-main">
   <section class="pl-table" id="table" aria-label="Table">
-    <div class="pl-track-row"><div class="o-track" id="track" aria-hidden="true"></div></div>
-
-    <div class="pl-seat pl-seat--opp" id="seat-opp">
-      <div class="pl-who" id="who-opp"></div>
-      <div class="pl-backs" id="opp-hand"></div>
-      <div class="pl-wounds" id="opp-wounds" data-who="1"></div>
+    <div class="pl-band pl-band--opp" id="seat-opp">
+      <div class="pl-band__head"><div class="pl-who" id="who-opp"></div><div class="o-track" id="track" aria-hidden="true"></div></div>
+      <div class="pl-row">
+        <div class="pl-backs" id="opp-hand"></div>
+        <div class="pl-wounds" id="opp-wounds" data-zone-id="opp-wounds"></div>
+      </div>
     </div>
 
-    <div class="pl-arena" id="arena">
-      <div class="pl-slot" id="slot-a"></div>
-      <div class="pl-vs" id="vs"></div>
-      <div class="pl-slot" id="slot-d"></div>
-      <div class="pl-deck" id="deck"></div>
+    <div class="pl-band pl-band--battle" id="arena">
+      <div class="pl-slot" id="slot-a" data-zone-id="slot-a"></div>
+      <div class="pl-center"><div class="pl-vs" id="vs"></div><div class="pl-deck" id="deck"></div></div>
+      <div class="pl-slot" id="slot-d" data-zone-id="slot-d"></div>
     </div>
 
-    <div class="pl-seat pl-seat--me" id="seat-me">
-      <div class="pl-wounds" id="my-wounds" data-who="0"></div>
-      <div class="pl-hand" id="my-hand"></div>
+    <div class="pl-band pl-band--me" id="seat-me">
+      <div class="pl-wounds" id="my-wounds" data-zone-id="my-wounds"></div>
+      <div class="pl-hand" id="my-hand" data-zone-id="my-hand"></div>
       <div class="pl-who" id="who-me"></div>
     </div>
   </section>
@@ -58,7 +57,6 @@
 </main>
 
 <div class="pl-dock" id="dock" aria-live="polite">
-  <div class="pl-coach" id="coach" hidden></div>
   <div class="pl-dock__inner">
     <div class="pl-dock__info" id="prompt"></div>
     <div class="pl-dock__actions" id="actions"></div>

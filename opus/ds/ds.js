@@ -105,7 +105,7 @@
     const idx = '<span class="o-pc__idx' + '"><b class="o-pc__rank' + (lab === '10' ? ' is-ten' : '') + '">' + lab + '</b>' + suitSvg(s) + '</span>';
     const attrs = (o.attrs || '') + (tag === 'button' ? ' type="button"' : ' role="img"');
     return '<' + tag + ' class="o-pc o-pc--' + (o.size || 'md') + (o.cls ? ' ' + o.cls : '') + '" data-cid="' + id + '"' + (red ? ' data-red' : '') + (o.wild ? ' data-wild' : '') +
-      ' aria-label="' + cardAria(id, o.wild) + '"' + attrs + '>' + idx + '<span class="o-pc__pip">' + suitSvg(s) + '</span>' + idx.replace('o-pc__idx"', 'o-pc__idx o-pc__idx--br"') + '</' + tag + '>';
+      ' aria-label="' + cardAria(id, o.wild) + '"' + attrs + '>' + idx + '<span class="o-pc__pip">' + suitSvg(s) + '</span></' + tag + '>';
   }
   function back(o = {}) {
     const tag = o.tag || 'div';
