@@ -29,10 +29,10 @@
     'h.v.classic': ['打开经典版', 'Open Classic'], 'h.v.ds': ['看 Bloom 设计系统', 'Bloom design system'],
   });
 
-  const fan = [[51, -24], [38, -12], [13, 0], [25, 12], [12, 24]]; // A♦ A♣ ♥2(flower) A♥ A♠ — a five bomb
+  const fan = [[51, -24], [38, -12], [25, 0], [12, 12], [13, 24]]; // A♦ A♣ A♥ A♠ + ♥2 (flower) — a five bomb
   function renderFan() {
     $('#fan').innerHTML = '<div class="h-fan__glow"></div><div class="h-fan__inner">' + fan.map(([id, r], i) =>
-      O.card(id, { size: 'lg', wild: id === 13, attrs: ' style="--r:' + r + 'deg;--i:' + i + ';--z:' + (i === 2 ? 28 : i * 4) + 'px;z-index:' + (i === 2 ? 5 : i) + '"' })).join('') + '</div>';
+      O.card(id, { size: 'lg', wild: id === 13, attrs: ' style="--r:' + r + 'deg;--i:' + i + ';--z:' + i * 6 + 'px;z-index:' + i + '"' })).join('') + '</div>';
   }
   // Pointer parallax on the fan
   const fanEl = $('#fan');

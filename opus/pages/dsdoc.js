@@ -4,7 +4,7 @@
   O.dict({
     'ds.title': ['Bloom 设计系统 · 深圳花牌 Opus', 'Bloom design system · 3Card Royale Opus'],
     'ds.eyebrow': ['Bloom 设计系统 · v4', 'Bloom design system · v4'],
-    'ds.h1': ['让每一张牌都开出花', 'Every card, in bloom'],
+    'ds.h1': ['让每一张牌<br>都开出花', 'Every card,<br>in bloom'],
     'ds.lead': ['v4 保留深圳花牌的全部品牌锚点——红花、金牌、绿牌、主板——在其上重建令牌、组件与动效：三层令牌、一个文件、两种光线，牌永远是画面的主角。', 'v4 keeps every brand anchor — flower red, card gold, plate green, board green — and rebuilds tokens, components and motion on top: three tiers, one file, two lights, and the cards always take centre stage.'],
     'ds.chipLayers': ['3 层令牌 · @layer 级联', '3 token tiers · @layer cascade'],
     'ds.chipComp': ['21 个组件', '21 components'],
@@ -53,7 +53,7 @@
     [['色彩', 'Colour'], ['组件页展示 7 个色块', 'Component page shows 7 swatches'], ['品牌锚点不变，扩展为 3 条色阶共 35 阶 + 40 余个语义令牌', 'Same anchors, expanded to 3 ramps (35 steps) and 40+ semantic tokens']],
     [['牌面', 'Card face'], ['单角标，花色为右下水印', 'Single index, suit as a corner watermark'], ['双向角标 + 中心花色（md/lg），纸面渐变与印刷内框；花牌带金面与花形角标', 'Mirrored indices + centre pip (md/lg), paper gradient and print frame; flower card gets a gold face and flower tag']],
     [['牌桌', 'Table'], ['平铺浅绿面板', 'Flat pale-green panel'], ['毡面径向纵深 + 细纹理，暗色为主板夜色', 'Radial felt with fine texture; board-green night in dark']],
-    [['选牌反馈', 'Selection feedback'], ['显示“已选 0 · 3/4/5”', 'Shows “Selected 0 · 3/4/5”'], ['实时花样 + 分数徽章，防守时预告伤害或换牌次数，按钮文案随之变化', 'Live hand + score badge; defence previews damage or swaps; button label follows']],
+    [['选牌反馈', 'Selection feedback'], ['选中后在操作条显示花样与分数（如“高牌 · 0 分”）', 'Shows hand and score in the action bar (e.g. “High card · 0”)'], ['同时在对战区实时亮出、防守时预告受几伤或得几次换牌、主按钮文案同步，H 一键选中建议', 'Also previews in the battle slot, forecasts wounds or swaps when defending, mirrors it on the main button; H selects the suggestion']],
     [['动效', 'Motion'], ['分散在多个 motion 文件', 'Spread across several motion files'], ['4 档时长 + 3 条曲线；FLIP 统一处理所有牌的移动', '4 durations + 3 curves; a single FLIP layer moves every card']],
     [['效率', 'Efficiency'], ['空格 / Enter / 方向键操作焦点牌', 'Space / Enter / arrows on the focused card'], ['数字键直选、Enter 出牌、H 提示（再按选中）、S 排序、L 记录', 'Number keys pick directly, Enter plays, H hints (again to select), S sorts, L log']],
     [['多语言', 'Languages'], ['5 种语言', '5 languages'], ['2 种语言（简中 / English），字典式扩展', '2 languages (zh / en), dictionary-based and extendable']],

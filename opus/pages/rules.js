@@ -3,7 +3,7 @@
   const O = window.OPUS, $ = s => document.querySelector(s);
   O.dict({
     'r.title': ['规则 · 深圳花牌 Opus', 'Rules · 3Card Royale Opus'],
-    'r.eyebrow': ['标准规则 1.0', 'Standard rules 1.0'], 'r.h1': ['规则', 'Rules'],
+    'r.eyebrow': ['标准规则 1.0', 'Standard rules 1.0'], 'r.h1': ['规则', 'Rules'], 'r.pdf': ['A4 规则卡 · PDF', 'A4 rules card · PDF'],
     'r.lead': ['五分钟读完。所有示例都由真实规则引擎计算，和牌桌上的结果完全一致。', 'A five-minute read. Every example is computed by the real rules engine, exactly as at the table.'],
     'r.t1': ['8 张手牌，一攻一守', 'Eight cards, attack then defend'], 'r.t2': ['进攻掉血，防守换牌', 'Attack wounds, defence swaps'], 'r.t3': ['从 2 到 A，过关开花', 'Climb 2 → A, then bloom'],
     'r.s1': ['目标与准备', 'Goal & setup'], 'r.s2': ['花牌', 'The flower card'], 'r.s3': ['出牌与花样', 'Plays & hands'], 'r.s4': ['比较与收益', 'Comparing & payoff'],
@@ -49,6 +49,7 @@
 
   function render() {
     const L = O.lang === 'zh' ? 0 : 1;
+    $('#pdf-link').href = '../docs/shenzhen-flower-rules-a4.' + (L ? 'en' : 'zh-CN') + '.pdf';
     $('#flower-demo').innerHTML = '<div class="o-row"><div style="display:grid;gap:8px;justify-items:center">' + O.card(13, { size: 'md', wild: true }) + '<small>' + O.t('r.flDemo1') + '</small></div><span class="r-arrow">→</span><div style="display:grid;gap:8px;justify-items:center">' + O.card(18, { size: 'md', wild: true }) + '<small>' + O.t('r.flDemo2') + '</small></div></div>' +
       '<div class="o-row">' + [5, 31, 13].map(id => O.card(id, { size: 'sm', wild: id === 13 })).join('') + '<span class="o-eval" style="margin-left:6px"><span class="o-eval__score">5</span>' + O.kindName(4) + '</span></div>';
     $('#hands-table').innerHTML = KINDS.map(([k, cards]) => '<div class="r-hand"><b class="o-num">' + SCORE[k] + '</b><strong>' + O.kindName(k) + '</strong><span>' + O.t('r.k' + k) + '</span><div class="r-hand__cards">' + cards.map(id => O.card(id, { size: 'xs', wild: id === 13 })).join('') + '</div></div>').join('');
