@@ -26,7 +26,7 @@
   .pl-main { display: grid; grid-template-columns: minmax(0, 1fr) var(--side-w); min-height: 0; }
   .pl-table {
     position: relative; min-height: 0; min-width: 0; overflow: hidden;
-    display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr);
+    display: grid; grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr);
     margin: 12px 0 12px 12px; border-radius: var(--radius-2xl);
     background: radial-gradient(130% 110% at 50% 45%, var(--felt-1), var(--felt-2));
     box-shadow: inset 0 0 0 1px var(--felt-edge);
@@ -34,20 +34,22 @@
   [data-theme="dark"] .pl-table { box-shadow: inset 0 0 0 1px var(--felt-edge), inset 0 0 70px rgb(0 0 0 / 0.3); }
 
   /* Cards lying on the table are flat; only the hand floats. */
-  .pl-band--opp, .pl-band--battle, .pl-band--me .pl-wounds { --shadow-card: 0 0 0 1px transparent; }
+  .pl-band--battle, .pl-wounds { --shadow-card: 0 0 0 1px transparent; }
 
   /* ---------- Bands ---------- */
   .pl-band { position: relative; min-width: 0; display: grid; justify-items: center; padding: 12px clamp(12px, 3vw, 36px); }
-  .pl-band--opp { gap: 10px; padding-bottom: 14px; }
+  /* Opponent and you mirror each other around the battle band: name · hand · wounds | battle | wounds · hand · name */
+  .pl-band--opp, .pl-band--me { grid-template-rows: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+  .pl-band--opp { padding-bottom: 10px; }
+  .pl-band--me > .pl-who { justify-self: start; }
+  .pl-band--me { padding-top: 10px; }
   .pl-band__head { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
   .pl-band__head .o-track { width: min(380px, 50%); }
-  .pl-row { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3vw, 40px); min-height: calc(var(--back-w) * 1.4); }
 
   .pl-band--battle {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: clamp(12px, 3vw, 40px);
     border-block: 1px solid var(--felt-line); background: color-mix(in srgb, var(--text) 3.5%, transparent);
   }
-  .pl-band--me { gap: 6px; padding-top: 10px; padding-bottom: 10px; }
 
   /* ---------- Who ---------- */
   .pl-who { display: flex; align-items: center; gap: 10px; font-size: var(--text-sm); font-weight: 700; min-height: 28px; }
@@ -61,20 +63,20 @@
 
   /* ---------- Opponent hand & wounds ---------- */
   .pl-backs { display: flex; justify-content: center; }
-  .pl-backs .o-pc { --pc-w: var(--back-w); }
-  .pl-backs .o-pc + .o-pc { margin-left: calc(var(--back-w) * -0.55); }
+  .pl-backs .o-pc { --pc-w: var(--hand-w); }
+  .pl-backs .o-pc + .o-pc { margin-left: calc(var(--hand-w) * -0.72); }
   .pl-backs.is-target .o-pc { box-shadow: 0 0 0 2px var(--accent); cursor: pointer; }
   .pl-backs.is-target { border-radius: 8px; outline: 2px dashed var(--accent); outline-offset: 5px; }
 
-  .pl-wounds { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: calc(var(--wound-w) * 1.4); }
+  .pl-wounds { display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 6px; height: calc(var(--wound-w) * 1.4); }
   .pl-wounds .o-pc { --pc-w: var(--wound-w); }
-  #opp-wounds:empty { min-width: 0; }
 
   /* ---------- Battle slots ---------- */
   .pl-slot { display: grid; justify-items: center; gap: 10px; align-content: center; min-width: 0; }
   .pl-slot:first-child { justify-self: end; }
   .pl-slot:last-child { justify-self: start; }
-  .pl-slot__head { text-align: center; line-height: 1.3; min-height: 38px; }
+  .pl-slot__head { text-align: center; line-height: 1.3; height: 38px; max-width: 100%; }
+  .pl-slot__label, .pl-slot__kind { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pl-slot__label { font-size: 12px; color: var(--text-3); font-weight: 600; }
   .pl-slot__kind { font-size: var(--text-sm); font-weight: 700; color: var(--text); white-space: nowrap; }
   .pl-slot__kind.is-me { color: var(--accent-text); }
@@ -88,7 +90,7 @@
 
   /* ---------- Center column: score, outcome, deck ---------- */
   .pl-center { display: grid; justify-items: center; gap: 12px; min-width: 112px; }
-  .pl-vs { display: grid; justify-items: center; gap: 8px; text-align: center; min-height: 82px; align-content: center; }
+  .pl-vs { display: grid; justify-items: center; gap: 8px; text-align: center; height: 92px; align-content: center; overflow: hidden; }
   .pl-vs__score { display: flex; align-items: baseline; gap: 10px; font-family: var(--font-rank); font-weight: 800; font-size: clamp(26px, 2.4vw, 36px); line-height: 1; }
   .pl-vs__score i { font-style: normal; font-family: var(--font-sans); font-size: 12px; font-weight: 700; color: var(--text-3); }
   .pl-vs__score .is-a { color: var(--vs-a, var(--text)); }
@@ -137,7 +139,8 @@
   .pl-dock { position: relative; z-index: 6; border-top: 1px solid var(--border-subtle); background: var(--bg); padding: 12px max(16px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
   .pl-dock__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); max-width: 1200px; margin: 0 auto; height: 56px; }
   .pl-dock__info { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
-  .pl-prompt { font-weight: 700; font-size: var(--text-md); min-width: 0; }
+  .pl-prompt { font-weight: 700; font-size: var(--text-md); min-width: 0; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pl-prompt small { white-space: normal; }
   .pl-prompt small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 500; color: var(--text-3); font-size: 13px; margin-top: 2px; line-height: 1.4; }
   .pl-prompt small.is-coach { color: var(--text-2); }
   .pl-prompt small.is-coach::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; background: var(--accent); -webkit-mask: var(--o-flower-mask) center/contain no-repeat; mask: var(--o-flower-mask) center/contain no-repeat; }
@@ -202,26 +205,25 @@
     .pl-bar { gap: 2px; padding-left: 8px; padding-right: 2px; }
     .pl-bar__brand span { display: none; }
     .pl-bar__status { justify-content: flex-start; gap: 6px; }
+    .pl-bar__status .pl-phase { min-width: 0; overflow: hidden; text-overflow: ellipsis; display: inline-block; line-height: 28px; flex: 0 1 auto; }
     .pl-bar__status .pl-hide-sm, .o-flower-chip small { display: none; }
     .pl-bar__status .o-chip { padding: 0 8px; }
     #btn-sort { display: none; }
     .pl-bar .o-icon-btn { width: 38px; height: 40px; }
-    .pl-table { margin: 6px; border-radius: var(--radius-xl); grid-template-rows: auto auto minmax(0, 1fr); }
+    .pl-table { margin: 6px; border-radius: var(--radius-xl); }
     .pl-band { padding: 8px; }
-    .pl-band--opp { gap: 6px; padding-bottom: 8px; }
+    .pl-band--opp, .pl-band--me { gap: 4px; }
     .pl-band__head .o-track { display: none; }
-    .pl-row { gap: 14px; }
     .pl-band--battle { gap: 6px; padding-block: 10px; }
-    .pl-band--me { align-content: end; gap: 4px; padding-top: 6px; }
     .pl-slot { gap: 6px; }
-    .pl-slot__head { min-height: 32px; }
+    .pl-slot__head { height: 32px; }
     .pl-slot__label { font-size: 11px; }
     .pl-slot__kind { font-size: 12px; }
     .pl-slot__cards { gap: 3px; }
-    .pl-center { min-width: 60px; gap: 6px; }
-    .pl-vs { min-height: 58px; gap: 5px; }
+    .pl-center { width: 84px; min-width: 0; gap: 6px; }
+    .pl-vs { height: 72px; gap: 5px; }
     .pl-vs__score { font-size: 22px; gap: 4px; }
-    .pl-vs .o-outcome { font-size: 11px; padding: 3px 7px; white-space: normal; max-width: 80px; line-height: 1.25; }
+    .pl-vs .o-outcome { font-size: 11px; padding: 3px 7px; white-space: normal; max-width: 84px; line-height: 1.25; max-height: 34px; overflow: hidden; text-align: center; }
     .pl-vs__reason { display: none; }
     .pl-deck { flex-direction: column; gap: 2px; }
     .pl-deck .o-pc { --pc-w: 16px; }
@@ -232,7 +234,7 @@
     .pl-petals-sm .o-petals i { width: 11px; height: 11px; }
     .pl-dock { padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
     .pl-dock__inner { flex-direction: column; align-items: stretch; gap: 8px; height: auto; }
-    .pl-dock__info { min-height: 52px; }
+    .pl-dock__info { flex: none; height: 58px; overflow: hidden; }
     .pl-prompt { font-size: 15px; }
     .pl-prompt small { font-size: 12px; }
     .pl-dock__actions { min-height: 48px; }
@@ -246,23 +248,25 @@
   }
   @media (max-width: 640px) and (max-height: 680px) {
     body.pl { --hand-w: 54px; --arena-w: 34px; --wound-w: 30px; --back-w: 18px; }
-    .pl-slot__head { min-height: 30px; }
-    .pl-vs { min-height: 50px; }
+    .pl-slot__head { height: 30px; }
+    .pl-vs { height: 64px; }
     .pl-who { min-height: 20px; font-size: 12px; }
-    .pl-dock__info { min-height: 48px; }
+    .pl-dock__info { height: 52px; }
     .pl-prompt { font-size: 14px; }
   }
   @media (max-width: 640px) and (max-height: 600px) {
     body.pl { --bar-h: 46px; --hand-w: 48px; --arena-w: 30px; --wound-w: 28px; --back-w: 16px; }
-    .pl-slot__head { min-height: 0; }
+    .pl-slot__head { height: 18px; }
     .pl-slot__label { display: none; }
     .pl-deck { display: none; }
-    .pl-dock__info { min-height: 46px; }
+    .pl-dock__info { height: 50px; }
   }
   @media (max-width: 360px) {
     body.pl { --arena-w: 32px; }
-    .pl-center { min-width: 54px; }
-    .pl-bar__brand { display: none; }
-    .pl-bar { padding-left: 10px; }
+    .pl-center { width: 76px; }
+    .pl-bar .o-icon-btn { width: 34px; }
+  }
+  @media (max-width: 340px) {
+    .pl-bar__status .pl-phase { display: none; }
   }
 }

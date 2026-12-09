@@ -421,21 +421,23 @@
   }
 
   /* ---------------- Hand layout: fit 8 cards without scrolling ---------------- */
+  /* Opponent and you use the same card size; it is derived from the height the two mirrored bands get,
+   * so the table stays symmetric and nothing ever overflows (bands are equal 1fr rows: no feedback loop). */
   function layoutHand() {
-    const h = $('#my-hand'); let cards = h.querySelectorAll('.o-pc'); if (!cards.length) return;
-    // Phones: give the hand whatever height the "you" band has left (the band is the flexible row, so this never feeds back).
-    if (innerWidth <= 640) {
-      document.body.style.removeProperty('--hand-w');
-      const band = $('#seat-me'), cs = getComputedStyle(band);
-      const fixed = $('#my-wounds').offsetHeight + $('#who-me').offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 2 * parseFloat(cs.rowGap || 0);
-      const base = cards[0].offsetWidth;
-      const fit = Math.floor((band.clientHeight - fixed - 6) / 1.58);
-      const w = Math.max(base, Math.min(fit, 92, Math.floor(innerWidth / 4.4)));
-      if (w > base + 1) document.body.style.setProperty('--hand-w', w + 'px');
-      cards = h.querySelectorAll('.o-pc');
-    } else document.body.style.removeProperty('--hand-w');
-    const w = cards[0].offsetWidth, n = cards.length, W = h.clientWidth - 8;
-    const gap = n > 1 ? Math.min(10, (W - n * w) / (n - 1)) : 0;
+    const h = $('#my-hand'), me = $('#seat-me'), opp = $('#seat-opp');
+    document.body.style.removeProperty('--hand-w');
+    const base = (h.querySelector('.o-pc') || opp.querySelector('.o-pc'))?.offsetWidth || 60;
+    const inner = el => { const cs = getComputedStyle(el); return el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2 * (parseFloat(cs.rowGap) || 0); };
+    const meFree = inner(me) - $('#my-wounds').offsetHeight - $('#who-me').offsetHeight;
+    const oppFree = inner(opp) - $('#opp-wounds').offsetHeight - opp.querySelector('.pl-band__head').offsetHeight;
+    const phone = innerWidth <= 640;
+    const fit = Math.floor(Math.min(meFree / 1.6, oppFree / 1.42));
+    const max = phone ? Math.min(92, Math.floor(innerWidth / 4.4)) : 104;
+    const w = Math.max(40, Math.min(fit, max));
+    if (Math.abs(w - base) > 1) document.body.style.setProperty('--hand-w', w + 'px');
+    const cards = h.querySelectorAll('.o-pc'); if (!cards.length) return;
+    const cw = cards[0].offsetWidth, n = cards.length, W = h.clientWidth - 8;
+    const gap = n > 1 ? Math.min(10, (W - n * cw) / (n - 1)) : 0;
     h.style.setProperty('--hand-gap', gap + 'px');
   }
   addEventListener('resize', () => game && layoutHand());

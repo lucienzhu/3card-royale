@@ -116,6 +116,7 @@
   function toast(msg, ms = 2400) {
     let host = document.querySelector('.o-toasts');
     if (!host) { host = document.createElement('div'); host.className = 'o-toasts'; host.setAttribute('role', 'status'); host.setAttribute('aria-live', 'polite'); document.body.appendChild(host); }
+    host.querySelectorAll('.o-toast').forEach(t => t.remove()); // one message at a time, never a stack
     const el = document.createElement('div'); el.className = 'o-toast'; el.innerHTML = msg; host.appendChild(el);
     setTimeout(() => { el.classList.add('is-leaving'); setTimeout(() => el.remove(), 260); }, ms);
   }
