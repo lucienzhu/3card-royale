@@ -2,7 +2,7 @@
   'use strict';
   const O = window.OPUS, $ = s => document.querySelector(s);
   O.dict({
-    'ds.title': ['Bloom 设计系统 · 深圳花牌 Opus', 'Bloom design system · 3Card Royale Opus'],
+    'ds.title': ['Bloom 设计系统 · 深圳花牌 v2', 'Bloom design system · 3Card Royale v2'],
     'ds.eyebrow': ['Bloom 设计系统 · v4', 'Bloom design system · v4'],
     'ds.h1': ['让每一张牌<br>都开出花', 'Every card,<br>in bloom'],
     'ds.lead': ['v4 保留深圳花牌的全部品牌锚点——红花、金牌、绿牌、主板——在其上重建令牌、组件与动效：三层令牌、一个文件、两种光线，牌永远是画面的主角。', 'v4 keeps every brand anchor — flower red, card gold, plate green, board green — and rebuilds tokens, components and motion on top: three tiers, one file, two lights, and the cards always take centre stage.'],
@@ -45,7 +45,7 @@
     'ds.g.you': ['你', 'You'], 'ds.g.opp': ['对手', 'Opponent'], 'ds.g.pick': ['再选 1 张', 'Pick 1 more'], 'ds.g.invalid': ['四张须同点', '4 cards must match'],
     'ds.o.damage': ['将受到 {n} 伤', 'You take {n} damage'], 'ds.o.swap': ['将获得 {n} 次换牌', 'You earn {n} swaps'], 'ds.o.none': ['完全同点 · 无事发生', 'Exact tie · nothing happens'], 'ds.o.hit': ['对手 +{n} 伤', 'Opponent +{n}'],
     'ds.changes.d': ['以经典版（Codex 实现的 Design System v3）为基线。', 'Baseline: the Classic site (Design System v3, built by Codex).'],
-    'ds.ch.h1': ['维度', 'Area'], 'ds.ch.h2': ['v3 经典版', 'v3 Classic'], 'ds.ch.h3': ['v4 Opus', 'v4 Opus'],
+    'ds.ch.h1': ['维度', 'Area'], 'ds.ch.h2': ['v3 经典版', 'v3 Classic'], 'ds.ch.h3': ['v2（Bloom v4）', 'v2（Bloom v4）'],
   });
 
   const CHANGES = [

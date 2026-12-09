@@ -3,7 +3,7 @@
   const O = window.OPUS, $ = s => document.querySelector(s);
   document.body.classList.add('is-home');
   O.dict({
-    'h.title': ['深圳花牌 · 一副牌，两个人，三张牌，打出花 · Opus', '3Card Royale · One deck, two players, three cards · Opus'],
+    'h.title': ['深圳花牌 · 一副牌，两个人，三张牌，打出花 · v2', '3Card Royale · One deck, two players, three cards · v2'],
     'h.eyebrow': ['来自深圳的双人扑克', 'A two-player card game from Shenzhen'],
     'h.lead': ['组合三张牌，进攻打伤害，防守换好牌，从 2 一路升到 A。一副普通扑克就能玩，也可以现在就在浏览器里挑战 AI。', 'Build three-card hands, attack for wounds, defend for better cards, climb from 2 to A. Any 52-card deck works — or challenge the AI in your browser now.'],
     'h.play': ['开始对局', 'Start a game'], 'h.learn': ['30 秒学会', 'Learn in 30 s'], 'h.meta': ['免费 · 无需注册 · 手机与电脑都能玩', 'Free · no sign-up · phone and desktop'],
@@ -25,7 +25,7 @@
     'h.w3.t': ['防守不是挨打', 'Defence fights back'], 'h.w3.d': ['防守赢了，就能换对手的伤牌、盲换手牌，或从牌库摸新。', 'Win a defence to take an opposing wound, blind-swap a hand card, or redraw.'],
     'h.w4.t': ['今晚就能开一局', 'Play tonight'], 'h.w4.d': ['内置 AI 对手，节奏可调，提示随叫随到。想更硬核？去 AI 竞技场看模型天梯。', 'Built-in AI with adjustable pace and on-demand hints. Want more? Visit the AI arena leaderboard.'],
     'h.w4.cta': ['开始对局', 'Start a game'], 'h.w4.arena': ['AI 竞技场', 'AI arena'],
-    'h.v.eyebrow': ['两个版本', 'Two versions'], 'h.v.h': ['同一套规则，两种设计', 'One ruleset, two designs'], 'h.v.d': ['经典版由 Codex 打磨，Opus 版从设计系统开始重做。两者共用同一个规则引擎与 AI，可以随时切换比较。', 'Classic was refined by Codex; Opus rebuilds from the design system up. Both share the same rules engine and AI.'],
+    'h.v.eyebrow': ['两个版本', 'Two versions'], 'h.v.h': ['同一套规则，两种设计', 'One ruleset, two designs'], 'h.v.d': ['经典版由 Codex 打磨，v2 从设计系统开始重做。两者共用同一个规则引擎与 AI，可以随时切换比较。', 'Classic was refined by Codex; v2 rebuilds from the design system up. Both share the same rules engine and AI.'],
     'h.v.classic': ['打开经典版', 'Open Classic'], 'h.v.ds': ['看 Bloom 设计系统', 'Bloom design system'],
   });
 

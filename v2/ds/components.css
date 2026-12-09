@@ -345,3 +345,28 @@
   .o-footer a:hover { color: var(--text); text-decoration: underline; }
   .o-footer nav { display: flex; flex-wrap: wrap; gap: var(--space-5); }
 }
+
+@layer components {
+  /* ================= Version switch (Classic ⇄ v2) ================= */
+  .o-vswitch { display: inline-flex; align-items: center; padding: 3px; gap: 2px; border-radius: var(--radius-md); background: var(--bg-sunken); border: 1px solid var(--border-subtle); flex: none; }
+  .o-vswitch > a, .o-vswitch > span { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 0 10px; border-radius: calc(var(--radius-md) - 3px); font-size: var(--text-sm); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .o-vswitch > a { color: var(--text-2); transition: color var(--dur-fast), background-color var(--dur-fast); }
+  .o-vswitch > a:hover { color: var(--text); background: var(--accent-softer); }
+  .o-vswitch > span { background: var(--surface-raised); color: var(--text); box-shadow: var(--shadow-sm); }
+  .o-vswitch small { font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; background: var(--accent-soft); color: var(--accent-text); }
+  .o-vswitch--nav { margin-right: 4px; }
+  @media (max-width: 860px) { .o-vswitch--nav { display: none; } }
+
+  .o-vintro {
+    position: fixed; z-index: var(--z-overlay); right: 16px; top: calc(var(--bar-h, var(--nav-h)) + 12px); width: min(340px, calc(100vw - 24px));
+    display: grid; gap: 10px; padding: 14px 16px; border-radius: var(--radius-lg);
+    background: var(--surface-raised); color: var(--text); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-lg);
+    animation: o-vintro-in var(--dur-slow) var(--ease-out);
+  }
+  @keyframes o-vintro-in { from { opacity: 0; transform: translateY(-8px); } }
+  .o-vintro__top { display: flex; align-items: center; gap: 8px; font-size: var(--text-md); }
+  .o-vintro__tag { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: var(--radius-full); background: var(--accent); color: var(--text-on-accent); }
+  .o-vintro p { font-size: var(--text-sm); color: var(--text-2); }
+  .o-vintro__row { display: flex; justify-content: flex-end; gap: 8px; }
+  @media (max-width: 640px) { .o-vintro { left: 12px; right: 12px; width: auto; top: calc(var(--bar-h, var(--nav-h)) + 8px); } }
+}

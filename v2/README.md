@@ -1,6 +1,12 @@
-# 深圳花牌 · Opus 版
+# 深圳花牌 · v2（测试版）
 
 与经典版（仓库根目录，由 Codex 打磨）并行的一套重制界面：从设计系统开始重做，再重建首页、规则页和牌桌。两版共用同一个 `../gamecore.js` 规则引擎与内置 AI，规则、计分与 AI 决策完全一致，差异只在视觉与交互。
+
+**v2 不替换经典版。** 经典版仍是默认入口（根目录 `index.html` / `about.html`），不会自动跳转：
+
+- 经典版页面右上角（手机在底部，牌桌页在顶部并于 12 秒后收起）出现一张可关闭的提示卡，“去看看 v2”跳到对应的 v2 页面，“不再提示”永久关闭（`app/version-switch.js`）。
+- v2 每页导航都有「经典版 | v2 测试版」切换，手机在菜单里，牌桌页在设置里；首次进入 v2 会提示“经典版没有被替换，随时可切回”。
+- 两边按页面互相对应：经典 `index.html` ⇄ v2 `play.html`、`about.html` ⇄ `index.html`、`rules.html` ⇄ `rules.html`、`design-system.html` ⇄ `design-system.html`，并带上当前语言；选择记在 `localStorage.sz-version`。
 
 | 页面 | 文件 |
 | --- | --- |

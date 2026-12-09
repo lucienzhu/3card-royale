@@ -2,7 +2,7 @@
   'use strict';
   const O = window.OPUS, $ = s => document.querySelector(s);
   O.dict({
-    'r.title': ['规则 · 深圳花牌 Opus', 'Rules · 3Card Royale Opus'],
+    'r.title': ['规则 · 深圳花牌 v2', 'Rules · 3Card Royale v2'],
     'r.eyebrow': ['标准规则 1.0', 'Standard rules 1.0'], 'r.h1': ['规则', 'Rules'], 'r.pdf': ['A4 规则卡 · PDF', 'A4 rules card · PDF'],
     'r.lead': ['五分钟读完。所有示例都由真实规则引擎计算，和牌桌上的结果完全一致。', 'A five-minute read. Every example is computed by the real rules engine, exactly as at the table.'],
     'r.t1': ['8 张手牌，一攻一守', 'Eight cards, attack then defend'], 'r.t2': ['进攻掉血，防守换牌', 'Attack wounds, defence swaps'], 'r.t3': ['从 2 到 A，过关开花', 'Climb 2 → A, then bloom'],

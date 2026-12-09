@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>对局 · 深圳花牌 Opus</title>
+<title>对局 · 深圳花牌 v2</title>
 <meta name="description" content="在浏览器里和 AI 打一局深圳花牌。">
 <meta name="theme-color" content="#0c2118" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#edf4ef" media="(prefers-color-scheme: light)">
@@ -16,7 +16,7 @@
 </head>
 <body class="pl" data-title-key="pl.title">
 <header class="pl-bar">
-  <a class="pl-bar__brand" href="index.html" data-i18n-attr="aria-label:pl.home"><img src="../brand-mark.svg" alt="" width="28" height="28"><span data-i18n="brand.name"></span></a>
+  <a class="pl-bar__brand" href="index.html" data-i18n-attr="aria-label:pl.home"><img src="../brand-mark.svg" alt="" width="28" height="28"><span data-i18n="brand.name"></span><small class="pl-bar__ver">v2</small></a>
   <div class="pl-bar__status" id="status"></div>
   <div class="pl-bar__tools">
     <button class="o-icon-btn" id="btn-hint" data-i18n-attr="aria-label:pl.hint;title:pl.hintKey"></button>
@@ -67,6 +67,7 @@
 <dialog class="o-sheet o-sheet--side" id="sheet-settings"><div class="o-sheet__inner">
   <div class="o-sheet__head"><span class="o-sheet__title" data-i18n="pl.settings"></span><button class="o-icon-btn" data-o-close data-i18n-attr="aria-label:close" data-icon="close"></button></div>
   <div class="o-sheet__body">
+    <div class="o-field"><div class="o-field__label" data-i18n="ver.label"></div><div id="set-version"></div></div>
     <div class="o-field"><div><div class="o-field__label" data-i18n="pl.s.ai"></div><div class="o-field__help" data-i18n="pl.s.aiHelp"></div></div><div class="o-seg" id="set-ai"><button value="easy" data-i18n="pl.s.easy"></button><button value="std" data-i18n="pl.s.std"></button></div></div>
     <div class="o-field"><div><div class="o-field__label" data-i18n="pl.s.speed"></div></div><div class="o-seg" id="set-speed"><button value="slow" data-i18n="pl.s.slow"></button><button value="std" data-i18n="pl.s.std2"></button><button value="fast" data-i18n="pl.s.fast"></button></div></div>
     <div class="o-field"><div class="o-field__label" data-i18n="pl.s.sort"></div><div class="o-seg" id="set-sort"><button value="rank" data-i18n="pl.s.byRank"></button><button value="suit" data-i18n="pl.s.bySuit"></button></div></div>
@@ -86,7 +87,7 @@
       </dl>
     </div>
   </div>
-  <div class="o-sheet__foot"><a class="o-btn o-btn--ghost" href="index.html" data-i18n="pl.home"></a><a class="o-btn o-btn--ghost" href="../index.html" data-i18n="pl.s.classic"></a><button class="o-btn o-btn--secondary" id="btn-new" data-i18n="pl.s.new"></button></div>
+  <div class="o-sheet__foot"><a class="o-btn o-btn--ghost" href="index.html" data-i18n="pl.home"></a><a class="o-btn o-btn--ghost" href="../index.html" id="link-classic" data-o-to-classic data-i18n="ver.back"></a><button class="o-btn o-btn--secondary" id="btn-new" data-i18n="pl.s.new"></button></div>
 </div></dialog>
 
 <!-- Rules quick sheet -->

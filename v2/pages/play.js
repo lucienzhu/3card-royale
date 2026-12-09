@@ -1,4 +1,4 @@
-/* 深圳花牌 Opus · 牌桌
+/* 深圳花牌 v2 · 牌桌
  * Uses ../gamecore.js (window.GK) for every rule, score and AI decision — identical to Classic.
  * This file only owns presentation, input and pacing. */
 (function () {
@@ -7,7 +7,7 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   O.dict({
-    'pl.title': ['对局 · 深圳花牌 Opus', 'Play · 3Card Royale Opus'],
+    'pl.title': ['对局 · 深圳花牌 v2', 'Play · 3Card Royale v2'],
     'pl.home': ['返回首页', 'Back to home'],
     'pl.hint': ['提示', 'Hint'], 'pl.hintKey': ['提示（H）', 'Hint (H)'], 'pl.sort': ['排序', 'Sort'], 'pl.sortKey': ['排序（S）', 'Sort (S)'],
     'pl.log': ['对局记录', 'Game log'], 'pl.logKey': ['对局记录（L）', 'Game log (L)'], 'pl.rules': ['速查规则', 'Quick rules'], 'pl.settings': ['设置', 'Settings'],
@@ -649,6 +649,7 @@
     new ResizeObserver(() => document.body.style.setProperty('--dock-h', $('#dock').offsetHeight + 'px')).observe($('#dock'));
     $('#sheet-result').addEventListener('cancel', e => e.preventDefault());
     $$('dialog').forEach(d => d.addEventListener('close', () => game && schedule()));
+    $('#set-version').innerHTML = O.vswitchHTML(); O.applyI18n($('#set-version'));
     renderRules();
     const qs = new URLSearchParams(location.search);
     if (qs.has('seed')) { game = new GK.Game(+qs.get('seed') >>> 0, { names: ['你', '对手'], first: qs.has('first') ? +qs.get('first') : undefined }); LOG = []; step(); }

@@ -1,4 +1,4 @@
-/* 深圳花牌 · Bloom DS runtime (Opus)
+/* 深圳花牌 · Bloom DS runtime (v2)
  * Theme, i18n, site chrome, playing-card markup, toast and sheet helpers.
  * Classic script, no modules: pages work from file:// and any static host. */
 (function () {
@@ -147,16 +147,41 @@
     'theme.dark': ['深色', 'Dark'],
     'brand.name': ['深圳花牌', '3Card Royale'],
     'foot.tag': ['一副牌，两个人，三张牌，打出花。', 'One deck, two players, three cards — make it bloom.'],
-    'foot.note': ['Bloom 设计系统 v4 · Opus 重制版 · 与经典版共用同一规则引擎', 'Bloom design system v4 · Opus remake · shares the rules engine with Classic'],
-    'close': ['关闭', 'Close']
+    'foot.note': ['Bloom 设计系统 v4 · v2 重制版 · 与经典版共用同一规则引擎', 'Bloom design system v4 · v2 remake · shares the rules engine with Classic'],
+    'close': ['关闭', 'Close'],
+    'ver.label': ['版本', 'Version'], 'ver.classic': ['经典版', 'Classic'], 'ver.v2': ['v2', 'v2'], 'ver.beta': ['测试版', 'Beta'],
+    'ver.introT': ['你正在体验 v2 测试版', 'You are trying v2 (beta)'],
+    'ver.introD': ['经典版没有被替换，仍是默认版本；规则与 AI 完全相同，随时可以切回。', 'Classic is unchanged and stays the default. Same rules and AI — switch back anytime.'],
+    'ver.back': ['切回经典版', 'Back to Classic'], 'ver.ok': ['继续用 v2', 'Stay on v2']
   });
+
+  /* ---------------- Version switch (Classic ⇄ v2) ----------------
+   * v2 never replaces Classic. Every v2 page links to the matching Classic page, and remembers the choice. */
+  const VMAP = { 'index.html': '../about.html', '': '../about.html', 'play.html': '../index.html', 'rules.html': '../rules.html', 'design-system.html': '../design-system.html' };
+  function classicHref() {
+    const f = (location.pathname.split('/').pop() || '').toLowerCase();
+    return (VMAP[f] || '../about.html') + '?lang=' + (lang === 'zh' ? 'zh-CN' : 'en');
+  }
+  function vswitchHTML(extra) {
+    return '<div class="o-vswitch' + (extra ? ' ' + extra : '') + '" role="group" data-i18n-attr="aria-label:ver.label">' +
+      '<a href="' + classicHref() + '" data-o-to-classic data-i18n="ver.classic"></a>' +
+      '<span aria-current="true"><b data-i18n="ver.v2"></b><small data-i18n="ver.beta"></small></span></div>';
+  }
+  function showIntro() {
+    if (store.get('sz-v2-intro', '') === 'seen' || document.querySelector('.o-vintro')) return;
+    const el = document.createElement('aside');
+    el.className = 'o-vintro'; el.setAttribute('role', 'region');
+    el.innerHTML = '<div class="o-vintro__top"><span class="o-vintro__tag">v2</span><b data-i18n="ver.introT"></b></div><p data-i18n="ver.introD"></p>' +
+      '<div class="o-vintro__row"><a class="o-btn o-btn--sm o-btn--secondary" href="' + classicHref() + '" data-o-to-classic data-i18n="ver.back"></a><button class="o-btn o-btn--sm o-btn--primary" type="button" data-o-intro-ok data-i18n="ver.ok"></button></div>';
+    document.body.appendChild(el); applyI18n(el);
+  }
 
   function navHTML(page) {
     const link = (href, key, id) => '<a href="' + href + '"' + (page === id ? ' aria-current="page"' : '') + ' data-i18n="' + key + '"></a>';
     return '<div class="o-container o-nav__inner">' +
-      '<a class="o-brand" href="index.html"><img src="../brand-mark.svg" alt="" width="30" height="30"><span data-i18n="brand.name"></span><small>OPUS</small></a>' +
-      '<nav class="o-nav__links" aria-label="Primary">' + link('index.html#how', 'nav.how', 'how') + link('rules.html', 'nav.rules', 'rules') + link('design-system.html', 'nav.ds', 'ds') + link('../index.html', 'nav.classic', 'classic') + '</nav>' +
-      '<div class="o-nav__tools">' +
+      '<a class="o-brand" href="index.html"><img src="../brand-mark.svg" alt="" width="30" height="30"><span data-i18n="brand.name"></span><small>v2</small></a>' +
+      '<nav class="o-nav__links" aria-label="Primary">' + link('index.html#how', 'nav.how', 'how') + link('rules.html', 'nav.rules', 'rules') + link('design-system.html', 'nav.ds', 'ds') + '</nav>' +
+      '<div class="o-nav__tools">' + vswitchHTML('o-vswitch--nav') +
       '<select class="o-select o-select--compact" data-o-lang data-i18n-attr="aria-label:nav.lang"><option value="zh">简体中文</option><option value="en">English</option></select>' +
       '<button class="o-icon-btn" data-o-theme data-i18n-attr="aria-label:nav.theme;title:nav.theme"><span data-o-theme-icon></span></button>' +
       '<a class="o-btn o-btn--primary o-btn--sm o-nav__cta" href="play.html" data-i18n="nav.play"></a>' +
@@ -166,15 +191,16 @@
   function menuSheetHTML() {
     return '<dialog class="o-sheet o-sheet--side" id="o-menu"><div class="o-sheet__inner"><div class="o-sheet__head"><span class="o-sheet__title" data-i18n="nav.menu"></span><button class="o-icon-btn" data-o-close data-i18n-attr="aria-label:close">' + ICON.close + '</button></div>' +
       '<div class="o-sheet__body o-stack" style="--stack-gap:4px">' +
-      ['index.html#how:nav.how', 'rules.html:nav.rules', 'design-system.html:nav.ds', '../index.html:nav.classic'].map(x => { const [h, k] = x.split(':'); return '<a class="o-btn o-btn--ghost o-btn--lg" style="justify-content:flex-start" href="' + h + '" data-i18n="' + k + '"></a>'; }).join('') +
-      '<div class="o-field" style="margin-top:12px"><span class="o-field__label" data-i18n="nav.lang"></span><select class="o-select" data-o-lang><option value="zh">简体中文</option><option value="en">English</option></select></div>' +
+      ['index.html#how:nav.how', 'rules.html:nav.rules', 'design-system.html:nav.ds'].map(x => { const [h, k] = x.split(':'); return '<a class="o-btn o-btn--ghost o-btn--lg" style="justify-content:flex-start" href="' + h + '" data-i18n="' + k + '"></a>'; }).join('') +
+      '<div class="o-field" style="margin-top:12px"><span class="o-field__label" data-i18n="ver.label"></span>' + vswitchHTML() + '</div>' +
+      '<div class="o-field"><span class="o-field__label" data-i18n="nav.lang"></span><select class="o-select" data-o-lang><option value="zh">简体中文</option><option value="en">English</option></select></div>' +
       '<div class="o-field"><span class="o-field__label" data-i18n="nav.themeLabel"></span><div class="o-seg" data-o-theme-seg><button value="system" data-i18n="theme.system"></button><button value="light" data-i18n="theme.light"></button><button value="dark" data-i18n="theme.dark"></button></div></div>' +
       '<a class="o-btn o-btn--primary o-btn--lg o-btn--block" style="margin-top:16px" href="play.html" data-i18n="nav.play"></a>' +
       '</div></div></dialog>';
   }
   function footerHTML() {
     return '<div class="o-container o-footer__grid"><div class="o-stack" style="--stack-gap:6px"><a class="o-brand" href="index.html" style="font-size:16px"><img src="../brand-mark.svg" alt="" width="24" height="24"><span data-i18n="brand.name"></span></a><span data-i18n="foot.tag"></span><span data-i18n="foot.note" style="font-size:12px"></span></div>' +
-      '<nav aria-label="Footer"><a href="play.html" data-i18n="nav.play"></a><a href="rules.html" data-i18n="nav.rules"></a><a href="design-system.html" data-i18n="nav.ds"></a><a href="../index.html" data-i18n="nav.classic"></a><a href="https://github.com/lucienzhu/3card-royale">GitHub</a></nav></div>';
+      '<nav aria-label="Footer"><a href="play.html" data-i18n="nav.play"></a><a href="rules.html" data-i18n="nav.rules"></a><a href="design-system.html" data-i18n="nav.ds"></a><a href="' + classicHref() + '" data-o-to-classic data-i18n="nav.classic"></a><a href="https://github.com/lucienzhu/3card-royale">GitHub</a></nav></div>';
   }
   function mountChrome() {
     const nav = document.querySelector('[data-o-nav]');
@@ -190,7 +216,13 @@
       const th = e.target.closest('[data-o-theme]'); if (th) cycleTheme();
       const seg = e.target.closest('[data-o-theme-seg] button'); if (seg) setTheme(seg.value);
       const m = e.target.closest('[data-o-menu]'); if (m) openSheet('#o-menu');
+      if (e.target.closest('[data-o-to-classic]')) { store.set('sz-version', 'classic'); store.set('sz-v2-intro', 'seen'); }
+      if (e.target.closest('[data-o-intro-ok]')) { store.set('sz-v2-intro', 'seen'); e.target.closest('.o-vintro')?.remove(); }
     });
+    store.set('sz-version', 'v2');
+    // Keep every "back to Classic" link pointing at the same language.
+    document.addEventListener('o:lang', () => document.querySelectorAll('[data-o-to-classic]').forEach(a => { a.href = classicHref(); }));
+    setTimeout(showIntro, 700);
     document.addEventListener('change', e => { if (e.target.matches('[data-o-lang]')) setLang(e.target.value); });
   }
 
@@ -212,7 +244,7 @@
   }
 
   window.OPUS = { store, theme: { apply: applyTheme, set: setTheme, cycle: cycleTheme, pref: themePref }, dict, t, applyI18n, setLang, get lang() { return lang; },
-    ICON, card, back, cardLabel, cardAria, suitSvg, flowerSvg, rankOf, suitOf, rankLabel, SUITS, toast, sheet, openSheet, kindName, evalPlay, predict };
+    ICON, card, back, classicHref, vswitchHTML, cardLabel, cardAria, suitSvg, flowerSvg, rankOf, suitOf, rankLabel, SUITS, toast, sheet, openSheet, kindName, evalPlay, predict };
 
   applyTheme();
   const boot = () => { mountChrome(); applyTheme(); applyI18n(); document.dispatchEvent(new CustomEvent('o:ready')); };
