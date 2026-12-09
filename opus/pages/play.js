@@ -13,8 +13,8 @@
     'pl.log': ['对局记录', 'Game log'], 'pl.logKey': ['对局记录（L）', 'Game log (L)'], 'pl.rules': ['速查规则', 'Quick rules'], 'pl.settings': ['设置', 'Settings'],
     'pl.you': ['你', 'You'], 'pl.opp': ['对手', 'Opponent'], 'pl.aiEasy': ['轻松 AI', 'Easy AI'], 'pl.aiStd': ['标准 AI', 'Standard AI'],
     'pl.gameRound': ['第 {g} 局 · 第 {r} 轮', 'Game {g} · Round {r}'], 'pl.flower': ['花牌', 'Flower'],
-    'pl.ph.youAttack': ['你进攻', 'You attack'], 'pl.ph.youDefend': ['你防守', 'You defend'], 'pl.ph.oppAttack': ['对手进攻', 'Opponent attacks'], 'pl.ph.oppDefend': ['对手防守', 'Opponent defends'],
-    'pl.ph.youSwap': ['你换牌', 'Your swaps'], 'pl.ph.oppSwap': ['对手换牌', 'Opponent swaps'], 'pl.ph.result': ['结算', 'Result'], 'pl.ph.over': ['本局结束', 'Game over'],
+    'pl.ph.youAttack': ['你进攻', 'Attack'], 'pl.ph.youDefend': ['你防守', 'Defend'], 'pl.ph.oppAttack': ['对手进攻', 'Opp. attacks'], 'pl.ph.oppDefend': ['对手防守', 'Opp. defends'],
+    'pl.ph.youSwap': ['你换牌', 'Swap'], 'pl.ph.oppSwap': ['对手换牌', 'Opp. swaps'], 'pl.ph.result': ['结算', 'Result'], 'pl.ph.over': ['本局结束', 'Game over'],
     'pl.slot.attack': ['进攻', 'Attack'], 'pl.slot.defend': ['防守', 'Defence'],
     'pl.slot.waitYou': ['选牌后在这里亮出', 'Your play appears here'], 'pl.slot.waitOpp': ['等待对手出牌', 'Waiting for opponent'],
     'pl.deck': ['牌库', 'Deck'], 'pl.discard': ['弃牌', 'Discard'], 'pl.noWounds': ['无伤牌', 'No wounds'],
@@ -34,13 +34,13 @@
     'pl.t.sortRank': ['按点数排序', 'Sorted by rank'], 'pl.t.sortSuit': ['按花色排序', 'Sorted by suit'], 'pl.t.hint': ['建议：{k} {s} 分 · 再按一次直接选中', 'Suggested: {k} {s} · press again to select'],
     'pl.t.noHint': ['现在不是你出牌', 'Not your play right now'], 'pl.t.got': ['换入 {c}', 'Took {c}'], 'pl.t.gotBlind': ['盲换得到 {c}', 'Blind swap: got {c}'], 'pl.t.restored': ['已恢复上次对局', 'Previous game restored'],
     'pl.t.illegal': ['这手牌不合法：{m}', 'Illegal play: {m}'],
-    'pl.c.attack': ['点选 3 张组成花样', 'Pick 3 cards to make a hand'], 'pl.c.attackD': ['下方徽章实时显示花样和分数。进攻赢了，对手按分差受伤。', 'The badge below scores your pick live. Win the attack and the opponent takes the difference.'],
-    'pl.c.defend': ['看清分数再防守', 'Read the score, then defend'], 'pl.c.defendD': ['选牌时会直接预告结果。防守赢了获得换牌机会，输了按分差受伤。', 'Your pick previews the outcome. Win to earn swaps; lose and take the difference as wounds.'],
-    'pl.c.swap': ['交出一张，换回一张', 'Give one, take one'], 'pl.c.swapD': ['先点自己的一张牌，再点亮起的目标：对手伤牌、对手手牌（盲换）、自己另一区或牌库。也可以跳过。', 'Tap one of your cards, then a glowing target: opponent wound, opponent hand (blind), your other zone, or the deck. Or skip.'],
-    'pl.c.wound': ['伤牌也是你的牌', 'Wounds are cards too'], 'pl.c.woundD': ['伤牌公开摆在手牌上方，可以和手牌一起出；打出后原位补回，伤势不变。到 5 张就输掉这局。', 'Wounds sit face-up above your hand and can be played with it; the slot refills and the wound stays. Five wounds lose the game.'],
+    'pl.c.attack': ['点选 3 张组成花样', 'Pick 3 cards to make a hand'], 'pl.c.attackD': ['选 3 张牌，分数实时显示；进攻赢了，对手按分差受伤。', 'Pick 3 cards; win the attack and they take the gap.'],
+    'pl.c.defend': ['看清分数再防守', 'Read the score, then defend'], 'pl.c.defendD': ['选牌会预告结果：赢了得换牌，输了按分差受伤。', 'Your pick previews it: win for swaps, lose and take the gap.'],
+    'pl.c.swap': ['交出一张，换回一张', 'Give one, take one'], 'pl.c.swapD': ['先点要交出的牌，再点发光的目标；也可以跳过。', 'Tap a card to give, then a glowing target — or skip.'],
+    'pl.c.wound': ['伤牌也是你的牌', 'Wounds are cards too'], 'pl.c.woundD': ['伤牌在手牌上方，可以一起出；满 5 张输掉本局。', 'Wounds sit above your hand and can be played; five lose.'],
     'pl.c.ok': ['知道了', 'Got it'],
     'pl.s.ai': ['AI 对手', 'AI opponent'], 'pl.s.aiHelp': ['只看公开信息，不偷看你的手牌', 'Public information only — never peeks at your hand'], 'pl.s.easy': ['轻松', 'Easy'], 'pl.s.std': ['标准', 'Standard'],
-    'pl.s.speed': ['节奏', 'Pace'], 'pl.s.slow': ['从容', 'Relaxed'], 'pl.s.std2': ['标准', 'Normal'], 'pl.s.fast': ['快速', 'Fast'],
+    'pl.s.speed': ['节奏', 'Pace'], 'pl.s.sort': ['手牌排序', 'Hand order'], 'pl.s.byRank': ['按点数', 'By rank'], 'pl.s.bySuit': ['按花色', 'By suit'], 'pl.s.slow': ['从容', 'Relaxed'], 'pl.s.std2': ['标准', 'Normal'], 'pl.s.fast': ['快速', 'Fast'],
     'pl.s.auto': ['自动继续', 'Auto-continue'], 'pl.s.autoHelp': ['结算后自动进入下一步', 'Move on automatically after each result'],
     'pl.s.coach': ['新手提示', 'Coach tips'], 'pl.s.coachHelp': ['在第一局按情境给出提示', 'Contextual tips during your first game'],
     'pl.s.keys': ['键盘快捷键', 'Keyboard shortcuts'], 'pl.k.pick': ['按顺序选牌（手牌在前，伤牌在后）', 'Toggle cards in order (hand, then wounds)'], 'pl.k.play': ['出牌 / 继续', 'Play / continue'], 'pl.k.clear': ['清空选择', 'Clear selection'],
@@ -422,7 +422,18 @@
 
   /* ---------------- Hand layout: fit 8 cards without scrolling ---------------- */
   function layoutHand() {
-    const h = $('#my-hand'); const cards = h.querySelectorAll('.o-pc'); if (!cards.length) return;
+    const h = $('#my-hand'); let cards = h.querySelectorAll('.o-pc'); if (!cards.length) return;
+    // Phones: give the hand whatever height the "you" band has left (the band is the flexible row, so this never feeds back).
+    if (innerWidth <= 640) {
+      document.body.style.removeProperty('--hand-w');
+      const band = $('#seat-me'), cs = getComputedStyle(band);
+      const fixed = $('#my-wounds').offsetHeight + $('#who-me').offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 2 * parseFloat(cs.rowGap || 0);
+      const base = cards[0].offsetWidth;
+      const fit = Math.floor((band.clientHeight - fixed - 6) / 1.58);
+      const w = Math.max(base, Math.min(fit, 92, Math.floor(innerWidth / 4.4)));
+      if (w > base + 1) document.body.style.setProperty('--hand-w', w + 'px');
+      cards = h.querySelectorAll('.o-pc');
+    } else document.body.style.removeProperty('--hand-w');
     const w = cards[0].offsetWidth, n = cards.length, W = h.clientWidth - 8;
     const gap = n > 1 ? Math.min(10, (W - n * w) / (n - 1)) : 0;
     h.style.setProperty('--hand-gap', gap + 'px');
@@ -572,6 +583,7 @@
     if (t.closest('#btn-settings')) { syncSettingsUI(); return O.openSheet('#sheet-settings'); }
     if (t.closest('#btn-new')) { $('#sheet-settings').close(); return newMatch(); }
     const segAi = t.closest('#set-ai button'); if (segAi) { S.ai = segAi.value; store.set('opus-ai', S.ai); syncSettingsUI(); render(); }
+    const segSo = t.closest('#set-sort button'); if (segSo) { if (segSo.value !== ui.sort) sortToggle(); syncSettingsUI(); }
     const segSp = t.closest('#set-speed button'); if (segSp) { S.speed = segSp.value; store.set('opus-speed', S.speed); syncSettingsUI(); }
   });
   document.addEventListener('change', e => {
@@ -598,6 +610,7 @@
   function syncSettingsUI() {
     $$('#set-ai button').forEach(b => b.setAttribute('aria-pressed', String(b.value === S.ai)));
     $$('#set-speed button').forEach(b => b.setAttribute('aria-pressed', String(b.value === S.speed)));
+    $$('#set-sort button').forEach(b => b.setAttribute('aria-pressed', String(b.value === ui.sort)));
     $('#set-auto').checked = S.auto; $('#set-coach').checked = S.coach;
   }
 
