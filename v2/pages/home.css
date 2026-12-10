@@ -147,3 +147,26 @@
   body.is-home .o-nav:not(.is-scrolled) .o-vswitch > span { background: rgb(234 243 238 / 0.16); color: #fff; box-shadow: none; }
   body.is-home .o-nav:not(.is-scrolled) .o-vswitch small { background: rgb(197 65 107 / 0.35); color: var(--f-200); }
 }
+
+@layer page {
+  /* Bento demos: show the rule as a tiny equation of real cards */
+  .h-demo { display: grid; gap: 14px; justify-items: center; width: 100%; padding: 18px; border-radius: var(--radius-lg); background: radial-gradient(130% 120% at 50% 20%, var(--felt-1), var(--felt-2)); box-shadow: inset 0 0 0 1px var(--felt-edge); }
+  .h-demo__top { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--text-2); }
+  .h-demo__note { font-size: 12px; color: var(--text-3); text-align: center; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; }
+  .h-eq { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .h-eq__group { margin: 0; display: grid; gap: 6px; justify-items: center; }
+  .h-eq__cards { display: flex; gap: 4px; padding-top: 8px; }
+  .h-eq__cards .o-pc { --pc-w: 52px; }
+  .h-eq__group figcaption { font-size: 12px; font-weight: 700; color: var(--text-2); }
+  .h-eq__group.is-wound figcaption { color: var(--accent-text); }
+  .h-eq__group.is-wound .h-eq__cards { padding: 8px 6px 4px; border-radius: 10px; outline: 1.5px dashed color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; }
+  .h-eq__op { font-family: var(--font-rank); font-weight: 800; font-size: 22px; color: var(--text-3); }
+  .h-eq__op--swap svg { width: 30px; height: 30px; color: var(--accent); }
+  .h-tile--dark .o-row { flex-wrap: wrap; }
+  @media (max-width: 760px) { .h-eq__cards .o-pc { --pc-w: 44px; } .h-eq { gap: 6px; } }
+}
+
+@layer page {
+  .h-fan .o-pc { --pc-w: clamp(140px, 13.5vw, 196px); }
+  @media (max-width: 760px) { .h-fan .o-pc { --pc-w: 116px; } }
+}

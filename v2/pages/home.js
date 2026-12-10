@@ -20,16 +20,19 @@
     'h.k.n7': ['四张同点 + 花牌', 'Four of a kind + flower'], 'h.k.n6': ['四张同点', 'Four of a kind'], 'h.k.n5': ['三张同点', 'Three of a kind'], 'h.k.n4': ['同花色三连', 'Suited run of three'],
     'h.k.n3': ['同花色不连', 'Same suit'], 'h.k.n2': ['三连不同花', 'Run of three'], 'h.k.n1': ['两张同点', 'Two of a kind'], 'h.k.n0': ['以上都不是', 'None of the above'],
     'h.w.eyebrow': ['为什么好玩', 'Why it works'], 'h.w.h': ['每一手，都在为下一手留余地', 'Every hand leaves room for the next'],
-    'h.w1.t': ['伤牌也是牌', 'Wounds are cards too'], 'h.w1.d': ['受的伤公开摆在桌上，却能和手牌一起打出去。越受伤，选择越多——但到 5 张就输。', 'Wounds lie face-up yet can be played with your hand. More wounds, more options — until five.'],
+    'h.w1.t': ['伤牌也是牌', 'Wounds are cards too'], 'h.w1.d': ['挨打时，牌库翻出的牌公开摆在你面前，这就是伤牌。它能和手牌一起凑花样；打出后原位补一张，伤势不变。满 5 张输掉这局。', 'Each hit puts a face-up card from the deck in front of you — a wound. It can join your hand to make a play; the slot refills and the count stays. Five wounds lose the game.'],
     'h.w2.t': ['一张共用花牌', 'One shared flower card'], 'h.w2.d': ['每局一张红桃百搭，双方共用。赢家的新等级决定下一局的花牌。', 'One heart wildcard per game, shared. The winner’s new level picks the next one.'],
-    'h.w3.t': ['防守不是挨打', 'Defence fights back'], 'h.w3.d': ['防守赢了，就能换对手的伤牌、盲换手牌，或从牌库摸新。', 'Win a defence to take an opposing wound, blind-swap a hand card, or redraw.'],
+    'h.w3.t': ['防守不是挨打', 'Defence fights back'], 'h.w3.d': ['防守赢几分，就换几张：交出自己一张牌，换回对手的伤牌、对手手牌（盲换），或从牌库摸一张新的。', 'Win a defence by n points and swap n times: give one of your cards, take an opposing wound, a blind card from their hand, or a fresh one from the deck.'],
     'h.w4.t': ['今晚就能开一局', 'Play tonight'], 'h.w4.d': ['内置 AI 对手，节奏可调，提示随叫随到。想更硬核？去 AI 竞技场看模型天梯。', 'Built-in AI with adjustable pace and on-demand hints. Want more? Visit the AI arena leaderboard.'],
     'h.w4.cta': ['开始对局', 'Start a game'], 'h.w4.arena': ['AI 竞技场', 'AI arena'],
+    'h.a.wound': ['伤牌', 'Wound'], 'h.a.hand': ['手牌', 'Hand'], 'h.a.wounds2': ['你的伤牌 · 2/5', 'Your wounds · 2/5'], 'h.a.refill': ['打出的伤牌原位补回，伤势仍是 2', 'The played wound slot refills; still 2 wounds'],
+    'h.a.def': ['防守 5 分 vs 进攻 3 分 → 换 2 张', 'Defence 5 vs attack 3 → 2 swaps'], 'h.a.give': ['你交出', 'You give'], 'h.a.take': ['换回对手伤牌', 'Take their wound'],
+    'h.a.src': ['也可以换：', 'Or take from:'], 'h.a.s1': ['对手手牌（盲换）', 'Their hand (blind)'], 'h.a.s2': ['牌库', 'The deck'], 'h.a.s3': ['自己另一区', 'Your other zone'],
     'h.v.eyebrow': ['两个版本', 'Two versions'], 'h.v.h': ['同一套规则，两种设计', 'One ruleset, two designs'], 'h.v.d': ['经典版由 Codex 打磨，v2 从设计系统开始重做。两者共用同一个规则引擎与 AI，可以随时切换比较。', 'Classic was refined by Codex; v2 rebuilds from the design system up. Both share the same rules engine and AI.'],
     'h.v.classic': ['打开经典版', 'Open Classic'], 'h.v.ds': ['看 Bloom 设计系统', 'Bloom design system'],
   });
 
-  const fan = [[51, -24], [38, -12], [25, 0], [12, 12], [13, 24]]; // A♦ A♣ A♥ A♠ + ♥2 (flower) — a five bomb
+  const fan = [[12, -14], [38, 0], [13, 14]]; // A♠ A♣ + ♥2 (the flower card) — three cards, the core play
   function renderFan() {
     $('#fan').innerHTML = '<div class="h-fan__glow"></div><div class="h-fan__inner">' + fan.map(([id, r], i) =>
       O.card(id, { size: 'lg', wild: id === 13, attrs: ' style="--r:' + r + 'deg;--i:' + i + ';--z:' + i * 6 + 'px;z-index:' + i + '"' })).join('') + '</div>';
@@ -91,9 +94,21 @@
   }
 
   function renderArt() {
-    $('#art-wound').innerHTML = '<div class="h-tile__stack"><div class="o-row">' + [33, 47].map(id => O.card(id, { size: 'sm' })).join('') + '</div><div class="o-row">' + [8, 21, 34].map((id, i) => O.card(id, { size: 'md', cls: i < 2 ? 'is-selected' : '' })).join('') + '</div></div>';
+    const fig = (cards, cap, cls) => '<figure class="h-eq__group' + (cls ? ' ' + cls : '') + '"><div class="h-eq__cards">' + cards + '</div><figcaption>' + cap + '</figcaption></figure>';
+    const c = (id, o = {}) => O.card(id, { size: 'sm', ...o });
+    // Wounds: one wound + two hand cards = a real play.
+    $('#art-wound').innerHTML = '<div class="h-demo">' +
+      '<div class="h-demo__top">' + O.t('h.a.wounds2') + ' <span class="o-petals"><i class="is-on is-old"></i><i class="is-on is-old"></i><i></i><i></i><i></i></span></div>' +
+      '<div class="h-eq">' + fig(c(48, { cls: 'is-selected' }) + c(33), O.t('h.a.wound'), 'is-wound') + '<span class="h-eq__op">+</span>' +
+      fig(c(9, { cls: 'is-selected' }) + c(22, { cls: 'is-selected' }), O.t('h.a.hand')) + '<span class="h-eq__op">=</span>' +
+      '<span class="o-eval"><span class="o-eval__score">5</span>' + O.kindName(4) + '</span></div>' +
+      '<p class="h-demo__note">' + O.t('h.a.refill') + '</p></div>';
+    // Swaps: give one of yours, take one of theirs.
+    $('#art-swap').innerHTML = '<div class="h-demo">' +
+      '<div class="h-demo__top"><span class="o-outcome" data-tone="good">' + O.t('h.a.def') + '</span></div>' +
+      '<div class="h-eq">' + fig(c(28), O.t('h.a.give')) + '<span class="h-eq__op h-eq__op--swap">' + O.ICON.swap + '</span>' + fig(c(25), O.t('h.a.take'), 'is-wound') + '</div>' +
+      '<p class="h-demo__note">' + O.t('h.a.src') + ' <span class="o-chip">' + O.t('h.a.s1') + '</span> <span class="o-chip">' + O.t('h.a.s2') + '</span> <span class="o-chip">' + O.t('h.a.s3') + '</span></p></div>';
     $('#art-flower').innerHTML = O.card(13, { size: 'lg', wild: true, attrs: ' style="--pc-w:96px;transform:rotate(-6deg)"' });
-    $('#art-swap').innerHTML = O.ICON.swap;
     $('#art-ai').innerHTML = '<div class="h-ai">view = game.<em>view</em>(1)<br>play = GK.<em>choosePlay</em>(view)<br>// ' + (O.lang === 'zh' ? '只看公开信息，不偷看手牌' : 'public information only') + '<br>→ <em>' + O.kindName(5) + ' · 4</em></div>';
   }
 

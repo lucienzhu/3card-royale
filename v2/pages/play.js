@@ -437,8 +437,9 @@
     if (Math.abs(w - base) > 1) document.body.style.setProperty('--hand-w', w + 'px');
     const cards = h.querySelectorAll('.o-pc'); if (!cards.length) return;
     const cw = cards[0].offsetWidth, n = cards.length, W = h.clientWidth - 8;
-    const gap = n > 1 ? Math.min(10, (W - n * cw) / (n - 1)) : 0;
-    h.style.setProperty('--hand-gap', gap + 'px');
+    // Held cards always overlap like a real hand: ~55% of each card shows, tighter only when space runs out.
+    const gap = n > 1 ? Math.min(-0.45 * cw, (W - n * cw) / (n - 1)) : 0;
+    document.body.style.setProperty('--hand-gap', gap + 'px'); // the opponent's hand uses the same overlap
   }
   addEventListener('resize', () => game && layoutHand());
 
