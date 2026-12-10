@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>深圳花牌 · 一副牌，两个人，三张牌，打出花 · v2</title>
+<meta name="description" content="深圳花牌（3Card Royale）是一款来自深圳的双人扑克牌游戏。进攻打伤害，防守换牌，从 2 打到 A。">
+<link rel="icon" href="../brand-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/base.css">
+<link rel="stylesheet" href="ds/components.css">
+<link rel="stylesheet" href="pages/home.css">
+<script src="ds/ds.js"></script>
+</head>
+<body data-title-key="h.title">
+<header data-o-nav data-page="home"></header>
+
+<main>
+  <section class="h-hero">
+    <div class="o-container h-hero__inner">
+      <div class="h-hero__copy">
+        <span class="h-hero__eyebrow"><span class="h-hero__spark"></span><span data-i18n="h.eyebrow"></span></span>
+        <h1 data-i18n="brand.name"></h1>
+        <p class="h-hero__tag" data-i18n="foot.tag"></p>
+        <p class="h-hero__lead" data-i18n="h.lead"></p>
+        <div class="o-row h-hero__cta">
+          <a class="o-btn o-btn--primary o-btn--lg" href="play.html"><span data-i18n="h.play"></span><span data-icon="arrow"></span></a>
+          <a class="o-btn o-btn--lg h-btn-glass" href="#how" data-i18n="h.learn"></a>
+        </div>
+        <p class="h-hero__meta" data-i18n="h.meta"></p>
+      </div>
+      <div class="h-fan" id="fan" aria-hidden="true"></div>
+    </div>
+    <div class="h-hero__fade"></div>
+  </section>
+
+  <section class="h-how" id="how">
+    <div class="o-container">
+      <header class="h-head"><span class="o-eyebrow" data-i18n="h.how.eyebrow"></span><h2 data-i18n="h.how.h"></h2><p data-i18n="h.how.d"></p></header>
+      <div class="h-steps">
+        <article class="h-step o-panel">
+          <div class="h-step__top"><span class="h-step__n">1</span><div><h3 data-i18n="h.s1.t"></h3><p data-i18n="h.s1.d"></p></div></div>
+          <div class="h-step__stage h-felt"><div class="h-mini-hand" id="s1-hand"></div></div>
+          <div class="h-step__foot" id="s1-eval"></div>
+        </article>
+        <article class="h-step o-panel">
+          <div class="h-step__top"><span class="h-step__n">2</span><div><h3 data-i18n="h.s2.t"></h3><p data-i18n="h.s2.d"></p></div></div>
+          <div class="h-step__stage h-felt h-duel" id="s2-duel"></div>
+          <div class="h-step__foot"><div class="o-seg h-seg" id="s2-seg" role="group"></div></div>
+        </article>
+        <article class="h-step o-panel">
+          <div class="h-step__top"><span class="h-step__n">3</span><div><h3 data-i18n="h.s3.t"></h3><p data-i18n="h.s3.d"></p></div></div>
+          <div class="h-step__stage h-felt h-climb" id="s3-climb"></div>
+          <div class="h-step__foot"><button class="o-btn o-btn--secondary o-btn--sm" id="s3-play" data-i18n="h.s3.btn"></button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="h-kinds">
+    <div class="o-container">
+      <header class="h-head"><span class="o-eyebrow" data-i18n="h.k.eyebrow"></span><h2 data-i18n="h.k.h"></h2><p data-i18n="h.k.d"></p></header>
+      <ol class="h-kinds__list" id="kinds" role="list"></ol>
+    </div>
+  </section>
+
+  <section class="h-why">
+    <div class="o-container">
+      <header class="h-head"><span class="o-eyebrow" data-i18n="h.w.eyebrow"></span><h2 data-i18n="h.w.h"></h2></header>
+      <div class="h-bento">
+        <article class="h-tile h-tile--wide"><div><h3 data-i18n="h.w1.t"></h3><p data-i18n="h.w1.d"></p></div><div class="h-tile__art" id="art-wound"></div></article>
+        <article class="h-tile h-tile--gold"><div><h3 data-i18n="h.w2.t"></h3><p data-i18n="h.w2.d"></p></div><div class="h-tile__art" id="art-flower"></div></article>
+        <article class="h-tile h-tile--wide"><div><h3 data-i18n="h.w3.t"></h3><p data-i18n="h.w3.d"></p></div><div class="h-tile__art" id="art-swap"></div></article>
+        <article class="h-tile h-tile--dark"><div><h3 data-i18n="h.w4.t"></h3><p data-i18n="h.w4.d"></p><div class="o-row" style="margin-top:16px"><a class="o-btn o-btn--primary" href="play.html" data-i18n="h.w4.cta"></a><a class="o-btn h-btn-glass" href="../arena.html" data-i18n="h.w4.arena"></a></div></div><div class="h-tile__art" id="art-ai"></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="h-versions">
+    <div class="o-container h-versions__inner o-panel o-panel--raised">
+      <div><span class="o-eyebrow" data-i18n="h.v.eyebrow"></span><h2 data-i18n="h.v.h"></h2><p data-i18n="h.v.d"></p></div>
+      <div class="o-row"><a class="o-btn o-btn--secondary o-btn--lg" href="../index.html" data-i18n="h.v.classic"></a><a class="o-btn o-btn--primary o-btn--lg" href="design-system.html" data-i18n="h.v.ds"></a></div>
+    </div>
+  </section>
+</main>
+
+<footer data-o-footer></footer>
+<script src="../gamecore.js"></script>
+<script src="pages/home.js"></script>
+</body>
+</html>
