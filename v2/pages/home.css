@@ -170,3 +170,62 @@
   .h-fan .o-pc { --pc-w: clamp(140px, 13.5vw, 196px); }
   @media (max-width: 760px) { .h-fan .o-pc { --pc-w: 116px; } }
 }
+
+@layer page {
+  /* ---------- Flower card morph: ♥2 squashes away and the card it stands for appears (6 s loop) ---------- */
+  .m-a { animation: m-a 6s var(--ease-standard) 1.4s infinite; }
+  .m-b { scale: 0 1; animation: m-b 6s var(--ease-standard) 1.4s infinite; }
+  .m-cap { opacity: 0; animation: m-cap 6s var(--ease-standard) 1.4s infinite; }
+  @keyframes m-a { 0%, 38% { scale: 1 1; } 44%, 90% { scale: 0 1; } 96%, 100% { scale: 1 1; } }
+  @keyframes m-b { 0%, 44% { scale: 0 1; } 50%, 84% { scale: 1 1; } 90%, 100% { scale: 0 1; } }
+  @keyframes m-cap { 0%, 46% { opacity: 0; translate: 0 4px; } 52%, 84% { opacity: 1; translate: 0 0; } 90%, 100% { opacity: 0; } }
+
+  /* Hero: morph cards use the rotate property so the squash happens along the card's own axis */
+  .h-fan .o-pc.h-morph { transform: translateZ(var(--z)); rotate: var(--r); }
+  .h-fan:hover .o-pc.h-morph { transform: translateY(-8px) translateZ(var(--z)); rotate: calc(var(--r) * 1.25); }
+  .h-fan .o-pc.h-morph.m-a { animation: h-deal 900ms var(--ease-out) both 330ms, m-a 6s var(--ease-standard) 1.8s infinite; }
+  .h-fan .o-pc.h-morph.m-b { animation: m-b 6s var(--ease-standard) 1.8s infinite; }
+  .h-fan__cap { position: absolute; left: 50%; bottom: 6%; translate: -50% 0; animation-delay: 1.8s; font-size: 13px; min-height: 32px; padding: 0 14px; }
+  @keyframes m-cap-hero { 0%, 46% { opacity: 0; } 52%, 84% { opacity: 1; } 90%, 100% { opacity: 0; } }
+  .h-fan__cap.m-cap { animation-name: m-cap-hero; }
+
+  /* Flower tile */
+  .h-flower { display: grid; gap: 14px; justify-items: center; }
+  .h-flower__row { display: flex; gap: 8px; align-items: center; }
+  .h-flower__row .o-pc { --pc-w: 64px; box-shadow: var(--shadow-md); }
+  .h-flower__morph { position: relative; width: 64px; aspect-ratio: 5 / 7; }
+  .h-flower__morph .o-pc { position: absolute; inset: 0; }
+
+  /* ---------- Two-row stages for wounds and swaps ---------- */
+  .h-stage {
+    --w: 50px; --row: calc(var(--w) * 1.4 + 12px);
+    display: grid; grid-template-columns: auto repeat(4, var(--w)); grid-template-rows: var(--row) var(--row) auto;
+    column-gap: 8px; align-items: center; justify-items: center; padding: 18px 20px 14px; border-radius: var(--radius-lg);
+    background: radial-gradient(130% 120% at 50% 20%, var(--felt-1), var(--felt-2)); box-shadow: inset 0 0 0 1px var(--felt-edge);
+  }
+  .h-stage__lab { grid-column: 1; justify-self: end; padding-right: 6px; font-size: 12px; font-weight: 700; color: var(--text-3); white-space: nowrap; }
+  .h-stage__cell .o-pc { --pc-w: var(--w); }
+  .h-stage__cap { grid-row: 3; grid-column: 1 / -1; margin-top: 6px; }
+  .is-dim-soft { opacity: 0.55; }
+
+  /* Wound J♦ drops into the gap in your hand; the trips light up */
+  .w-drop { animation: w-drop 4.8s var(--ease-out) infinite; box-shadow: 0 0 0 1.5px var(--accent); }
+  .w-hi { animation: w-hi 4.8s var(--ease-standard) infinite; }
+  .w-cap { animation: w-cap 4.8s var(--ease-standard) infinite; }
+  @keyframes w-drop { 0%, 22% { translate: 0 0; } 40%, 80% { translate: 0 var(--row); } 92%, 100% { translate: 0 0; } }
+  @keyframes w-hi { 0%, 38% { box-shadow: var(--shadow-card); translate: 0 0; } 44%, 80% { box-shadow: 0 0 0 2px var(--accent), var(--shadow-card); translate: 0 -6px; } 90%, 100% { box-shadow: var(--shadow-card); translate: 0 0; } }
+  .w-drop { --lift: 0; }
+  @keyframes w-cap { 0%, 40% { opacity: 0.25; } 46%, 80% { opacity: 1; } 90%, 100% { opacity: 0.25; } }
+
+  /* Swap: 4♣ goes up to their wound row, A♥ comes down to your hand */
+  .s-up { animation: s-up 4.8s var(--ease-out) infinite; }
+  .s-down { animation: s-down 4.8s var(--ease-out) infinite; }
+  @keyframes s-up { 0%, 20% { translate: 0 0; } 42%, 78% { translate: 0 calc(var(--row) * -1); } 96%, 100% { translate: 0 0; } }
+  @keyframes s-down { 0%, 20% { translate: 0 0; } 42%, 78% { translate: 0 var(--row); box-shadow: 0 0 0 2px var(--success), var(--shadow-card); } 96%, 100% { translate: 0 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m-a, .m-b, .m-cap, .w-drop, .w-hi, .w-cap, .s-up, .s-down, .h-fan .o-pc.h-morph.m-a, .h-fan .o-pc.h-morph.m-b { animation: none !important; }
+    .m-a { scale: 0 1; } .m-b { scale: 1 1; } .m-cap { opacity: 1; }
+  }
+  @media (max-width: 760px) { .h-stage { --w: 44px; padding-inline: 12px; } .h-flower__row .o-pc, .h-flower__morph { --pc-w: 54px; width: 54px; } }
+}
