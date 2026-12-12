@@ -149,11 +149,11 @@
     'theme.dark': ['深色', 'Dark'],
     'brand.name': ['深圳花牌', '3Card Royale'],
     'foot.tag': ['一副牌，两个人，三张牌，打出花。', 'One deck, two players, three cards — make it bloom.'],
-    'foot.note': ['Bloom 设计系统 v4 · v2 重制版 · 与经典版共用同一规则引擎', 'Bloom design system v4 · v2 remake · shares the rules engine with Classic'],
+    'foot.note': ['v2 测试版', 'v2 beta'],
     'close': ['关闭', 'Close'],
     'ver.label': ['版本', 'Version'], 'ver.classic': ['经典版', 'Classic'], 'ver.v2': ['v2', 'v2'], 'ver.beta': ['测试版', 'Beta'],
     'ver.introT': ['你正在体验 v2 测试版', 'You are trying v2 (beta)'], 'ver.introS': ['正在体验 v2', 'Trying v2'],
-    'ver.introD': ['经典版没有被替换，仍是默认版本；规则与 AI 完全相同，随时可以切回。', 'Classic is unchanged and stays the default. Same rules and AI — switch back anytime.'],
+    'ver.introD': ['经典版还在，随时可以切回。', 'Classic is still here. Switch back anytime.'],
     'ver.back': ['切回经典版', 'Back to Classic'], 'ver.ok': ['继续用 v2', 'Stay on v2']
   });
 

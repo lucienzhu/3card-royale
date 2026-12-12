@@ -21,8 +21,8 @@
     'pl.p.attack': ['轮到你进攻', 'Your attack'], 'pl.p.attackS': ['选 3 张组成花样；四炸、五炸可出 4–5 张', 'Pick 3 cards; bombs may use 4–5'],
     'pl.p.defend': ['对手 {k} {s} 分 · 轮到你防守', 'Opponent: {k} {s} · your defence'], 'pl.p.defendS': ['防守赢了得换牌，输了按分差受伤', 'Win to earn swaps; lose and take the difference'],
     'pl.p.swap': ['你获得换牌机会', 'You earned swaps'], 'pl.p.swap1': ['第一步：选一张要交出的牌（手牌或伤牌）', 'Step 1: choose a card to give (hand or wound)'],
-    'pl.p.swap2': ['第二步：选换回来源——亮起的牌、对手手牌或牌库', 'Step 2: pick what to take — a glowing card, opponent hand or deck'],
-    'pl.p.think': ['对手思考中', 'Opponent is thinking'], 'pl.p.thinkS': ['你可以先看看桌面', 'Take a look at the table'],
+    'pl.p.swap2': ['第二步：点亮起的牌，或换对手手牌、牌库', 'Step 2: tap a glowing card, or take from their hand or the deck'],
+    'pl.p.think': ['对手思考中', 'Opponent is thinking'],
     'pl.p.over': ['本局结束', 'Game over'],
     'pl.a.attack': ['进攻', 'Attack'], 'pl.a.defend': ['防守', 'Defend'], 'pl.a.pick': ['再选 {n} 张', 'Pick {n} more'], 'pl.a.invalid': ['不是合法出牌', 'Not a legal play'],
     'pl.a.clear': ['清空', 'Clear'], 'pl.a.skip': ['跳过这次', 'Skip this one'], 'pl.a.deck': ['换牌库', 'From deck'], 'pl.a.blind': ['盲换对手手牌', 'Blind-swap opponent hand'], 'pl.a.continue': ['继续', 'Continue'], 'pl.a.result': ['查看结果', 'See result'],
@@ -34,12 +34,12 @@
     'pl.t.sortRank': ['按点数排序', 'Sorted by rank'], 'pl.t.sortSuit': ['按花色排序', 'Sorted by suit'], 'pl.t.hint': ['建议：{k} {s} 分 · 再按一次直接选中', 'Suggested: {k} {s} · press again to select'],
     'pl.t.noHint': ['现在不是你出牌', 'Not your play right now'], 'pl.t.got': ['换入 {c}', 'Took {c}'], 'pl.t.gotBlind': ['盲换得到 {c}', 'Blind swap: got {c}'], 'pl.t.restored': ['已恢复上次对局', 'Previous game restored'],
     'pl.t.illegal': ['这手牌不合法：{m}', 'Illegal play: {m}'],
-    'pl.c.attack': ['点选 3 张组成花样', 'Pick 3 cards to make a hand'], 'pl.c.attackD': ['选 3 张牌，分数实时显示；进攻赢了，对手按分差受伤。', 'Pick 3 cards; win the attack and they take the gap.'],
+    'pl.c.attack': ['点选 3 张组成花样', 'Pick 3 cards to make a hand'], 'pl.c.attackD': ['选 3 张牌，分数实时显示。进攻赢了，对手按分差受伤。', 'Pick 3 cards. Win the attack and they take the gap.'],
     'pl.c.defend': ['看清分数再防守', 'Read the score, then defend'], 'pl.c.defendD': ['选牌会预告结果：赢了得换牌，输了按分差受伤。', 'Your pick previews it: win for swaps, lose and take the gap.'],
-    'pl.c.swap': ['交出一张，换回一张', 'Give one, take one'], 'pl.c.swapD': ['先点要交出的牌，再点发光的目标；也可以跳过。', 'Tap a card to give, then a glowing target — or skip.'],
-    'pl.c.wound': ['伤牌也是你的牌', 'Wounds are cards too'], 'pl.c.woundD': ['伤牌在手牌上方，可以一起出；满 5 张输掉本局。', 'Wounds sit above your hand and can be played; five lose.'],
+    'pl.c.swap': ['交出一张，换回一张', 'Give one, take one'], 'pl.c.swapD': ['先点要交出的牌，再点发光的目标。也可以跳过。', 'Tap a card to give, then a glowing target. Or skip.'],
+    'pl.c.wound': ['伤牌也是你的牌', 'Wounds are cards too'], 'pl.c.woundD': ['伤牌在手牌上方，可以一起出。满 5 张输掉本局。', 'Wounds sit above your hand and can be played. Five lose.'],
     'pl.c.ok': ['知道了', 'Got it'],
-    'pl.s.ai': ['AI 对手', 'AI opponent'], 'pl.s.aiHelp': ['只看公开信息，不偷看你的手牌', 'Public information only — never peeks at your hand'], 'pl.s.easy': ['轻松', 'Easy'], 'pl.s.std': ['标准', 'Standard'],
+    'pl.s.ai': ['AI 对手', 'AI opponent'], 'pl.s.aiHelp': ['只看公开信息，不偷看你的手牌', 'Public information only. Never peeks at your hand.'], 'pl.s.easy': ['轻松', 'Easy'], 'pl.s.std': ['标准', 'Standard'],
     'pl.s.speed': ['节奏', 'Pace'], 'pl.s.sort': ['手牌排序', 'Hand order'], 'pl.s.byRank': ['按点数', 'By rank'], 'pl.s.bySuit': ['按花色', 'By suit'], 'pl.s.slow': ['从容', 'Relaxed'], 'pl.s.std2': ['标准', 'Normal'], 'pl.s.fast': ['快速', 'Fast'],
     'pl.s.auto': ['自动继续', 'Auto-continue'], 'pl.s.autoHelp': ['结算后自动进入下一步', 'Move on automatically after each result'],
     'pl.s.coach': ['新手提示', 'Coach tips'], 'pl.s.coachHelp': ['在第一局按情境给出提示', 'Contextual tips during your first game'],
@@ -50,7 +50,7 @@
     'pl.r.l1': ['8 张手牌，一攻一守；', 'Eight cards, one attack, one defence;'], 'pl.r.l2': ['进攻掉血，防守换牌；', 'attack deals wounds, defence earns swaps;'], 'pl.r.l3': ['从 2 到 A，过关开花。', 'climb from 2 to A, then bloom.'],
     'pl.r.kinds': ['花样与分数', 'Hands and scores'], 'pl.r.result': ['结算', 'Resolving'],
     'pl.r.res1': ['进攻分高：防守方受到分差数量的伤。', 'Attack higher: the defender takes the difference in wounds.'], 'pl.r.res2': ['防守分高：防守方获得分差数量的换牌机会。', 'Defence higher: the defender earns that many swaps.'],
-    'pl.r.res3': ['同花样比点数，胜者按 1 结算；完全相同无事发生。', 'Same type compares ranks for 1; an exact tie does nothing.'], 'pl.r.res4': ['5 张伤牌输掉小局，赢家按伤势差升级。', 'Five wounds lose the game; the winner climbs by the wound gap.'],
+    'pl.r.res3': ['同花样比点数，胜者按 1 结算。完全相同则无事发生。', 'Same type compares ranks for 1. An exact tie does nothing.'], 'pl.r.res4': ['5 张伤牌输掉小局，赢家按伤势差升级。', 'Five wounds lose the game; the winner climbs by the wound gap.'],
     'pl.g.win': ['你赢下第 {g} 局', 'You won game {g}'], 'pl.g.lose': ['对手赢下第 {g} 局', 'Opponent won game {g}'], 'pl.g.match': ['闯关成功 · 整场胜利！', 'Ace cleared · match won!'], 'pl.g.matchLose': ['对手闯关成功', 'Opponent cleared the Ace'],
     'pl.g.myW': ['你的伤', 'Your wounds'], 'pl.g.oppW': ['对手的伤', 'Opp. wounds'], 'pl.g.gain': ['升级', 'Levels'], 'pl.g.next': ['下一局花牌 ♥{f} · {who}先攻', 'Next flower card ♥{f} · {who} starts'],
     'pl.g.nextBtn': ['下一局', 'Next game'], 'pl.g.again': ['再来一场', 'New match'], 'pl.g.home': ['回到首页', 'Home'], 'pl.g.reset': ['{who}冲 A 三次未果，回到 2 级', '{who} failed the Ace three times and drops to 2'],
@@ -380,7 +380,7 @@
       iHTML = prompt(O.t('pl.p.over'));
       aHTML = '<button class="o-btn o-btn--primary o-btn--lg" data-act="result">' + O.t('pl.a.result') + '</button>';
     } else {
-      iHTML = '<div class="pl-prompt">' + O.t('pl.p.think') + '<span class="pl-dots"><i></i><i></i><i></i></span><small>' + O.t('pl.p.thinkS') + '</small></div>';
+      iHTML = '<div class="pl-prompt">' + O.t('pl.p.think') + '<span class="pl-dots"><i></i><i></i><i></i></span></div>';
     }
     info.innerHTML = iHTML; act.innerHTML = aHTML;
     let bar = $('.pl-progress'); if (!bar) { bar = document.createElement('div'); bar.className = 'pl-progress'; $('#dock').prepend(bar); }
