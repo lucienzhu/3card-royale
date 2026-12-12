@@ -116,3 +116,13 @@
     .ds-section { padding: var(--space-16) 0; }
   }
 }
+
+@layer page {
+  @media (max-width: 760px) {
+    .ds-try__felt { overflow: visible; padding-inline: 10px; }
+    .ds-try__hand { min-width: 0; gap: 0; }
+    .ds-try__hand .o-pc { --pc-w: 52px; }
+    .ds-try__hand .o-pc + .o-pc { margin-left: calc((100% - 8 * 52px) / 7); }
+    .ds-cardrow--labeled { gap: 10px; }
+  }
+}

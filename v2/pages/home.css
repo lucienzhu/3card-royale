@@ -271,3 +271,70 @@
   .h-s2 .pl-ghost { display: block; width: var(--pc-w); aspect-ratio: 5 / 7; border-radius: calc(var(--pc-w) * 0.1); border: 1.5px dashed color-mix(in srgb, var(--text) 18%, transparent); }
   .h-s2__zone { grid-template-columns: 40px auto; }
 }
+
+@layer page {
+  /* ---------- Fit pass: things that must not wrap, and stages that must fit narrow phones ---------- */
+  .h-hero__eyebrow { white-space: nowrap; max-width: 100%; }
+  .h-hero__eyebrow > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+  .h-hero__tag { text-wrap: balance; }
+  .h-head p, .h-step p, .h-tile p { text-wrap: pretty; }
+
+  .h-duel { gap: 10px; }
+  .h-duel__row { grid-template-columns: 1fr; justify-items: center; gap: 6px; }
+  .h-duel__lab { font-size: 12px; font-weight: 600; color: var(--text-3); white-space: nowrap; }
+  .h-duel__lab b { color: var(--accent-text); font-weight: 700; }
+  .h-duel__lab b.is-opp { color: var(--opponent-text); }
+  .h-seg { flex-wrap: nowrap; }
+  .h-seg button { white-space: nowrap; }
+  @media (max-width: 480px) {
+    .h-seg { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+    .h-climb__wounds { flex-wrap: wrap; gap: 6px 12px; }
+    .h-climb .o-petals i { width: 14px; height: 14px; }
+    .h-hero__eyebrow { font-size: 12px; }
+    .h-s2 { --pc-w: 40px; padding-inline: 10px; gap: 12px; }
+    .h-s2 .o-pc, .h-s2 .pl-ghost { --pc-w: 40px; }
+    .h-s2__zone { grid-template-columns: 36px auto; }
+  }
+}
+
+@layer page {
+  /* ---------- Fit pass 2 ---------- */
+  .h-hero__tag > span { white-space: nowrap; }
+  .h-step__stage { min-width: 0; }
+  .h-climb { min-width: 0; }
+  .h-climb__wounds { flex-wrap: wrap; gap: 8px 22px; }
+  .h-climb__who { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+  /* Demo labels sit above their row, so long words (Wounds / 伤牌) never collide with cards. */
+  .h-s2__zone { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 0; }
+  .h-s2__zone--play { justify-items: center; }
+  .h-s2__side { gap: 4px; }
+  .h-s2__badge { white-space: nowrap; }
+  .h-s2__row { padding-top: 6px; }
+  .h-climb__who > span:first-child { min-width: 3.2em; text-align: right; }
+  @media (max-width: 380px) { .h-hero__tag { font-size: 18px; } }
+}
+
+@layer page {
+  /* ---------- Mobile first screen: everything (fan, title, tag, CTAs) fits one phone viewport ---------- */
+  @media (max-width: 760px) {
+    .h-hero__inner {
+      display: flex; flex-direction: column; justify-content: center;
+      min-height: calc(100svh - var(--nav-h)); padding: 8px 0 max(28px, 4svh); gap: 0;
+    }
+    .h-fan { order: -1; flex: none; width: 100%; height: clamp(160px, 35svh, 330px); margin: 0 0 clamp(4px, 1.5svh, 14px); }
+    .h-fan .o-pc { --pc-w: clamp(84px, 17svh, 150px); }
+    .h-fan__glow { width: 300px; height: 120px; }
+    .h-fan__cap { bottom: 0; font-size: 12px; min-height: 28px; padding: 0 12px; white-space: nowrap; }
+    .h-hero__copy { gap: clamp(8px, 1.8svh, 16px); justify-items: stretch; }
+    .h-hero__eyebrow { justify-self: start; font-size: 12px; padding: 4px 12px 4px 6px; gap: 8px; }
+    .h-hero__spark { width: 16px; height: 16px; }
+    .h-hero h1, html[lang="en"] .h-hero h1 { font-size: min(14.5vw, 8.2svh, 72px); white-space: nowrap; line-height: 1; }
+    .h-hero__tag { font-size: clamp(16px, 5vw, 20px); line-height: 1.4; }
+    .h-hero__cta { margin-top: 2px; flex-wrap: nowrap; gap: 10px; }
+    .h-hero__cta .o-btn { flex: 1 1 0; min-width: 0; --btn-h: clamp(44px, 6.4svh, 52px); --btn-px: 12px; font-size: var(--text-md); white-space: nowrap; }
+    .h-hero__meta { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  }
+  /* Short phones (SE, landscape-ish browsers): drop the meta line, keep the rest. */
+  @media (max-width: 760px) and (max-height: 620px) { .h-hero__meta { display: none; } .h-fan { height: 30svh; } .h-fan .o-pc { --pc-w: 15svh; } }
+  @media (max-width: 360px) { .h-hero__cta [data-icon] { display: none; } }
+}

@@ -370,3 +370,29 @@
   .o-vintro__row { display: flex; justify-content: flex-end; gap: 8px; }
   @media (max-width: 640px) { .o-vintro { left: 12px; right: 12px; width: auto; top: calc(var(--bar-h, var(--nav-h)) + 8px); } }
 }
+
+@layer components {
+  /* Single-line controls never wrap; they shrink or ellipsize instead. */
+  .o-chip, .o-seg button, .o-eval, .o-kbd, .o-tabs button, .o-vswitch > a, .o-vswitch > span, .o-nav__links a, .o-flower-chip, .o-brand span { white-space: nowrap; }
+  .o-brand { min-width: 0; }
+  .o-brand span { overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 380px) { .o-brand { font-size: 16px; gap: 8px; } .o-brand img { width: 26px; height: 26px; } }
+}
+
+@layer components {
+  /* On phones the version notice sits at the bottom, so the first screen (title + CTA) stays visible. */
+  @media (max-width: 640px) {
+    body:not(.pl) .o-vintro { top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); }
+    @keyframes o-vintro-up { from { opacity: 0; transform: translateY(8px); } }
+    body:not(.pl) .o-vintro { animation-name: o-vintro-up; }
+    /* Compact one-line notice on phones. */
+    .o-vintro { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; }
+    .o-vintro p, .o-vintro__tag, .o-vintro__top > b:not(.o-vintro__short) { display: none; }
+    .o-vintro__top { flex: 1; min-width: 0; font-size: var(--text-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .o-vintro__row { flex: none; gap: 6px; }
+    .o-vintro__row .o-btn { white-space: nowrap; --btn-px: 10px; }
+  }
+  .o-vintro__short { display: none; }
+  @media (max-width: 640px) { .o-vintro__short { display: inline; } }
+  @media (max-width: 340px) { .o-vintro__top { display: none; } .o-vintro__row { flex: 1; } .o-vintro__row .o-btn { flex: 1; } }
+}

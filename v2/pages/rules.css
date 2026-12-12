@@ -92,3 +92,13 @@
     .r-flow li.is-arrow { justify-self: center; transform: rotate(90deg); }
   }
 }
+
+@layer page {
+  /* Fit: the three one-liners never wrap. Desktop: number above text; narrow: single column. */
+  .r-three li > span { white-space: nowrap; min-width: 0; }
+  @media (min-width: 901px) { .r-three li { flex-direction: column; align-items: flex-start; gap: 10px; font-size: var(--text-base); } }
+  @media (max-width: 900px) { .r-three { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .r-three li { padding: 14px 16px; gap: 12px; font-size: var(--text-base); } }
+  @media (max-width: 360px) { .r-three li { font-size: 15px; } }
+  @media (max-width: 340px) { .r-three li > span { white-space: normal; text-wrap: balance; } }
+}

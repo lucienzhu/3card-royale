@@ -4,14 +4,14 @@
   document.body.classList.add('is-home');
   O.dict({
     'h.title': ['深圳花牌 · 一副牌，两个人，三张牌，打出花 · v2', '3Card Royale · One deck, two players, three cards · v2'],
-    'h.eyebrow': ['来自深圳的双人扑克', 'A two-player card game from Shenzhen'],
+    'h.eyebrow': ['来自深圳的双人扑克', 'Two-player cards from Shenzhen'],
     'h.lead': ['三张牌比大小。进攻打伤，防守换牌，从 2 打到 A。一副普通扑克就能玩。', 'Three cards against three. Attack for wounds, defend for swaps, climb from 2 to A. Any 52-card deck works.'],
     'h.play': ['开始对局', 'Start a game'], 'h.learn': ['30 秒学会', 'Learn in 30 s'], 'h.meta': ['免费 · 无需注册 · 手机与电脑都能玩', 'Free · no sign-up · phone and desktop'],
     'h.how.eyebrow': ['怎么玩', 'How to play'], 'h.how.h': ['三步，就能上桌', 'Three steps to the table'], 'h.how.d': ['下面三张卡片都可以直接操作，用的是和正式对局相同的规则引擎。', 'All three cards are interactive and run on the same engine as real games.'],
     'h.s1.t': ['出三张，凑花样', 'Play three, make a hand'], 'h.s1.d': ['从 8 张手牌里点选 3 张，分数实时显示。♥2 是花牌，可以当任何牌。', 'Pick 3 of your 8 cards and watch the score. ♥2 is the flower card — it can be anything.'],
     'h.s1.pick': ['再选 {n} 张', 'Pick {n} more'], 'h.s1.invalid': ['不成合法出牌', 'Not a legal play'],
     'h.s2.t': ['进攻掉血，防守换牌', 'Attack wounds, defence swaps'], 'h.s2.d': ['对手出三炸 5 分。换一手防守看看结果：分高得换牌，分低按差值受伤。', 'The opponent attacks with trips (5). Try a defence: score higher to earn swaps, lower and take the gap.'],
-    'h.s2.att': ['对手进攻', 'Attack'], 'h.s2.def': ['你防守', 'You defend'],
+    'h.s2.att': ['对手进攻', 'Attack'], 'h.s2.def': ['你防守', 'Your defence'],
     'h.s2.o1': ['同花', 'Flush'], 'h.s2.o2': ['同花顺', 'Str. flush'], 'h.s2.o3': ['三炸 K', 'Trips K'], 'h.s2.o4': ['四炸', 'Four bomb'],
     'h.s2.r.damage': ['你受到 {n} 伤', 'You take {n} wounds'], 'h.s2.r.swap': ['你获得 {n} 次换牌', 'You earn {n} swaps'], 'h.s2.r.none': ['完全同点 · 无事发生', 'Exact tie · nothing'],
     'h.s3.t': ['五伤输局，从 2 升到 A', 'Five wounds lose, climb 2 → A'], 'h.s3.d': ['谁先吃满 5 张伤牌谁输。赢家按伤势差升级，打赢自己的 A 局就开花。', 'Whoever takes five wounds loses. The winner climbs by the gap; win your own Ace game to bloom.'],
@@ -70,8 +70,8 @@
     const a = O.evalPlay(ATT, 2), d = O.evalPlay(DEF[d2][0], 2), p = O.predict(a, d);
     const tone = p.kind === 'damage' ? 'bad' : p.kind === 'swap' ? 'good' : 'neutral';
     $('#s2-duel').innerHTML =
-      '<div class="h-duel__row"><span>' + O.t('h.s2.att') + '</span><div class="h-duel__cards">' + ATT.map(id => O.card(id, { size: 'sm' })).join('') + '<span class="o-eval" data-tone="opp" style="margin-left:6px"><span class="o-eval__score">' + a.score + '</span>' + a.label + '</span></div></div>' +
-      '<div class="h-duel__row"><span>' + O.t('h.s2.def') + '</span><div class="h-duel__cards">' + DEF[d2][0].map(id => O.card(id, { size: 'sm', cls: 'is-new' })).join('') + '<span class="o-eval" style="margin-left:6px"><span class="o-eval__score">' + d.score + '</span>' + d.label + '</span></div></div>' +
+      '<div class="h-duel__row"><span class="h-duel__lab">' + O.t('h.s2.att') + ' · <b class="is-opp">' + a.label + ' ' + a.score + '</b></span><div class="h-duel__cards">' + ATT.map(id => O.card(id, { size: 'sm' })).join('') + '</div></div>' +
+      '<div class="h-duel__row"><span class="h-duel__lab">' + O.t('h.s2.def') + ' · <b>' + d.label + ' ' + d.score + '</b></span><div class="h-duel__cards">' + DEF[d2][0].map(id => O.card(id, { size: 'sm', cls: 'is-new' })).join('') + '</div></div>' +
       '<div class="h-duel__res"><span class="o-outcome" data-tone="' + tone + '" style="animation:pl-pop .5s var(--ease-spring)">' + O.t('h.s2.r.' + p.kind, { n: p.n }) + '</span></div>';
     $('#s2-seg').innerHTML = DEF.map(([, k], i) => '<button aria-pressed="' + (i === d2) + '" data-d="' + i + '">' + O.t(k) + '</button>').join('');
   }
@@ -80,7 +80,7 @@
   let lv = [2, 2], w = [0, 0], sim = null;
   function renderS3() {
     $('#s3-climb').innerHTML = '<div class="o-track">' + Array.from({ length: 13 }, (_, i) => { const l = i + 2; return '<span class="' + (l === lv[0] ? 'is-me ' : '') + (l === lv[1] ? 'is-opp' : '') + '"><em>' + O.rankLabel(l) + '</em></span>'; }).join('') + '</div>' +
-      '<div class="h-climb__wounds"><span>' + O.t('h.s3.you') + '</span>' + petals(w[0]) + '<span style="margin-left:10px">' + O.t('h.s3.opp') + '</span>' + petals(w[1], true) + '</div>';
+      '<div class="h-climb__wounds"><span class="h-climb__who"><span>' + O.t('h.s3.you') + '</span>' + petals(w[0]) + '</span><span class="h-climb__who"><span>' + O.t('h.s3.opp') + '</span>' + petals(w[1], true) + '</span></div>';
   }
   function petals(n, opp) { return '<span class="o-petals' + (opp ? ' o-petals--opp' : '') + '">' + Array.from({ length: 5 }, (_, i) => '<i class="' + (i < n ? 'is-on' : '') + '"></i>').join('') + '</span>'; }
   function simulate() {
@@ -151,9 +151,14 @@
     host.append(style); host.insertAdjacentHTML('beforeend', city);
   }
 
+  // Tagline as unbreakable phrases, so lines only break between them.
+  function renderTag() {
+    const el = $('#hero-tag'); if (!el) return;
+    el.innerHTML = O.t('foot.tag').split(/(?<=[,，—])\s*/).map(s => '<span>' + s + '</span>').join(/[a-z]/i.test(O.t('foot.tag')) ? ' ' : '');
+  }
   function render() {
     document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = O.ICON[el.dataset.icon]; });
-    mountCity(); renderFan(); renderS1(); renderS2(); renderS3(); renderKinds(); renderArt(); startDemos();
+    mountCity(); renderTag(); renderFan(); renderS1(); renderS2(); renderS3(); renderKinds(); renderArt(); startDemos();
   }
   document.addEventListener('click', e => {
     const c = e.target.closest('#s1-hand .o-pc'); if (c) { const id = +c.dataset.cid; p1.has(id) ? p1.delete(id) : p1.size < 5 && p1.add(id); renderS1(); }

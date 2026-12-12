@@ -152,7 +152,7 @@
     'foot.note': ['Bloom 设计系统 v4 · v2 重制版 · 与经典版共用同一规则引擎', 'Bloom design system v4 · v2 remake · shares the rules engine with Classic'],
     'close': ['关闭', 'Close'],
     'ver.label': ['版本', 'Version'], 'ver.classic': ['经典版', 'Classic'], 'ver.v2': ['v2', 'v2'], 'ver.beta': ['测试版', 'Beta'],
-    'ver.introT': ['你正在体验 v2 测试版', 'You are trying v2 (beta)'],
+    'ver.introT': ['你正在体验 v2 测试版', 'You are trying v2 (beta)'], 'ver.introS': ['正在体验 v2', 'Trying v2'],
     'ver.introD': ['经典版没有被替换，仍是默认版本；规则与 AI 完全相同，随时可以切回。', 'Classic is unchanged and stays the default. Same rules and AI — switch back anytime.'],
     'ver.back': ['切回经典版', 'Back to Classic'], 'ver.ok': ['继续用 v2', 'Stay on v2']
   });
@@ -173,7 +173,7 @@
     if (store.get('sz-v2-intro', '') === 'seen' || document.querySelector('.o-vintro')) return;
     const el = document.createElement('aside');
     el.className = 'o-vintro'; el.setAttribute('role', 'region');
-    el.innerHTML = '<div class="o-vintro__top"><span class="o-vintro__tag">v2</span><b data-i18n="ver.introT"></b></div><p data-i18n="ver.introD"></p>' +
+    el.innerHTML = '<div class="o-vintro__top"><span class="o-vintro__tag">v2</span><b data-i18n="ver.introT"></b><b class="o-vintro__short" data-i18n="ver.introS"></b></div><p data-i18n="ver.introD"></p>' +
       '<div class="o-vintro__row"><a class="o-btn o-btn--sm o-btn--secondary" href="' + classicHref() + '" data-o-to-classic data-i18n="ver.back"></a><button class="o-btn o-btn--sm o-btn--primary" type="button" data-o-intro-ok data-i18n="ver.ok"></button></div>';
     document.body.appendChild(el); applyI18n(el);
   }
@@ -181,7 +181,7 @@
   function navHTML(page) {
     const link = (href, key, id) => '<a href="' + href + '"' + (page === id ? ' aria-current="page"' : '') + ' data-i18n="' + key + '"></a>';
     return '<div class="o-container o-nav__inner">' +
-      '<a class="o-brand" href="index.html"><img src="../brand-mark.svg" alt="" width="30" height="30"><span data-i18n="brand.name"></span><small>v2</small></a>' +
+      '<a class="o-brand" href="index.html"><img src="../brand-mark.svg" alt="" width="30" height="30"><span data-i18n="brand.name"></span></a>' +
       '<nav class="o-nav__links" aria-label="Primary">' + link('index.html#how', 'nav.how', 'how') + link('rules.html', 'nav.rules', 'rules') + link('design-system.html', 'nav.ds', 'ds') + '</nav>' +
       '<div class="o-nav__tools">' + vswitchHTML('o-vswitch--nav') +
       '<select class="o-select o-select--compact" data-o-lang data-i18n-attr="aria-label:nav.lang"><option value="zh">简体中文</option><option value="en">English</option></select>' +
