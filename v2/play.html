@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="ds/base.css">
 <link rel="stylesheet" href="ds/components.css">
 <link rel="stylesheet" href="pages/play.css">
+<link rel="stylesheet" href="pages/finale-bridge.css">
 <script src="ds/ds.js"></script>
 </head>
 <body class="pl" data-title-key="pl.title">
@@ -104,7 +105,18 @@
 <!-- Game over -->
 <dialog class="o-sheet pl-result" id="sheet-result"><div class="o-sheet__inner" id="result-body"></div></dialog>
 
+<!-- Match finale: Classic's bloom over the Shenzhen skyline -->
+<dialog id="result-modal" class="has-city" aria-labelledby="bloom-heading"><div class="result-sheet">
+  <button class="o-icon-btn pl-finale__close" data-act="finale-close" data-icon="close" data-i18n-attr="aria-label:close"></button>
+  <div id="bloom-result" hidden></div>
+  <div class="pl-finale__actions"><a class="o-btn o-btn--ghost" href="index.html" data-i18n="pl.g.home"></a><button class="o-btn o-btn--primary o-btn--lg" data-act="again" data-i18n="pl.g.again"></button></div>
+</div></dialog>
+
 <script src="../gamecore.js"></script>
+<script src="../app/card-face.js"></script>
+<script src="../app/bloom-assets.js"></script>
+<script src="../app/finale.js"></script>
+<script src="../app/bloom.js"></script>
 <script src="pages/play.js"></script>
 </body>
 </html>

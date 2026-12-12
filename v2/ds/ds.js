@@ -16,6 +16,7 @@
     const p = themePref();
     const t = p === 'system' ? (mq.matches ? 'dark' : 'light') : p;
     root.dataset.theme = t;
+    root.dataset.szTheme = t; // read by the shared Classic finale canvas
     root.dataset.themePref = p;
     document.querySelectorAll('[data-o-theme-icon]').forEach(el => { el.innerHTML = ICON[p === 'system' ? 'auto' : p]; });
     document.querySelectorAll('[data-o-theme-seg] button').forEach(b => b.setAttribute('aria-pressed', String(b.value === p)));

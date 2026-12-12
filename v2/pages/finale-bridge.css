@@ -1,0 +1,23 @@
+/* Match finale bridge: reuse Classic's bloom finale (skyline, bougainvillea burst, vine) inside v2.
+   Classic CSS is imported into its own layer; v2 tokens are mapped onto the variables it reads. */
+@import url("../../app/bloom.css") layer(classic);
+@import url("../../app/finale.css") layer(classic);
+
+/* Unlayered on purpose: wins over the imported layer so the finale follows v2's palette in both themes. */
+#result-modal.has-city {
+  --paper: var(--bg); --ink: var(--text); --muted: var(--text-2); --line: var(--border); --panel: var(--surface); --table: var(--bg-alt);
+  --red-text: var(--accent-text); --gold-text: var(--gold-text); --rank-font: var(--font-rank); --r: 8px;
+  --sz-logo-paper: var(--bg); --sz-flower-deep: var(--accent); --sz-flower: var(--accent); --sz-mint: var(--opponent);
+  font-family: var(--font-sans);
+}
+#result-modal.has-city .sz-bloom {
+  --fc-paper: var(--bg); --fc-table: var(--bg-alt); --fc-ink: var(--text); --fc-muted: var(--text-2); --fc-line: var(--border);
+  --fc-red: var(--f-500); --fc-gold: var(--au-500); --fc-action: var(--accent-text);
+}
+#result-modal.has-city .szf-title { font-weight: 800; }
+#result-modal.has-city .szf-more button { font: inherit; font-size: 14px; font-weight: 600; color: var(--text-2); background: none; border: 0; padding: 10px 12px; border-radius: 8px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+#result-modal.has-city .szf-more button:hover { color: var(--text); background: var(--accent-softer); }
+
+/* v2 actions under the finale */
+.pl-finale__actions { position: relative; z-index: 5; display: flex; justify-content: center; gap: 10px; padding: 8px 16px calc(20px + env(safe-area-inset-bottom)); }
+.pl-finale__close { position: absolute; z-index: 6; top: calc(10px + env(safe-area-inset-top)); right: 10px; }

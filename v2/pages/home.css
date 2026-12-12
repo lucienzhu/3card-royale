@@ -229,3 +229,45 @@
   }
   @media (max-width: 760px) { .h-stage { --w: 44px; padding-inline: 12px; } .h-flower__row .o-pc, .h-flower__morph { --pc-w: 54px; width: 54px; } }
 }
+
+@layer page {
+  /* ---------- Hero: Shenzhen skyline behind a minimal first screen ---------- */
+  .h-hero__city {
+    position: absolute; z-index: 0; left: -4%; right: -4%; bottom: -2px; display: flex; align-items: flex-end; justify-content: center;
+    pointer-events: none; user-select: none; opacity: 0.32;
+    --fc-paper: #0f2a1f; --fc-table: #0f2a1f; --fc-muted: rgb(234 243 238 / 0.75); --fc-red: var(--f-400); --fc-gold: var(--au-400);
+    mask-image: linear-gradient(to top, transparent 0%, #000 22%, #000 70%, transparent 100%);
+  }
+  .h-hero__city > .fc-bloom-svg { display: block; width: 100%; max-width: 1500px; height: auto; overflow: visible; }
+  .h-hero__city :is(.fc-city-garden-rear, .fc-city-garden-front, .fc-city-bloom-wave, .fc-city-bloom-air) { display: none; }
+  .h-hero__inner { z-index: 1; }
+  .h-hero__copy { gap: var(--space-4); }
+  .h-hero__meta { font-size: 12px; }
+  @media (max-width: 760px) { .h-hero__city { left: -30%; right: -30%; opacity: 0.28; } }
+
+  /* ---------- Select-and-play / swap demos ---------- */
+  .h-s2 { --pc-w: 44px; --arena-w: 44px; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 18px 18px 16px; border-radius: var(--radius-lg); background: radial-gradient(130% 120% at 50% 20%, var(--felt-1), var(--felt-2)); box-shadow: inset 0 0 0 1px var(--felt-edge); flex-wrap: wrap; }
+  .h-s2__side { display: grid; gap: 6px; }
+  .h-s2__zone { display: grid; grid-template-columns: 52px auto; align-items: center; gap: 6px; }
+  .h-s2__zone--play { grid-template-columns: auto; justify-items: center; gap: 6px; padding-left: 18px; border-left: 1px dashed color-mix(in srgb, var(--text) 16%, transparent); }
+  .h-s2__lab { font-size: 12px; font-weight: 700; color: var(--text-3); white-space: nowrap; }
+  .h-s2__row { display: flex; gap: 4px; padding-top: 8px; }
+  .h-s2 .o-pc { --pc-w: 44px; }
+  .h-s2__slot { position: relative; display: block; }
+  .h-s2__refill { position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s ease 0.35s; }
+  .h-s2.is-done .h-s2__refill { opacity: 1; }
+  .h-s2__badge { opacity: 0; transform: translateY(4px); transition: opacity 0.3s, transform 0.3s; }
+  .h-s2.is-done .h-s2__badge { opacity: 1; transform: none; }
+  .h-s2 .o-pc.is-gave { box-shadow: 0 0 0 2px var(--opponent), var(--shadow-card); }
+  .h-s2__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: s; }
+  .h-s2__steps li { counter-increment: s; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text-2); opacity: 0.35; transition: opacity 0.3s; }
+  .h-s2__steps li::before { content: counter(s); display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: 11px; font-weight: 800; color: #fff; background: var(--success); }
+  .h-s2__steps li[data-step="2"]::before { background: var(--opponent); }
+  .h-s2__steps li.is-on { opacity: 1; }
+  @media (max-width: 760px) { .h-s2__zone--play { padding-left: 0; border-left: 0; padding-top: 8px; border-top: 1px dashed color-mix(in srgb, var(--text) 16%, transparent); width: 100%; } }
+}
+
+@layer page {
+  .h-s2 .pl-ghost { display: block; width: var(--pc-w); aspect-ratio: 5 / 7; border-radius: calc(var(--pc-w) * 0.1); border: 1.5px dashed color-mix(in srgb, var(--text) 18%, transparent); }
+  .h-s2__zone { grid-template-columns: 40px auto; }
+}

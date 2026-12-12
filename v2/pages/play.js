@@ -87,6 +87,7 @@
     clearTimeout(ui.timer);
     const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
     game = new GK.Game(seed, { names: ['你', '对手'] });
+    ui.matchFirst = game.levelOwner ?? game.first; ui.shownFor = 0;
     LOG = []; sel.clear(); ui.hint = null; ui.src = null; ui.fresh.clear();
     step();
   }
@@ -94,13 +95,13 @@
     try {
       const raw = store.get('opus-save', null); if (!raw) return false;
       const d = JSON.parse(raw); if (!d || d.v !== 1) return false;
-      game = GK.Game.restore(d.game); LOG = d.log || [];
+      game = GK.Game.restore(d.game); LOG = d.log || []; ui.matchFirst = d.mf ?? 0;
       if (game.phase === 'match_over') return false;
       return true;
     } catch (e) { console.warn('restore failed', e); return false; }
   }
   function save() {
-    try { const data = game.save(); data.events = []; store.set('opus-save', JSON.stringify({ v: 1, game: data, log: LOG.slice(-160) })); } catch (e) {}
+    try { const data = game.save(); data.events = []; store.set('opus-save', JSON.stringify({ v: 1, game: data, log: LOG.slice(-160), mf: ui.matchFirst ?? 0 })); } catch (e) {}
   }
 
   /* ---------------- Event → log ---------------- */
@@ -141,7 +142,7 @@
       const ms = pace().auto; const bar = $('.pl-progress');
       if (bar) { bar.style.setProperty('--auto-ms', ms + 'ms'); bar.classList.add('is-run'); }
       later(() => { advance(); }, ms);
-    } else if (ph === 'game_over' || ph === 'match_over') later(showResult, 1100);
+    } else if ((ph === 'game_over' || ph === 'match_over') && ui.shownFor !== game.results.length) later(showResult, 1100);
   }
   function advance() { if (game.phase !== 'resolved') return; game.advance(); sel.clear(); ui.hint = null; step(); }
 
@@ -559,7 +560,8 @@
     if (act === 'deck') return doSwap(targetsFor(ui.src).find(o => o.exchange === 'deck'));
     if (act === 'coach-ok') { const k = coachKey(); if (k) ui.coachSeen.add(k); store.set('opus-coach-seen', JSON.stringify([...ui.coachSeen])); return renderDock(); }
     if (act === 'next') { $('#sheet-result').close(); game.nextGame(); sel.clear(); ui.hint = null; return step(); }
-    if (act === 'again') { $('#sheet-result').close(); return newMatch(); }
+    if (act === 'again') { $('#sheet-result').close(); if ($('#result-modal').open) { window.SZBloom?.hideResult($('#bloom-result')); $('#result-modal').close(); } return newMatch(); }
+    if (act === 'finale-close') { window.SZBloom?.stop?.(); return $('#result-modal').close(); }
 
     const target = t.closest('[data-target]');
     if (target && mode() === 'swap') {
@@ -628,7 +630,15 @@
   /* ---------------- Result ---------------- */
   function showResult() {
     const r = game.results.at(-1); if (!r) return;
+    ui.shownFor = game.results.length;
     const won = r.winner === 0, match = game.phase === 'match_over';
+    // The match ends in Classic's full-screen bloom over the Shenzhen skyline.
+    if (match && window.SZBloom) {
+      const host = $('#bloom-result'), modal = $('#result-modal');
+      if (!modal.open) modal.showModal();
+      window.SZBloom.renderResult(host, game.results, game.snapshot(), ui.matchFirst ?? 0, true);
+      return;
+    }
     const title = match ? O.t(won ? 'pl.g.match' : 'pl.g.matchLose') : O.t(won ? 'pl.g.win' : 'pl.g.lose', { g: r.game });
     const me = game.players[0].level, op = game.players[1].level;
     const track = Array.from({ length: 13 }, (_, i) => { const l = i + 2; return '<span class="' + (l === me ? 'is-me ' : '') + (l === op ? 'is-opp' : '') + '"><em>' + lvl(l) + '</em></span>'; }).join('');
@@ -644,6 +654,17 @@
     const d = $('#sheet-result'); if (!d.open) d.showModal();
   }
 
+  /* Preview the match finale: you start game 1 at your own Ace, and the built-in AI plays both seats until you clear it. */
+  function finaleDemo() {
+    for (let seed = 1; seed < 400; seed++) {
+      const g = new GK.Game(seed, { names: ['你', '对手'], first: 0 });
+      g.players[0].level = 14; g.players[1].level = 11; g.results = []; g.game = 0; g.startGame(0);
+      let guard = 0; while (g.phase !== 'game_over' && g.phase !== 'match_over' && guard++ < 400) g.aiStep();
+      if (g.phase === 'match_over') return g;
+    }
+    return new GK.Game(1, { names: ['你', '对手'] });
+  }
+
   /* ---------------- Boot ---------------- */
   function boot() {
     $$('[data-icon]').forEach(b => { b.innerHTML = O.ICON[b.dataset.icon]; });
@@ -655,6 +676,7 @@
     $('#set-version').innerHTML = O.vswitchHTML(); O.applyI18n($('#set-version'));
     renderRules();
     const qs = new URLSearchParams(location.search);
+    if (qs.get('demo') === 'finale') { game = finaleDemo(); ui.matchFirst = 0; LOG = []; step(); return; }
     if (qs.has('seed')) { game = new GK.Game(+qs.get('seed') >>> 0, { names: ['你', '对手'], first: qs.has('first') ? +qs.get('first') : undefined }); LOG = []; step(); }
     else if (!qs.has('new') && restore()) { step(); O.toast(O.t('pl.t.restored')); }
     else newMatch();
