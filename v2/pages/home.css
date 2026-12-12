@@ -338,3 +338,31 @@
   @media (max-width: 760px) and (max-height: 620px) { .h-hero__meta { display: none; } .h-fan { height: 30svh; } .h-fan .o-pc { --pc-w: 15svh; } }
   @media (max-width: 360px) { .h-hero__cta [data-icon] { display: none; } }
 }
+
+@layer page {
+  /* ---------- Older WebViews without individual transform properties (html.no-indiv, set by ds.js) ----------
+   * Same motion, expressed with transform lists, so WeChat/X5 and older Safari get the deal and the flower morph. */
+  html.no-indiv .h-fan .o-pc { animation-name: h-deal-tf; }
+  @keyframes h-deal-tf { from { opacity: 0; transform: translateY(80px) translateZ(var(--z)); } }
+  html.no-indiv .m-a, html.no-indiv .m-b, html.no-indiv .h-fan__cap, html.no-indiv .m-cap { translate: none; rotate: none; scale: none; }
+  html.no-indiv .m-a { animation-name: m-a-tf; }
+  html.no-indiv .m-b { transform: scaleX(0); animation-name: m-b-tf; }
+  html.no-indiv .m-cap { animation-name: m-cap-tf; }
+  @keyframes m-a-tf { 0%, 38% { transform: scaleX(1); } 44%, 90% { transform: scaleX(0); } 96%, 100% { transform: scaleX(1); } }
+  @keyframes m-b-tf { 0%, 44% { transform: scaleX(0); } 50%, 84% { transform: scaleX(1); } 90%, 100% { transform: scaleX(0); } }
+  @keyframes m-cap-tf { 0%, 46% { opacity: 0; transform: translateY(4px); } 52%, 84% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; } }
+  /* Hero morph cards also carry the fan rotation and depth. */
+  html.no-indiv .h-fan .o-pc.h-morph { transform: rotate(var(--r)) translateZ(var(--z)); }
+  html.no-indiv .h-fan .o-pc.h-morph.m-a { animation-name: h-deal-tf, m-a-hero-tf; }
+  html.no-indiv .h-fan .o-pc.h-morph.m-b { transform: rotate(var(--r)) scaleX(0) translateZ(var(--z)); animation-name: m-b-hero-tf; }
+  @keyframes m-a-hero-tf { 0%, 38% { transform: rotate(var(--r)) scaleX(1) translateZ(var(--z)); } 44%, 90% { transform: rotate(var(--r)) scaleX(0) translateZ(var(--z)); } 96%, 100% { transform: rotate(var(--r)) scaleX(1) translateZ(var(--z)); } }
+  @keyframes m-b-hero-tf { 0%, 44% { transform: rotate(var(--r)) scaleX(0) translateZ(var(--z)); } 50%, 84% { transform: rotate(var(--r)) scaleX(1) translateZ(var(--z)); } 90%, 100% { transform: rotate(var(--r)) scaleX(0) translateZ(var(--z)); } }
+  html.no-indiv .h-fan__cap { transform: translateX(-50%); }
+  html.no-indiv .h-fan__cap.m-cap { animation-name: m-cap-hero; }
+  @media (prefers-reduced-motion: reduce) {
+    html.no-indiv .m-a, html.no-indiv .m-b, html.no-indiv .h-fan .o-pc { animation: none !important; }
+    html.no-indiv .m-a { transform: scaleX(0); } html.no-indiv .m-b { transform: none; }
+    html.no-indiv .h-fan .o-pc.h-morph.m-a { transform: rotate(var(--r)) scaleX(0) translateZ(var(--z)); }
+    html.no-indiv .h-fan .o-pc.h-morph.m-b { transform: rotate(var(--r)) translateZ(var(--z)); }
+  }
+}
