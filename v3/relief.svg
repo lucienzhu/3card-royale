@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="shadow" x2="1" y2=".2">
+  <stop stop-color="#6a675c" stop-opacity=".35"/><stop offset=".8" stop-color="#605749" stop-opacity=".03"/>
+ </linearGradient>
+ <linearGradient id="face" x2="1" y2="0">
+  <stop stop-color="#fafaf9"/><stop offset=".87" stop-color="#fff"/><stop offset="1" stop-color="#fff"/>
+ </linearGradient>
+ <linearGradient id="side" x2="1" y2=".13">
+  <stop stop-color="#deddd9"/><stop offset="1" stop-color="#efefeb"/>
+ </linearGradient>
+</defs>
+<g>
+<path d="M88 115 156 420H99Z" fill="url(#shadow)"/>
+<path d="M88 115 103 162 122 370 132 421H43L54 370 73 162Z" fill="url(#face)"/>
+<path d="M88 115 103 162 122 370 132 421H88Z" fill="url(#side)"/>
+<path d="M88 115 78 178 69 420H54L74 173Z" fill="#eaeae8"/>
+<path d="M88 115 98 178 107 420H120L102 173Z" fill="#f9f9f7"/>
+<path d="M-4 350 32 326V420H-4M123 298 152 285V421H123" fill="url(#face)"/>
+<path d="M32 326 55 346V420H32M152 285 165 294V421H152" fill="url(#side)"/>
+<path d="M-4 378C68 363 79 321 119 337Q204 375 300 368V421H-4Z" fill="url(#side)"/>
+<path d="M-4 375C68 360 79 320 119 337Q204 375 300 368V384Q198 391 121 350C87 332 42 388 -4 395Z" fill="url(#face)"/>
+</g>
+</svg>

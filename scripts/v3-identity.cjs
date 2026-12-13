@@ -1,5 +1,4 @@
-// Rebuild the V3 files from the project's canonical mark, lettering and tokens.
-// All three exports are self-contained for offline use, without fonts or scripts.
+// Self-contained V3 assets for print, browsers and home screens.
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
@@ -18,10 +17,39 @@ function write(name,asset){
   if(process.argv.includes('--check'))require('node:assert/strict').ok(fs.readFileSync(file,'utf8')===asset,'Refresh '+name+' with node scripts/v3-identity.cjs');
   else fs.writeFileSync(file,asset);
 }
+// The three lobes share one contour at 120° intervals. Cut the actual
+// playing-card heart out of the middle, including on transparent surfaces.
+const {SZSuit}=(()=>{
+  const scope={window:{}};
+  require('node:vm').runInNewContext(read('app/card-face.js'),scope);
+  return scope.window;
+})();
+const outline='M60 3C76 21 100 38 84.25 55C106.85 49.86 109.57 79.14 117.16 102C93.57 106.86 66.85 119.14 60 97C53.15 119.14 26.43 106.86 2.84 102C10.43 79.14 13.15 49.86 35.75 55C20 38 44 21 60 3Z';
+const pip=SZSuit.svg(1).match(/<path d="([^"]+)"/)[1];
+const round=n=>+n.toFixed(2);
+function mark(color,size=1.9) {
+  const heart=pip.replace(/([\d.]+) ([\d.]+)/g,(_,x,y)=>round(60+(x-12)*size)+' '+round(61+(y-10)*size));
+  return `<path fill-rule="evenodd" fill="${color}" d="${outline}${heart}"/>`;
+}
+const label='深圳花牌 · 3Card Royale';
+const red=ds.brand.red;
+write('petal',svg('0 0 120 120',label,mark(red)));
+write('petal-gold',svg('0 0 120 120',label,mark(ds.light.gold)));
+write('mono',svg('0 0 120 120',label,mark('currentColor')));
+// Keep the aperture open at tab size. The system crops app icons itself.
+write('favicon',svg('0 0 120 120',label,`<style>@media(prefers-color-scheme:dark){path{fill:${ds.dark.redText}}}</style>
+${mark(red,2.06)}`));
+write('app-icon',svg('0 0 160 160',label,`<defs>
+  <linearGradient id="paper" x1=".13" y1="0" x2=".85" y2="1">
+    <stop stop-color="#fff1cf"/><stop offset=".58" stop-color="#f5e1b2"/><stop offset="1" stop-color="${ds.brand.goldBase}"/>
+  </linearGradient>
+</defs>
+<rect width="160" height="160" fill="url(#paper)"/>
+<g transform="translate(20 22)">${mark(red)}</g>`));
 for(const mode of ['light','dark']){
   const ink=ds[mode].ink;
   write('signature-'+mode,svg('0 0 568 164','深圳花牌 · 3Card Royale',
-    `<g transform="translate(-40 -41) scale(3.5)">${flower}</g>
+    `<g transform="translate(5 14) scale(1.06)">${content(read('v3/petal.svg'))}</g>
 <g fill="${ink}" transform="translate(157 99)">${word('zh')}</g>
 <g fill="${mode==='light'?ds.light.greenText:ds.brand.goldBase}" transform="translate(161 147) scale(.305)">${word('en')}</g>`));
 }

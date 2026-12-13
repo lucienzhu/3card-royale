@@ -39,7 +39,7 @@
   const icon=name=>`<svg class="i" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="${name==='play'?'currentColor':'none'}"><path d="${paths[name]||paths.diamond}"/></svg>`;
   const pip=i=>SZSuit.svg(i).replace('suit-shape','pip');
   function card(id,{level,back=false,move}={}){
-    if(back)return '<span class="pc back" aria-hidden="true">'+SZFlowerMark+'</span>';
+    if(back)return '<span class="pc back" aria-hidden="true"></span>';
     const s=GK.suit(id),wild=GK.wild(id,level),rank=GK.rankLabel(GK.rank(id));
     // The original index stays in place. Only a declared wild gets a second, upright index.
     const as=wild&&move?.wild?.physical===id?move.wild.as:null;
@@ -48,9 +48,10 @@
     const target=declared?GK.rankLabel(GK.rank(as)):'';
     const label=GK.label(id)+(wild?t(' 花牌',' wild'):'')+(declared?t(' 当 ',' as ')+(fifth?t('第 5 张 ','a fifth ')+target:GK.label(as)):'');
     const alias=declared?`<span class="idx alias${fifth||GK.suit(as)%2?'':' black'}"><span class="${SZSuit.rankClass(target)}">${target}</span>${fifth?'':pip(GK.suit(as))}</span>`:'';
-    return `<span class="pc${s%2?' red':''}${wild?' wild':''}${declared?' declared':''}" data-face="${id}" role="img" aria-label="${label}">
+    const plate=wild?'wild':['spade','heart','club','diamond'][s];
+    return `<span class="pc ${plate}-print${s%2?' red':''}${wild?' wild':''}${declared?' declared':''}" data-face="${id}" role="img" aria-label="${label}">
       <span class="idx"><span class="${SZSuit.rankClass(rank)}">${rank}</span>${pip(s)}</span>
-      <span class="watermark">${wild?SZFlowerMark:pip(s)}</span>${alias}</span>`;
+      <span class="engraving"></span><span class="watermark">${wild?'':pip(s)}</span>${alias||`<span aria-hidden="true" class="echo">${rank}${pip(s)}</span>`}</span>`;
   }
   // Preserve the same channel meanings across pages and changing themes.
   function applyPalette(theme){
@@ -61,7 +62,7 @@
       'gold-base':ds.brand.goldBase,'gold-edge':ds.brand.goldEdge,'gold-center':ds.brand.gold,rival:p.gold,
       'red-tint':p.redTint,'gold-tint':p.goldTint,'green-tint':p.greenTint,'green':p.green};
     for(const [name,value] of Object.entries(vars))document.documentElement.style.setProperty('--'+name,value);
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content',page==='home'?ds.dark.paper:p.paper);
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content',p.paper);
   }
   const face=id=>`<b class="face${GK.suit(id)%2?' hot':''}">${GK.rankLabel(GK.rank(id))}${pip(GK.suit(id))}</b>`;
   function wildAs(m){
@@ -103,20 +104,22 @@
       b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(on));
     });
   }
-  const brand=`<a class="brand" href="index.html"><img src="../brand-mark.svg" alt="">${t('深圳花牌','3Card Royale')}</a>`;
+  const brand=`<a class="brand" href="index.html"><img src="petal.svg" alt="">${page==='home'?'3Card Royale':t('深圳花牌','3Card Royale')}</a>`;
   const languages=`<label class="lang">${icon('globe')}<span>${t('简体中文','English')}</span>${icon('chevron')}<select data-lang aria-label="${t('语言','Language')}"><option value="zh-CN" ${en?'':'selected'}>简体中文</option><option value="en" ${en?'selected':''}>English</option></select></label>`;
   const coverHand=Object.freeze([12,38,13]);
   const pages=[['home','index.html',t('首页','Home')],['play','play.html',t('牌桌','Play')],['rules','rules.html',t('玩法规则','Rules')],['design','design-system.html',t('设计系统','Design')]];
   const classic=['about.html','index.html','rules.html','design-system.html'][Math.max(0,pages.findIndex(x=>x[0]===page))];
   const route=pages.find(x=>x[0]===page)?.[1]||'index.html';
-  const versions=`<a href="../${classic}?lang=${lang}">${t('经典版','Classic')} V1</a><a href="../v2/${route}?lang=${lang}">V2 · Bloom</a><a aria-current="page" href="${route}">V3${icon('check')}</a>`;
-  const links=(page==='home'?`<a href="#lesson">${t('试牌','Practice')}</a>`:'')+pages.map(([id,url,name])=>`<a href="${url}" ${id===page?'aria-current="page"':''}>${name}</a>`).join('');
+  const versions=`<a href="../${classic}?lang=${lang}">${t('经典版','Classic')} V1</a><a href="../v2/${route}?lang=${lang}">V2 · Bloom</a><a aria-current="page" href="${page==='deck'?'deck.html':route}">V3${icon('check')}</a>`;
+  const menu=pages.slice();
+  menu.splice(3,0,['deck','deck.html',t('图鉴','Deck')]);
+  const links=(page==='home'?`<a href="#lesson">${t('练习','Practice')}</a>`:'')+menu.map(([id,url,name])=>`<a href="${url}" ${id===page?'aria-current="page"':''}>${name}</a>`).join('');
   if($('#nav'))$('#nav').innerHTML=`<div class="nav-in wrap">
-    <div class="row">${brand}<details class="versions"><summary>V3 ${icon('chevron')}</summary><div class="popover">${versions}</div></details></div>
+    <div class="row">${brand}</div>
     <nav class="navlinks">${links}</nav>
     <div class="tools row"><button class="ib" data-sound></button><button class="ib" data-theme-btn></button>${languages}
     <details class="mobile-nav"><summary class="ib" aria-label="${t('导航','Menu')}">${icon('menu')}</summary><nav class="popover">${links}${languages}</nav></details></div></div>`;
-  if($('#foot'))$('#foot').innerHTML=`<div class="wrap foot-in">${brand}<nav><a href="../arena.html?lang=${lang}">${t('AI 竞技场','AI Arena')}</a><a href="../probability.html?lang=${lang}">${t('概率研究','Odds')}</a><a href="../brand.html?lang=${lang}">${t('品牌','Identity')}</a><a href="https://github.com/lucienzhu/3card-royale">GitHub ${icon('upRight')}</a></nav></div>`;
+  if($('#foot'))$('#foot').innerHTML=`<div class="wrap foot-in">${brand}<nav><details class="versions"><summary>V3 ${icon('chevron')}</summary><div class="popover">${versions}</div></details><a href="../arena.html?lang=${lang}">${t('AI 竞技场','AI Arena')}</a><a href="../probability.html?lang=${lang}">${t('概率研究','Odds')}</a><a href="../brand.html?lang=${lang}">${t('品牌','Identity')}</a><a href="https://github.com/lucienzhu/3card-royale">GitHub ${icon('upRight')}</a></nav></div>`;
   document.addEventListener('change',e=>{
     if(e.target.matches('[data-lang]')){
       const url=new URL(location.href);
@@ -125,13 +128,13 @@
     if(e.target.matches('[data-theme-select]')){store.set('theme',e.target.value); setTheme(e.target.value)}
   });
   document.addEventListener('click',e=>{
-    document.querySelectorAll('#nav details[open]').forEach(el=>{if(!el.contains(e.target))el.open=false});
+    document.querySelectorAll('details.versions[open],.mobile-nav[open]').forEach(el=>{if(!el.contains(e.target)||e.target.closest('a'))el.open=false});
     if(e.target.closest('[data-theme-btn]')){
       const v=document.documentElement.dataset.theme==='dark'?'light':'dark';store.set('theme',v);setTheme(v);
     }
     if(e.target.closest('[data-sound]')){store.set('sound',!store.get('sound',false)); updateSound();sound('swap')}
   });
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('#nav details[open]').forEach(x=>x.open=false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.versions[open],.mobile-nav[open]').forEach(x=>x.open=false)});
   const refresh=()=>{setTheme(themePref());updateSound()};
   refresh(); window.addEventListener('pageshow',refresh);
   function daily(){

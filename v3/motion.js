@@ -127,5 +127,38 @@
       else move(prev.deck,to,Math.max(0,i-prev.backs.length)*7);
     });
   }
-  window.TableMotion={capture,run};
+  // The three cards retain their screen positions across the file: navigation.
+  // The animation is presentational only. Cancelling it never runs a game action.
+  function opening(match){
+    let transfer;
+    try{
+      transfer=JSON.parse(sessionStorage.getItem('sz3.deal'));
+      sessionStorage.removeItem('sz3.deal');
+    }catch{}
+    if(reduce.matches||document.hidden||!Element.prototype.animate)return;
+    const fromHome=match.slot==='lesson'&&V3.query.get('lesson')==='aces'&&
+      V3.query.get('start')==='1'&&transfer&&Date.now()-transfer.time<4500;
+    const cards=fromHome&&Array.isArray(transfer.cards)?transfer.cards:[];
+    const fresh=match.game.round===1&&match.game.game===1&&match.game.battleIndex===0;
+    if(!fresh||(!fromHome&&match.history.length))return;
+    const start=document.querySelector('.pile').getBoundingClientRect();
+    const deck={x:start.width?start.x:innerWidth*.77,y:start.width?start.bottom:65};
+    const row=fromHome&&transfer.strike?'#battle .lane:first-child .pc':'.rack .pc';
+    for(const el of document.querySelectorAll(row)){
+      const old=cards.find(c=>c.id===Number(el.dataset.face));
+      if(!old)continue;
+      const to=box(el);
+      const spin=Number.isFinite(old.angle)?old.angle:0;
+      animate(el,[{translate:shift(old,to),scale:String(old.w/to.w),rotate:spin+'deg'},
+        {translate:'0 0',scale:'1',rotate:'0deg'}],350);
+    }
+    for(const zone of ['.backs','.rack']){
+      document.querySelectorAll(zone+' .pc').forEach((el,i)=>{
+        if(cards.some(c=>c.id===Number(el.dataset.face)))return;
+        const to=box(el);
+        animate(el,[{translate:shift(deck,to),scale:'.4',opacity:.05},{translate:'0 0',scale:'1',opacity:1}],218,i*19);
+      });
+    }
+  }
+  window.TableMotion={capture,run,opening};
 })();

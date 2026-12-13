@@ -30,7 +30,7 @@
   const host=t('回到首页','Home'), help=t('牌型速查','Quick rules'), setting=t('设置','Settings');
   const coach=t('出牌建议','Suggestions'), logLabel=t('逐手复盘','Review');
   document.title=`${names[match.slot]} · ${t('深圳花牌','3Card Royale')}`;
-  $('#home').innerHTML=icon('back')+'<img src="../brand-mark.svg" alt=""><span>'+t('深圳花牌','3Card Royale')+'</span>';
+  $('#home').innerHTML=icon('back')+'<img src="petal.svg" alt=""><span>'+t('深圳花牌','3Card Royale')+'</span>';
   $('#home').setAttribute('aria-label',host);
   $('#tools').innerHTML=`<button class="ib large" data-sound></button>${tool('log','log',logLabel,'compact')}${tool('rules','book',help)}${tool('settings','settings',setting)}`;
   $('#close').innerHTML=icon('close');$('#close').setAttribute('aria-label',t('关闭','Close'));
@@ -94,10 +94,76 @@
     return new Map(g.refreshOptions().filter(o=>idsOf(o.source)===source()).map(o=>
       [o.exchange==='card'?String(idsOf(o)):o.exchange,o]));
   }
+  // Marks belong to this player's view. Opponent swaps and wound replacements
+  // can change it. Never follow a position or silently substitute a new card.
+  const markIcon=`<svg class="reserve-mark" viewBox="21 10 22 28" aria-hidden="true">${SZBloomAssets.bract}</svg>`;
+  const sameSelection=ids=>sel.size===ids.length&&ids.every(id=>sel.has(id));
+  function syncReserve(){
+    const mark=match.reserve;
+    if(!mark)return;
+    const available=g.available(0);
+    const legal=ids=>{
+      if(!Array.isArray(ids)||!ids.every(id=>available.includes(id)))return false;
+      try{return !!GK.evaluate(ids,g.flowerLevel)}catch{return false}
+    };
+    if(mark.game!==g.game||mark.round!==g.round||done()||!legal(mark.cards)||
+      (g.battleIndex===1&&(g.lastCombat||g.active[0]))){
+      match.reserve=null;
+    }else if(g.battleIndex===0&&picking()){
+      // A reload before the first play restores the exact preview the user marked.
+      if(!legal(mark.draft)||mark.draft.some(id=>mark.cards.includes(id)))match.reserve=null;
+      else mark.draft.forEach(id=>sel.add(id));
+    }
+  }
+  function reserveLink(value,pressed){
+    const later=g.battleIndex===1;
+    const name=t(kind(value.kind),({4:'triple',6:'quads'})[value.kind]||kind(value.kind).toLowerCase());
+    const label=later?(pressed?t('撤选','Deselect'):t('选','Select ')+name)
+      :(pressed?t('已留','Kept '):t('留','Keep '))+name;
+    const help=later?(pressed?t('撤销选牌','Deselect cards'):t('选中留牌，仍需确认出牌','Select the marked cards without playing'))
+      :pressed?t('取消留牌','Remove the marks'):t('标记下一手要留的牌','Mark these cards for the next exchange');
+    return `<button class="reserve-link" data-action="reserve" aria-pressed="${pressed}" title="${help}">${markIcon}${label}</button>`;
+  }
+  function paintReserve(){
+    const ids=match.reserve?.cards;
+    $$('#you .pc[data-face]').forEach(el=>{
+      const on=!!ids?.includes(Number(el.dataset.face));
+      if(el.classList.contains('is-reserved')===on)return;
+      el.classList.toggle('is-reserved',on);
+      const owner=el.closest('button')||el;
+      if(on){
+        el.insertAdjacentHTML('beforeend',markIcon);
+        owner.setAttribute('aria-description',t('已留牌','Marked for next play'));
+      }else{
+        el.querySelector('.reserve-mark')?.remove();
+        owner.removeAttribute('aria-description');
+      }
+    });
+  }
+  function save(){
+    if(!match.persist()&&!remembered){toast(t('浏览器无法保存进度。','Saving unavailable.'));remembered=true}
+  }
+  function toggleReserve(){
+    if(!picking()||hint||drag)return;
+    const mark=match.reserve;
+    if(g.battleIndex===1){
+      if(!mark)return;
+      const clear=sameSelection(mark.cards);
+      sel.clear();
+      if(!clear)mark.cards.forEach(id=>sel.add(id));
+      selectionChanged();sound(clear?'undo':'tap');
+    }else{
+      const keep=valid()&&V3Tactics.remaining(g.view(0),[...sel]);
+      if(!keep)return;
+      match.reserve=mark?null:{game:g.game,round:g.round,draft:[...sel],cards:keep.cards};
+      paintReserve();prompt();save();sound(mark?'undo':'tap');
+    }
+    $('#prompt [data-action=reserve]')?.focus?.({preventScroll:true});
+  }
   function seat(i){
     const p=g.players[i],n=p.table.length;
     const tag=i?(store.get('ai')==='easy'&&match.slot==='match'?t('休闲 AI','Easy AI'):t('标准 AI','Standard AI')):who(0);
-    const badge=`<div class="player ${i?'enemy':''}"><div><span class="emblem">${SZFlowerMark}</span><b>${tag}</b><span>Lv. ${rank(p.level)}</span></div>
+    const badge=`<div class="player ${i?'enemy':''}"><div><span class="emblem" aria-hidden="true"></span><b>${tag}</b><span>Lv. ${rank(p.level)}</span></div>
         <div class="meter"><span>${t('伤势','Wounds')}</span><span class="marks">${[1,2,3,4,5].map(j=>`<svg class="${j<=n?'hit':''}" viewBox="22 11 20 26" aria-hidden="true">${SZBloomAssets.bract}<circle cx="32" cy="30.6" r="2.4"/></svg>`).join('')}</span>${n}/5</div></div>`;
     const targets=destinations();
     const pick=id=>{
@@ -145,12 +211,22 @@
       sub=sel.size?t(`再选 ${3-sel.size} 张`,`Select ${3-sel.size} more`):g.players[0].table.length?t('手牌和公开伤牌可以一起出。','Play from your hand or wounds.'):t('点选或滑选 3 张，也可出四炸、五炸。','Tap or swipe to select three cards, or four or five of a kind.');
       if(m){
         const result=def?GK.outcome(g.active[1],m):null;
-        const keep=g.battleIndex===0?V3Tactics.remaining(g.view(0),[...sel]):null;
+        const survives=!def||g.players[0].table.length+result.effectiveDelta<5;
+        const keep=g.battleIndex===0&&survives?V3Tactics.remaining(g.view(0),[...sel]):null;
         title=`${points(m)}${result?' · '+previewEffect(result.effectiveDelta,sel.size):''}`;
-        sub=[wildAs(m),result?.reason.startsWith('rank')?t('同型比点','Rank tiebreak'):null,keep?t(`留${kind(keep.eval.kind)}`,`Keep ${kind(keep.eval.kind)}`):null].filter(Boolean).join(' · ')||t('已选好，可以出牌。','Ready to play.');
+        const alias=wildAs(m);
+        if(keep){
+          const pinned=match.reserve&&sameSelection(match.reserve.draft);
+          sub=(alias?`<span class="reserve-alias">${alias} · </span>`:'')+reserveLink(keep.eval,!!pinned);
+        }else if(g.battleIndex===1&&match.reserve&&sameSelection(match.reserve.cards)){
+          sub=(alias?alias+' · ':'')+reserveLink(m,true);
+        }else{
+          const reason=result?.reason.startsWith('rank')?t('同型比点','Rank tiebreak'):null;
+          sub=[alias,reason].filter(Boolean).join(' · ')||t('已选好，可以出牌。','Ready to play.');
+        }
       }else if(sel.size>2)sub=sel.size===4?t('四张必须同点。','Four ranks must match.'):t('五炸需要四张同点牌和花牌。','Four equal ranks and the wild required.');
-      if(match.coverOpening&&m&&sel.size===3&&V3.coverHand.every(id=>sel.has(id))){
-        sub=wildAs(m)+t(' · 点进攻，或重新选牌',' · Attack or change cards');
+      if(g.battleIndex===1&&match.reserve&&!sel.size){
+        sub=reserveLink(GK.evaluate(match.reserve.cards,g.flowerLevel),false);
       }
       if(hint){
         title=points(suggestions()[0].eval)+` <button class="compare-plans" data-action="advice">${t('比较出法','Options')}${icon('next')}</button>`;
@@ -161,6 +237,7 @@
       const left=g.pendingRefresh.remaining;
       title=sel.size?t('交出 ','Give ')+face(source())+t('，换回哪张？',' for…'):t(`守住了 · 可换 ${left} 次`,`${left} swap${left===1?'':'s'} left`);
       sub=sel.size?t('点牌背盲换，或点亮起的牌。','Tap a back for a blind swap or a lit card.'):t('先点一张手牌或伤牌。','Pick a hand card or wound.');
+      if(sel.size&&match.reserve?.cards.includes(source()))sub=t('这是留牌，再点一次取消。','Marked. Tap again to cancel.');
       controls=action('skip',left>1?t('跳过一次','Skip one'):t('跳过','Skip'))+
         action('draw',t('摸新牌','Draw'),'primary',!sel.size);
     }else if(g.phase==='resolved'){
@@ -205,7 +282,7 @@
     return live+(match.history.length?`<div class="logs">${match.history.map((m,i)=>`<button data-review="${i}">
       <small>${roundLabel(m)} · ${who(m.attacker)} ${aLabel}</small><strong>${outcome(m)} ${icon('next')}</strong>
       <div>${lineup(V3.ordered(m.moves[m.attacker]))} <i>vs</i> ${lineup(V3.ordered(m.moves[1-m.attacker]))}</div></button>`).reverse().join('')}</div>`:
-      live?'':match.coverOpening?`<p class="empty-log">${t('进攻时，你比对手多几分，对手就受几伤。先受满 5 伤的一方输掉这一局。','Attack to deal the point difference in wounds. The first player to take five wounds loses the game.')}</p>`:`<p class="empty-log">${t('打完第一手，就能在这里回看双方出牌。','Finish one exchange to review both plays here.')}</p>`);
+      live?'':match.coverOpening?`<p class="empty-log">${t('进攻时，你比对手多几分，对手就受几伤。先受满 5 伤的一方输掉这一局。','Attack to deal the point difference in wounds. The first player to take five wounds loses the game.')}</p>`:`<div class="empty-log"><p>${t('打完第一手，就能在这里回看双方出牌。','Finish one exchange to review both plays here.')}</p><div>${t('选好后，上滑任一已选牌也能出牌。','Swipe up on a selected card to play.')}</div></div>`);
   }
   function side(){
     $('#tabs').innerHTML=[['log',logLabel],['advice',coach]].map(([k,v])=>`<button data-tab="${k}" aria-pressed="${k===tab}">${v}</button>`).join('');
@@ -223,18 +300,19 @@
     const active=document.activeElement?.dataset.card;
     $('#rival').innerHTML=seat(1);
     $$('#rival .backs > .back').forEach((el,i)=>el.style.setProperty('--n',i));
-    $('#you').innerHTML=seat(0);arena();prompt();side();
+    $('#you').innerHTML=seat(0);paintReserve();arena();prompt();side();
     if(active!=null)$(`[data-card="${active}"]`)?.focus({preventScroll:true});
   }
   function step(){
     g=match.game;
     const before=window.TableMotion?.capture();
     sel.clear();plans=null;hint=false;
-    if(match.coverOpening)V3.coverHand.forEach(id=>sel.add(id));
+    syncReserve();
+    if(match.coverOpening&&!sel.size)V3.coverHand.forEach(id=>sel.add(id));
     $('#info').innerHTML=`<button data-action="progress">${roundLabel(g)} ${icon('chevron')}</button><span>${t('花牌','Wild')} ${face(wild())}</span>`;
     $('#progress').innerHTML=progress();redraw();
     window.TableMotion?.run(before);
-    if(!match.persist()&&!remembered){toast(t('浏览器无法保存进度。','Saving unavailable.'));remembered=true}
+    save();
     if(done()){if(!g.results.at(-1).winner)sound('win');result()}
     schedule();
   }
@@ -256,20 +334,37 @@
     else{toast(t('最多选 5 张，点已选的牌可取消。','Five cards maximum. Tap to unselect.'));return}
     selectionChanged();
   }
+  function clearChangedDraft(){
+    if(g.battleIndex===0&&match.reserve&&!sameSelection(match.reserve.draft)){
+      match.reserve=null;paintReserve();save();
+    }
+  }
   function selectionChanged(){
+    if(!drag)clearChangedDraft();
     hint=false;$$('.suggested').forEach(el=>el.classList.remove('suggested'));
     $$('#you [data-card]').forEach(b=>b.setAttribute('aria-pressed',sel.has(+b.dataset.card)));
     arena();prompt();if(tab==='advice')side();
   }
   // Dragging extends a selection in visual order, even if the browser coalesces moves.
-  // A tap remains a native click. Vertical motion is left to the browser.
+  // A vertical stroke can only play an already complete selection. A
+  // horizontal stroke never commits cards, even if it later turns upwards.
   const cardsArea=$('#you');
   let drag=null,skipClick=null;
   function cancelDrag(){
     const old=drag;drag=null;
+    if(old?.throwing)stopLift();
     if(old)skipClick=old.button;
     if(!old?.moved||old.game!==g||!picking())return;
     sel.clear();old.before.forEach(id=>sel.add(id));selectionChanged();
+  }
+  function stopLift(){
+    cardsArea.classList.remove('raise','release');
+    cardsArea.style.removeProperty('--throw');
+    const note=$('#release-note');if(note)note.remove();
+  }
+  function readyToPlay(e){
+    const distance=drag.y-e.clientY;
+    return distance>=58&&Math.abs(e.clientX-drag.x)<Math.max(55,distance*.83);
   }
   cardsArea.addEventListener('pointerdown',e=>{
     skipClick=null;
@@ -285,9 +380,21 @@
     if(!drag.moved){
       const dx=Math.abs(e.clientX-drag.x),dy=Math.abs(e.clientY-drag.y);
       if(dx<7&&dy<7)return;
-      if(dy>dx){cancelDrag();return}
+      if(dy>dx){
+        if(e.clientY>=drag.y||!sel.has(+drag.button.dataset.card)||!valid()){cancelDrag();return}
+        drag.throwing=true;
+      }
       drag.moved=true;
       drag.button.setPointerCapture(e.pointerId);
+    }
+    if(drag.throwing){
+      const ready=readyToPlay(e);
+      cardsArea.classList.add('raise');
+      cardsArea.classList.toggle('release',ready);
+      cardsArea.style.setProperty('--throw',-Math.min(56,Math.max(0,drag.y-e.clientY)*.65)+'px');
+      if(!$('#release-note'))$('#actions').insertAdjacentHTML('beforeend','<span id="release-note"></span>');
+      $('#release-note').textContent=ready?t('松手出牌','Release to play'):t('上滑出牌','Swipe up');
+      return;
     }
     const target=Math.max(0,drag.slots.findLastIndex(slot=>e.clientX>=slot.left));
     const direction=target<drag.previous?-1:1;
@@ -306,8 +413,11 @@
   });
   document.addEventListener('pointerup',e=>{
     if(drag?.pid!==e.pointerId)return;
-    if(drag.moved)skipClick=drag.button;
+    const send=drag.throwing&&readyToPlay(e)&&drag.game===g&&picking()&&!sheet.open;
+    if(drag.moved){skipClick=drag.button;clearChangedDraft()}
+    if(drag.throwing)stopLift();
     drag=null;
+    if(send)actions.play();
   });
   cardsArea.addEventListener('click',e=>{
     if(e.detail&&skipClick&&e.target.closest('.pick')===skipClick)e.stopPropagation();
@@ -354,7 +464,7 @@
   function result(){
     const r=g.results.at(-1),won=!r.winner,over=g.phase==='match_over';
     const headline=over?(won?t('闯关成功','You won the match'):t('对手闯关成功','Rival won the match')):(won?t('你赢下了这一局','You won this game'):t('对手赢下了这一局','Rival won this game'));
-    open(t('对局结果','Results'),`<div class="result"><div class="banner ${won?'':'enemy'}">${SZFlowerMark}<h3>${headline}</h3></div>
+    open(t('对局结果','Results'),`<div class="result"><div class="banner ${won?'':'enemy'}"><h3>${headline}</h3></div>
       <p>${t('伤势','Wounds')} · ${who(0)} ${r.damage[0]} / ${who(1)} ${r.damage[1]}</p>
       <h3>${who(r.winner)} · ${rank(r.from)} → ${rank(r.to)}</h3>
       ${r.a_reset?`<p>${who(r.a_reset.who)} · ${t('冲 A 三次失手，回到 2 级。','Three failed Ace attempts. Back to 2.')}</p>`:''}
@@ -385,13 +495,10 @@
     V3.refresh();
   }
   const actions={
-    close:()=>sheet.close(),rules,settings,result,draw:()=>exchange('deck'),advance,
+    close:()=>sheet.close(),rules,settings,result,reserve:toggleReserve,draw:()=>exchange('deck'),advance,
     advice:()=>open(coach,advice(),'tips'),
     hint(){
       if(!picking()||!suggestions().length)return;
-      if(match.coverOpening&&m&&sel.size===3&&V3.coverHand.every(id=>sel.has(id))){
-        sub=wildAs(m)+t(' · 点进攻，或重新选牌',' · Attack or change cards');
-      }
       if(hint){choose(0);return}
       hint=true;redraw();sound('tap');
     },
@@ -456,4 +563,5 @@
     else if(k==='l')actions.log();
   });
   step();
+  window.TableMotion?.opening(match);
 })();

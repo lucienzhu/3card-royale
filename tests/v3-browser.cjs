@@ -21,6 +21,19 @@ async function swipe(page, end) {
   await touch.detach();
 }
 
+async function lift(page,selector,offsets,end='touchEnd') {
+  const start=await page.locator(selector).first().evaluate(el=>{
+    const r=el.getBoundingClientRect();
+    return {x:r.left+r.width*.25,y:r.top+r.height*.6};
+  });
+  const touch=await page.context().newCDPSession(page);
+  const send=(type,...touchPoints)=>touch.send('Input.dispatchTouchEvent',{type,touchPoints});
+  try{
+    await send('touchStart',start);
+    for(const dy of offsets)await send('touchMove',{x:start.x,y:start.y-dy});
+    await send(end);
+  }finally{await touch.detach()}
+}
 async function run() {
   const browser = await chromium.launch({channel:'chrome',headless:true});
   const errors = [];
@@ -29,6 +42,8 @@ async function run() {
     p.on('pageerror',e => errors.push(e.message));
     p.setDefaultTimeout(4500);
     await p.goto(base.href);
+    assert.equal(await p.getAttribute('link[rel=icon]','href'),'favicon.svg');
+    assert.equal(await p.getAttribute('link[rel=apple-touch-icon]','href'),'apple-touch-icon.png');
     const hero = p.locator('.fan');
     assert.deepEqual(await hero.locator(':scope > .pc .rank').allTextContents(),['A','A']);
     assert.equal(await hero.locator('.leaf .pc:not(.declared) .rank').innerText(),'2');
@@ -54,9 +69,27 @@ async function run() {
     await p.tap('.rack [data-card="12"]');
     assert.deepEqual(await hand(),[13,38]);
     await p.tap('.rack [data-card="12"]');
-    await p.tap('[data-action=play]');
+    const raised='.rack [data-card="13"]';
+    await lift(p,raised,[14,65,22]);
+    assert.deepEqual(await hand(),[12,13,38]);
+    await lift(p,raised,[15,85],'touchCancel');
+    assert.deepEqual(await hand(),[12,13,38]);
+    await lift(p,raised,[12,35,78]);
     await p.waitForSelector('[data-action=advance]');
     assert.equal(await p.evaluate(()=>BayMatch.game.lastCombat.effectiveDelta),2);
+    await p.goto(base.href);
+    await p.tap('.fan');
+    await lift(p,'.fan',[11,37,18]);
+    assert.equal(await hero.getAttribute('aria-pressed'),'true');
+    await lift(p,'.fan',[18,65,91]);
+    await p.waitForSelector('[data-action=advance]');
+    assert.equal(await p.evaluate(()=>BayMatch.slot),'lesson');
+    assert.equal(await p.evaluate(()=>BayMatch.history.length),1);
+    assert.equal(await p.evaluate(()=>BayMatch.game.lastCombat.effectiveDelta),2);
+    assert.ok(!p.url().includes('strike='));
+    await p.reload();
+    await p.waitForSelector('[data-action=advance]');
+    assert.equal(await p.evaluate(()=>BayMatch.history.length),1);
     for (const [plan, swaps] of [[0,2],[1,1]]) {
       await p.goto(base.href);
       await p.tap('[data-plan="'+plan+'"]');

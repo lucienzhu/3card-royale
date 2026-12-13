@@ -4,13 +4,9 @@
   const $=s=>document.querySelector(s);
   document.title=t('深圳花牌 · 三张牌，打出花。','3Card Royale · A game from Shenzhen');
   const name=t('深圳花牌','3Card Royale');
-  const style=document.createElement('style');
-  style.textContent=SZShareAssets.cityStyle.replaceAll('.sz-bloom','#city');
-  $('#city').append(style);
-  $('#city').insertAdjacentHTML('beforeend',SZBloomAssets.city);
-  $('#copy').innerHTML=`<div class="origin">${SZFlowerMark}${t('3Card Royale','深圳花牌')}</div>
-    <h1 id="name"><img class="wordmark" src="../assets/wordmark-${en?'en':'zh'}.svg" alt="${name}"></h1>
-    <p>${t('一副牌，两个人，三张牌，打出花。','Two players. Three cards. One wild twist.')}</p>`;
+  $('#name').setAttribute('aria-label',name);
+  $('#name').innerHTML=`<img class="wordmark" src="../assets/wordmark-${en?'en':'zh'}.svg" alt="${name}">`;
+  $('#tagline').textContent=t('一副牌，两个人，三张牌，打出花。','Two players. Three cards. One wild twist.');
   function dailyPreview(){
     const seed=daily(),day=String(seed);
     const deal=new GK.Game(seed,{record:false}).view(0);
@@ -27,38 +23,94 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)dailyPreview()});
   // Keep the 2♥ face up and reveal the same second index as on the table.
   const aces=GK.evaluate(V3.coverHand,2),fan=$('.fan'),label=$('#flip-label');
-  const ask=t('花牌怎么玩？','How to play');
+  const ask=t('花牌怎么玩','How it works');
   const [spade,club,wild]=V3.coverHand;
   fan.innerHTML=card(spade)+card(club)+`<span class="leaf">${card(wild,{level:2})}${card(wild,{level:2,move:aces})}</span>`;
   function showFlower(open){
     fan.setAttribute('aria-pressed',String(open));
-    fan.setAttribute('aria-label',open?t('收起三炸，查看原牌','Show original cards'):t('两张 A 和一张红桃 2，点开花牌','Two aces and a two of hearts. Reveal the wild.'));
-    label.innerHTML=open?`<span>${face(13)}${t(' 当 ',' plays as ')}${face(aces.wild.as)}</span><b>${t('三炸','Three aces')} · ${aces.score} ${t('分','pts')}</b>`:'';
+    fan.setAttribute('aria-label',open?t('三炸，上滑打出或点按收起','Three aces. Swipe up to play or tap to close'):t('两张 A 和一张红桃 2，点开花牌','Two aces and a two of hearts. Reveal the wild.'));
+    label.innerHTML=open?`<span>${face(13)}${t(' 当 ',' as ')}${face(aces.wild.as)}</span><b>${t('三炸','Three aces')} · ${aces.score} ${t('分','pts')}</b>`:'';
+    $('#tagline').textContent=open?t('这局红桃 2 是花牌，可以当任意一张牌。','The 2 of hearts is wild. It can stand for any card.'):t('一副牌，两个人，三张牌，打出花。','Two players. Three cards. One wild twist.');
     $('#learn').hidden=open;
     $('#practice').hidden=!open;
-    $('#meta').hidden=open;
-    $('#tip').hidden=!open;
+    $('#start').classList.toggle('trying',open);
   }
-  fan.onclick=()=>{
+  let gesture=null,played=false,ignoreTap=false;
+  const art=$('#art');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function reset(){
+    gesture=null;art.classList.remove('pull','ready');
+    art.style.removeProperty('--lift-hand');art.style.removeProperty('--gleam');
+  }
+  function flight(strike){
+    // Only a deliberate gesture can commit a practice play. A tap previews.
+    if(played)return;
+    played=true;
+    const cards=[...fan.querySelectorAll(':scope>.pc,.leaf>.pc:not(.declared)')].map(el=>{
+      const r=el.getBoundingClientRect();
+      const matrix=new DOMMatrix(getComputedStyle(el.closest('.leaf')||el).transform);
+      return {id:Number(el.dataset.face),x:r.left+r.width/2,y:r.top+r.height/2,w:el.offsetWidth,angle:Math.atan2(matrix.b,matrix.a)*180/Math.PI};
+    });
+    try{sessionStorage.setItem('sz3.deal',JSON.stringify({strike,cards,time:Date.now()}))}catch{}
+    if(strike)location.href='play.html?lesson=aces&start=1&strike=1';
+  }
+  fan.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    ignoreTap=false;
+    // Until the player explicitly reveals the hand, keep normal page scrolling.
+    if(fan.getAttribute('aria-pressed')!=='true')return;
+    gesture={y:e.clientY,id:e.pointerId,moved:false};
+    fan.setPointerCapture(e.pointerId);
+  };
+  fan.onpointermove=e=>{
+    if(gesture?.id===e.pointerId){
+      const distance=gesture.y-e.clientY;
+      if(Math.abs(distance)>8||gesture.moved){
+        gesture.moved=true;
+        art.classList.add('pull');
+        art.classList.toggle('ready',distance>=54);
+        if(!reduced.matches)art.style.setProperty('--lift-hand',-Math.min(88,Math.max(0,distance)*.68)+'px');
+        return;
+      }
+    }
+    if(!reduced.matches&&e.pointerType==='mouse'){
+      const r=art.getBoundingClientRect();
+      art.style.setProperty('--gleam',((e.clientX-r.left)/r.width*65+15)+'%');
+    }
+  };
+  fan.onpointerup=e=>{
+    if(gesture?.id!==e.pointerId)return;
+    ignoreTap=gesture.moved;
+    if(gesture.y-e.clientY>=54)flight(true);
+    reset();
+  };
+  fan.onpointercancel=reset;
+  fan.onlostpointercapture=()=>{if(gesture)reset()};
+  fan.onpointerleave=()=>{if(!gesture)art.style.removeProperty('--gleam')};
+  fan.onclick=e=>{
+    if(e.detail&&ignoreTap){ignoreTap=false;return}
     const open=fan.getAttribute('aria-pressed')!=='true';
     showFlower(open);sound(open?'play':'undo');
   };
+  window.addEventListener('keydown',e=>{
+    if(e.key==='ArrowUp'&&document.activeElement===fan&&fan.getAttribute('aria-pressed')==='true'){e.preventDefault();flight(true)}
+    if(e.key==='Escape'){reset();showFlower(false)}
+  });
   function start(){
     const saved=store.get('match')?.game;
     const live=saved&&saved.phase!=='match_over';
     const play=live?t('继续对局','Resume'):t('开始对局','Play now');
     $('#start').innerHTML=`<div class="row">
-      <a class="btn big primary" href="play.html">${play}${icon('arrow')}</a>
-      <button class="btn big" id="learn">${ask}</button>
-      <a class="btn big" id="practice" href="play.html?lesson=aces&amp;start=1">${t('试打这手','Try this hand')}${icon('arrow')}</a></div>
-      <span class="resume" id="meta">${live?t('第 '+saved.game+' 局 · 第 '+saved.round+' 轮','Game '+saved.game+' · Round '+saved.round):t('双人扑克 · 与 AI 对战 · 无需注册','A two-player game from Shenzhen. Play the AI as a guest.')}</span>
-      <span class="resume" id="tip">${t('这一局，红桃 2 是花牌。它能当任意一张牌。','The 2 of hearts is wild here. It can stand for any card.')}</span>`;
+      <a class="btn big primary" href="play.html">${play}</a>
+      <button class="btn big" id="learn">${ask}${icon('next')}</button>
+      <a class="btn big" id="practice" href="play.html?lesson=aces&amp;start=1">${t('试打这手','Try this hand')}${icon('next')}</a></div>
+      ${live?`<span class="resume">${t('第 '+saved.game+' 局 · 第 '+saved.round+' 轮','Game '+saved.game+' · Round '+saved.round)}</span>`:''}`;
     $('#learn').onclick=()=>{fan.click();$('#practice').focus({preventScroll:true})};
+    $('#practice').onclick=e=>{if(!e.metaKey&&!e.ctrlKey)flight(false)};
     showFlower(fan.getAttribute('aria-pressed')==='true');
-    $('.nav-play').textContent=live?t('继续','Resume'):t('开始玩','Play');
   }
-  $('.tools').insertAdjacentHTML('beforeend','<a class="nav-play btn primary" href="play.html"></a>');
-  start();window.addEventListener('pageshow',start);
+  start();
+  window.addEventListener('pageshow',()=>{played=ignoreTap=false;reset();start()});
   $('.foot-in .brand').innerHTML=`<img class="signature" src="signature-light.svg" alt="深圳花牌 · 3Card Royale">`;
   const syncSignature=()=>$('.signature').src='signature-'+document.documentElement.dataset.theme+'.svg';
   syncSignature();

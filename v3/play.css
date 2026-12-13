@@ -41,7 +41,8 @@ button.pile{color:var(--leaf)}
 .player .meter{gap:8px;margin-top:7px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .marks{display:flex;gap:4px}
 .emblem{display:flex;align-items:center;width:24px;height:24px;margin-right:-7px}
-.emblem svg{width:100%;height:100%}
+.emblem,.banner:before{background:url(petal.svg) center/80% no-repeat}
+.enemy .emblem,.banner.enemy:before{background-image:url(petal-gold.svg)}
 .enemy{--sz-logo-petal:var(--rival);--sz-logo-center:var(--primary)}
 .marks svg{width:11px;height:14px}
 .marks path{fill:color-mix(in srgb,var(--ink) 21%,transparent)}
@@ -159,7 +160,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
 #alternative{color:var(--gold);font-size:14px;min-height:44px}
 .banner{padding:0}
 .banner:after{content:"";display:block;width:100%;max-width:350px;aspect-ratio:3.6;margin:16px auto 0;background:var(--bay) center bottom/100% 100% no-repeat;border-radius:0 0 6px 6px}
-.banner>svg{display:block;width:62px;height:62px;margin:auto}
+.banner:before{content:"";display:block;width:62px;height:62px;margin:auto}
 #body .banner h3{font:650 26px/1.5 var(--ui)}
 @media(hover:hover){.plan:hover .plan-label{color:var(--accent)}.logs button:hover{background:var(--tint)}.pick[aria-pressed=false]:hover{transform:translateY(-5px)}.sort button:hover{color:var(--gold)}}
 @media(max-width:990px),(max-height:570px){
@@ -278,3 +279,21 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
 }
 
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+
+/* A quiet surface keeps each corner visible during motion. */
+.felt{background:var(--mat)}
+[data-theme=dark] .felt{background:#173731;--muted:#c1d2ce}
+#battle:before,#battle:after{background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent)}
+.lane.preview .pc{opacity:.78}
+#actions .btn.primary{border-radius:13px}
+.rack .pick[aria-pressed=true]{touch-action:none}
+#you.raise .pick[aria-pressed=true]{translate:0 var(--throw);z-index:2}
+#you.release .pick[aria-pressed=true] .pc{outline-color:var(--leaf)}
+#actions{position:relative}
+#release-note{position:absolute;inset:0 0 0 auto;display:grid;place-items:center;border-radius:12px;min-width:100%;background:var(--ink);color:var(--bg);pointer-events:none}
+@media(prefers-reduced-motion:reduce){#you.raise .pick[aria-pressed=true]{translate:none}}
+#you .rack .pc,#battle .spread .pc{--face:#fffefa}
+.rack .pc:not(.wild),.lane .pc:not(.wild){background:var(--face)}
+.rack .pc:not(.wild) .watermark,.spread .pc:not(.wild) .watermark{opacity:.14}
+.backs .back{--depth:0 1px 2px #092e2221,0 4px 10px -5px #05181342}
+.empty-log div{margin-top:16px;font-size:13px}

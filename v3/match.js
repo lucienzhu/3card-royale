@@ -10,11 +10,11 @@
   const seed=cover?103:slot==='lesson'?2:isDaily?V3.daily():custom?Number(query.get('seed'))>>>0:null;
   const first=cover?0:slot==='lesson'?1:custom&&/^[01]$/.test(query.get('first'))?Number(query.get('first')):undefined;
   const key=slot==='lesson'?slot+'.'+lesson:slot;
-  let game,history=[],firstPlay,frame;
+  let game,history=[],firstPlay,frame,reserve;
   function begin(){
     const n=seed??crypto.getRandomValues(new Uint32Array(1))[0];
     game=new GK.Game(n,{first,record:false});
-    history=[];frame=null;firstPlay=game.first;
+    history=[];frame=null;reserve=null;firstPlay=game.first;
     if(slot==='lesson'&&!cover){
       game.aiStep();
       if(/^\d+(\.\d+){2,4}$/.test(lesson)){
@@ -34,12 +34,13 @@
     try{
       game=GK.Game.restore(saved.game);
       history=saved.history;firstPlay=saved.first;frame=saved.frame;
+      reserve=saved.reserve??null;
       return Array.isArray(history)&&!(slot==='match'&&game.phase==='match_over');
     }catch{return false}
   }
   function persist(){
     // No engine event snapshots are needed. The review log contains public plays and our own pool.
-    return store.set(key,{v:1,game:game.save(),history:history.slice(-200),frame,first:firstPlay,firstOption:first??null});
+    return store.set(key,{v:1,game:game.save(),history:history.slice(-200),frame,reserve,first:firstPlay,firstOption:first??null});
   }
   function log(){
     if(!game.lastCombat||!frame)return;
@@ -65,9 +66,12 @@
   // On later reloads, the player resumes the swaps or attacks already made.
   if(slot==='lesson'&&query.get('start')==='1'){
     begin();
+    if(cover&&query.get('strike')==='1')play(V3.coverHand);
     const url=new URL(location.href);
+    url.searchParams.delete('strike');
     url.searchParams.delete('start');
     window.history.replaceState(null,'',url.href);
   }else if(!restore())begin();
-  window.BayMatch={get game(){return game},get history(){return history},get first(){return firstPlay},get coverOpening(){return cover&&game.game===1&&game.round===1&&game.battleIndex===0&&game.phase==='attack'},slot,begin,play,ai,persist};
+  window.BayMatch={get reserve(){return reserve},set reserve(mark){reserve=mark},
+    get game(){return game},get history(){return history},get first(){return firstPlay},get coverOpening(){return cover&&game.game===1&&game.round===1&&game.battleIndex===0&&game.phase==='attack'},slot,begin,play,ai,persist};
 })();

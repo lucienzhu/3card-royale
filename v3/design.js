@@ -18,11 +18,18 @@
   byId('assets').innerHTML=[
     ['signature-light',t('浅底组合','On light')],
     ['signature-dark',t('深底组合','On dark')],
-    ['flower-stock',t('三角梅纹样','Bougainvillea')]
+    ['petal',t('标志','Mark')],
+    ['app-icon',t('应用图标','App icon')]
   ].map(([file,name])=>`<a ${local?'target="_blank" rel="noopener"':'download'} href="${file}.svg"><span><img src="${file}.svg" alt=""></span>${name} <small>SVG ${icon(local?'upRight':'download')}</small></a>`).join('');
-  byId('usage').textContent=t('横排中文是主字标，英文放在下方。金色底纹沿着三角梅的三片苞片展开，左上留给点数和花色。小尺寸和实战牌面省去细纹。','The Chinese wordmark stays on one line with the English name below. The gold pattern follows three bracts, leaving the upper left clear for the index. Small icons and game cards omit fine lines.');
+  byId('usage').textContent=t('三片苞片，一手三张。花心的红桃取自牌面，每一局的红桃级牌就是花牌。','Three bracts for a hand of three. The heart cut into the centre comes from the cards. At each level, the matching heart is wild.');
+  byId('formats').innerHTML=[
+    ['mono.svg',t('单色 SVG','Monochrome SVG')],
+    ['favicon.svg',t('标签页 SVG','Favicon SVG')],
+    ['apple-touch-icon.png','180 × 180 PNG'],
+    ['app-icon.png','1024 × 1024 PNG']
+  ].map(([file,name])=>`<a class="text-link" ${local?'target="_blank" rel="noopener"':'download'} href="${file}">${name} ${icon(local?'upRight':'download')}</a>`).join('');
   byId('print-note').textContent=t('从左到右依次是牌背、手里的花牌和打出的花牌。首页的两张黑 A 加上红桃 2，正好补成三炸。','From left to right, the back, a wild in hand and the played wild. The two black aces from the home page become a triple with the wild 2 of hearts.');
-  byId('paper').textContent=t('纪念牌样张把福田、后海与深圳湾连成一幅画。','The souvenir triptych joins Futian, Houhai and Shenzhen Bay.');
+  byId('paper').innerHTML=`<a class="text-link" href="deck.html">${t('城市版图鉴','City edition')} ${icon('next')}</a><br>${t('图鉴收录四种城市插画。实战牌面以点数和花色为主。','Explore four city illustrations in the collection. In play, the indices take priority.')}`;
   byId('wild').innerHTML=card(null,{back:true})+card(13,{level:2})+card(13,{level:2,move:GK.evaluate([12,38,13],2)});
   byId('corners').textContent=t('看花牌的两个角。左上是你拿到的牌，右下是它在这一手里代替的牌。只有在牌桌上确定用法后，才会出现第二个角标。','Read the flower card from top left to bottom right. The first index shows the card you hold. The second appears at the table to show what it stands for in that play.');
   byId('index').setAttribute('aria-label',t('本页目录','On this page'));
@@ -42,8 +49,8 @@
     ['bg',t('页面','Page')],['panel',t('面板','Panel')],['mat',t('牌桌','Table')],
     ['ink',t('正文','Text')],['accent',t('红字','Red text')],['gold',t('金字','Gold text')]
   ];
-  byId('proof').textContent=t('A4 牌面样张 · 63 × 88 mm','A4 card proof · 63 × 88 mm');
-  byId('story').textContent=t('三角梅的三片苞片，恰好是一手牌的张数。红花代表你，金色代表对手。昼夜切换，牌背和花牌的金底保持不变。','Three bougainvillea bracts echo a three-card hand. Red marks your side and gold marks your rival. The gold card back and wild card stay the same in both themes.');
+  byId('proof').textContent=t('首页与实战牌面样张 · 63 × 88 mm','Cover and playing cards · 63 × 88 mm');
+  byId('story').textContent=t('三角梅的三片苞片，恰好是一手牌的张数。红花代表你，金色代表对手。昼夜切换，实战牌背和花牌的金底保持不变。','Three bougainvillea bracts echo a three-card hand. Red marks your side and gold marks your rival. The gold card back and wild card stay the same in both themes.');
   const copyTip=t('点选色块，复制当前主题的色值。','Select a swatch to copy its hex value.');
   let feedback;
   function paint(){

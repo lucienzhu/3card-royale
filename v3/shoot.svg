@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="shadow" x2="1" y2=".15"><stop stop-color="#aaa79e" stop-opacity=".45"/><stop offset="1" stop-color="#605749" stop-opacity="0"/></linearGradient>
+ <linearGradient id="face" x2="1" y2=".2"><stop stop-color="#ededeb"/><stop offset=".38" stop-color="#fff"/><stop offset=".85" stop-color="#f8f9f7"/></linearGradient>
+ <linearGradient id="side" x2=".81" y2=".5"><stop stop-color="#cccac6"/><stop offset="1" stop-color="#f1f1ed"/></linearGradient>
+</defs>
+<path d="M90 147Q155 227 193 420H97Z" fill="url(#shadow)"/>
+<path d="M90 147C139 216 156 355 129 420H49Q1 286 90 147" fill="url(#face)"/>
+<path d="M90 147C139 216 156 355 129 420H76C116 348 132 249 90 147" fill="url(#side)"/>
+<path d="M90 147Q-4 313 99 420H66Q-4 286 90 147" fill="#ededeb"/>
+<path d="M90 147Q153 284 100 420H110Q164 293 90 147" fill="#fff"/>
+<path d="M-9 419Q27 339 179 339Q126 351 117 420" fill="url(#face)"/>
+<path d="M7 420Q61 346 179 339Q129 348 110 420" fill="url(#side)"/>
+<path d="M25 420Q75 356 179 339Q105 346 54 420" fill="#fff"/>
+</svg>

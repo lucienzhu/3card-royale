@@ -44,7 +44,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 .versions summary{display:flex;align-items:center;gap:3px;font-size:12px;font-weight:650;min-height:30px;color:var(--muted);padding:0 4px}
 .versions summary .i,.lang .i:last-of-type{width:14px;height:14px}
 .versions summary:hover{background:var(--tint)}
-.navlinks,.foot-in nav{display:flex;align-items:center;gap:clamp(20px,3vw,48px);font-weight:500;font-size:14px}
+.navlinks,.foot-in nav{display:flex;align-items:center;gap:clamp(16px,2.3vw,36px);font-weight:500;font-size:14px}
 .navlinks a{position:relative;transition:color .2s}
 .navlinks a{color:var(--muted)}.navlinks a[aria-current]{color:var(--ink);font-weight:700}
 .tools{gap:6px}
@@ -75,9 +75,49 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 .pc.declared .watermark{width:52%;bottom:50%;right:50%;transform:translate(50%,50%);opacity:.47}
 .pc .idx.alias{top:auto;left:auto;right:.16em;bottom:.16em;font-size:.34em}
 .pc .alias.black{color:var(--spade)}
-.pc.back:after{content:"";position:absolute;inset:4.5%;border:1px solid color-mix(in srgb,var(--gold-edge) 48%,transparent);border-radius:clamp(2px,.047em,8px)}
-.pc.back>svg{position:absolute;left:7%;width:86%;height:86%;top:7%}
-.pc.back{overflow:hidden}
+.pc{background:linear-gradient(120deg,#fffefa,#f9f8f3);--card-edge:#94876668}
+.pc.wild{background:linear-gradient(145deg,#fff2c8,#efcd80);--edge-color:#a3742d8a}
+.pc.back{background:#f2d899 url(petal.svg) center/46% auto no-repeat;--edge-color:#bda56d}
+.pc.wild{background:#f9e3aa}
+.pc.wild .watermark{background:url(petal.svg) center/69% auto no-repeat}
+:is(.folio,[data-page=deck],[data-page=city],#ds-print) .pc.back{background:#15483f url(plates/back.svg) center/100% 100% no-repeat;--edge-color:#c2a05b}
+.pc .watermark{opacity:.25;width:51%;bottom:6%;right:6%}
+.pc.wild .watermark{opacity:1;right:2%;bottom:3%;--sz-logo-center:var(--gold-base)}
+.pc.wild.declared .watermark{opacity:.37;right:50%;bottom:50%}
+.pc .echo,.pc .engraving{display:none}
+.pc.spade-print{--plate:url(plates/spade.svg)}
+.pc.heart-print{--plate:url(plates/heart.svg)}
+.pc.club-print{--plate:url(plates/club.svg)}
+.pc.diamond-print{--plate:url(plates/diamond.svg)}
+.pc.wild-print{--plate:url(plates/wild.svg)}
+/* Keep the large corner indices on a crowded rack. Proofs, the hand on
+   the cover and the collection share the full-scale plates. */
+:is(.folio,[data-page=deck],[data-page=city],#ds-print) .pc{
+   overflow:hidden;border-radius:.06em;background-color:var(--face);--edge-color:#67533166;
+}
+:is(.folio,[data-page=deck],[data-page=city],#ds-print) .pc .engraving{
+ display:block;position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:url(plates/keyline.svg) center/100% 100%,var(--plate) center/100% 100%;background-repeat:no-repeat;
+ box-shadow:inset 0 0 0 .004em var(--edge-color),inset 0 .008em .012em #fffff6c7;
+}
+:is(.folio,[data-page=deck],[data-page=city],#ds-print) .pc:not(.back):after{content:"";position:absolute;inset:0;background:url(plates/texture.svg);opacity:.2;pointer-events:none;mix-blend-mode:multiply}
+:is(.folio,[data-page=deck],[data-page=city],#ds-print) .pc .watermark{display:none}
+:is(.folio,[data-page=deck],[data-page=city],#ds-print) .pc .idx,
+:is(.folio,[data-page=deck],[data-page=city],#ds-print) .pc .echo{
+  font:800 .2em/.94 Rank,Arial,sans-serif;display:flex;position:absolute;left:.24em;top:.34em;width:1.02em;align-items:center;flex-direction:column;letter-spacing:-.04em;z-index:1
+}
+:is(.folio,[data-page=deck],[data-page=city],#ds-print) .pc :is(.echo,.idx.alias){top:auto;left:auto;right:.24em;bottom:.34em}
+:is(.folio,[data-page=deck],[data-page=city],#ds-print) .pc .echo{transform:rotate(180deg)}
+.pc .echo .pip{width:.7em;height:.7em;margin-top:.1em}
+#foot .popover{top:auto;bottom:100%;z-index:3}
+#foot .versions summary{padding:5px 0}
+#nav .brand img,#foot .brand img:not(.signature){width:25px;height:25px;margin:0}
+#nav .brand{font-weight:600;letter-spacing:-.025em;font-size:17px;gap:9px}
+#nav .nav-in{min-height:66px}
+.navlinks a{font-size:13px}
+@media(max-width:930px){
+ .navlinks,.tools>.lang{display:none}.mobile-nav{display:block}.mobile-nav .popover{left:auto;right:0;top:90%;min-width:190px}
+}
 .wordmark{display:inline-block;vertical-align:middle;height:auto}
 [data-theme=light] .wordmark{filter:brightness(0) saturate(100%) invert(10%) sepia(13%) saturate(1190%) hue-rotate(101deg) brightness(97%) contrast(96%)}
 [data-theme=dark] .wordmark{filter:invert(98%) sepia(6%) saturate(291%) hue-rotate(84deg)}

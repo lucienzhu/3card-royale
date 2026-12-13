@@ -6,7 +6,8 @@
 <title>深圳花牌 · V3 | 3Card Royale</title>
 <meta name="theme-color" content="#EDF4EF">
 <meta name="description" content="从深圳湾出发，一副扑克牌，两个人，体验花牌的攻与守。在线试牌，挑战 AI，逐手复盘。">
-<link rel="icon" href="../brand-mark.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="home.css">
 </head>
@@ -14,9 +15,8 @@
 <header id="nav"></header>
 <main>
   <section class="hero" aria-labelledby="name">
-    <div id="city" aria-hidden="true"></div>
-    <div class="wrap hero-inner">
-      <div class="identity" id="copy"></div>
+    <div class="hero-inner wrap">
+      <div class="title-lock"><h1 id="name"></h1><p id="tagline"></p></div>
       <div id="art">
         <button class="fan turn" aria-pressed="false" aria-describedby="flip-label"></button>
         <div id="flip-label" role="status"></div>
@@ -31,12 +31,9 @@
 <footer id="foot"></footer>
 <script src="../gamecore.js"></script>
 <script src="../app/theme-tokens.js"></script>
-<script src="../app/mark.js"></script>
 <script src="../app/card-face.js"></script>
 <script src="ui.js"></script>
 <script src="tactics.js"></script>
-<script src="../app/bloom-assets.js"></script>
-<script src="../app/share-assets.js"></script>
 <script src="home.js"></script>
 </body>
 </html>
