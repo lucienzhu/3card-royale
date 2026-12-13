@@ -1,0 +1,83 @@
+[data-page="design"] main { max-width:1060px; padding-block:clamp(20px,3vw,40px) 78px; }
+.spec-cover{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:32px 0}
+.spec-cover h1{font-size:clamp(32px,3.8vw,52px);line-height:1.25;margin:10px 0 24px}
+#ds-index{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;font-size:15px}
+#ds-index a{padding-block:6px;color:var(--muted)}
+#ds-index a:hover{color:var(--accent)}
+#ds-print{position:absolute;display:flex;gap:10px;right:1%;--cw:clamp(80px,9vw,116px);z-index:-1}
+[data-page="design"] main section { margin-top:clamp(38px,5.8vw,70px); }
+.spec-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px; }
+.spec-head h2 { font-size:clamp(21px,2.2vw,26px); letter-spacing:-.025em; }
+.spec-head h2 small { font:normal 14px var(--ui); color:var(--leaf); letter-spacing:.1em; padding-right:16px; vertical-align:middle; }
+.spec-note { font-size:14px; color:var(--muted); }
+.spec-select { display:inline-flex; position:relative; align-items:center; }
+.spec-select .i { position:absolute; right:11px; width:16px; pointer-events:none; }
+.spec-select select { font-size:14px; appearance:none; color:var(--ink); border-radius:8px; padding:8px 34px 8px 15px; background:var(--panel); border:1px solid var(--line); }
+#ds-story,#ds-corners {margin:0 0 22px;max-width:66ch;line-height:1.8}
+#ds-proof {display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--accent);text-decoration:underline;text-underline-offset:4px;margin-top:8px}
+#ds-colors button:nth-child(n+7) span {height:33px}
+#ds-colors { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:14px; }
+#ds-colors button { display:flex; flex-direction:column; text-align:left; font-size:14px; font-weight:600; }
+#ds-colors button span { position:relative; border:1px solid var(--line); width:100%; height:clamp(70px,8.6vw,110px); margin-bottom:10px; border-radius:8px; transition:transform .24s var(--ease); }
+#ds-colors button:is(:hover,:focus-visible) span { transform:translateY(-3px); }
+#ds-colors button span .i { position:absolute; inset:12px 12px auto auto; padding:5px; width:28px; height:28px; border-radius:50%; color:white; background:#10231b99; }
+#ds-colors code { font:12px/1.7 ui-monospace,monospace; color:var(--muted); }
+#ds-copy { margin-top:14px; font-size:13px; }
+.spec-segment { display:flex; padding:3px; border:1px solid var(--line); border-radius:8px; }
+.spec-segment button { min-width:42px; min-height:32px; border-radius:8px; color:var(--muted); font-size:13px; font-weight:600; }
+.spec-segment button[aria-pressed=true] { background:var(--tint); color:var(--accent); }
+.spec-board{overflow:hidden;background:var(--mat);border-radius:16px}
+#ds-hand { --cw:min(var(--sample-width),var(--desktop-width)); display:flex; justify-content:center; align-items:center; padding:25px 0 8px; gap:min(1vw,12px); min-height:clamp(150px,21vw,235px); }
+#ds-hand button { position:relative; flex:none; border-radius:8px; }
+#ds-hand button .pc { transition:transform .22s var(--ease),outline-color .16s; outline:2px solid transparent; outline-offset:3px; }
+#ds-hand button[aria-pressed=true] .pc { transform:translateY(-18%); outline-color:var(--primary); }
+#ds-hand button[aria-pressed=true]::after { content:""; position:absolute; left:calc(50% - 3px); bottom:0; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+#ds-eval { display:flex; align-items:center; justify-content:center; gap:6px 22px; flex-wrap:wrap; font-size:15px; padding:0 18px 26px; min-height:62px; text-align:center; }
+#ds-eval strong { color:var(--leaf); font-size:17px; }
+#ds-eval>span { color:var(--muted); font-size:14px; }
+#ds-controls,#ds-samples { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+#ds-controls { margin-top:16px; }
+#ds-controls button:last-child { margin-left:auto; }
+.spec-split { display:grid; grid-template-columns:1fr 1fr; gap:50px; border-top:1px solid var(--line); padding-top:24px; }
+#ds-type>div { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px 12px; }
+#ds-type>div+div { margin-top:12px; }
+#ds-type .sample-title { width:min(55%,184px); }
+#ds-type .sample-rank { font:700 26px/1.4 Rank,sans-serif; }
+#ds-type small { font-size:13px; color:var(--muted); }
+#ds-sound .spec-head { margin-bottom:8px; }
+#ds-sound .ib { background:var(--tint); }
+#ds-samples { margin-top:18px; }
+#ds-samples .btn { font-size:14px; min-height:40px; padding:0 16px; }
+#ds-samples .i { width:13px; }
+@media(max-width:760px){
+  #ds-colors { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 12px; }
+  .spec-split { grid-template-columns:1fr; gap:30px; }
+  #ds-controls button:last-child { margin-left:0; }
+  #ds-controls .btn { font-size:14px; padding-inline:14px; }
+  #ds-print { right:0; } #ds-print .pc:not(.declared){display:none}
+  #ds-hand { --cw:min(var(--sample-width),max(32px,var(--mobile-width))); gap:0; }
+  #ds-hand button+button { margin-left:calc(-.26 * var(--cw)); }
+  #ds-hand button[aria-pressed=true] .pc { outline-offset:0; }
+  .spec-head h2 small { padding-right:9px; }
+}
+@media(max-width:540px){
+  .spec-cover { padding:15px 0; min-height:176px; border-radius:16px; }
+  .spec-cover>div:first-child { width:100%; }
+  .spec-cover h1 { font-size:clamp(26px,7.4vw,36px); max-width:69%; text-wrap:balance; }
+  .spec-cover .eyebrow { font-size:11px; }
+  #ds-index { font-size:13px; gap:15px; }
+  #ds-print { top:15px; right:0; --cw:17vw; }
+  #ds-colors button span { height:63px; border-radius:10px; margin-bottom:5px; }
+  #ds-controls { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  #ds-controls .btn { padding-inline:8px; }
+  #ds-eval { font-size:13px; gap:6px 14px; min-height:68px; padding-bottom:16px; }
+  #ds-eval strong { font-size:15px; }
+  #ds-eval>span { width:100%; font-size:13px; }
+  #ds-hand { min-height:clamp(106px,30vw,150px); }
+  #ds-type .sample-title { font-size:34px; }
+  #ds-type .sample-rank { font-size:22px; }
+  .spec-segment button { min-width:34px; }
+  #ds-samples .btn { padding:0 12px; }
+}
+
+#ds-hand{--depth:var(--lift)}#ds-hand button[aria-pressed=true] .pc:not(.wild){background:var(--selected)}

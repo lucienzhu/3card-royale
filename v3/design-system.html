@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>设计系统 · 深圳花牌</title>
+  <link rel="icon" href="../brand-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="design.css">
+</head>
+<body data-page="design">
+  <header id="nav"></header>
+  <main class="wrap">
+    <div class="spec-cover">
+      <div>
+        <span class="eyebrow">3Card Royale · V3</span>
+        <h1 id="ds-title"></h1>
+        <nav id="ds-index"></nav>
+      </div>
+      <div id="ds-print" aria-hidden="true"></div>
+    </div>
+    <section id="palette" aria-labelledby="ds-palette">
+      <div class="spec-head">
+        <h2 id="ds-palette"></h2>
+        <label class="spec-select">
+          <select id="ds-theme" data-theme-select></select>
+        </label>
+      </div>
+      <p id="ds-story" class="spec-note"></p>
+      <div id="ds-colors"></div>
+      <div class="spec-note" id="ds-copy" role="status"></div>
+    </section>
+    <section id="cards" aria-labelledby="ds-cards">
+      <div class="spec-head">
+        <h2 id="ds-cards"></h2>
+        <div class="spec-segment" id="ds-size" role="group"></div>
+      </div>
+      <p id="ds-corners" class="spec-note"></p>
+      <div class="spec-board">
+        <div id="ds-hand" role="group"></div>
+        <div id="ds-eval" role="status" aria-atomic="true"></div>
+      </div>
+      <div id="ds-controls"></div>
+      <a href="card-proof.pdf" id="ds-proof"></a>
+    </section>
+    <section id="details" aria-labelledby="ds-details">
+      <div class="spec-head"><h2 id="ds-details"></h2></div>
+      <div class="spec-split">
+        <div id="ds-type"></div>
+        <div id="ds-sound">
+          <div class="spec-head">
+            <h3 id="ds-sound-title"></h3>
+            <button class="ib" data-sound></button>
+          </div>
+          <p class="spec-note" id="ds-sound-note"></p>
+          <div id="ds-samples"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="foot"></footer>
+  <script src="../gamecore.js"></script>
+  <script src="../app/theme-tokens.js"></script>
+  <script src="../app/mark.js"></script>
+  <script src="../app/card-face.js"></script>
+  <script src="../app/bloom-assets.js"></script>
+  <script src="ui.js"></script>
+  <script src="tactics.js"></script>
+  <script src="design.js"></script>
+</body>
+</html>

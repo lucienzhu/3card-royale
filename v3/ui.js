@@ -1,0 +1,145 @@
+(function(){
+  'use strict';
+  const $=s=>document.querySelector(s);
+  const store={
+    get(k,fallback=null){try{return JSON.parse(localStorage.getItem('sz3.'+k))??fallback}catch{return fallback}},
+    set(k,v){try{localStorage.setItem('sz3.'+k,JSON.stringify(v));return true}catch{return false}}
+  };
+  const query=new URLSearchParams(location.search), page=document.body.dataset.page;
+  const en=/^en/i.test(query.get('lang')||store.get('lang','zh'));
+  const t=(cn,eng)=>en?eng:cn;
+  const lang=t('zh-CN','en');
+  document.documentElement.lang=lang;
+  store.set('lang',lang);
+  const kind=i=>t(['高牌','对子','顺子','同花','三炸','同花顺','四炸','五炸'],['High card','Pair','Straight','Flush','Three of a kind','Straight flush','Four of a kind','Five of a kind'])[i];
+  const paths={
+    arrow:'M4 12h16m-7-7 7 7-7 7',upRight:'M6 18 18 6M6 6h12v12',back:'M20 12H4m7-7-7 7 7 7',
+    chevron:'m6 9 6 6 6-6', next:'m9 6 6 6-6 6',
+    book:'M12 6c-2-2-6-2-10-2v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-8 0-10 2Zm0 0v15',
+    menu:'M3 6h18M3 12h18M3 18h18',close:'M5 5l14 14M19 5 5 19',
+    cards:'m10 3 9 2q2 .3 1.5 2.5l-2.6 13q-.2 1.2-1.8 1L7 19.7q-1.3-.3-1-1.9l2.8-13.5Q9 3 10 3ZM5.5 5 2 6q-1 .3-.7 1.6l2.3 10.8m10-8.7 1.5 3-2.5 1.7-1.4-2.8Z',
+    sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5',
+    moon:'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',
+    globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2C6 7 6 17 12 22 18 17 18 7 12 2Z',
+    sound:'M3 9h4l5-5v16l-5-5H3ZM16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12',
+    mute:'M3 9h4l5-5v16l-5-5H3ZM16 10l5 5m-5 0 5-5',
+    play:'M6 4l14 8-14 8Z',download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+    undo:'M4 5v6h6m-6 0a8.5 8.5 0 1 1 1.6 7',
+    idea:'M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4',
+    sort:'M8 20V4M4 8l4-4 4 4m4-4v16m-4-4 4 4 4-4',
+    log:'M3 11a9 9 0 1 1 2.6 7.5M3 5v6h6m3-4v5l3 2',
+    settings:'M4 6h5m4 0h7M4 18h9m4 0h3M4 12h1m4 0h11M13 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM9 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM17 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+    calendar:'M4 5h16v16H4ZM4 10h16M8 3v4m8-4v4M9 15l2 2 4-4',
+    trophy:'M7 3h10v5c0 9-10 9-10 0ZM7 5H3q0 7 5 7M17 5h4q0 7-5 7m-4 3v6m-5 0h10',
+    check:'M4 13l5 5L20 6',share:'M12 16V3M7 8l5-5 5 5M5 11H3v10h18V11h-2',
+    bolt:'M14 2 4 14h7l-1 8 10-12h-7Z',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 4.5 2.6q-1.5 1-1.5 2.4m0 3h.01',
+    diamond:'m12 2 8 10-8 10-8-10Z',stack:'m2 8 10-5 10 5-10 5Zm0 4 10 5 10-5M2 16l10 5 10-5'
+  };
+  const icon=name=>`<svg class="i" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="${name==='play'?'currentColor':'none'}"><path d="${paths[name]||paths.diamond}"/></svg>`;
+  const pip=i=>SZSuit.svg(i).replace('suit-shape','pip');
+  function card(id,{level,back=false,move}={}){
+    if(back)return '<span class="pc back" aria-hidden="true">'+SZFlowerMark+'</span>';
+    const s=GK.suit(id),wild=GK.wild(id,level),rank=GK.rankLabel(GK.rank(id));
+    // The original index stays in place. Only a declared wild gets a second, upright index.
+    const as=wild&&move?.wild?.physical===id?move.wild.as:null;
+    const declared=as!=null&&(as!==id||move.kind===7);
+    const fifth=move?.kind===7;
+    const target=declared?GK.rankLabel(GK.rank(as)):'';
+    const label=GK.label(id)+(wild?t(' 花牌',' wild'):'')+(declared?t(' 当 ',' as ')+(fifth?t('第 5 张 ','a fifth ')+target:GK.label(as)):'');
+    const alias=declared?`<span class="idx alias${fifth||GK.suit(as)%2?'':' black'}"><span class="${SZSuit.rankClass(target)}">${target}</span>${fifth?'':pip(GK.suit(as))}</span>`:'';
+    return `<span class="pc${s%2?' red':''}${wild?' wild':''}${declared?' declared':''}" data-face="${id}" role="img" aria-label="${label}">
+      <span class="idx"><span class="${SZSuit.rankClass(rank)}">${rank}</span>${pip(s)}</span>
+      <span class="watermark">${wild?SZFlowerMark:pip(s)}</span>${alias}</span>`;
+  }
+  // Preserve the same channel meanings across pages and changing themes.
+  function applyPalette(theme){
+    const ds=window.SZThemeTokens,p=ds[theme];
+    const vars={day:ds.light.paper,night:ds.dark.paper,bg:p.paper,panel:p.panel,ink:p.ink,muted:p.muted,line:p.line,accent:p.redText,
+      gold:p.goldText,leaf:p.greenText,tint:p.table,mat:p.table,primary:ds.brand.red,'primary-ink':ds.card.face,
+      face:ds.card.face,spade:ds.card.ink,heart:ds.card.red,'card-edge':ds.card.edge,selected:ds.card.selected,
+      'gold-base':ds.brand.goldBase,'gold-edge':ds.brand.goldEdge,'gold-center':ds.brand.gold,rival:p.gold,
+      'red-tint':p.redTint,'gold-tint':p.goldTint,'green-tint':p.greenTint,'green':p.green};
+    for(const [name,value] of Object.entries(vars))document.documentElement.style.setProperty('--'+name,value);
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content',p.paper);
+  }
+  const face=id=>`<b class="face${GK.suit(id)%2?' hot':''}">${GK.rankLabel(GK.rank(id))}${pip(GK.suit(id))}</b>`;
+  function wildAs(m){
+    if(!m?.wild)return '';
+    const {physical,as}=m.wild;
+    if(physical===as)return '';
+    return `${face(physical)} → ${m.kind===7?t('第 5 张 ','5th ')+GK.rankLabel(GK.rank(as)):face(as)}`;
+  }
+  const themePref=()=>store.get('theme','light');
+  const system=matchMedia('(prefers-color-scheme: dark)');
+  function setTheme(v){
+    const theme=v==='system'?(system.matches?'dark':'light'):v==='dark'?'dark':'light';
+    applyPalette(theme);document.documentElement.dataset.theme=theme;
+    document.querySelectorAll('[data-theme-btn]').forEach(b=>{
+      b.innerHTML=icon(theme==='dark'?'sun':'moon');
+      b.title=theme==='dark'?t('浅色模式','Light mode'):t('深色模式','Dark mode');
+      b.setAttribute('aria-label',b.title);
+    });
+  }
+  system.addEventListener?.('change',()=>setTheme(themePref()));
+  let audio;
+  function sound(key='tap'){
+    if(!store.get('sound',false))return;
+    try{
+      audio??=new (window.AudioContext||window.webkitAudioContext)();
+      if(audio.state==='suspended')audio.resume();
+      const tones={tap:[660],undo:[370],play:[392,587],win:[523,659,784,1046],swap:[587,880],deal:[330,392,494]};
+      tones[key].forEach((hz,i)=>{
+        const o=audio.createOscillator(),g=audio.createGain(),at=audio.currentTime+i*.065;
+        o.frequency.value=hz; o.type='sine';g.gain.setValueAtTime(.001,at);g.gain.exponentialRampToValueAtTime(.065,at+.009);
+        g.gain.exponentialRampToValueAtTime(.0001,at+.26);o.connect(g).connect(audio.destination);o.start(at);o.stop(at+.27);
+      });
+    }catch{}
+  }
+  function updateSound(){
+    document.querySelectorAll('[data-sound]').forEach(b=>{
+      const on=store.get('sound',false);
+      b.innerHTML=icon(on?'sound':'mute');b.title=on?t('关闭音效','Mute'):t('开启音效','Sound on');
+      b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(on));
+    });
+  }
+  const brand=`<a class="brand" href="index.html"><img src="../brand-mark.svg" alt="">${t('深圳花牌','3Card Royale')}</a>`;
+  const languages=`<label class="lang">${icon('globe')}<span>${t('简体中文','English')}</span>${icon('chevron')}<select data-lang aria-label="${t('语言','Language')}"><option value="zh-CN" ${en?'':'selected'}>简体中文</option><option value="en" ${en?'selected':''}>English</option></select></label>`;
+  const pages=[['home','index.html',t('首页','Home')],['play','play.html',t('牌桌','Play')],['rules','rules.html',t('玩法规则','Rules')],['design','design-system.html',t('设计系统','Design')]];
+  const classic=['about.html','index.html','rules.html','design-system.html'][Math.max(0,pages.findIndex(x=>x[0]===page))];
+  const route=pages.find(x=>x[0]===page)?.[1]||'index.html';
+  const versions=`<a href="../${classic}?lang=${lang}">${t('经典版','Classic')} V1</a><a href="../v2/${route}?lang=${lang}">V2 · Bloom</a><a aria-current="page" href="${route}">V3${icon('check')}</a>`;
+  const links=pages.map(([id,url,name])=>`<a href="${url}" ${id===page?'aria-current="page"':''}>${name}</a>`).join('');
+  if($('#nav'))$('#nav').innerHTML=`<div class="nav-in wrap">
+    <div class="row">${brand}<details class="versions"><summary>V3 ${icon('chevron')}</summary><div class="popover">${versions}</div></details></div>
+    <nav class="navlinks">${links}</nav>
+    <div class="tools row"><button class="ib" data-sound></button><button class="ib" data-theme-btn></button>${languages}
+    <details class="mobile-nav"><summary class="ib" aria-label="${t('导航','Menu')}">${icon('menu')}</summary><nav class="popover">${links}${languages}</nav></details></div></div>`;
+  if($('#foot'))$('#foot').innerHTML=`<div class="wrap foot-in">${brand}<nav><a href="../arena.html?lang=${lang}">${t('AI 竞技场','AI Arena')}</a><a href="../probability.html?lang=${lang}">${t('概率研究','Odds')}</a><a href="../brand.html?lang=${lang}">${t('品牌','Identity')}</a><a href="https://github.com/lucienzhu/3card-royale">GitHub ${icon('upRight')}</a></nav></div>`;
+  document.addEventListener('change',e=>{
+    if(e.target.matches('[data-lang]')){
+      const url=new URL(location.href);
+      url.searchParams.set('lang',e.target.value);location.replace(url.href);
+    }
+    if(e.target.matches('[data-theme-select]')){store.set('theme',e.target.value); setTheme(e.target.value)}
+  });
+  document.addEventListener('click',e=>{
+    document.querySelectorAll('#nav details[open]').forEach(el=>{if(!el.contains(e.target))el.open=false});
+    if(e.target.closest('[data-theme-btn]')){
+      const v=document.documentElement.dataset.theme==='dark'?'light':'dark';store.set('theme',v);setTheme(v);
+    }
+    if(e.target.closest('[data-sound]')){store.set('sound',!store.get('sound',false)); updateSound();sound('swap')}
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('#nav details[open]').forEach(x=>x.open=false)});
+  const refresh=()=>{setTheme(themePref());updateSound()};
+  refresh(); window.addEventListener('pageshow',refresh);
+  function daily(){
+    const d=new Date();return Number([d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join(''));
+  }
+  const rankExamples=[[1,19,37],[7,20,37],[2,16,30],[40,45,50],[10,23,36],[30,31,32],[5,18,31,44],[12,25,38,51,13]];
+  function reference(){
+    return `<ol class="reference">${rankExamples.map(ids=>({ids,v:GK.evaluate(ids,2)})).sort((a,b)=>b.v.score-a.v.score).map(({ids,v})=>{
+      return `<li><b>${v.score}</b><span>${kind(v.kind)}</span><div>${ids.map(x=>face(x)).join(' ')}</div></li>`;
+    }).join('')}</ol>`;
+  }
+  window.V3={t,en,lang,query,kind,icon,pip,card,face,wildAs,store,sound,themePref,refresh,brand,languages,versions,daily,reference};
+})();

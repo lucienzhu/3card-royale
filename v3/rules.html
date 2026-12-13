@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>玩法规则 · 深圳花牌</title>
+  <link rel="icon" href="../brand-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="rules.css">
+</head>
+<body data-page="rules">
+<header id="nav"></header>
+<main class="wrap">
+  <div class="rb-title">
+    <div>
+      <span class="eyebrow" id="rb-edition"></span>
+      <h1 id="rb-title"></h1>
+      <p id="rb-intro"></p>
+    </div>
+    <a class="btn" id="rb-pdf" target="_blank" rel="noopener"></a>
+  </div>
+  <section id="compare" aria-labelledby="rb-try">
+    <div class="rb-row">
+      <h2 id="rb-try"></h2>
+      <div id="rb-examples" role="group"></div>
+    </div>
+    <div class="rb-table">
+      <div class="rb-player">
+        <div class="rb-info"></div>
+        <div class="rb-cards"></div>
+        <div class="rb-choice"><select id="rb-attack"></select></div>
+      </div>
+      <button type="button" id="rb-switch">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 8h17l-4-4 M21 16H4l4 4"/>
+        </svg>
+      </button>
+      <div class="rb-player">
+        <div class="rb-info"></div>
+        <div class="rb-cards"></div>
+        <div class="rb-choice"><select id="rb-defend"></select></div>
+      </div>
+    </div>
+    <div id="rb-outcome" role="status" aria-atomic="true"></div>
+  </section>
+  <section class="rb-manual" aria-labelledby="rb-all">
+    <div class="rb-row">
+      <h2 id="rb-all"></h2>
+      <button type="button" id="rb-expand" aria-controls="rb-chapters"></button>
+    </div>
+    <div id="rb-chapters"></div>
+  </section>
+  <a class="btn primary" id="rb-play" href="play.html"></a>
+</main>
+<footer id="foot"></footer>
+<script src="../gamecore.js"></script>
+<script src="../app/standard-rules.js"></script>
+<script src="../app/theme-tokens.js"></script>
+<script src="../app/mark.js"></script>
+<script src="../app/card-face.js"></script>
+<script src="../app/bloom-assets.js"></script>
+<script src="ui.js"></script>
+<script src="rules.js"></script>
+</body>
+</html>
