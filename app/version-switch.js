@@ -9,6 +9,8 @@
   if (get(KEY_DISMISS) === 'dismissed' || window.self !== window.top) return;
 
   var file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  // Home (the game table) stays clean: no notice there. Other pages offer v2.
+  if (file === 'index.html' || file === '') return;
   var map = { 'index.html': 'v2/play.html', '': 'v2/play.html', 'about.html': 'v2/index.html', 'rules.html': 'v2/rules.html', 'design-system.html': 'v2/design-system.html' };
   var lang = new URLSearchParams(location.search).get('lang') || document.documentElement.lang || navigator.language || 'zh-CN';
   var zh = /^zh/i.test(lang);

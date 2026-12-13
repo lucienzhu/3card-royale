@@ -123,7 +123,7 @@
   /* Small looping demos driven by real element positions (WAAPI), paused off-screen, static under reduced motion. */
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const delta = (el, to) => { const a = el.getBoundingClientRect(), b = to.getBoundingClientRect(); return [(b.left + b.width / 2) - (a.left + a.width / 2), (b.top + b.height / 2) - (a.top + a.height / 2)]; };
-  const fly = (el, to, ms = 520) => { const [x, y] = delta(el, to); return el.animate([{ translate: '0 0' }, { translate: x + 'px ' + y + 'px' }], { duration: ms, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'forwards' }); };
+  const fly = (el, to, ms = 520) => { const [x, y] = delta(el, to); return el.animate([O.mv(el, 0, 0), O.mv(el, x, y)], { duration: ms, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'forwards' }); };
   function loop(root, steps, period) {
     let timers = [], anims = [], visible = false;
     const reset = () => { timers.forEach(clearTimeout); timers = []; anims.forEach(a => a.cancel()); anims = []; root.classList.remove('is-done'); root.querySelectorAll('.is-selected,.is-source,.is-target,.is-on,.is-gave').forEach(e => e.classList.remove('is-selected', 'is-source', 'is-target', 'is-on', 'is-gave')); };

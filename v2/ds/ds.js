@@ -224,7 +224,8 @@
     store.set('sz-version', 'v2');
     // Keep every "back to Classic" link pointing at the same language.
     document.addEventListener('o:lang', () => document.querySelectorAll('[data-o-to-classic]').forEach(a => { a.href = classicHref(); }));
-    setTimeout(showIntro, 700);
+    // No notice on the home page: the first screen stays clean. Inner pages still say this is v2.
+    if (document.body.dataset.titleKey !== 'h.title') setTimeout(showIntro, 700);
     document.addEventListener('change', e => { if (e.target.matches('[data-o-lang]')) setLang(e.target.value); });
   }
 
@@ -245,7 +246,19 @@
     return { d: 0, kind: 'none', n: 0, reason: r.reason };
   }
 
-  window.OPUS = { store, theme: { apply: applyTheme, set: setTheme, cycle: cycleTheme, pref: themePref }, dict, t, applyI18n, setLang, get lang() { return lang; },
+  /* Motion keyframe helper. Individual transform properties (translate/scale) compose with each card's own
+   * transform, but older WebViews (some WeChat/X5 builds, Chromium < 104, Safari < 14.1) ignore them silently,
+   * which left those browsers with no motion at all. There we fold the move into a transform list instead. */
+  const INDIV = !!(window.CSS && CSS.supports && CSS.supports('translate', '1px 1px') && CSS.supports('scale', '1')) && !/[?&]tf=1\b/.test(location.search);
+  function mv(el, x, y, s, extra) {
+    s = s == null ? 1 : s;
+    if (INDIV) return Object.assign({ translate: x + 'px ' + y + 'px', scale: String(s) }, extra);
+    const base = getComputedStyle(el).transform;
+    return Object.assign({ transform: 'translate(' + x + 'px, ' + y + 'px) scale(' + s + ')' + (base && base !== 'none' ? ' ' + base : '') }, extra);
+  }
+  if (!INDIV) root.classList.add('no-indiv');
+
+  window.OPUS = { store, mv, theme: { apply: applyTheme, set: setTheme, cycle: cycleTheme, pref: themePref }, dict, t, applyI18n, setLang, get lang() { return lang; },
     ICON, card, back, classicHref, vswitchHTML, cardLabel, cardAria, suitSvg, flowerSvg, rankOf, suitOf, rankLabel, SUITS, toast, sheet, openSheet, kindName, evalPlay, predict };
 
   applyTheme();

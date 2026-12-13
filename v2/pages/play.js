@@ -355,12 +355,13 @@
     const m = mode(), info = $('#prompt'), act = $('#actions');
     let iHTML = '', aHTML = '';
     const ck = coachKey();
-    const sub = s => ck ? '<small class="is-coach">' + O.t('pl.c.' + ck + 'D') + '<button data-act="coach-ok">' + O.t('pl.c.ok') + '</button></small>' : '<small>' + (s || '&nbsp;') + '</small>';
+    const sub = s => ck ? '<small class="is-coach">' + O.t('pl.c.' + ck + 'D') + '<button data-act="coach-ok">' + O.t('pl.c.ok') + '</button></small>' : s ? '<small>' + s + '</small>' : '';
     const prompt = (t, s) => '<div class="pl-prompt">' + t + sub(s) + '</div>';
     if (m === 'play') {
       const e = evalSel(), n = sel.size, defending = game.phase === 'defend';
       const am = attackMove();
-      iHTML = defending ? prompt(O.t('pl.p.defend', { k: O.kindName(am.kind), s: am.score }), O.t('pl.p.defendS')) : prompt(O.t('pl.p.attack'), O.t('pl.p.attackS'));
+      // One line: whose turn and what is at stake. No standing explanations under it.
+      iHTML = defending ? prompt(O.t('pl.p.defend', { k: O.kindName(am.kind), s: am.score })) : prompt(O.t('pl.p.attack'));
       if (n) aHTML += '<button class="o-btn o-btn--ghost" data-act="clear">' + O.t('pl.a.clear') + '</button>';
       const verb = O.t(defending ? 'pl.a.defend' : 'pl.a.attack');
       const label = e ? verb + ' <span class="o-btn__meta">· ' + O.t('pl.a.score', { k: e.label, s: e.score }) + '</span>' : n < 3 ? verb + ' <span class="o-btn__meta">· ' + O.t('pl.a.pick', { n: 3 - n }) + '</span>' : O.t('pl.a.invalid');
@@ -368,7 +369,7 @@
     } else if (m === 'swap') {
       const pr = game.pendingRefresh, used = pr.total - pr.remaining;
       const pips = '<span class="pl-remain">' + Array.from({ length: pr.total }, (_, i) => '<i class="' + (i < used ? 'is-used' : '') + '"></i>').join('') + '</span>';
-      iHTML = prompt(O.t('pl.p.swap') + ' ' + pips, O.t(ui.src ? 'pl.p.swap2' : 'pl.p.swap1'));
+      iHTML = prompt(O.t('pl.p.swap') + ' ' + pips);
       const deck = targetsFor(ui.src).find(o => o.exchange === 'deck');
       if (deck) aHTML += '<button class="o-btn o-btn--gold" data-act="deck">' + O.ICON.deck + O.t('pl.a.deck') + '</button>';
       aHTML += '<button class="o-btn o-btn--secondary o-btn--lg" data-act="skip">' + O.t('pl.a.skip') + '</button>';
@@ -482,8 +483,8 @@
       const moving = enter || (p && p.z !== z);
       const delay = moving ? Math.min(stagger++, 6) * 40 : 0;
       el.animate([
-        { translate: dx + 'px ' + dy + 'px', scale: String(enter ? Math.min(sc, 1) : sc), opacity: enter ? 0 : 1 },
-        { translate: '0 0', scale: '1', opacity: 1 }
+        O.mv(el, dx, dy, enter ? Math.min(sc, 1) : sc, { opacity: enter ? 0 : 1 }),
+        O.mv(el, 0, 0, 1, { opacity: 1 })
       ], { duration: moving ? 420 : 260, delay, easing: EASE, fill: 'backwards' });
     });
     // Cards that left the table: a ghost drifts to the deck and fades out.
@@ -496,7 +497,7 @@
       Object.assign(g.style, { left: p.r.left + 'px', top: p.r.top + 'px' });
       document.body.appendChild(g);
       const dx = (to.left + to.width / 2) - (p.r.left + p.r.width / 2), dy = (to.top + to.height / 2) - (p.r.top + p.r.height / 2);
-      g.animate([{ translate: '0 0', scale: '1', opacity: 1 }, { translate: dx + 'px ' + dy + 'px', scale: String(to.width / p.r.width), opacity: 0 }],
+      g.animate([O.mv(g, 0, 0, 1, { opacity: 1 }), O.mv(g, dx, dy, to.width / p.r.width, { opacity: 0 })],
         { duration: 360, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' }).onfinish = () => g.remove();
     });
   }
@@ -558,7 +559,7 @@
     if (act === 'continue') return advance();
     if (act === 'result') return showResult();
     if (act === 'deck') return doSwap(targetsFor(ui.src).find(o => o.exchange === 'deck'));
-    if (act === 'coach-ok') { const k = coachKey(); if (k) ui.coachSeen.add(k); store.set('opus-coach-seen', JSON.stringify([...ui.coachSeen])); return renderDock(); }
+    if (act === 'coach-ok') { S.coach = false; store.set('opus-coach', '0'); const c = $('#set-coach'); if (c) c.checked = false; return renderDock(); } // Got it = no more tips (Settings can turn them back on)
     if (act === 'next') { $('#sheet-result').close(); game.nextGame(); sel.clear(); ui.hint = null; return step(); }
     if (act === 'again') { $('#sheet-result').close(); if ($('#result-modal').open) { window.SZBloom?.hideResult($('#bloom-result')); $('#result-modal').close(); } return newMatch(); }
     if (act === 'finale-close') { window.SZBloom?.stop?.(); return $('#result-modal').close(); }
