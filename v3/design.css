@@ -4,7 +4,19 @@
 #ds-index{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;font-size:15px}
 #ds-index a{padding-block:6px;color:var(--muted)}
 #ds-index a:hover{color:var(--accent)}
-#ds-print{position:absolute;display:flex;gap:10px;right:1%;--cw:clamp(80px,9vw,116px);z-index:-1}
+.stock-sample{position:absolute;width:clamp(146px,26vw,287px);top:50%;right:5%;transform:translateY(-54%) rotate(15deg);z-index:-1}
+#ds-print{display:flex;gap:8px;--cw:min(10vw,112px)}
+#ds-assets{display:grid;grid-template-columns:2fr 2fr 1fr;gap:20px}
+#ds-assets a{display:grid;grid-template-columns:1fr auto;gap:12px 4px;align-items:center;font-size:15px}
+#ds-assets span{grid-column:1/-1;height:clamp(134px,16vw,218px);display:grid;place-items:center;border-radius:10px}
+#ds-assets a:nth-child(1) span{background:var(--day);border:1px solid #10231b21}
+#ds-assets a:nth-child(2) span{background:var(--night);border:1px solid #ffffff21}
+#ds-assets a:nth-child(3) span{background:var(--mat)}
+#ds-assets a img{width:78%}
+#ds-assets a:last-child img{width:min(60%,113px)}
+#ds-assets a small{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12px}
+#ds-assets a:hover,#ds-assets a:hover small{color:var(--accent)}
+#ds-usage{margin-top:20px;line-height:1.8;max-width:56em}
 [data-page="design"] main section { margin-top:clamp(38px,5.8vw,70px); }
 .spec-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px; }
 .spec-head h2 { font-size:clamp(21px,2.2vw,26px); letter-spacing:-.025em; }
@@ -54,7 +66,7 @@
   .spec-split { grid-template-columns:1fr; gap:30px; }
   #ds-controls button:last-child { margin-left:0; }
   #ds-controls .btn { font-size:14px; padding-inline:14px; }
-  #ds-print { right:0; }
+  .stock-sample{width:min(30vw,180px);top:32%}
   #ds-hand { --cw:min(var(--sample-width),max(32px,var(--mobile-width))); gap:0; }
   #ds-hand button+button { margin-left:calc(-.26 * var(--cw)); }
   #ds-hand button[aria-pressed=true] .pc { outline-offset:-2px; }
@@ -66,7 +78,7 @@
   .spec-cover h1 { font-size:clamp(26px,7.4vw,36px); max-width:69%; text-wrap:balance; }
   .spec-cover .eyebrow { font-size:11px; }
   #ds-index { font-size:13px; gap:15px; }
-  #ds-print {top:15px;right:0;--cw:13vw;gap:4px}
+  #ds-assets{grid-template-columns:1fr}
   #ds-colors button span { height:63px; border-radius:10px; margin-bottom:5px; }
   #ds-controls { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
   #ds-controls .btn { padding-inline:8px; }
@@ -87,13 +99,23 @@
 @media(max-width:760px){
   .spec-story{display:grid;gap:22px}
   #ds-wild{--cw:min(21vw,94px)}
-  #ds-print{--cw:13vw;gap:5px}
+  #ds-print{--cw:min(23vw,98px);gap:5px}
+  #ds-assets{grid-template-columns:1fr 1fr;gap:16px}
+  #ds-assets a:last-child{grid-column:1/-1}
+  #ds-assets a:last-child span{height:172px}
+  #ds-assets a img{width:88%}
+  #ds-assets a{font-size:13px;gap:8px}
+  #ds-assets a:last-child img{width:100px}
+  #ds-assets span{height:24vw}
+  .stock-sample{max-height:78%;top:39%;width:auto}
   .spec-cover h1{max-width:48%}
   .spec-cover{align-items:start}
-  #ds-index{position:absolute;bottom:16px;left:0}
+  #ds-index{position:absolute;bottom:10px;left:0;width:100%;justify-content:start;gap:3vw}
 }
 @media(max-width:540px){
   :lang(en) .spec-cover h1{line-height:1.13}
   .spec-cover .eyebrow{font-size:10px}
   .spec-cover{min-height:182px}
+  #ds-index{gap:2.8vw;font-size:clamp(11px,3.4vw,14px)}
+  .stock-sample{max-height:71%}
 }

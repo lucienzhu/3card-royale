@@ -2,18 +2,20 @@
   'use strict';
   const {store,query}=V3;
   const lesson=query.get('lesson');
-  const isDaily=query.has('daily');
+  const cover=lesson==='aces';
+  const isDaily=!lesson&&query.has('daily');
   const custom=query.has('seed') && /^\d{1,10}$/.test(query.get('seed'));
   const slot=lesson?'lesson':isDaily?'daily':custom?'seed':'match';
-  const seed=slot==='lesson'?2:isDaily?V3.daily():custom?Number(query.get('seed'))>>>0:null;
-  const first=slot==='lesson'?1:custom&&/^[01]$/.test(query.get('first'))?Number(query.get('first')):undefined;
+  // The regular shuffle for deal 103 contains both black aces and the 2 of hearts.
+  const seed=cover?103:slot==='lesson'?2:isDaily?V3.daily():custom?Number(query.get('seed'))>>>0:null;
+  const first=cover?0:slot==='lesson'?1:custom&&/^[01]$/.test(query.get('first'))?Number(query.get('first')):undefined;
   const key=slot==='lesson'?slot+'.'+lesson:slot;
   let game,history=[],firstPlay,frame;
   function begin(){
     const n=seed??crypto.getRandomValues(new Uint32Array(1))[0];
     game=new GK.Game(n,{first,record:false});
     history=[];frame=null;firstPlay=game.first;
-    if(slot==='lesson'){
+    if(slot==='lesson'&&!cover){
       game.aiStep();
       if(/^\d+(\.\d+){2,4}$/.test(lesson)){
         const ids=lesson.split('.').map(Number);
@@ -59,7 +61,7 @@
     }else game.aiStep();
     log();
   }
-  // Every explicit defense on the home page starts with that choice.
+  // The cover starts before the attack. The defense exercise starts after the chosen play.
   // On later reloads, the player resumes the swaps or attacks already made.
   if(slot==='lesson'&&query.get('start')==='1'){
     begin();
@@ -67,5 +69,5 @@
     url.searchParams.delete('start');
     window.history.replaceState(null,'',url.href);
   }else if(!restore())begin();
-  window.BayMatch={get game(){return game},get history(){return history},get first(){return firstPlay},slot,begin,play,ai,persist};
+  window.BayMatch={get game(){return game},get history(){return history},get first(){return firstPlay},get coverOpening(){return cover&&game.game===1&&game.round===1&&game.battleIndex===0&&game.phase==='attack'},slot,begin,play,ai,persist};
 })();

@@ -4,12 +4,12 @@
   const match=BayMatch, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
   const rank=GK.rankLabel, sheet=$('#sheet'), sel=new Set();
 
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const automatic=()=>store.get('auto',true);
   const who=i=>i?t('对手','Rival'):t('你','You');
   const labels={power:t('本手最强','Most power'),reserve:t('保留后手','Save strength'),efficient:t('节省手牌','Use fewer cards')};
   const names={match:t('自由对局','Free play'),lesson:t('新手试牌','Practice'),daily:t('每日同局','Daily deal'),seed:t('同局挑战','Shared deal')};
   const speed=()=>({slow:1250,fast:220,normal:650}[store.get('speed')]||650);
-  let g=match.game,tab='advice',timer,toastTimer,plans=[],options=[],reviewIndex=0,remembered=false;
+  let g=match.game,tab='log',timer,toastTimer,plans=null,hint=false,reviewIndex=0,remembered=false;
   const mine=()=>g.currentActor()===0;
   const picking=()=>mine()&&['attack','defend'].includes(g.phase);
   const swapping=()=>mine()&&g.phase==='refresh';
@@ -18,6 +18,7 @@
   const points=m=>`${kind(m.kind)} · ${m.score}${t(' 分','')}`;
   const lineup=ids=>ids.map(face).join(' ');
   const idsOf=o=>o.zone==='table'?g.players[o.who??0].table[o.index].card:g.players[o.who??0].hand[o.index];
+  const suggestions=()=>plans??=V3Tactics.suggest(g.view(0));
   const valid=()=>{
     if(sel.size<3)return null;
     try{return GK.evaluate([...sel],g.flowerLevel)}catch{return null}
@@ -38,19 +39,29 @@
     const el=$('#toast');el.textContent=msg;el.hidden=false;
     clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,2200);
   }
+  function pause(){
+    clearTimeout(timer);
+    $('#actions [data-action=advance]')?.classList.remove('countdown');
+  }
   function open(title,body,mode=''){
-    clearTimeout(timer);sheet.dataset.mode=mode;
+    pause();sheet.dataset.mode=mode;
     $('#heading').textContent=title;$('#body').innerHTML=body;
     if(!sheet.open)sheet.showModal();
     $('#body').scrollTop=0;
   }
   function schedule(){
-    clearTimeout(timer);
+    pause();
     if(sheet.open||document.hidden)return;
     if(g.currentActor()===1)timer=setTimeout(()=>{
       match.ai();sound(g.phase==='refresh'?'swap':'play');step();
     },speed());
-    else if(g.phase==='resolved'&&store.get('auto',false))timer=setTimeout(advance,speed()*1.65+680);
+    else if(g.phase==='resolved'&&automatic()){
+      const wait=speed()+750,button=$('#actions [data-action=advance]');
+      button.style.setProperty('--wait',wait+'ms');
+      void button.offsetWidth;
+      button.classList.add('countdown');
+      timer=setTimeout(advance,wait);
+    }
   }
   document.addEventListener('visibilitychange',schedule);
   sheet.addEventListener('close',schedule);
@@ -65,7 +76,9 @@
   }
   function outcome(m){
     if(m.action==='none')return m.effectiveDelta===0?t('平手 · 无事发生','Tie · No effect'):t('没有牌可换','No cards to swap');
-    return `${who(1-m.attacker)} · ${effect(m.effectiveDelta)}`;
+    const delta=m.effectiveDelta;
+    const text=delta<0?t(`获得 ${-delta} 次换牌`,`Earned ${-delta} swap${delta===-1?'':'s'}`):effect(delta);
+    return `${who(1-m.attacker)} · ${text}`;
   }
   function why(m){
     const a=m.moves[m.attacker],b=m.moves[1-m.attacker];
@@ -74,26 +87,48 @@
     const [hi,lo]=decidingRanks(a,b).sort((a,b)=>b-a).map(rank);
     return t(`同型比点，${hi} 大于 ${lo}，按 1 分结算。`,`Same hand, ${hi} beats ${lo} for 1.`);
   }
+  const source=()=>sel.values().next().value;
+  // Resolve destinations from current engine options, never from a hidden card ID.
+  function destinations(){
+    if(!swapping()||!sel.size)return new Map();
+    return new Map(g.refreshOptions().filter(o=>idsOf(o.source)===source()).map(o=>
+      [o.exchange==='card'?String(idsOf(o)):o.exchange,o]));
+  }
   function seat(i){
     const p=g.players[i],n=p.table.length;
     const tag=i?(store.get('ai')==='easy'&&match.slot==='match'?t('休闲 AI','Easy AI'):t('标准 AI','Standard AI')):who(0);
     const badge=`<div class="player ${i?'enemy':''}"><div><span class="emblem">${SZFlowerMark}</span><b>${tag}</b><span>Lv. ${rank(p.level)}</span></div>
         <div class="meter"><span>${t('伤势','Wounds')}</span><span class="marks">${[1,2,3,4,5].map(j=>`<svg class="${j<=n?'hit':''}" viewBox="22 11 20 26" aria-hidden="true">${SZBloomAssets.bract}<circle cx="32" cy="30.6" r="2.4"/></svg>`).join('')}</span>${n}/5</div></div>`;
-    const pick=id=>(picking()||swapping())&&!i?`<button class="pick" data-card="${id}" aria-label="${GK.label(id)}${id===wild()?t(' 花牌',' wild'):''}" aria-pressed="${sel.has(id)}">${card(id,{level:g.flowerLevel})}</button>`:card(id,{level:g.flowerLevel});
+    const targets=destinations();
+    const pick=id=>{
+      const label=GK.label(id)+(id===wild()?t(' 花牌',' wild'):'');
+      const front=card(id,{level:g.flowerLevel});
+      if(i)return targets.has(String(id))?`<button class="pick" data-target="${id}" aria-label="${t('换对手伤牌 ','Swap for rival wound ')}${label}">${front}</button>`:front;
+      if(!picking()&&!swapping())return front;
+      const target=targets.has(String(id));
+      const shown=hint&&suggestions()[0].cards.includes(id);
+      return `<button class="pick${shown?' suggested':''}" data-card="${id}" ${target?'data-target="'+id+'"':''} aria-label="${target?t('换回 ','Trade for '):''}${label}" aria-pressed="${sel.has(id)}">${front}</button>`;
+    };
     const wounds=`<div class="wounds ${n>4?'many':''}">${n?`<small>${t('伤牌','Wounds')}</small>`:''}${p.table.map(x=>x.card===null?'<span class="empty"></span>':pick(x.card)).join('')}</div>`;
-    const rack=i?`<div class="backs" style="--count:${p.hand.length}">${Array.from({length:p.hand.length},()=>card(0,{back:true})).join('')}</div>`:
+    const zone=(key,cls,label,content,style='')=>targets.has(key)?
+      `<button class="${cls}" data-target="${key}" aria-label="${label}" title="${label}" style="${style}">${content}</button>`:
+      `<div class="${cls}" style="${style}">${content}</div>`;
+    const rack=i?zone('opponent','backs',t('盲换一张对手手牌','Trade for a random rival card'),
+      Array.from({length:p.hand.length},()=>card(0,{back:true})).join(''),'--count:'+p.hand.length):
       `<div class="rack">${sorted(p.hand).map(id=>picking()||swapping()?pick(id):'<span class="held">'+pick(id)+'</span>').join('')}</div>`;
-    const detail=i?`<div class="pile">${icon('stack')} ${t('牌库','Deck')} ${g.stock.length}<br>${t('弃牌','Discard')} ${g.discard.length}</div>`:
+    const detail=i?zone('deck','pile',t('弃掉所选的牌，摸一张新牌','Discard and draw'),
+      `${icon('stack')} ${t('牌库','Deck')} ${g.stock.length}<br>${t('弃牌','Discard')} ${g.discard.length}`):
       `<div class="sort">${tool('sort','sort',t('按花色或点数排序','Sort by suit or rank'))}</div>`;
     return `${badge}${detail}${i?rack+wounds:wounds+rack}`;
   }
   function duel(owner,m,result,side){
     const active=g.currentActor()===owner&&!g.lastCombat;
+    const preview=active&&owner===0&&picking()&&sel.size>0;
     const key=result?.keys?.[side];
     const rankText=key==null?'':`<span class="key-rank">${rank(key)}${t(' 点','')}</span>`;
     const info=m?.kind!=null?`${kind(m.kind)} · <span class="hand-score">${m.score}</span>${rankText}`
       :active&&owner?t('思考中…','Thinking…'):owner===0&&picking()?t('选牌中','Selecting'):t('等待出牌','Waiting');
-    return `<div class="lane${active?' active':''}${result?.winner===side?' winner':''}"><div class="lane-label">${side?dLabel:aLabel} · ${who(owner)}</div>${spread(m,g.flowerLevel,key)}<strong>${info}</strong></div>`;
+    return `<div class="lane${preview?' preview':''}${active?' active':''}${result?.winner===side?' winner':''}"><div class="lane-label">${side?dLabel:aLabel} · ${who(owner)}</div>${spread(m,g.flowerLevel,key)}<strong>${info}</strong></div>`;
   }
   function arena(){
     const attack=g.lastCombat?.attacker??g.attacker,defense=1-attack;
@@ -110,15 +145,24 @@
       sub=sel.size?t(`再选 ${3-sel.size} 张`,`Select ${3-sel.size} more`):g.players[0].table.length?t('手牌和公开伤牌可以一起出。','Play from your hand or wounds.'):t('点选或滑选 3 张，也可出四炸、五炸。','Tap or swipe to select three cards, or four or five of a kind.');
       if(m){
         const result=def?GK.outcome(g.active[1],m):null;
-        const keep=V3Tactics.remaining(g.view(0),[...sel]);
+        const keep=g.battleIndex===0?V3Tactics.remaining(g.view(0),[...sel]):null;
         title=`${points(m)}${result?' · '+previewEffect(result.effectiveDelta,sel.size):''}`;
         sub=[wildAs(m),result?.reason.startsWith('rank')?t('同型比点','Rank tiebreak'):null,keep?t(`留${kind(keep.eval.kind)}`,`Keep ${kind(keep.eval.kind)}`):null].filter(Boolean).join(' · ')||t('已选好，可以出牌。','Ready to play.');
       }else if(sel.size>2)sub=sel.size===4?t('四张必须同点。','Four ranks must match.'):t('五炸需要四张同点牌和花牌。','Four equal ranks and the wild required.');
-      controls=tool('advice','idea',coach,'hint')+(sel.size?tool('clear','undo',t('清空选择','Clear')):'')+action('play',def?dLabel:aLabel,'primary',!m);
+      if(match.coverOpening&&m&&sel.size===3&&V3.coverHand.every(id=>sel.has(id))){
+        sub=wildAs(m)+t(' · 点进攻，或重新选牌',' · Attack or change cards');
+      }
+      if(hint){
+        title=points(suggestions()[0].eval)+` <button class="compare-plans" data-action="advice">${t('比较出法','Options')}${icon('next')}</button>`;
+        sub=t('再点灯泡选中这组牌','Tap the bulb again to select');
+      }
+      controls=tool('hint','idea',coach,'hint')+tool('clear','undo',t('清空选择','Clear'),sel.size||hint?'':'vacant')+action('play',def?dLabel:aLabel,'primary',!m);
     }else if(swapping()){
-      title=t(`防守成功 · 还可换 ${g.pendingRefresh.remaining} 次`,`${g.pendingRefresh.remaining} swap${g.pendingRefresh.remaining===1?'':'s'} left`);
-      sub=t('点自己的手牌或伤牌，再选换回哪张。','Pick one of your cards to give away.');
-      controls=action('skip',t('跳过一次','Skip one'))+action('swap',''+t('换牌','Swap'),'primary');
+      const left=g.pendingRefresh.remaining;
+      title=sel.size?t('交出 ','Give ')+face(source())+t('，换回哪张？',' for…'):t(`守住了 · 可换 ${left} 次`,`${left} swap${left===1?'':'s'} left`);
+      sub=sel.size?t('点牌背盲换，或点亮起的牌。','Tap a back for a blind swap or a lit card.'):t('先点一张手牌或伤牌。','Pick a hand card or wound.');
+      controls=action('skip',left>1?t('跳过一次','Skip one'):t('跳过','Skip'))+
+        action('draw',t('摸新牌','Draw'),'primary',!sel.size);
     }else if(g.phase==='resolved'){
       title=outcome(g.lastCombat);
       sub=why(g.lastCombat);
@@ -144,7 +188,7 @@
         ${action('last',logLabel)}</div>`;
       return `<div class="note"><h3>${t('本局花牌','Wild card')} ${face(wild())}</h3><p>${t('手牌和伤牌里的花牌都能百搭。系统自动选最强牌型。','The wild card works in your hand or wounds and takes its best legal value.')}</p>${reference()}</div>`;
     }
-    return `<div class="advice">${plans.map((p,i)=>{
+    return `<div class="advice">${suggestions().map((p,i)=>{
       const chosen=p.cards.length===sel.size&&p.cards.every(id=>sel.has(id));
       return `<button class="plan" data-plan="${i}" aria-pressed="${chosen}">
         <span class="plan-label"><b>${labels[p.style]}</b>${chosen?icon('check'):icon('next')}</span>
@@ -156,13 +200,15 @@
     }).join('')}<p>${t('点选预览。余牌不含补牌。','Tap to preview. Future draws excluded.')}</p></div>`;
   }
   function log(){
-    return match.history.length?`<div class="logs">${match.history.map((m,i)=>`<button data-review="${i}">
+    const move=g.active[1];
+    const live=!g.lastCombat&&move?`<div class="live-play"><small>${roundLabel(g)} · ${t('对手进攻','Rival attack')}</small><strong>${points(move)}</strong><div>${lineup(V3.ordered(move))}</div></div>`:'';
+    return live+(match.history.length?`<div class="logs">${match.history.map((m,i)=>`<button data-review="${i}">
       <small>${roundLabel(m)} · ${who(m.attacker)} ${aLabel}</small><strong>${outcome(m)} ${icon('next')}</strong>
-      <div>${lineup(m.moves[m.attacker].cards)} <i>vs</i> ${lineup(m.moves[1-m.attacker].cards)}</div></button>`).reverse().join('')}</div>`:
-      `<p class="empty-log">${t('打完第一手，就能在这里回看双方出牌。','Finish one exchange to review both plays here.')}</p>`;
+      <div>${lineup(V3.ordered(m.moves[m.attacker]))} <i>vs</i> ${lineup(V3.ordered(m.moves[1-m.attacker]))}</div></button>`).reverse().join('')}</div>`:
+      live?'':match.coverOpening?`<p class="empty-log">${t('进攻时，你比对手多几分，对手就受几伤。先受满 5 伤的一方输掉这一局。','Attack to deal the point difference in wounds. The first player to take five wounds loses the game.')}</p>`:`<p class="empty-log">${t('打完第一手，就能在这里回看双方出牌。','Finish one exchange to review both plays here.')}</p>`);
   }
   function side(){
-    $('#tabs').innerHTML=[['advice',coach],['log',logLabel]].map(([k,v])=>`<button data-tab="${k}" aria-pressed="${k===tab}">${v}</button>`).join('');
+    $('#tabs').innerHTML=[['log',logLabel],['advice',coach]].map(([k,v])=>`<button data-tab="${k}" aria-pressed="${k===tab}">${v}</button>`).join('');
     if(tab==='advice')$('#panel').innerHTML=advice();
     else $('#panel').innerHTML=log();
   }
@@ -182,17 +228,12 @@
   }
   function step(){
     g=match.game;
-    const before=new Map($$('.seat [data-face]').map(c=>[c.dataset.face,c.getBoundingClientRect()]));
-    sel.clear();plans=picking()?V3Tactics.suggest(g.view(0)):[];
+    const before=window.TableMotion?.capture();
+    sel.clear();plans=null;hint=false;
+    if(match.coverOpening)V3.coverHand.forEach(id=>sel.add(id));
     $('#info').innerHTML=`<button data-action="progress">${roundLabel(g)} ${icon('chevron')}</button><span>${t('花牌','Wild')} ${face(wild())}</span>`;
     $('#progress').innerHTML=progress();redraw();
-    if(!reduce.matches){
-      $$('.seat [data-face],.spread [data-face]').forEach(c=>{
-        const old=before.get(c.dataset.face),r=c.getBoundingClientRect();
-        const transform=old?`translate(${old.left-r.left}px,${old.top-r.top}px) scale(${old.width/r.width})`:'translate(0,-8px) scale(.94)';
-        if(old||c.closest('.seat'))c.animate([{opacity:old?1:0,transform},{opacity:1,transform:'none'}],{duration:290,easing:'cubic-bezier(.15,.72,.25,1)'});
-      });
-    }
+    window.TableMotion?.run(before);
     if(!match.persist()&&!remembered){toast(t('浏览器无法保存进度。','Saving unavailable.'));remembered=true}
     if(done()){if(!g.results.at(-1).winner)sound('win');result()}
     schedule();
@@ -203,7 +244,12 @@
   }
   function select(id){
     if(!g.available(0).includes(id))return;
-    if(swapping()){targets(id);return}
+    if(swapping()){
+      if(destinations().has(String(id)))return exchange(String(id));
+      const cancel=sel.has(id);
+      sel.clear();if(!cancel)sel.add(id);
+      redraw();sound(cancel?'undo':'tap');return;
+    }
     if(!picking())return;
     if(sel.has(id)){sel.delete(id);sound('undo')}
     else if(sel.size<5){sel.add(id);sound()}
@@ -211,6 +257,7 @@
     selectionChanged();
   }
   function selectionChanged(){
+    hint=false;$$('.suggested').forEach(el=>el.classList.remove('suggested'));
     $$('#you [data-card]').forEach(b=>b.setAttribute('aria-pressed',sel.has(+b.dataset.card)));
     arena();prompt();if(tab==='advice')side();
   }
@@ -268,19 +315,13 @@
   });
   document.addEventListener('pointercancel',cancelDrag);
   window.addEventListener('blur',cancelDrag);
-  function sources(){
-    if(!swapping())return;
-    const section=(title,ids)=>ids.length?`<h3>${title}</h3><div class="picker">${ids.map(id=>`<button data-source="${id}" aria-label="${GK.label(id)}">${card(id,{level:g.flowerLevel})}</button>`).join('')}</div>`:'';
-    open(t('先选交出的牌','Choose a card to give'),section(t('手牌','Hand'),sorted(g.players[0].hand))+section(t('伤牌','Wounds'),g.players[0].table.map(x=>x.card)),'swap');
-  }
-  function targets(id){
-    options=g.refreshOptions().filter(o=>idsOf(o.source)===id);
-    if(!options.length)return;
-    open(t('选一张换回来','Choose a swap'),`<p>${t('交出','Give')} ${face(id)} · ${t('换牌不改变伤势。','Wound count stays the same.')}</p><div class="target-list">${options.map((o,i)=>{
-      const deck=o.exchange==='deck',blind=o.exchange==='opponent';
-      const label=deck?t('弃旧摸新','Draw from deck'):blind?t('盲换对手手牌','Random rival card'):o.who?t('对手伤牌','Rival wound'):o.zone==='hand'?t('我的手牌','My hand'):t('我的伤牌','My wound');
-      return `<button data-target="${i}">${deck?icon('stack'):blind?icon('cards'):face(idsOf(o))}${label}</button>`;
-    }).join('')}</div>${action('swap',t('重新选牌','Change source'))}`,'swap');
+  function exchange(key){
+    const o=destinations().get(key);
+    if(!o)return;
+    const from=idsOf(o.source);
+    g.refresh(o);
+    toast(GK.label(from)+' → '+GK.label(idsOf(o.source)));
+    sound('swap');step();
   }
   function replay(i){
     const m=match.history[i];if(!m)return;
@@ -332,7 +373,7 @@
       ${match.slot==='match'?select('ai',t('对手','Opponent'),[['easy',t('休闲','Easy')],['standard',t('标准','Standard')]],store.get('ai','standard')):''}
       ${select('sort',t('手牌排序','Sort by'),[['rank',t('点数','Rank')],['suit',t('花色','Suit')]],store.get('sort','rank'))}
       ${select('speed',t('对手节奏','Pace'),[['slow',t('慢速','Slow')],['normal',t('正常','Normal')],['fast',t('快速','Fast')]],store.get('speed','normal'))}
-      <label class="field">${t('结算后自动继续','Auto-advance')}<input type="checkbox" id="auto" ${store.get('auto')?'checked':''}></label>
+      <label class="field">${t('结算后自动继续','Auto-advance')}<input type="checkbox" id="auto" ${automatic()?'checked':''}></label>
       ${select('theme',t('外观','Theme'),[['system',t('跟随系统','System')],['dark',t('主板','Mainboard')],['light',t('绿牌','Pale green')]],themePref())}
       <div class="field">${t('音效','Sounds')}<button class="ib" data-sound></button></div>
       <div class="field">${t('语言','Language')}${V3.languages}</div>
@@ -344,11 +385,20 @@
     V3.refresh();
   }
   const actions={
-    close:()=>sheet.close(),rules,settings,result,swap:sources,advance,
-    advice:()=>open(coach,advice(),'tips'),log:()=>open(logLabel,log(),'log'),
+    close:()=>sheet.close(),rules,settings,result,draw:()=>exchange('deck'),advance,
+    advice:()=>open(coach,advice(),'tips'),
+    hint(){
+      if(!picking()||!suggestions().length)return;
+      if(match.coverOpening&&m&&sel.size===3&&V3.coverHand.every(id=>sel.has(id))){
+        sub=wildAs(m)+t(' · 点进攻，或重新选牌',' · Attack or change cards');
+      }
+      if(hint){choose(0);return}
+      hint=true;redraw();sound('tap');
+    },
+    log:()=>open(logLabel,log(),'log'),
     prev:()=>replay(reviewIndex-1),next:()=>replay(reviewIndex+1),last:()=>replay(match.history.length-1),
     progress:()=>open(names[match.slot],`${progress()}<p>${t('这局由','Level owner ')} ${who(g.levelOwner)} ${t('打级，花牌为','· wild')} ${face(wild())}</p><p>${t('双方各攻一次后补牌。伤牌满 5 张输掉小局，按总伤差升级。','Refill after both attacks. Five wounds end the game. Advance by the final gap.')}</p>${action('log',logLabel)}`),
-    clear(){sel.clear();selectionChanged();sound('undo')},
+    clear(){sel.clear();if(swapping())redraw();else selectionChanged();sound('undo')},
     sort(){
       const by=store.get('sort')==='suit'?'rank':'suit';store.set('sort',by);
       toast(by==='suit'?t('已按花色排好','Sorted by suit'):t('已按点数排好','Sorted by rank'));redraw();
@@ -367,22 +417,18 @@
     }
   };
   function choose(i){
-    if(!picking()||!plans[i])return;
+    if(!picking()||!suggestions()[i])return;
     sel.clear();plans[i].cards.forEach(id=>sel.add(id));if(sheet.open)sheet.close();selectionChanged();sound('tap');
   }
   document.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b||b.disabled)return;
     const d=b.dataset;
     if(d.action)actions[d.action]?.();
+    else if(d.target!=null)exchange(d.target);
     else if(d.card!=null)select(+d.card);
     else if(d.tab){tab=d.tab;side()}
     else if(d.plan!=null)choose(+d.plan);
-    else if(d.source!=null)targets(+d.source);
-    else if(d.target!=null&&swapping()){
-      const o=options[+d.target],from=idsOf(o.source);
-      sheet.close();g.refresh(o);const to=idsOf(o.source);
-      toast(GK.label(from)+' → '+GK.label(to));sound('swap');step();
-    }else if(d.review!=null)replay(+d.review);
+    else if(d.review!=null)replay(+d.review);
     else if(d.alt!=null){
       const on=b.getAttribute('aria-pressed')==='true';
       if(on||$$('[data-alt][aria-pressed=true]').length<5){b.setAttribute('aria-pressed',!on);alternative()}
@@ -397,15 +443,16 @@
     if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||sheet.open)return;
     const k=e.key.toLowerCase();
     if(drag){if(k==='escape')cancelDrag();return}
+    if(k==='enter'&&swapping()&&e.target.closest('button'))return;
     if(k==='enter'&&e.target.closest('button,a')&&!e.target.closest('[data-card]'))return;
     if(/^[1-9]$/.test(k)){
       const b=[...$$('.rack [data-card]'),...$$('.wounds [data-card]')][+k-1];if(b)select(+b.dataset.card);
     }else if(k==='enter'){
       e.preventDefault();
-      if(picking())actions.play();else if(swapping())sources();else if(done())result();else advance();
+      if(picking())actions.play();else if(swapping()&&sel.size)actions.draw();else if(done())result();else advance();
     }else if(k==='escape')actions.clear();
     else if(k==='s')actions.sort();
-    else if(k==='h'&&picking())choose(0);
+    else if(k==='h')actions.hint();
     else if(k==='l')actions.log();
   });
   step();

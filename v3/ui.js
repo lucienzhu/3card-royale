@@ -61,7 +61,7 @@
       'gold-base':ds.brand.goldBase,'gold-edge':ds.brand.goldEdge,'gold-center':ds.brand.gold,rival:p.gold,
       'red-tint':p.redTint,'gold-tint':p.goldTint,'green-tint':p.greenTint,'green':p.green};
     for(const [name,value] of Object.entries(vars))document.documentElement.style.setProperty('--'+name,value);
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content',p.paper);
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content',page==='home'?ds.dark.paper:p.paper);
   }
   const face=id=>`<b class="face${GK.suit(id)%2?' hot':''}">${GK.rankLabel(GK.rank(id))}${pip(GK.suit(id))}</b>`;
   function wildAs(m){
@@ -105,11 +105,12 @@
   }
   const brand=`<a class="brand" href="index.html"><img src="../brand-mark.svg" alt="">${t('深圳花牌','3Card Royale')}</a>`;
   const languages=`<label class="lang">${icon('globe')}<span>${t('简体中文','English')}</span>${icon('chevron')}<select data-lang aria-label="${t('语言','Language')}"><option value="zh-CN" ${en?'':'selected'}>简体中文</option><option value="en" ${en?'selected':''}>English</option></select></label>`;
+  const coverHand=Object.freeze([12,38,13]);
   const pages=[['home','index.html',t('首页','Home')],['play','play.html',t('牌桌','Play')],['rules','rules.html',t('玩法规则','Rules')],['design','design-system.html',t('设计系统','Design')]];
   const classic=['about.html','index.html','rules.html','design-system.html'][Math.max(0,pages.findIndex(x=>x[0]===page))];
   const route=pages.find(x=>x[0]===page)?.[1]||'index.html';
   const versions=`<a href="../${classic}?lang=${lang}">${t('经典版','Classic')} V1</a><a href="../v2/${route}?lang=${lang}">V2 · Bloom</a><a aria-current="page" href="${route}">V3${icon('check')}</a>`;
-  const links=pages.map(([id,url,name])=>`<a href="${url}" ${id===page?'aria-current="page"':''}>${name}</a>`).join('');
+  const links=(page==='home'?`<a href="#lesson">${t('试牌','Practice')}</a>`:'')+pages.map(([id,url,name])=>`<a href="${url}" ${id===page?'aria-current="page"':''}>${name}</a>`).join('');
   if($('#nav'))$('#nav').innerHTML=`<div class="nav-in wrap">
     <div class="row">${brand}<details class="versions"><summary>V3 ${icon('chevron')}</summary><div class="popover">${versions}</div></details></div>
     <nav class="navlinks">${links}</nav>
@@ -166,8 +167,7 @@
     return `<div class="score compare is-${mode}" role="img" aria-label="${caption} · ${a} ${text} ${b}">
       <b><span class="lhs">${a}</span><span class="sign">${sign}</span><span class="rhs">${b}</span></b><small>${caption}</small></div>`;
   }
-  function spread(m,level,key){
-    if(!m)return '<div class="spread">'+'<span class="empty"></span>'.repeat(3)+'</div>';
+  function ordered(m){
     const playedRank=id=>GK.rank(id===m.wild?.physical?m.wild.as:id);
     const long=m.cards.length>3;
     const lowAce=(m.kind===2||m.kind===5)&&m.rankKey[0]===3;
@@ -176,11 +176,15 @@
       const r=playedRank(id);
       return lowAce&&r===14?1:r;
     };
-    const cards=m.cards.slice().sort((a,b)=>value(a)-value(b)).map(id=>{
-      const html=card(id,{level,move:m});
-      return playedRank(id)===key?html.replace('class="pc','class="pc decisive'):html;
-    });
-    return `<div class="spread${long?' long':''}">${cards.join('')}</div>`;
+    return m.cards.slice().sort((a,b)=>value(a)-value(b));
   }
-  window.V3={t,en,lang,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,face,wildAs,store,sound,themePref,refresh,brand,languages,versions,daily,reference};
+  function spread(m,level,key){
+    if(!m)return '<div class="spread">'+'<span class="empty"></span>'.repeat(3)+'</div>';
+    const cards=ordered(m).map(id=>{
+      const html=card(id,{level,move:m});
+      return GK.rank(id===m.wild?.physical?m.wild.as:id)===key?html.replace('class="pc','class="pc decisive'):html;
+    });
+    return `<div class="spread${cards.length>3?' long':''}">${cards.join('')}${'<span class="empty"></span>'.repeat(Math.max(0,3-cards.length))}</div>`;
+  }
+  window.V3={t,en,lang,coverHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,face,wildAs,store,sound,themePref,refresh,brand,languages,versions,daily,reference};
 })();

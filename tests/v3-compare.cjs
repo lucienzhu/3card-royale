@@ -14,7 +14,7 @@ const scripts = ['app/mark', 'app/card-face', 'app/theme-tokens', 'app/bloom-ass
 function table(lang = 'zh-CN', first = 1) {
   const els = {}, clicks = [], noop = () => {};
   const node = sel => els[sel] ??= {
-    dataset: {}, style: { setProperty: noop }, addEventListener: noop,
+    dataset: {}, classList: { remove: noop }, style: { setProperty: noop }, addEventListener: noop,
     setAttribute: noop, showModal: noop
   };
   const document = {

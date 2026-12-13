@@ -3,6 +3,7 @@
   const {t,card,icon,kind,wildAs,face,sound,store,themePref}=V3;
   const byId=id=>document.getElementById('ds-'+id);
   const sections=[
+    ['identity',t('品牌','Identity'),t('标志与字标','Brand identity')],
     ['palette',t('色彩','Color'),t('主题色彩','Palette')],
     ['cards',t('牌面','Cards'),t('牌面与选牌','Card states')],
     ['details',t('字体与音效','Type & sound'),t('字体与音效','Type & sound')]
@@ -11,8 +12,18 @@
   document.title=title+' · '+t('深圳花牌','3Card Royale');
   byId('title').textContent=title;
   byId('print').innerHTML=card(12)+card(25)+card(null,{back:true});
-  byId('print-note').textContent=t('封面上的三张牌合起来是一幅深圳全景。上桌后，城市让位给牌值。三张金牌依次是牌背、手里的花牌和补成三炸的花牌。','The three cover cards share one Shenzhen skyline. In play, the picture clears to reveal the ranks. Gold cards show the back, the wild in hand and the wild played as an ace.');
-  byId('wild').innerHTML=card(null,{back:true})+card(13,{level:2})+card(13,{level:2,move:GK.evaluate([12,25,13],2)});
+  // On file: the SVG already exists on disk. Chrome opens local SVGs as
+  // documents, so keep the guide open and label the links as previews.
+  const local=location.protocol==='file:';
+  byId('assets').innerHTML=[
+    ['signature-light',t('浅底组合','On light')],
+    ['signature-dark',t('深底组合','On dark')],
+    ['flower-stock',t('三角梅纹样','Bougainvillea')]
+  ].map(([file,name])=>`<a ${local?'target="_blank" rel="noopener"':'download'} href="${file}.svg"><span><img src="${file}.svg" alt=""></span>${name} <small>SVG ${icon(local?'upRight':'download')}</small></a>`).join('');
+  byId('usage').textContent=t('横排中文是主字标，英文放在下方。金色底纹沿着三角梅的三片苞片展开，左上留给点数和花色。小尺寸和实战牌面省去细纹。','The Chinese wordmark stays on one line with the English name below. The gold pattern follows three bracts, leaving the upper left clear for the index. Small icons and game cards omit fine lines.');
+  byId('print-note').textContent=t('从左到右依次是牌背、手里的花牌和打出的花牌。首页的两张黑 A 加上红桃 2，正好补成三炸。','From left to right, the back, a wild in hand and the played wild. The two black aces from the home page become a triple with the wild 2 of hearts.');
+  byId('paper').textContent=t('纪念牌样张把福田、后海与深圳湾连成一幅画。','The souvenir triptych joins Futian, Houhai and Shenzhen Bay.');
+  byId('wild').innerHTML=card(null,{back:true})+card(13,{level:2})+card(13,{level:2,move:GK.evaluate([12,38,13],2)});
   byId('corners').textContent=t('看花牌的两个角。左上是你拿到的牌，右下是它在这一手里代替的牌。只有在牌桌上确定用法后，才会出现第二个角标。','Read the flower card from top left to bottom right. The first index shows the card you hold. The second appears at the table to show what it stands for in that play.');
   byId('index').setAttribute('aria-label',t('本页目录','On this page'));
   sections.forEach(([id,label,heading],i)=>{

@@ -13,6 +13,23 @@ body{--bar:66px;--pad:clamp(12px,1.75vw,26px);--edge:var(--line);--dock:94px;bac
 .left{display:grid;grid-template-rows:minmax(0,1fr) var(--dock);min-width:0;min-height:0}
 .felt{position:relative;container-type:size;isolation:isolate;background:var(--mat);border-radius:16px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:33% 31% 36%;overflow:hidden}
 .rack{--depth:var(--lift)}
+.lane.preview .pc{opacity:.62;box-shadow:inset 0 0 0 1px var(--line)}
+.vacant{visibility:hidden}
+.pick.suggested .pc{outline:2px dashed var(--leaf);outline-offset:-3px}
+.compare-plans{display:inline-flex;align-items:center;font:500 13px var(--ui);color:var(--leaf);min-height:30px}
+.compare-plans .i{width:14px}
+.live-play{display:grid;gap:5px;border-bottom:1px solid var(--line)}
+.live-play small{font-size:12px;color:var(--muted)}
+.live-play div{font-size:17px;word-spacing:5px}
+#actions .countdown{position:relative;overflow:hidden}
+.countdown:after{content:"";position:absolute;inset:auto 0 0;height:4px;background:#ffffffad;transform-origin:left;animation:remaining var(--wait) linear forwards}
+@keyframes remaining{to{transform:scaleX(0)}}
+button.backs{position:relative;isolation:isolate}
+button.backs:before,button.pile:before{content:"";position:absolute;inset:-6px -9px;outline:2px solid var(--leaf);border-radius:10px;background:var(--green-tint);z-index:-1}
+button.pile{color:var(--leaf)}
+.pick[data-target] .pc{outline:2px solid var(--leaf);outline-offset:-2px}
+@media(hover:hover){button.backs:hover:before,button.pile:hover:before,.pick[data-target]:hover .pc{outline-width:3px}}
+
 #rival:not(:has(.wounds .pc)) .wounds{display:none}
 .seat{position:relative;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;min-height:0}
 .player,.pile,.sort{position:absolute;z-index:3}
@@ -129,9 +146,6 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
 .pair-actions{justify-content:center;gap:10px;flex-wrap:wrap}
 .picker{flex-wrap:wrap;gap:8px;--cw:clamp(38px,11vw,52px);padding:6px 0}
 .picker button{display:flex}
-.target-list{display:grid;gap:8px;grid-template-columns:1fr 1fr}
-.target-list button{border-radius:8px;display:grid;justify-items:center;align-content:center;gap:6px;min-height:78px;border:1px solid var(--line);font-size:14px}
-.target-list .i,.target-list .face{font-size:22px}
 .prefs,.result,.review,.what{display:grid;gap:16px}
 .field{min-height:42px;justify-content:space-between;font-weight:500;font-size:15px}
 .field select:not([data-lang]),.copy{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg);font-size:14px}
@@ -147,7 +161,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
 .banner:after{content:"";display:block;width:100%;max-width:350px;aspect-ratio:3.6;margin:16px auto 0;background:var(--bay) center bottom/100% 100% no-repeat;border-radius:0 0 6px 6px}
 .banner>svg{display:block;width:62px;height:62px;margin:auto}
 #body .banner h3{font:650 26px/1.5 var(--ui)}
-@media(hover:hover){.plan:hover .plan-label{color:var(--accent)}.target-list button:hover{border-color:var(--gold)}.logs button:hover{background:var(--tint)}.pick[aria-pressed=false]:hover{transform:translateY(-5px)}.sort button:hover{color:var(--gold)}}
+@media(hover:hover){.plan:hover .plan-label{color:var(--accent)}.logs button:hover{background:var(--tint)}.pick[aria-pressed=false]:hover{transform:translateY(-5px)}.sort button:hover{color:var(--gold)}}
 @media(max-width:990px),(max-height:570px){
  .rail,.large{display:none}.compact{display:inline-flex}.game{grid-template-columns:100%}
  body{--bar:56px;--pad:12px;--dock:84px}
@@ -191,7 +205,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  .lane strong .key-rank{display:inline}
 
  #rival:not(:has(.wounds .pc)) .backs{grid-column:1 / -1;margin:0;--cw:min(12cqw,11cqh)}
- .sort{top:auto;right:2%;bottom:1%;display:none}
+ .sort{top:6%;right:2%}#you:has(.wounds .pc) .sort{display:none}
  .dock{padding:4px 7px calc(4px + env(safe-area-inset-bottom));gap:4px}
  #prompt strong{font-size:15px}#prompt>div{font-size:12px;line-height:1.42;margin-top:3px}
  #actions{gap:5px}#actions .ib{width:35px;height:38px;border:none}

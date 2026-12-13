@@ -1,13 +1,16 @@
 (function(){
   'use strict';
-  const {t,en,card,face,kind,wildAs,pip,icon,sound,store,daily}=V3;
+  const {t,en,card,face,kind,wildAs,icon,sound,store,daily}=V3;
   const $=s=>document.querySelector(s);
   document.title=t('深圳花牌 · 三张牌，打出花。','3Card Royale · A game from Shenzhen');
   const name=t('深圳花牌','3Card Royale');
-  const signature=en?'<span>3Card</span><span>Royale</span>':
-    '<span><img class="wordmark" src="../assets/wordmark-zh.svg" alt=""></span>'.repeat(2);
-  $('#copy').innerHTML=`<h1 id="name" aria-label="${name}">${signature}</h1>
-    <p>${t('一副牌，两个人，三张牌，打出花。','A three-card duel from Shenzhen.')}</p>`;
+  const style=document.createElement('style');
+  style.textContent=SZShareAssets.cityStyle.replaceAll('.sz-bloom','#city');
+  $('#city').append(style);
+  $('#city').insertAdjacentHTML('beforeend',SZBloomAssets.city);
+  $('#copy').innerHTML=`<div class="origin">${SZFlowerMark}${t('3Card Royale','深圳花牌')}</div>
+    <h1 id="name"><img class="wordmark" src="../assets/wordmark-${en?'en':'zh'}.svg" alt="${name}"></h1>
+    <p>${t('一副牌，两个人，三张牌，打出花。','Two players. Three cards. One wild twist.')}</p>`;
   function dailyPreview(){
     const seed=daily(),day=String(seed);
     const deal=new GK.Game(seed,{record:false}).view(0);
@@ -22,37 +25,47 @@
   dailyPreview();
   window.addEventListener('pageshow',e=>{if(e.persisted)dailyPreview()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)dailyPreview()});
-  const aces=GK.evaluate([12,25,13],2);
-  const flip=t('翻开花牌','Flip the flower card');
-  $('.fan').innerHTML=`${card(12)}${card(25)}<button class="turn" aria-label="${flip}" aria-pressed="false">
-      <span class="leaf">${card(null,{back:true})}${card(13,{level:2,move:aces})}</span></button>`;
-  const flipLabel=$('#flip-label'),turn=$('.turn');
-  flipLabel.innerHTML=icon('flip')+flip;
-  function showFlower(){
-    const open=turn.getAttribute('aria-pressed')!=='true';
-    turn.setAttribute('aria-pressed',String(open));
-    $('.fan').classList.toggle('open',open);
-    turn.setAttribute('aria-label',open?t('翻回牌背','Turn face down'):flip);
-    flipLabel.title=turn.getAttribute('aria-label');
-    flipLabel.innerHTML=open?
-      face(13)+t(' 当 ',' plays as ')+face(aces.wild.as)+'　'+t(`三炸 · ${aces.score} 分`,`Three aces · ${aces.score} pts`):
-      icon('flip')+flip;
-    sound(open?'play':'undo');
+  // Keep the 2♥ face up and reveal the same second index as on the table.
+  const aces=GK.evaluate(V3.coverHand,2),fan=$('.fan'),label=$('#flip-label');
+  const ask=t('花牌怎么玩？','How to play');
+  const [spade,club,wild]=V3.coverHand;
+  fan.innerHTML=card(spade)+card(club)+`<span class="leaf">${card(wild,{level:2})}${card(wild,{level:2,move:aces})}</span>`;
+  function showFlower(open){
+    fan.setAttribute('aria-pressed',String(open));
+    fan.setAttribute('aria-label',open?t('收起三炸，查看原牌','Show original cards'):t('两张 A 和一张红桃 2，点开花牌','Two aces and a two of hearts. Reveal the wild.'));
+    label.innerHTML=open?`<span>${face(13)}${t(' 当 ',' plays as ')}${face(aces.wild.as)}</span><b>${t('三炸','Three aces')} · ${aces.score} ${t('分','pts')}</b>`:'';
+    $('#learn').hidden=open;
+    $('#practice').hidden=!open;
+    $('#meta').hidden=open;
+    $('#tip').hidden=!open;
   }
-  flipLabel.setAttribute('aria-live','polite');
-  flipLabel.onclick=$('.fan').onclick=showFlower;
+  fan.onclick=()=>{
+    const open=fan.getAttribute('aria-pressed')!=='true';
+    showFlower(open);sound(open?'play':'undo');
+  };
   function start(){
     const saved=store.get('match')?.game;
     const live=saved&&saved.phase!=='match_over';
+    const play=live?t('继续对局','Resume'):t('开始对局','Play now');
     $('#start').innerHTML=`<div class="row">
-      <a class="btn big primary" href="play.html">${live?t('继续对局','Resume'):t('开始对局','Play now')}${icon('arrow')}</a>
-      <a class="btn big" href="#lesson"> ${t('新手试牌','Try a hand')}</a></div>
-      ${live?`<span class="resume">${t('第 '+saved.game+' 局 · 第 '+saved.round+' 轮','Game '+saved.game+' · Round '+saved.round)}</span>`:''}`;
+      <a class="btn big primary" href="play.html">${play}${icon('arrow')}</a>
+      <button class="btn big" id="learn">${ask}</button>
+      <a class="btn big" id="practice" href="play.html?lesson=aces&amp;start=1">${t('试打这手','Try this hand')}${icon('arrow')}</a></div>
+      <span class="resume" id="meta">${live?t('第 '+saved.game+' 局 · 第 '+saved.round+' 轮','Game '+saved.game+' · Round '+saved.round):t('双人扑克 · 与 AI 对战 · 无需注册','A two-player game from Shenzhen. Play the AI as a guest.')}</span>
+      <span class="resume" id="tip">${t('这一局，红桃 2 是花牌。它能当任意一张牌。','The 2 of hearts is wild here. It can stand for any card.')}</span>`;
+    $('#learn').onclick=()=>{fan.click();$('#practice').focus({preventScroll:true})};
+    showFlower(fan.getAttribute('aria-pressed')==='true');
+    $('.nav-play').textContent=live?t('继续','Resume'):t('开始玩','Play');
   }
+  $('.tools').insertAdjacentHTML('beforeend','<a class="nav-play btn primary" href="play.html"></a>');
   start();window.addEventListener('pageshow',start);
+  $('.foot-in .brand').innerHTML=`<img class="signature" src="signature-light.svg" alt="深圳花牌 · 3Card Royale">`;
+  const syncSignature=()=>$('.signature').src='signature-'+document.documentElement.dataset.theme+'.svg';
+  syncSignature();
+  new MutationObserver(syncSignature).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   $('#intro').innerHTML=`<h2>${t('这手，你怎么守？','How would you defend?')}</h2>
-    <p>${t('对手出了同花顺。多换一次牌，还是留三炸反攻？','Your rival played a straight flush. Take an extra swap or save three 3s for your attack?')}</p>
-    <p>${t('这局的','The flower card,')} ${face(13)}${t(' 是花牌，能帮你补齐牌型。',', is wild this game. It takes the best legal value.')}</p>
+    <p>${t('对手出了同花顺。选三张牌防守，赢几分就能换几次牌。','Beat the straight flush with three cards. Each point you win earns a swap.')}</p>
+    <p>${face(13)}${t(' 是花牌。用它凑四炸能多换一次。也可以留着三张 3，下一手反攻。',' is wild. Play four of a kind for an extra swap, or save three 3s for your counterattack.')}</p>
     <div id="plans"><button data-plan="0">${icon('bolt')}${t('试试四炸','Four of a kind')}</button><button data-plan="1">${icon('stack')}${t('留住三炸','Save a triple')}</button></div>
     <a class="text-link" href="rules.html">${t('看牌型和规则','Hand ranks and rules')} ${icon('arrow')}</a>`;
   const g=new GK.Game(2,{first:1,record:false});

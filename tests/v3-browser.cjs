@@ -29,20 +29,34 @@ async function run() {
     p.on('pageerror',e => errors.push(e.message));
     p.setDefaultTimeout(4500);
     await p.goto(base.href);
-    const edges = await p.locator('.panorama > *').evaluateAll(els => els.map(el => el.getBoundingClientRect().bottom));
-    assert.equal(edges.length,3);
-    assert.ok(Math.max(...edges)-Math.min(...edges)<1,'The printed waterfront lines up');
+    const hero = p.locator('.fan');
+    assert.deepEqual(await hero.locator(':scope > .pc .rank').allTextContents(),['A','A']);
+    assert.equal(await hero.locator('.leaf .pc:not(.declared) .rank').innerText(),'2');
+    assert.equal(await hero.getAttribute('aria-pressed'),'false');
     const daily = await p.locator('.deal .face').allInnerTexts();
     await p.tap('.hero-foot a');
     await p.waitForSelector('.rack .pc');
     assert.deepEqual(await p.locator('.rack .rank').allInnerTexts(),daily,'Daily deal opens on the previewed cards');
     await p.goto(base.href);
-    await p.tap('.turn');
+    await p.tap('#learn');
+    assert.equal(await hero.getAttribute('aria-pressed'),'true');
+    assert.equal(await hero.locator('.declared .alias .rank').innerText(),'A');
     assert.match(await p.innerText('#flip-label'),/三炸/);
-    const gold = () => p.locator('.turn .wild').evaluate(el => getComputedStyle(el).backgroundColor);
+    const gold = () => p.locator('.turn .wild:not(.declared)').evaluate(el => getComputedStyle(el).backgroundColor);
     const before = await gold();
     await p.tap('[data-theme-btn]');
     assert.equal(await gold(),before);
+    await p.tap('#practice');
+    await p.waitForSelector('.rack .pick');
+    const hand = () => p.locator('.rack .pick[aria-pressed=true]').evaluateAll(nodes => nodes.map(n=>Number(n.dataset.card)).sort((a,b)=>a-b));
+    assert.deepEqual(await hand(),[12,13,38]);
+    assert.equal(await p.evaluate(()=>BayMatch.game.phase),'attack');
+    await p.tap('.rack [data-card="12"]');
+    assert.deepEqual(await hand(),[13,38]);
+    await p.tap('.rack [data-card="12"]');
+    await p.tap('[data-action=play]');
+    await p.waitForSelector('[data-action=advance]');
+    assert.equal(await p.evaluate(()=>BayMatch.game.lastCombat.effectiveDelta),2);
     for (const [plan, swaps] of [[0,2],[1,1]]) {
       await p.goto(base.href);
       await p.tap('[data-plan="'+plan+'"]');
@@ -52,14 +66,29 @@ async function run() {
       await p.waitForSelector('[data-action=skip]');
       assert.equal(await p.evaluate(()=>BayMatch.game.pendingRefresh.remaining),swaps);
     }
-    await p.tap('[data-action=skip]');
+    // Cover a real blind trade and verify that pausing a review suspends the clock.
+    await p.tap('[data-card="19"]');
+    assert.equal(await p.locator('dialog[open]').count(),0);
+    await p.tap('.backs[data-target=opponent]');
+    assert.equal(await p.evaluate(()=>BayMatch.game.players[0].hand.includes(4)),true);
     await p.reload();
     await p.tap('[data-action=last]');
     await p.tap('[data-alt]');
+    await p.waitForTimeout(1600);
     assert.equal(await p.evaluate(()=>BayMatch.game.phase),'resolved');
+    await p.tap('#close');
+    await p.waitForFunction(()=>BayMatch.game.phase==='attack'&&BayMatch.game.currentActor()===0);
     await p.goto(url('play.html?seed=2&first=1'));
     await p.waitForSelector('.pick');
     const selected = () => p.locator('.rack [aria-pressed="true"]').count();
+    assert.equal(await p.locator('.plan:visible').count(),0);
+    await p.tap('[data-action=hint]');
+    assert.equal(await selected(),0);
+    assert.equal(await p.locator('.suggested').count(),4);
+    await p.tap('[data-action=advice]');
+    assert.ok(await p.locator('dialog .plan').count()>=2);
+    await p.tap('#close');
+    await p.tap('[data-action=clear]');
     await swipe(p,'touchCancel');
     assert.equal(await selected(),0);
     await swipe(p,'touchEnd');
@@ -71,6 +100,27 @@ async function run() {
     assert.deepEqual(await p.locator('dialog .reference li>b').allTextContents(),['7','6','5','4','3','2','1','0']);
     await p.tap('#close');
     assert.equal(await selected(),3);
+
+    await p.tap('[data-action=play]');
+    await p.tap('[data-card="19"]');
+    await p.tap('[data-card="19"]');
+    assert.equal(await p.locator('[data-target]').count(),0);
+    await p.tap('[data-card="19"]');
+    await p.tap('.pile[data-target=deck]');
+    await p.waitForFunction(()=>BayMatch.game.phase==='attack'&&BayMatch.game.currentActor()===0);
+    assert.equal(await p.evaluate(()=>BayMatch.game.players[0].hand.includes(33)),true);
+    for(const id of [1,14,40])await p.tap(`[data-card="${id}"]`);
+    assert.match(await p.innerText('#prompt'),/三炸/);
+    await p.tap('[data-action=settings]');
+    assert.ok(await p.isChecked('#auto'));
+    await p.uncheck('#auto');
+    await p.tap('#close');
+    await p.tap('[data-action=play]');
+    await p.waitForSelector('[data-action=advance]');
+    await p.waitForTimeout(1650);
+    assert.equal(await p.evaluate(()=>BayMatch.game.phase),'resolved');
+    await p.tap('[data-action=advance]');
+    await p.waitForFunction(()=>BayMatch.game.round===2);
 
     // Keep a deterministic full rack, including the ten, in view at narrow sizes.
     await p.evaluate(()=>{
@@ -84,6 +134,8 @@ async function run() {
       V3.store.set('seed',{v:1,game:g.save(),firstOption:0,first:0,history:[]});
     });
     await p.goto(url('play.html?seed=16&first=0&lang=en'));
+    await p.keyboard.press('h');
+    assert.equal(await selected(),0);
     await p.keyboard.press('h');
     assert.equal(await selected(),5);
     for (const [width,height] of [[320,568],[390,844],[568,320],[844,390],[768,1024],[1440,900]]) {
@@ -109,7 +161,7 @@ async function run() {
       assert.deepEqual(issues,[],width+'px');
     }
     assert.deepEqual(errors,[]);
-    console.log('V3 Chrome passed. Flip, both defenses, reload, review, touch cancel, five of a kind and six rack sizes.');
+    console.log('V3 Chrome passed. Flower, defense, swaps, auto/manual advance, hint, reload, review, touch, five of a kind and six sizes.');
   } finally {
     await browser.close();
   }

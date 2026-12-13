@@ -44,6 +44,21 @@ assert.deepEqual(free.history[0].hand, opening.hand);
 assert.deepEqual(free.history[0].moves, free.game.lastCombat.moves);
 free = reload(free);
 
+// The cover is a real deal. Just visiting never commits a play or alters free play.
+const acesRoute='?lesson=aces';
+let aces=open(acesRoute);
+assert.equal(aces.coverOpening,true);
+assert.equal(aces.game.currentActor(),0);
+assert.equal(aces.game.seed,103);
+assert.deepEqual(aces.game.save(),new GK.Game(103,{first:0,record:false}).save());
+aces.play([12,38,13]);
+assert.equal(aces.coverOpening,false);
+aces=reload(aces,acesRoute);
+aces.ai();
+assert.equal(aces.game.lastCombat.moves[0].wild.as,25);
+assert.equal(aces.game.lastCombat.effectiveDelta,2);
+assert.deepEqual(open().game.save(),free.game.save());
+
 // Use both real home-page choices. The table must pick up AFTER the chosen defense.
 const demo = new GK.Game(2, { first: 1, record: false });
 demo.aiStep();
