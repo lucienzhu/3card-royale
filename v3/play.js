@@ -1,6 +1,6 @@
 (function(){
   'use strict';
-  const {t,kind,card,face,icon,store,sound,wildAs,themePref,reference}=V3;
+  const {t,kind,card,face,icon,store,sound,wildAs,themePref,reference,comparison,comparator,decidingRanks,spread}=V3;
   const match=BayMatch, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
   const rank=GK.rankLabel, sheet=$('#sheet'), sel=new Set();
 
@@ -71,8 +71,7 @@
     const a=m.moves[m.attacker],b=m.moves[1-m.attacker];
     if(m.reason==='exact_tie')return t('牌型和点数完全相同。','Hand and ranks match exactly.');
     if(m.reason==='type')return t(`攻守相差 ${Math.abs(a.score-b.score)} 分。`,`Point difference: ${Math.abs(a.score-b.score)}.`);
-    const i=a.rankKey.findIndex((r,i)=>r!==b.rankKey[i]);
-    const [hi,lo]=[a.rankKey[i],b.rankKey[i]].sort((a,b)=>b-a).map(rank);
+    const [hi,lo]=decidingRanks(a,b).sort((a,b)=>b-a).map(rank);
     return t(`同型比点，${hi} 大于 ${lo}，按 1 分结算。`,`Same hand, ${hi} beats ${lo} for 1.`);
   }
   function seat(i){
@@ -82,32 +81,26 @@
         <div class="meter"><span>${t('伤势','Wounds')}</span><span class="marks">${[1,2,3,4,5].map(j=>`<svg class="${j<=n?'hit':''}" viewBox="22 11 20 26" aria-hidden="true">${SZBloomAssets.bract}<circle cx="32" cy="30.6" r="2.4"/></svg>`).join('')}</span>${n}/5</div></div>`;
     const pick=id=>(picking()||swapping())&&!i?`<button class="pick" data-card="${id}" aria-label="${GK.label(id)}${id===wild()?t(' 花牌',' wild'):''}" aria-pressed="${sel.has(id)}">${card(id,{level:g.flowerLevel})}</button>`:card(id,{level:g.flowerLevel});
     const wounds=`<div class="wounds ${n>4?'many':''}">${n?`<small>${t('伤牌','Wounds')}</small>`:''}${p.table.map(x=>x.card===null?'<span class="empty"></span>':pick(x.card)).join('')}</div>`;
-    const rack=i?`<div class="backs">${Array.from({length:p.hand.length},(_,i)=>card(0,{back:true})).join('')}</div>`:
+    const rack=i?`<div class="backs" style="--count:${p.hand.length}">${Array.from({length:p.hand.length},()=>card(0,{back:true})).join('')}</div>`:
       `<div class="rack">${sorted(p.hand).map(id=>picking()||swapping()?pick(id):'<span class="held">'+pick(id)+'</span>').join('')}</div>`;
     const detail=i?`<div class="pile">${icon('stack')} ${t('牌库','Deck')} ${g.stock.length}<br>${t('弃牌','Discard')} ${g.discard.length}</div>`:
       `<div class="sort">${tool('sort','sort',t('按花色或点数排序','Sort by suit or rank'))}</div>`;
     return `${badge}${detail}${i?rack+wounds:wounds+rack}`;
   }
-  function spread(m,level=g.flowerLevel){
-    // Sort a straight by the rank played. Keep the wild visible at the end of an overlapping group.
-    const value=id=>{
-      if(id!==m?.wild?.physical)return GK.rank(id);
-      return m.cards.length>3?15:GK.rank(m.wild.as);
-    };
-    return `<div class="spread ${m?.cards.length>3?'long':''}">${m?m.cards.slice().sort((a,b)=>value(a)-value(b)).map(id=>card(id,{level,move:m})).join(''):'<span class="empty"></span>'.repeat(3)}</div>`;
-  }
-  function duel(owner){
-    const move=g.lastCombat?.moves[owner]||g.active[owner];
-    const isMe=owner===0&&picking(),active=g.currentActor()===owner&&!g.lastCombat;
-    const m=move||(isMe&&sel.size?{cards:[...sel],...valid()}:null);
-    const info=m?.kind!=null?`${kind(m.kind)} · ${m.score}`:active&&owner?t('思考中…','Thinking…'):isMe?t('选牌中','Selecting'):t('等待出牌','Waiting');
-    return `<div class="lane ${active?'active':''}"><div class="lane-label">${owner===g.attacker?aLabel:dLabel} · ${who(owner)}</div>${spread(m)}<strong>${info}</strong></div>`;
+  function duel(owner,m,result,side){
+    const active=g.currentActor()===owner&&!g.lastCombat;
+    const key=result?.keys?.[side];
+    const rankText=key==null?'':`<span class="key-rank">${rank(key)}${t(' 点','')}</span>`;
+    const info=m?.kind!=null?`${kind(m.kind)} · <span class="hand-score">${m.score}</span>${rankText}`
+      :active&&owner?t('思考中…','Thinking…'):owner===0&&picking()?t('选牌中','Selecting'):t('等待出牌','Waiting');
+    return `<div class="lane${active?' active':''}${result?.winner===side?' winner':''}"><div class="lane-label">${side?dLabel:aLabel} · ${who(owner)}</div>${spread(m,g.flowerLevel,key)}<strong>${info}</strong></div>`;
   }
   function arena(){
-    const lc=g.lastCombat;
-    const l=lc?.moves[g.attacker],r=lc?.moves[1-g.attacker];
-    const center=lc?`<b>${l.score} <i>:</i> ${r.score}</b>`:'<b>VS</b>';
-    $('#battle').innerHTML=duel(g.attacker)+`<div class="score">${center}</div>`+duel(1-g.attacker);
+    const attack=g.lastCombat?.attacker??g.attacker,defense=1-attack;
+    const moves=(g.lastCombat?.moves||g.active).slice();
+    if(picking()&&sel.size)moves[0]={cards:[...sel],...valid()};
+    const result=comparison(moves[attack],moves[defense]);
+    $('#battle').innerHTML=duel(attack,moves[attack],result,0)+comparator(result)+duel(defense,moves[defense],result,1);
   }
   function prompt(){
     let title,sub,controls='';
@@ -182,7 +175,9 @@
   }
   function redraw(){
     const active=document.activeElement?.dataset.card;
-    $('#rival').innerHTML=seat(1);$('#you').innerHTML=seat(0);arena();prompt();side();
+    $('#rival').innerHTML=seat(1);
+    $$('#rival .backs > .back').forEach((el,i)=>el.style.setProperty('--n',i));
+    $('#you').innerHTML=seat(0);arena();prompt();side();
     if(active!=null)$(`[data-card="${active}"]`)?.focus({preventScroll:true});
   }
   function step(){
@@ -290,9 +285,11 @@
   function replay(i){
     const m=match.history[i];if(!m)return;
     reviewIndex=i;const a=m.attacker,b=1-a;
+    const result=comparison(m.moves[a],m.moves[b]);
     open(logLabel,`<div class="review"><p>${roundLabel(m)} · ${t('第 '+(m.battle+1)+' 手','Exchange '+(m.battle+1))}</p>
-      <div class="replay-pair">${[a,b].map(j=>`<div>${who(j)} · ${j===a?aLabel:dLabel}${spread(m.moves[j],m.level)}
+      <div class="replay-pair">${[a,b].map((j,side)=>`<div>${who(j)} · ${j===a?aLabel:dLabel}${spread(m.moves[j],m.level,result?.keys?.[side])}
         <b>${points(m.moves[j])}</b><div>${wildAs(m.moves[j])}</div></div>`).join('')}</div>
+      ${comparator(result)}
       <h3>${outcome(m)}</h3><p>${why(m)}</p>
       <p>${t('结算伤势','Wounds')} · ${who(0)} ${m.after[0]} / ${who(1)} ${m.after[1]}</p>
       <div class="what"><h3>${t('换个出法？','What if?')}</h3>

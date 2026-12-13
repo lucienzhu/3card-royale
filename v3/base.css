@@ -16,11 +16,13 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 [hidden]{display:none!important}
 ::selection{background:var(--red-tint)}
 .wrap{width:min(1180px,90vw);margin-inline:auto}
+#nav .wrap,#foot .wrap{width:min(88vw,1380px)}
+@media(max-width:390px){#nav .wrap,#foot .wrap{width:90vw}}
 .row,.btn,.ib,.lang,.brand,.eyebrow,.face{display:inline-flex;align-items:center;gap:10px}
 .i{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.25em;flex-shrink:0}
 .btn,.ib{justify-content:center;white-space:nowrap;transition:transform .2s var(--ease),background-color .2s,border-color .2s,box-shadow .2s}
 .btn{font-weight:550;min-height:46px;padding:0 22px;border-radius:8px;border:1px solid var(--line);background:var(--tint);font-size:15px;letter-spacing:.015em}
-.btn.primary{background:var(--primary);color:var(--primary-ink);border-color:transparent}
+.btn.primary{border-radius:32px;background:var(--primary);color:var(--primary-ink);border-color:transparent}
 .btn.big{min-height:50px;font-size:16px;padding:0 26px;border-radius:8px}
 .ib{width:40px;height:40px;border-radius:50%;flex-shrink:0;line-height:1}
 .ib .i{width:20px;height:20px}

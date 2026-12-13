@@ -29,6 +29,14 @@ async function run() {
     p.on('pageerror',e => errors.push(e.message));
     p.setDefaultTimeout(4500);
     await p.goto(base.href);
+    const edges = await p.locator('.panorama > *').evaluateAll(els => els.map(el => el.getBoundingClientRect().bottom));
+    assert.equal(edges.length,3);
+    assert.ok(Math.max(...edges)-Math.min(...edges)<1,'The printed waterfront lines up');
+    const daily = await p.locator('.deal .face').allInnerTexts();
+    await p.tap('.hero-foot a');
+    await p.waitForSelector('.rack .pc');
+    assert.deepEqual(await p.locator('.rack .rank').allInnerTexts(),daily,'Daily deal opens on the previewed cards');
+    await p.goto(base.href);
     await p.tap('.turn');
     assert.match(await p.innerText('#flip-label'),/三炸/);
     const gold = () => p.locator('.turn .wild').evaluate(el => getComputedStyle(el).backgroundColor);
@@ -38,6 +46,8 @@ async function run() {
     for (const [plan, swaps] of [[0,2],[1,1]]) {
       await p.goto(base.href);
       await p.tap('[data-plan="'+plan+'"]');
+      assert.equal(await p.innerText('.op .lhs'),plan?'6':'4');
+      assert.equal(await p.innerText('.op .rhs'),plan?'K':'6');
       await p.tap('#try-play');
       await p.waitForSelector('[data-action=skip]');
       assert.equal(await p.evaluate(()=>BayMatch.game.pendingRefresh.remaining),swaps);

@@ -13,6 +13,7 @@
   store.set('lang',lang);
   const kind=i=>t(['高牌','对子','顺子','同花','三炸','同花顺','四炸','五炸'],['High card','Pair','Straight','Flush','Three of a kind','Straight flush','Four of a kind','Five of a kind'])[i];
   const paths={
+    flip:'M8 4H5Q3 4 3 6V18Q3 20 5 20H8M16 4H19Q21 4 21 6V18Q21 20 19 20H16M12 2V6M12 18V22M6 12H18M15 9L18 12L15 15',
     arrow:'M4 12h16m-7-7 7 7-7 7',upRight:'M6 18 18 6M6 6h12v12',back:'M20 12H4m7-7-7 7 7 7',
     chevron:'m6 9 6 6 6-6', next:'m9 6 6 6-6 6',
     book:'M12 6c-2-2-6-2-10-2v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-8 0-10 2Zm0 0v15',
@@ -141,5 +142,45 @@
       return `<li><b>${v.score}</b><span>${kind(v.kind)}</span><div>${ids.map(x=>face(x)).join(' ')}</div></li>`;
     }).join('')}</ol>`;
   }
-  window.V3={t,en,lang,query,kind,icon,pip,card,face,wildAs,store,sound,themePref,refresh,brand,languages,versions,daily,reference};
+  // Use the same component of rankKey in the preview, the table and the replay.
+  // For a pair this can be the kicker. For a flush it can be the third card.
+  function decidingRanks(a,b){
+    const i=a.rankKey.findIndex((r,i)=>r!==b.rankKey[i]);
+    return [a.rankKey[i],b.rankKey[i]];
+  }
+  function comparison(a,b){
+    if(a?.kind==null||b?.kind==null)return null;
+    const {reason,effectiveDelta}=GK.outcome(a,b);
+    const mode=reason==='exact_tie'?'tie':reason==='type'?'points':'rank';
+    const keys=mode==='rank'?decidingRanks(a,b):null;
+    const values=keys?keys.map(GK.rankLabel):[a.score,b.score];
+    const winner=effectiveDelta>0?0:effectiveDelta<0?1:null;
+    return {mode,keys,values,winner};
+  }
+  function comparator(result){
+    if(!result)return '<div class="score"><b>VS</b></div>';
+    const {mode,values:[a,b],winner}=result;
+    const caption=mode==='rank'?t('比点','Ranks'):mode==='tie'?t('平手','Tie'):t('比牌型','Points');
+    const sign=winner===0?'&gt;':winner===1?'&lt;':'=';
+    const text=winner===0?t('大于','beats'):winner===1?t('小于','loses to'):t('等于','equals');
+    return `<div class="score compare is-${mode}" role="img" aria-label="${caption} · ${a} ${text} ${b}">
+      <b><span class="lhs">${a}</span><span class="sign">${sign}</span><span class="rhs">${b}</span></b><small>${caption}</small></div>`;
+  }
+  function spread(m,level,key){
+    if(!m)return '<div class="spread">'+'<span class="empty"></span>'.repeat(3)+'</div>';
+    const playedRank=id=>GK.rank(id===m.wild?.physical?m.wild.as:id);
+    const long=m.cards.length>3;
+    const lowAce=(m.kind===2||m.kind===5)&&m.rankKey[0]===3;
+    const value=id=>{
+      if(long&&id===m.wild?.physical)return 15;
+      const r=playedRank(id);
+      return lowAce&&r===14?1:r;
+    };
+    const cards=m.cards.slice().sort((a,b)=>value(a)-value(b)).map(id=>{
+      const html=card(id,{level,move:m});
+      return playedRank(id)===key?html.replace('class="pc','class="pc decisive'):html;
+    });
+    return `<div class="spread${long?' long':''}">${cards.join('')}</div>`;
+  }
+  window.V3={t,en,lang,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,face,wildAs,store,sound,themePref,refresh,brand,languages,versions,daily,reference};
 })();

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>深圳花牌 · 牌面样张 / 3Card Royale · V3</title>
 <link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="bay.css">
 <style>
  @page{size:A4;margin:0}
  body{background:var(--day);color:var(--spade);print-color-adjust:exact;-webkit-print-color-adjust:exact}
@@ -18,7 +19,9 @@
  #cards{display:grid;grid-template-columns:repeat(3,63mm);gap:6mm 3mm;margin:7mm 0 8mm;--cw:63mm}
  figure{display:flex;flex-direction:column;gap:2.5mm}
  .pc{height:88mm;border:.23mm solid var(--edge-color,var(--card-edge));box-shadow:none}
- .picked .pc{background:var(--selected);border:.66mm solid var(--primary)}
+ .picked .pc{border:.66mm solid var(--primary)}
+ .proof-row{display:contents}
+ .pc{border-radius:3.3mm}
  figcaption{font-size:9pt;line-height:1.3}
  figcaption span{font-size:8.5pt}
  #swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:2mm}
@@ -51,14 +54,20 @@
 <script src="../app/mark.js"></script>
 <script src="../app/card-face.js"></script>
 <script src="ui.js"></script>
+<script src="bay.js"></script>
 <script>
-  const cards=[
-    [12,'黑桃 A','Ace of spades'],[25,'红桃 A','Ace of hearts'],[13,'本局花牌','Wild · plays as an ace'],
-    [34,'梅花 10','Ten of clubs'],[49,'方块 Q · 选中','Selected'],[null,'三角梅牌背','Card back']
+  const cover=[
+    [12,'福田','Futian'],[25,'后海','Houhai'],[null,'深圳湾','Shenzhen Bay']
   ];
-  document.getElementById('cards').innerHTML=cards.map(([id,zh,en])=>
-    '<figure class="'+(id===49?'picked':'')+'">'+V3.card(id,{level:2,back:id===null,move:GK.evaluate([12,25,13],2)})+'<figcaption><b>'+zh+'</b><span>'+en+'</span></figcaption></figure>'
-  ).join('');
+  const states=[
+    [34,'梅花 10','Ten of clubs'],[49,'方块 Q · 选中','Selected'],[13,'花牌 · 代梅花 A','Wild as an ace']
+  ];
+  function row(cards,art){
+    return '<div class="proof-row'+(art?' panorama':'')+'">'+cards.map(([id,zh,en])=>
+      '<figure class="'+(id===49?'picked':'')+'">'+V3.card(id,{level:2,back:id===null,move:GK.evaluate([12,25,13],2)})+'<figcaption><b>'+zh+'</b><span>'+en+'</span></figcaption></figure>'
+    ).join('')+'</div>';
+  }
+  document.getElementById('cards').innerHTML=row(cover,true)+row(states,false);
   const {brand,light,dark}=SZThemeTokens;
   const swatches=[['红花',brand.red],['绿牌',light.paper],['主板',dark.paper],['金牌',brand.goldBase],['对手金',light.gold],['电路板绿',light.green]];
   document.getElementById('swatches').innerHTML=swatches.map(([label,hex])=>'<div><i style="background:'+hex+'"></i>'+label+'<code>'+hex+'</code></div>').join('');

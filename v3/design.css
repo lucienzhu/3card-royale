@@ -1,5 +1,5 @@
 [data-page="design"] main { max-width:1060px; padding-block:clamp(20px,3vw,40px) 78px; }
-.spec-cover{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:32px 0}
+.spec-cover{border-bottom:1px solid var(--line);min-height:240px;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:32px 0}
 .spec-cover h1{font-size:clamp(32px,3.8vw,52px);line-height:1.25;margin:10px 0 24px}
 #ds-index{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;font-size:15px}
 #ds-index a{padding-block:6px;color:var(--muted)}
@@ -29,9 +29,9 @@
 .spec-board{overflow:hidden;background:var(--mat);border-radius:16px}
 #ds-hand { --cw:min(var(--sample-width),var(--desktop-width)); display:flex; justify-content:center; align-items:center; padding:25px 0 8px; gap:min(1vw,12px); min-height:clamp(150px,21vw,235px); }
 #ds-hand button { position:relative; flex:none; border-radius:8px; }
-#ds-hand button .pc { transition:transform .22s var(--ease),outline-color .16s; outline:2px solid transparent; outline-offset:3px; }
+#ds-hand button .pc { transition:transform .22s var(--ease),outline-color .16s; outline:2px solid transparent; outline-offset:-2px; }
 #ds-hand button[aria-pressed=true] .pc { transform:translateY(-18%); outline-color:var(--primary); }
-#ds-hand button[aria-pressed=true]::after { content:""; position:absolute; left:calc(50% - 3px); bottom:0; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+
 #ds-eval { display:flex; align-items:center; justify-content:center; gap:6px 22px; flex-wrap:wrap; font-size:15px; padding:0 18px 26px; min-height:62px; text-align:center; }
 #ds-eval strong { color:var(--leaf); font-size:17px; }
 #ds-eval>span { color:var(--muted); font-size:14px; }
@@ -54,19 +54,19 @@
   .spec-split { grid-template-columns:1fr; gap:30px; }
   #ds-controls button:last-child { margin-left:0; }
   #ds-controls .btn { font-size:14px; padding-inline:14px; }
-  #ds-print { right:0; } #ds-print .pc:not(.declared){display:none}
+  #ds-print { right:0; }
   #ds-hand { --cw:min(var(--sample-width),max(32px,var(--mobile-width))); gap:0; }
   #ds-hand button+button { margin-left:calc(-.26 * var(--cw)); }
-  #ds-hand button[aria-pressed=true] .pc { outline-offset:0; }
+  #ds-hand button[aria-pressed=true] .pc { outline-offset:-2px; }
   .spec-head h2 small { padding-right:9px; }
 }
 @media(max-width:540px){
-  .spec-cover { padding:15px 0; min-height:176px; border-radius:16px; }
+  .spec-cover { padding:15px 0; min-height:176px; }
   .spec-cover>div:first-child { width:100%; }
   .spec-cover h1 { font-size:clamp(26px,7.4vw,36px); max-width:69%; text-wrap:balance; }
   .spec-cover .eyebrow { font-size:11px; }
   #ds-index { font-size:13px; gap:15px; }
-  #ds-print { top:15px; right:0; --cw:17vw; }
+  #ds-print {top:15px;right:0;--cw:13vw;gap:4px}
   #ds-colors button span { height:63px; border-radius:10px; margin-bottom:5px; }
   #ds-controls { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
   #ds-controls .btn { padding-inline:8px; }
@@ -80,4 +80,20 @@
   #ds-samples .btn { padding:0 12px; }
 }
 
-#ds-hand{--depth:var(--lift)}#ds-hand button[aria-pressed=true] .pc:not(.wild){background:var(--selected)}
+#ds-hand{--depth:var(--lift)}
+.spec-story{margin-top:36px;padding:24px 0 8px;border-top:1px solid var(--line);display:flex;gap:28px;align-items:center;justify-content:space-between}
+#ds-print-note{line-height:1.85;max-width:33em}
+#ds-wild{--cw:min(8.5vw,100px);display:flex;gap:8px}
+@media(max-width:760px){
+  .spec-story{display:grid;gap:22px}
+  #ds-wild{--cw:min(21vw,94px)}
+  #ds-print{--cw:13vw;gap:5px}
+  .spec-cover h1{max-width:48%}
+  .spec-cover{align-items:start}
+  #ds-index{position:absolute;bottom:16px;left:0}
+}
+@media(max-width:540px){
+  :lang(en) .spec-cover h1{line-height:1.13}
+  .spec-cover .eyebrow{font-size:10px}
+  .spec-cover{min-height:182px}
+}

@@ -10,7 +10,9 @@
   const title=t('设计系统','Design System');
   document.title=title+' · '+t('深圳花牌','3Card Royale');
   byId('title').textContent=title;
-  byId('print').innerHTML=card(null,{back:true})+card(13,{level:2})+card(13,{level:2,move:GK.evaluate([12,25,13],2)});
+  byId('print').innerHTML=card(12)+card(25)+card(null,{back:true});
+  byId('print-note').textContent=t('封面上的三张牌合起来是一幅深圳全景。上桌后，城市让位给牌值。三张金牌依次是牌背、手里的花牌和补成三炸的花牌。','The three cover cards share one Shenzhen skyline. In play, the picture clears to reveal the ranks. Gold cards show the back, the wild in hand and the wild played as an ace.');
+  byId('wild').innerHTML=card(null,{back:true})+card(13,{level:2})+card(13,{level:2,move:GK.evaluate([12,25,13],2)});
   byId('corners').textContent=t('看花牌的两个角。左上是你拿到的牌，右下是它在这一手里代替的牌。只有在牌桌上确定用法后，才会出现第二个角标。','Read the flower card from top left to bottom right. The first index shows the card you hold. The second appears at the table to show what it stands for in that play.');
   byId('index').setAttribute('aria-label',t('本页目录','On this page'));
   sections.forEach(([id,label,heading],i)=>{
