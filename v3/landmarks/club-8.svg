@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<title>深圳美术馆（新馆）</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#a4a39e"/><stop offset="1" stop-color="#d1cfc8"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f0efeb"/><stop offset="1" stop-color="#e5e3dd"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#d3d4d0"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#c4c5c0"/></linearGradient>
+<linearGradient id="shadow" x2="1" y2=".22"><stop offset="0" stop-color="#77736c" stop-opacity="0.32"/><stop offset="1" stop-color="#77736c" stop-opacity="0"/></linearGradient>
+</defs>
+<g transform="translate(0 15) scale(1 0.96)">
+<path d="M0 291L300 257V340H0Z" fill="url(#mist)"/>
+<path d="M26 278L165 249L300 267V288L148 304Z" fill="url(#shadow)"/>
+<path d="M32 278V192L153 165L274 183V260L159 283Z" fill="url(#glass)"/>
+<path d="M45.4 191.5L45.4 277M58.9 191L58.9 276M72.3 190.5L72.3 275M85.8 190L85.8 274M99.2 189.5L99.2 273M112.7 189L112.7 272M126.1 188.5L126.1 271M139.6 188L139.6 270M153 187.5L153 269M166.4 187L166.4 268M179.9 186.5L179.9 267M193.3 186L193.3 266M206.8 185.5L206.8 265M220.2 185L220.2 264M233.7 184.5L233.7 263M247.1 184L247.1 262M260.6 183.5L260.6 261" fill="none" stroke="#ffffff" stroke-width="1.7"/>
+<path d="M20 278V154L185 117L287 141V207L243 218V278L174 293V215L68 201V285Z" fill="url(#paper)"/>
+<path d="M174 293V215L184 174L287 141V207L243 218V278Z" fill="url(#side)"/>
+<path d="M68 201L174 215L243 218L287 207L159 191Z" fill="url(#shade)"/>
+<path d="M69 201L113 197V269L68 285Z" fill="url(#side)"/>
+<path d="M186 223L232 216V272L186 281Z" fill="url(#glass)"/>
+<path d="M193.7 221.8L193.7 279.5M201.3 220.7L201.3 278M209 219.5L209 276.5M216.7 218.3L216.7 275M224.3 217.2L224.3 273.5" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M20 154l20 -4.5 -20 40Z" fill="url(#mist)"/>
+<path d="M40 149.5l20 -4.5 -20 47.6Z" fill="url(#mist)"/>
+<path d="M60 145l20 -4.5 -20 55.2Z" fill="url(#mist)"/>
+<path d="M80 140.5l20 -4.5 -20 62.8Z" fill="url(#mist)"/>
+<path d="M100 136l20 -4.5 -20 70.4Z" fill="url(#mist)"/>
+<path d="M120 131.5l20 -4.5 -20 78Z" fill="url(#mist)"/>
+<path d="M140 127l20 -4.5 -20 85.6Z" fill="url(#mist)"/>
+<path d="M160 122.5l20 -4.5 -20 93.2Z" fill="url(#mist)"/>
+<path d="M20 154L185 117L287 141L174 215L185 125Z" fill="url(#paper)"/>
+<path d="M20 154L185 117L287 141" fill="none" stroke="#e9e8e3" stroke-width="1.75"/>
+<path d="M196.9 121.8L188.1 210.5M209.8 124.5L202.3 210M222.6 127.3L216.4 209.5M235.5 130L230.5 209M248.4 132.8L244.6 208.5M261.3 135.5L258.8 208M274.1 138.3L272.9 207.5" fill="none" stroke="#e9e8e3" stroke-width="2.2"/>
+<path d="M0 287L154 304L300 266V277L154 320L0 296Z" fill="url(#paper)"/>
+<path d="M0 296L154 320L300 277V281L154 327L0 300Z" fill="url(#side)"/>
+<ellipse cx="116" cy="281" rx="33" ry="4" fill="url(#shadow)"/>
+<path d="M117 281C74 261 123 243 102 219C158 243 103 263 123 281Z" fill="url(#shade)"/>
+<path d="M115 281Q76 264 101 242Q90 267 115 264Q143 260 129 233Q171 266 115 281Z" fill="url(#glass)"/>
+</g>
+</svg>

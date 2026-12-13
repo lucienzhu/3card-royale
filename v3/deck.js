@@ -3,10 +3,10 @@
   const {t,card,face,pip,icon,sound}=V3;
   const $=id=>document.getElementById(id);
   const suits=[
-    [t('黑桃','Spades'),t('福田','Futian'),t('平安金融中心','Ping An Finance Center')],
-    [t('红桃','Hearts'),t('宝安','Bao’an'),t('湾区之光摩天轮','Bay Glory Ferris wheel')],
-    [t('梅花','Clubs'),t('后海','Houhai'),t('春笋','Spring Bamboo')],
-    [t('方块','Diamonds'),t('深圳湾','Shenzhen Bay'),t('滨海天际线','Waterfront skyline')]
+    [t('黑桃','Spades'),t('城市轮廓','Skyline')],
+    [t('红桃','Hearts'),t('人间烟火','City life')],
+    [t('梅花','Clubs'),t('文体场馆','Arts & sport')],
+    [t('方块','Diamonds'),t('山海公园','Outdoors')]
   ];
   const ranks=[14,2,3,4,5,6,7,8,9,10,11,12,13];
   const idFor=(s,r)=>s*13+r-2;
@@ -23,11 +23,12 @@
   const query=V3.query;
   let rank=ranks.find(r=>rankName(r)===query.get('rank'))||14;
   let all=query.get('view')==='all',reverse=query.get('side')==='back';
-  let level=ranks.find(r=>rankName(r)===query.get('wild'))||null;
+  let level=all?null:ranks.find(r=>rankName(r)===query.get('wild'))||null;
   let suit=0,largeRank=rank,largeBack=false,zoomed=false;
 
   $('deck-title').textContent=title;
-  $('deck-note').textContent=t('从福田到深圳湾，四处风景藏在牌面的压纹里。','Four suits, four Shenzhen landmarks embossed on the cards.');
+  $('deck-note').textContent=t('52 张牌，52 处深圳风景。','52 cards, 52 places in Shenzhen.');
+  $('atlas').innerHTML=t('深圳五十二景 · 图鉴 PDF','52 views of Shenzhen · PDF')+icon('upRight');
   document.title=title+' · '+V3.brandName;
   $('exit').innerHTML=icon('close');
   $('exit').setAttribute('aria-label',t('关闭大图','Close viewer'));
@@ -67,9 +68,11 @@
     if(url.href!==location.href)history.replaceState(null,'',url.href);
   }
   function subject(s,r,isBack){
-    if(isBack)return [t('牌背','Card back'),t('金底三角梅','Bougainvillea on gold')];
-    if(s===1&&r===level)return [t('花牌','Wild card'),t('本局打 '+rankName(r)+'，红桃 '+rankName(r)+' 可以代替任意一张牌。','At level '+rankName(r)+', this heart can stand for any card.')];
-    return suits[s].slice(1);
+    const art=SZLandmarks[idFor(s,r)];
+    const name=t(art.zh,art.en),where=t(art.area,art.district);
+    if(isBack)return [t('牌背','Card back'),t('金底三角梅','Bougainvillea on gold'),t('三片花瓣围着一枚金色的心。','Three petals surround a golden heart.')];
+    if(s===1&&r===level)return [t('花牌','Wild card'),name,t('打 '+rankName(r)+' 时，这张红桃可以代替任意一张牌。点「看原牌」回到'+name+'。','At level '+rankName(r)+', this heart is wild. Choose Original to see '+name+'.')];
+    return [name,where,t(art.note,art.detail)];
   }
   // The two faces share an axis. Tilt belongs to a separate parent so a flip
   // never changes the point under the pointer.
@@ -79,15 +82,19 @@
   function exhibit(s,r){
     return '<button class="exhibit" data-suit="'+s+'" data-value="'+r+'" aria-haspopup="dialog">'+
       '<span class="dk-plate">'+sheet(s,r)+'</span>'+
-      (all?'':'<span class="dk-caption"></span>')+'</button>';
+      '<span class="dk-caption"></span>'+'</button>';
   }
   function labelGallery(){
     for(const btn of gallery.querySelectorAll('.exhibit')){
       const s=+btn.dataset.suit,r=+btn.dataset.value;
-      const [where,what]=subject(s,r,reverse);
-      btn.setAttribute('aria-label',t('放大查看','View')+' '+smallLabel(s,r)+' · '+where+' · '+what);
+      const [name,area]=subject(s,r,reverse);
+      btn.setAttribute('aria-label',t('放大查看','View')+' '+smallLabel(s,r)+' · '+name+' · '+area);
       const caption=btn.querySelector('.dk-caption');
-      if(caption)caption.innerHTML='<span class="dk-caption-name">'+face(idFor(s,r))+'<strong>'+where+'</strong>'+icon('upRight')+'</span><span class="dk-what">'+what+'</span>';
+      if(all){
+        caption.textContent=reverse?smallLabel(s,r):name;
+      }else{
+        caption.innerHTML='<span class="dk-caption-name"><strong>'+name+'</strong>'+icon('upRight')+'</span><span class="dk-what">'+face(idFor(s,r))+' '+area+'</span>';
+      }
     }
     $('deck-live').textContent=(all?full:rankName(rank))+' · '+(reverse?showBack:showFace);
     $('turn-set').innerHTML=icon('flip')+t(reverse?'看正面':'看背面',reverse?'Faces':'Backs');
@@ -100,8 +107,8 @@
     $('collection').classList.toggle('all',all);
     $('collection').classList.toggle('reverse',reverse);
     $('layout').innerHTML=(all?icon('cards'):gridIcon)+(all?single:full);
-    gallery.innerHTML=suits.map(([name],s)=>all?
-      '<section class="deck-suit"><h2>'+pip(s)+'<span>'+name+'</span></h2>'+ranks.map(r=>exhibit(s,r)).join('')+'</section>':
+    gallery.innerHTML=suits.map(([name,theme],s)=>all?
+      '<section class="deck-suit"><h2>'+pip(s)+'<span>'+theme+'</span><small>'+name+'</small></h2>'+ranks.map(r=>exhibit(s,r)).join('')+'</section>':
       exhibit(s,rank)).join('');
     pressed($('rank-list'),'rank',rank);
     labelGallery();
@@ -114,6 +121,7 @@
   };
   $('layout').onclick=()=>{
     all=!all;
+    level=null;
     reverse=false;
     renderGallery();
     sound('deal');
@@ -131,12 +139,12 @@
     const target=e.target.closest('[data-suit]');
     if(target)selectCard(+target.dataset.suit,largeRank);
   };
+  const cardNumber=()=>all?13*suit+ranks.indexOf(largeRank):4*ranks.indexOf(largeRank)+suit;
   function detailText(){
-    const [where,what]=subject(suit,largeRank,largeBack);
-    const pos=4*ranks.indexOf(largeRank)+suit+1;
-    $('detail-index').textContent=title+'　'+String(pos).padStart(2,'0')+' / 52';
-    $('detail-title').innerHTML=face(idFor(suit,largeRank))+' '+where;
-    $('detail-note').textContent=what;
+    const [name,area,note]=subject(suit,largeRank,largeBack);
+    $('detail-index').textContent=String(cardNumber()+1).padStart(2,'0')+' / 52　'+(largeBack?title:suits[suit][1]+' · '+area);
+    $('detail-title').innerHTML=face(idFor(suit,largeRank))+' '+name;
+    $('detail-note').textContent=note;
     detail.setAttribute('aria-label',zoomed?t('拖动查看，点按还原','Drag to inspect. Tap to zoom out.'):largeBack?showFace:showBack);
     detail.classList.toggle('reverse',largeBack);
     $('turn-one').innerHTML=icon('flip')+(largeBack?showFace:showBack);
@@ -167,8 +175,9 @@
     sound('tap');
   }
   function move(dir){
-    const step=(4*ranks.indexOf(largeRank)+suit+dir+52)%52;
-    selectCard(step%4,ranks[Math.floor(step/4)]);
+    const step=(cardNumber()+dir+52)%52;
+    if(all)selectCard(Math.floor(step/13),ranks[step%13]);
+    else selectCard(step%4,ranks[Math.floor(step/4)]);
   }
   function flip(){
     setZoom(false);
@@ -200,7 +209,7 @@
   viewer.addEventListener('close',()=>{
     const last=document.activeElement?.closest('.exhibit');
     rank=largeRank;
-    if(!all&&level!==rank)level=null;
+    if(all||level!==rank)level=null;
     renderGallery();
     if(last){
       const selector=all?'[data-value="'+rank+'"]':'';

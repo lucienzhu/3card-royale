@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<title>华润大厦</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#a4a39e"/><stop offset="1" stop-color="#d1cfc8"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f0efeb"/><stop offset="1" stop-color="#e5e3dd"/></linearGradient>
+<linearGradient id="shadow" x2="1" y2=".22"><stop offset="0" stop-color="#77736c" stop-opacity="0.32"/><stop offset="1" stop-color="#77736c" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M135 307V278H159V263L182 260V306H201V247L208 244H226V296H244V275H254V266H275V300H300V340H120Z" fill="url(#mist)"/>
+<path d="M95 133C132 178 149 246 156 340H75Z" fill="url(#shadow)"/>
+<path d="M95 133C61 171 50 260 66 323H124C140 260 129 171 95 133Z" fill="url(#paper)"/>
+<path d="M95 133C126 194 104 275 79 323H124C140 260 129 171 95 133Z" fill="url(#shade)"/>
+<path d="M95 133C60 183 71 278 104 323H89C64 273 54 194 95 133Z" fill="url(#side)"/>
+<path d="M95 133C67 183 65 269 76 316M95 133C79 187 80 265 86 315M95 133C89 190 91 267 96 312M95 133C114 187 111 263 105 312M95 133C125 187 123 262 116 308" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M95 133Q67 197 111 222M95 133Q123 197 80 222M62 275Q63 304 120 320M129 275Q127 303 71 320" fill="none" stroke="#ffffff" stroke-width="1.45"/>
+<path d="M0 340Q38 284 179 291Q128 296 112 340Z" fill="url(#paper)"/>
+<path d="M6 340Q59 290 179 291Q130 297 108 340Z" fill="url(#side)"/>
+<path d="M23 340Q80 294 179 291Q97 297 55 340Z" fill="#ffffff"/>
+<path d="M122 340C172 299 232 303 300 282V340Z" fill="url(#mist)"/>
+<path d="M133 340C188 305 254 319 300 286V300C245 330 184 311 133 340Z" fill="#ffffff"/>
+</svg>

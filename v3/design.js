@@ -22,7 +22,7 @@
     ['petal',t('标志','Mark')],
     ['app-icon',t('应用图标','App icon')]
   ].map(([file,name])=>`<a ${local?'target="_blank" rel="noopener"':'download'} href="${file}.svg"><span><img src="${file}.svg" alt=""></span>${name} <small>SVG ${icon(local?'upRight':'download')}</small></a>`).join('');
-  byId('usage').textContent=t('三片苞片，一手三张。花心的红桃取自牌面，每一局的红桃级牌就是花牌。','Three bracts for a hand of three. The heart cut into the centre comes from the cards. At each level, the matching heart is wild.');
+  byId('usage').textContent=t('三角梅的三片苞片，代表一手三张牌。花心沿用牌上的红桃轮廓。小图标用纯金色 #F2CD5D，放大后加一层浅金高光。','Three bracts for a hand of three. The heart matches the one on the cards. Small icons use solid gold #F2CD5D. Larger marks add a soft highlight.');
   byId('formats').innerHTML=[
     ['mono.svg',t('单色 SVG','Monochrome SVG')],
     ['favicon.svg',t('标签页 SVG','Favicon SVG')],
@@ -30,7 +30,7 @@
     ['app-icon.png','1024 × 1024 PNG']
   ].map(([file,name])=>`<a class="text-link" ${local?'target="_blank" rel="noopener"':'download'} href="${file}">${name} ${icon(local?'upRight':'download')}</a>`).join('');
   byId('print-note').textContent=t('从左到右依次是牌背、手里的花牌和打出的花牌。首页的两张黑 A 加上红桃 2，正好补成三炸。','From left to right, the back, a wild in hand and the played wild. The two black aces from the home page become a triple with the wild 2 of hearts.');
-  byId('paper').innerHTML=t('四种花色共用白色纸底。压纹依次是福田、宝安、后海和深圳湾。','Four suits on white paper. The reliefs show Futian, Bao’an, Houhai and Shenzhen Bay.')+` <a href="${V3.query.get('from')==='table'?V3.tableLink('deck.html'):'deck.html'}">${t('牌面图鉴','Deck')} ${icon('next')}</a>`;
+  byId('paper').innerHTML=t('52 张牌各有一幅深圳浮雕。四张 A 依次是平安金融中心、湾区之光、华润大厦和深圳湾公园。','Each card carries its own relief. The aces show Ping An Finance Center, Bay Glory, China Resources Tower and Shenzhen Bay Park.')+` <a href="${V3.query.get('from')==='table'?V3.tableLink('deck.html'):'deck.html'}">${t('牌面图鉴','Deck')} ${icon('next')}</a>　<a href="atlas.pdf" target="_blank" rel="noopener">${t('五十二景 PDF','Atlas PDF')} ${icon('upRight')}</a>`;
   byId('lesson').innerHTML=t('试打这手','Try this hand')+icon('next');
   byId('wild').innerHTML=card(null,{back:true})+card(13,{level:2})+card(13,{level:2,move:GK.evaluate(V3.coverHand,2)});
   byId('corners').textContent=t('看花牌的两个角。左上是你拿到的牌，右下是它在这一手里代替的牌。只有在牌桌上确定用法后，才会出现第二个角标。','Read the flower card from top left to bottom right. The first index shows the card you hold. The second appears at the table to show what it stands for in that play.');

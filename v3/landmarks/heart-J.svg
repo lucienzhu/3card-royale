@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<title>深圳欢乐谷</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#a4a39e"/><stop offset="1" stop-color="#d1cfc8"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f0efeb"/><stop offset="1" stop-color="#e5e3dd"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#d3d4d0"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#c4c5c0"/></linearGradient>
+</defs>
+<path d="M0 282L53 220L89 234L173 170L214 211L264 179L300 213V340H0Z" fill="url(#mist)"/>
+<g transform="translate(28 323) scale(1.42)">
+<path d="M-17 0L0-115L17 0M-9-58H9" fill="none" stroke="#cdccc6" stroke-width="4"/>
+</g>
+<g transform="translate(70 323) scale(0.72)">
+<path d="M-17 0L0-115L17 0M-9-58H9" fill="none" stroke="#cdccc6" stroke-width="4"/>
+</g>
+<g transform="translate(112 323) scale(0.72)">
+<path d="M-17 0L0-115L17 0M-9-58H9" fill="none" stroke="#cdccc6" stroke-width="4"/>
+</g>
+<g transform="translate(154 323) scale(0.72)">
+<path d="M-17 0L0-115L17 0M-9-58H9" fill="none" stroke="#cdccc6" stroke-width="4"/>
+</g>
+<g transform="translate(196 323) scale(0.72)">
+<path d="M-17 0L0-115L17 0M-9-58H9" fill="none" stroke="#cdccc6" stroke-width="4"/>
+</g>
+<g transform="translate(238 323) scale(0.72)">
+<path d="M-17 0L0-115L17 0M-9-58H9" fill="none" stroke="#cdccc6" stroke-width="4"/>
+</g>
+<g transform="translate(280 323) scale(0.72)">
+<path d="M-17 0L0-115L17 0M-9-58H9" fill="none" stroke="#cdccc6" stroke-width="4"/>
+</g>
+<path d="M110 340L143 149L161 340M263 329L235 127L210 338" fill="none" stroke="#cdccc6" stroke-width="6"/>
+<path d="M108 340L141 149L159 340M261 329L233 127L208 338" fill="none" stroke="#f6f5f2" stroke-width="3"/>
+<path d="M-24 166C90 128 61 282 164 280C266 278 302 103 221 102C132 102 69 268 209 253Q250 250 319 188" fill="none" stroke="#aeada7" stroke-width="17"/>
+<path d="M-24 166C90 128 61 282 164 280C266 278 302 103 221 102C132 102 69 268 209 253Q250 250 319 188" fill="none" stroke="#f6f5f2" stroke-width="12"/>
+<path d="M-24 166C90 128 61 282 164 280C266 278 302 103 221 102C132 102 69 268 209 253Q250 250 319 188" fill="none" stroke="#cdccc6" stroke-width="9" stroke-dasharray="3 6"/>
+<g transform="translate(17 163) rotate(8)">
+<rect x="-12" y="-20" width="24" height="14" fill="url(#shade)" rx="3"/>
+<path d="M-13-23H-9L-6-16H13L10-9H-13Z" fill="url(#paper)"/>
+<circle cx="-7" cy="-6" r="3" fill="url(#side)"/>
+<circle cx="7" cy="-6" r="3" fill="url(#side)"/>
+</g>
+<g transform="translate(42 178) rotate(37)">
+<rect x="-12" y="-20" width="24" height="14" fill="url(#shade)" rx="3"/>
+<path d="M-13-23H-9L-6-16H13L10-9H-13Z" fill="url(#paper)"/>
+<circle cx="-7" cy="-6" r="3" fill="url(#side)"/>
+<circle cx="7" cy="-6" r="3" fill="url(#side)"/>
+</g>
+<g transform="translate(60 200) rotate(55)">
+<rect x="-12" y="-20" width="24" height="14" fill="url(#shade)" rx="3"/>
+<path d="M-13-23H-9L-6-16H13L10-9H-13Z" fill="url(#paper)"/>
+<circle cx="-7" cy="-6" r="3" fill="url(#side)"/>
+<circle cx="7" cy="-6" r="3" fill="url(#side)"/>
+</g>
+<g transform="translate(74 226) rotate(57)">
+<rect x="-12" y="-20" width="24" height="14" fill="url(#shade)" rx="3"/>
+<path d="M-13-23H-9L-6-16H13L10-9H-13Z" fill="url(#paper)"/>
+<circle cx="-7" cy="-6" r="3" fill="url(#side)"/>
+<circle cx="7" cy="-6" r="3" fill="url(#side)"/>
+</g>
+<g transform="translate(91 248) rotate(43)">
+<rect x="-12" y="-20" width="24" height="14" fill="url(#shade)" rx="3"/>
+<path d="M-13-23H-9L-6-16H13L10-9H-13Z" fill="url(#paper)"/>
+<circle cx="-7" cy="-6" r="3" fill="url(#side)"/>
+<circle cx="7" cy="-6" r="3" fill="url(#side)"/>
+</g>
+<g transform="translate(32 347) scale(0.77)">
+<path d="M-4 0L-6-26L-18-42L-5-33L4-67L3-33L23-45L5-25L4 0Z" fill="url(#side)"/>
+<path d="M-17-30C-44-22-55-48-36-58C-44-72-27-84-14-78C-6-97 28-94 30-71C55-62 41-37 29-36Q19-25 1-38Q-13-31-17-30" fill="url(#mist)"/>
+<path d="M-45-48Q-41-27-14-45Q-7-51 8-44Q30-40 42-61Q48-39 25-34Q16-27 1-38Q-31-14-45-48" fill="url(#side)"/>
+</g>
+<g transform="translate(289 335) scale(1.03)">
+<path d="M-4 0L-6-26L-18-42L-5-33L4-67L3-33L23-45L5-25L4 0Z" fill="url(#side)"/>
+<path d="M-17-30C-44-22-55-48-36-58C-44-72-27-84-14-78C-6-97 28-94 30-71C55-62 41-37 29-36Q19-25 1-38Q-13-31-17-30" fill="url(#mist)"/>
+<path d="M-45-48Q-41-27-14-45Q-7-51 8-44Q30-40 42-61Q48-39 25-34Q16-27 1-38Q-31-14-45-48" fill="url(#side)"/>
+</g>
+<g transform="translate(241 364) scale(0.88)">
+<path d="M-4 0L-6-26L-18-42L-5-33L4-67L3-33L23-45L5-25L4 0Z" fill="url(#side)"/>
+<path d="M-17-30C-44-22-55-48-36-58C-44-72-27-84-14-78C-6-97 28-94 30-71C55-62 41-37 29-36Q19-25 1-38Q-13-31-17-30" fill="url(#mist)"/>
+<path d="M-45-48Q-41-27-14-45Q-7-51 8-44Q30-40 42-61Q48-39 25-34Q16-27 1-38Q-31-14-45-48" fill="url(#side)"/>
+</g>
+<path d="M0 332Q14 306 57 310T124 324Q180 292 237 314L300 294V340H0Z" fill="url(#glass)"/>
+</svg>

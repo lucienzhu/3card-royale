@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<title>平安金融中心</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f0efeb"/><stop offset="1" stop-color="#e5e3dd"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#d3d4d0"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#c4c5c0"/></linearGradient>
+<linearGradient id="shadow" x2="1" y2=".22"><stop offset="0" stop-color="#77736c" stop-opacity="0.32"/><stop offset="1" stop-color="#77736c" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M118 340V243l28.7 -6  12.3 5V340" fill="url(#mist)"/>
+<path d="M146.7 237l12.3 5V340h-12.3Z" fill="url(#side)"/>
+<path d="M161 340V275l16.1 -6  6.9 5V340" fill="url(#mist)"/>
+<path d="M177.1 269l6.9 5V340h-6.9Z" fill="url(#side)"/>
+<path d="M185 340V216l23.8 -6  10.2 5V340" fill="url(#mist)"/>
+<path d="M208.8 210l10.2 5V340h-10.2Z" fill="url(#side)"/>
+<path d="M220 340V265l42 -6  18 5V340" fill="url(#mist)"/>
+<path d="M262 259l18 5V340h-18Z" fill="url(#side)"/>
+<path d="M270 340V252l23.8 -6  10.2 5V340" fill="url(#mist)"/>
+<path d="M293.8 246l10.2 5V340h-10.2Z" fill="url(#side)"/>
+<path d="M91 131 186 340H80Z" fill="url(#shadow)"/>
+<path d="M91 131 112 169 135 313 145 340H37L47 313 70 169Z" fill="url(#paper)"/>
+<path d="M91 131 112 169 135 313 145 340H91Z" fill="url(#side)"/>
+<path d="M91 131 77 180 65 340H46L72 172Z" fill="url(#mist)"/>
+<path d="M91 131 104 180 119 340H135L111 170Z" fill="#ffffff"/>
+<path d="M91 131 84 181 79 340H65L78 179Z" fill="url(#glass)"/>
+<path d="M91 144V340M95 164 104 340" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M-2 340V292l30.1 -6  12.9 5V340" fill="url(#mist)"/>
+<path d="M28.1 286l12.9 5V340h-12.9Z" fill="url(#side)"/>
+<path d="M25 340V314l18.9 -6  8.1 5V340" fill="url(#mist)"/>
+<path d="M43.9 308l8.1 5V340h-8.1Z" fill="url(#side)"/>
+<path d="M128 340V303l21 -6  9 5V340" fill="url(#mist)"/>
+<path d="M149 297l9 5V340h-9Z" fill="url(#side)"/>
+<path d="M159 340V326l32.9 -6  14.1 5V340" fill="url(#mist)"/>
+<path d="M191.9 320l14.1 5V340h-14.1Z" fill="url(#side)"/>
+<path d="M236 340V300l42 -6  18 5V340" fill="url(#mist)"/>
+<path d="M278 294l18 5V340h-18Z" fill="url(#side)"/>
+</svg>

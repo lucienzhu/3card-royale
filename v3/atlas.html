@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>深圳五十二景 · 深圳花牌</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="base.css">
+<style>
+ @page{size:A3 portrait;margin:0}
+ body{print-color-adjust:exact;-webkit-print-color-adjust:exact;color:#202321;background:#ecece9}
+ main{margin:auto;width:297mm;height:419mm;padding:10mm 12mm 8mm;background:#f8f8f6;display:flex;flex-direction:column;justify-content:space-between}
+ header,footer{display:flex;align-items:center;justify-content:space-between;margin-inline:5mm}
+ header{border-bottom:.22mm solid #bbbcb6;padding-bottom:5mm}
+ header img{width:49mm}
+ h1{font-size:20pt;line-height:1.2;letter-spacing:.03em}
+ header div{text-align:right}
+ header p{font:500 8pt/1.6 var(--ui);letter-spacing:.15em;color:#636762;margin-top:.8mm}
+ section{--cw:27mm;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(2,44mm);row-gap:.8mm;text-align:center}
+ section+section{border-top:.2mm solid #d9dbd6;padding-top:3.4mm}
+ section h2{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1mm;height:calc(1.4 * var(--cw));font-size:12pt}
+ h2 .pip{font-size:21pt;margin:0 0 1.5mm}
+ h2 small{font-size:7pt;text-transform:uppercase;font-weight:550;letter-spacing:.09em;color:#646b65}
+ section:nth-of-type(even) h2 .pip{color:var(--heart)}
+ figure{margin:0}
+ figcaption{font-size:7.6pt;line-height:1.4;margin-top:1.45mm;white-space:nowrap}
+ .pc{--depth:0 .28mm .45mm #1118110f}
+ .pc:not(.wild) .engraving{top:19.0476%;opacity:1}
+ .pc .idx{font-size:.29em;top:.3em;left:.18em}
+ footer{font-size:8pt;color:#646b65;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="signature-light.svg" alt="深圳花牌 · 3Card Royale">
+  <div><h1>深圳五十二景</h1><p>52 VIEWS OF SHENZHEN</p></div>
+</header>
+<footer><span>深圳花牌　·　牌面图鉴</span><span>3CARD ROYALE　 /　 V3</span></footer>
+</main>
+<script src="../gamecore.js"></script>
+<script src="../app/theme-tokens.js"></script>
+<script src="../app/card-face.js"></script>
+<script src="ui.js"></script>
+<script src="landmarks.js"></script>
+<script>
+  const groups=[['城市轮廓','Skyline'],['人间烟火','City life'],['文体场馆','Arts & sport'],['山海公园','Outdoors']];
+  const ranks=[14,2,3,4,5,6,7,8,9,10,11,12,13];
+  const sheets=groups.map(([title,subtitle],s)=>{
+    const faces=ranks.map(r=>{
+      const id=s*13+r-2;
+      return '<figure>'+V3.card(id)+'<figcaption>'+SZLandmarks[id].zh+'</figcaption></figure>';
+    });
+    return '<section><h2>'+V3.pip(s)+title+'<small>'+subtitle+'</small></h2>'+faces.join('')+'</section>';
+  });
+  document.querySelector('footer').insertAdjacentHTML('beforebegin',sheets.join(''));
+</script>
+</body>
+</html>

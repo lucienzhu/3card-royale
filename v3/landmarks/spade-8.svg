@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<title>深圳证券交易所</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#a4a39e"/><stop offset="1" stop-color="#d1cfc8"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f0efeb"/><stop offset="1" stop-color="#e5e3dd"/></linearGradient>
+</defs>
+<path d="M0 340V266l33.6 -6  14.4 5V340" fill="url(#mist)"/>
+<path d="M33.6 260l14.4 5V340h-14.4Z" fill="url(#side)"/>
+<path d="M54 340V233l36.4 -6  15.6 5V340" fill="url(#mist)"/>
+<path d="M90.4 227l15.6 5V340h-15.6Z" fill="url(#side)"/>
+<path d="M216 340V179l25.9 -6  11.1 5V340" fill="url(#mist)"/>
+<path d="M241.9 173l11.1 5V340h-11.1Z" fill="url(#side)"/>
+<path d="M256 340V216l34.3 -6  14.7 5V340" fill="url(#mist)"/>
+<path d="M290.3 210l14.7 5V340h-14.7Z" fill="url(#side)"/>
+<path d="M153 73 222 55 263 64V310L153 331Z" fill="url(#paper)"/>
+<path d="M222 55 263 64V310L222 324Z" fill="url(#side)"/>
+<path d="M155 73V322" fill="none" stroke="#e9e8e3" stroke-width="2"/>
+<path d="M164 70.7V322" fill="none" stroke="#e9e8e3" stroke-width="2"/>
+<path d="M173 68.4V322" fill="none" stroke="#e9e8e3" stroke-width="2"/>
+<path d="M182 66.1V322" fill="none" stroke="#e9e8e3" stroke-width="2"/>
+<path d="M191 63.8V322" fill="none" stroke="#e9e8e3" stroke-width="2"/>
+<path d="M200 61.5V322" fill="none" stroke="#e9e8e3" stroke-width="2"/>
+<path d="M209 59.2V322" fill="none" stroke="#e9e8e3" stroke-width="2"/>
+<path d="M153 80l69 -18 41 10" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M153 88l69 -17.62 41 10" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M153 96l69 -17.24 41 10" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M153 104l69 -16.86 41 10" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M153 112l69 -16.48 41 10" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M153 120l69 -16.1 41 10" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M153 128l69 -15.72 41 10" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M153 136l69 -15.34 41 10" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M153 144l69 -14.96 41 10" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M153 152l69 -14.58 41 10" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M153 160l69 -14.2 41 10" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M153 168l69 -13.82 41 10" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M153 176l69 -13.44 41 10" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M153 184l69 -13.06 41 10" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M153 192l69 -12.68 41 10" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M153 200l69 -12.3 41 10" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M153 208l69 -11.92 41 10" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M153 216l69 -11.54 41 10" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M153 224l69 -11.16 41 10" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M46 274 245 244 300 254 223 285 142 295Z" fill="url(#shade)"/>
+<path d="M46 224 247 194 300 209V254L247 244 46 274Z" fill="url(#paper)"/>
+<path d="M247 194 300 209V254L247 244Z" fill="url(#side)"/>
+<path d="M47 270l12 -44 11 40 -11 -29Z" fill="url(#side)"/>
+<path d="M72 266.25l12 -44 11 40 -11 -29Z" fill="url(#side)"/>
+<path d="M97 262.5l12 -44 11 40 -11 -29Z" fill="url(#side)"/>
+<path d="M122 258.75l12 -44 11 40 -11 -29Z" fill="url(#side)"/>
+<path d="M147 255l12 -44 11 40 -11 -29Z" fill="url(#side)"/>
+<path d="M172 251.25l12 -44 11 40 -11 -29Z" fill="url(#side)"/>
+<path d="M197 247.5l12 -44 11 40 -11 -29Z" fill="url(#side)"/>
+<path d="M222 243.75l12 -44 11 40 -11 -29Z" fill="url(#side)"/>
+<path d="M0 325 222 305 300 318V340H0Z" fill="url(#mist)"/>
+<path d="M60 330 209 317 278 324Z" fill="url(#side)"/>
+</svg>

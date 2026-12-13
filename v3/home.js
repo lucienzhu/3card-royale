@@ -179,7 +179,7 @@
   preview();
   const dirs=[
     ['book',t('玩法规则','Rules'),t('对调攻守，比较两手牌。','Compare attack and defense.'),'rules.html'],
-    ['cards',t('牌面图鉴','Deck'),t('一副牌，四处深圳风景。','One deck, four Shenzhen landmarks.'),'deck.html'],
+    ['cards',t('牌面图鉴','Deck'),t('一副牌，52 处深圳风景。','One deck, 52 places in Shenzhen.'),'deck.html'],
     ['stack',t('设计系统','Design'),t('从三角梅到一张花牌。','From the flower to the wild card.'),'design-system.html']
   ];
   $('#explore').innerHTML=dirs.map(([i,title,desc,url])=>`<a href="${url}">${icon(i)}<div><h3>${title}</h3><p>${desc}</p></div>${icon('next')}</a>`).join('');

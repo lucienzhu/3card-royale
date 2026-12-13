@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<title>大芬油画村</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#a4a39e"/><stop offset="1" stop-color="#d1cfc8"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f0efeb"/><stop offset="1" stop-color="#e5e3dd"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#d3d4d0"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#c4c5c0"/></linearGradient>
+<linearGradient id="shadow" x2="1" y2=".22"><stop offset="0" stop-color="#77736c" stop-opacity="0.32"/><stop offset="1" stop-color="#77736c" stop-opacity="0"/></linearGradient>
+</defs>
+<rect x="0" y="268" width="300" height="72" fill="url(#mist)"/>
+<path d="M300 53L195 113V271L300 302Z" fill="url(#mist)"/>
+<path d="M300 109L200 151V165L300 136Z" fill="url(#side)"/>
+<path d="M300 140L232 159V276L300 292Z" fill="url(#shade)"/>
+<path d="M0 152L105 191V274L0 309Z" fill="url(#side)"/>
+<path d="M0 147L110 191L108 207L0 173Z" fill="url(#paper)"/>
+<g transform="translate(40 211) rotate(8)">
+<rect x="0" y="0" width="68" height="95" fill="url(#paper)"/>
+<rect x="6" y="6" width="56" height="83" fill="url(#glass)"/>
+<circle cx="35" cy="32" r="15" fill="url(#paper)"/>
+</g>
+<g transform="translate(220 204) rotate(-7)">
+<rect x="0" y="0" width="73" height="95" fill="url(#side)"/>
+<rect x="5" y="4" width="61" height="84" fill="url(#paper)"/>
+<rect x="10" y="10" width="50" height="71" fill="url(#glass)"/>
+</g>
+<ellipse cx="159" cy="315" rx="120" ry="10" fill="url(#shadow)"/>
+<path d="M157 103L168 105L232 305L220 309Z" fill="url(#shade)"/>
+<path d="M154 109L165 108L112 325L99 327ZM166 110L178 111L194 329L181 327Z" fill="url(#side)"/>
+<g transform="translate(100 144) rotate(-7)">
+<rect x="56" y="-36" width="12" height="202" fill="url(#shade)"/>
+<rect x="56" y="-36" width="8" height="200" fill="url(#paper)"/>
+<rect x="0" y="0" width="125" height="141" fill="url(#shade)"/>
+<rect x="-4" y="-4" width="125" height="141" fill="url(#paper)"/>
+<rect x="3" y="4" width="111" height="125" fill="url(#mist)"/>
+<circle cx="78" cy="38" r="18" fill="url(#paper)"/>
+<path d="M3 91L34 48L71 90L114 62V129H3Z" fill="url(#side)"/>
+<path d="M3 116Q55 111 78 91L114 66V129H3Z" fill="url(#shade)"/>
+<path d="M3 129Q67 118 60 103Q53 96 83 94Q61 99 68 104Q93 123 49 129Z" fill="#ffffff"/>
+<rect x="-13" y="140" width="151" height="5" fill="url(#shadow)"/>
+<rect x="-14" y="137" width="153" height="3" fill="url(#paper)"/>
+<rect x="42" y="-3" width="44" height="5" fill="url(#shadow)"/>
+<rect x="41" y="-6" width="46" height="3" fill="url(#paper)"/>
+</g>
+<path d="M37 293L30 236M50 285L69 233M52 292L51 243" fill="none" stroke="#aeada7" stroke-width="4"/>
+<path d="M31 246Q15 240 29 220Q39 239 31 246M65 242L69 224L79 227L70 244Z" fill="url(#side)"/>
+<ellipse cx="47" cy="274" rx="24" ry="6" fill="url(#shade)"/>
+<path d="M23 274Q47 282 71 274L65 318Q46 325 29 318Z" fill="url(#glass)"/>
+</svg>

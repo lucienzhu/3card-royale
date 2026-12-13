@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<title>洪湖公园</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#a4a39e"/><stop offset="1" stop-color="#d1cfc8"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f0efeb"/><stop offset="1" stop-color="#e5e3dd"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#d3d4d0"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#c4c5c0"/></linearGradient>
+</defs>
+<path d="M0 282Q107 291 300 276V340H0Z" fill="url(#mist)"/>
+<ellipse cx="151" cy="302" rx="116" ry="11" fill="url(#side)"/>
+<ellipse cx="146" cy="300" rx="114" ry="10" fill="url(#paper)"/>
+<path d="M146 306Q157 253 137 211H150Q164 251 152 306Z" fill="url(#shade)"/>
+<path d="M139 217Q153 258 148 303" fill="none" stroke="#ffffff" stroke-width="3"/>
+<path d="M156 288Q222 236 300 247V277Q239 315 156 288Z" fill="url(#side)"/>
+<path d="M156 284Q208 256 214 239Q272 252 300 223V263Q239 315 156 284Z" fill="url(#paper)"/>
+<path d="M156 284Q216 276 237 268L207 288ZM226 287L237 268L294 253Z" fill="url(#mist)"/>
+<ellipse cx="250" cy="268" rx="7" ry="4" fill="url(#glass)"/>
+<circle cx="247" cy="266" r="2" fill="#ffffff"/>
+<g transform="translate(148 235) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(24) scale(1.3)">
+<path d="M0 0C-43 -14 -37 -75 0 -123C27 -88 53 -24 0 0Z" fill="url(#shade)"/>
+<path d="M-1 -1C-49 -31 -27 -84 0 -123C16 -91 53 -41 -1 -1Z" fill="url(#paper)"/>
+<path d="M-1 -2Q-10 -66 0 -123Q-3 -61 15 -31Z" fill="url(#mist)"/>
+<path d="M0 -123Q-8 -73 0 -4" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+</g>
+<g transform="translate(0 0) rotate(-25) scale(0.91)">
+<path d="M0 0C-43 -14 -37 -75 0 -123C27 -88 53 -24 0 0Z" fill="url(#shade)"/>
+<path d="M-1 -1C-49 -31 -27 -84 0 -123C16 -91 53 -41 -1 -1Z" fill="url(#paper)"/>
+<path d="M-1 -2Q-10 -66 0 -123Q-3 -61 15 -31Z" fill="url(#mist)"/>
+<path d="M0 -123Q-8 -73 0 -4" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+</g>
+<g transform="translate(0 0) rotate(51) scale(1.12)">
+<path d="M0 0C-43 -14 -37 -75 0 -123C27 -88 53 -24 0 0Z" fill="url(#shade)"/>
+<path d="M-1 -1C-49 -31 -27 -84 0 -123C16 -91 53 -41 -1 -1Z" fill="url(#paper)"/>
+<path d="M-1 -2Q-10 -66 0 -123Q-3 -61 15 -31Z" fill="url(#mist)"/>
+<path d="M0 -123Q-8 -73 0 -4" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+</g>
+<g transform="translate(0 0) rotate(-54) scale(1.1)">
+<path d="M0 0C-43 -14 -37 -75 0 -123C27 -88 53 -24 0 0Z" fill="url(#shade)"/>
+<path d="M-1 -1C-49 -31 -27 -84 0 -123C16 -91 53 -41 -1 -1Z" fill="url(#paper)"/>
+<path d="M-1 -2Q-10 -66 0 -123Q-3 -61 15 -31Z" fill="url(#mist)"/>
+<path d="M0 -123Q-8 -73 0 -4" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+</g>
+<path d="M-14 -6L-22 -52H23L14 -6Z" fill="url(#side)"/>
+<ellipse cx="0" cy="-52" rx="23" ry="7" fill="url(#glass)"/>
+<circle cx="-15" cy="-51" r="1.7" fill="url(#shade)"/>
+<circle cx="-10" cy="-54" r="1.7" fill="url(#shade)"/>
+<circle cx="-5" cy="-51" r="1.7" fill="url(#shade)"/>
+<circle cx="0" cy="-54" r="1.7" fill="url(#shade)"/>
+<circle cx="5" cy="-51" r="1.7" fill="url(#shade)"/>
+<circle cx="10" cy="-54" r="1.7" fill="url(#shade)"/>
+<circle cx="15" cy="-51" r="1.7" fill="url(#shade)"/>
+<g transform="translate(0 0) rotate(-78) scale(1.04)">
+<path d="M0 0C-43 -14 -37 -75 0 -123C27 -88 53 -24 0 0Z" fill="url(#shade)"/>
+<path d="M-1 -1C-49 -31 -27 -84 0 -123C16 -91 53 -41 -1 -1Z" fill="url(#paper)"/>
+<path d="M-1 -2Q-10 -66 0 -123Q-3 -61 15 -31Z" fill="url(#mist)"/>
+<path d="M0 -123Q-8 -73 0 -4" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+</g>
+<g transform="translate(0 0) rotate(75) scale(1.12)">
+<path d="M0 0C-43 -14 -37 -75 0 -123C27 -88 53 -24 0 0Z" fill="url(#shade)"/>
+<path d="M-1 -1C-49 -31 -27 -84 0 -123C16 -91 53 -41 -1 -1Z" fill="url(#paper)"/>
+<path d="M-1 -2Q-10 -66 0 -123Q-3 -61 15 -31Z" fill="url(#mist)"/>
+<path d="M0 -123Q-8 -73 0 -4" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+</g>
+<g transform="translate(0 0) rotate(-39) scale(0.83)">
+<path d="M0 0C-43 -14 -37 -75 0 -123C27 -88 53 -24 0 0Z" fill="url(#shade)"/>
+<path d="M-1 -1C-49 -31 -27 -84 0 -123C16 -91 53 -41 -1 -1Z" fill="url(#paper)"/>
+<path d="M-1 -2Q-10 -66 0 -123Q-3 -61 15 -31Z" fill="url(#mist)"/>
+<path d="M0 -123Q-8 -73 0 -4" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+</g>
+<g transform="translate(0 0) rotate(33) scale(0.8)">
+<path d="M0 0C-43 -14 -37 -75 0 -123C27 -88 53 -24 0 0Z" fill="url(#shade)"/>
+<path d="M-1 -1C-49 -31 -27 -84 0 -123C16 -91 53 -41 -1 -1Z" fill="url(#paper)"/>
+<path d="M-1 -2Q-10 -66 0 -123Q-3 -61 15 -31Z" fill="url(#mist)"/>
+<path d="M0 -123Q-8 -73 0 -4" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+</g>
+<g transform="translate(0 0) rotate(-2) scale(0.74)">
+<path d="M0 0C-43 -14 -37 -75 0 -123C27 -88 53 -24 0 0Z" fill="url(#shade)"/>
+<path d="M-1 -1C-49 -31 -27 -84 0 -123C16 -91 53 -41 -1 -1Z" fill="url(#paper)"/>
+<path d="M-1 -2Q-10 -66 0 -123Q-3 -61 15 -31Z" fill="url(#mist)"/>
+<path d="M0 -123Q-8 -73 0 -4" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+</g>
+</g>
+<g transform="translate(60 318) rotate(0) scale(1.45)">
+<path d="M-49 0L4 -1L46 0L-4 2ZM-22 7L10 6L36 7Z M-6 13L29 12L43 13Z" fill="#ffffff"/>
+<path d="M-26 3L7 2L34 3L-6 4Z M-35 10H5L-16 11Z" fill="url(#side)"/>
+</g>
+<g transform="translate(264 304) rotate(0) scale(1)">
+<path d="M-49 0L4 -1L46 0L-4 2ZM-22 7L10 6L36 7Z M-6 13L29 12L43 13Z" fill="#ffffff"/>
+<path d="M-26 3L7 2L34 3L-6 4Z M-35 10H5L-16 11Z" fill="url(#side)"/>
+</g>
+</svg>

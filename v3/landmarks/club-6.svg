@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<title>深圳音乐厅</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#a4a39e"/><stop offset="1" stop-color="#d1cfc8"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#d3d4d0"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#c4c5c0"/></linearGradient>
+</defs>
+<path d="M0 169L136 134L300 52V340H0Z" fill="url(#glass)"/>
+<path d="M18.8 186.8L18.8 305M37.5 181.6L37.5 304M56.3 176.4L56.3 303M75 171.3L75 302M93.8 166.1L93.8 301M112.5 160.9L112.5 300M131.3 155.7L131.3 299M150 150.5L150 298M168.8 145.3L168.8 297M187.5 140.1L187.5 296M206.3 134.9L206.3 295M225 129.8L225 294M243.8 124.6L243.8 293M262.5 119.4L262.5 292M281.3 114.2L281.3 291" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M0 186.1L300 78.4M0 203.2L300 104.9M0 220.3L300 131.3M0 237.4L300 157.8M0 254.6L300 184.2M0 271.7L300 210.7M0 288.8L300 237.1M0 305.9L300 263.6" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M0 302L300 277V340H0Z" fill="url(#paper)"/>
+<path d="M0 169L136 134L300 52V106L141 194L0 189Z" fill="url(#side)"/>
+<path d="M156.4 127.5L156.4 186M170.7 119.9L170.7 178M185.1 112.4L185.1 170M199.5 104.8L199.5 162M213.8 97.3L213.8 154M228.2 89.7L228.2 146M242.5 82.2L242.5 138M256.9 74.6L256.9 130M271.3 67.1L271.3 122M285.6 59.5L285.6 114" fill="none" stroke="#ffffff" stroke-width="1.25"/>
+<path d="M0 170L136 137L152 143L0 181Z" fill="url(#paper)"/>
+<path d="M0 271Q47 253 60 219Q85 168 126 205Q141 216 146 258L111 295L0 309Z" fill="url(#side)"/>
+<path d="M0 271Q82 258 146 221V258Q73 290 0 296Z" fill="url(#paper)"/>
+<path d="M0 294Q83 282 145 256M0 282Q76 269 144 242" fill="none" stroke="#cdccc6" stroke-width="2"/>
+<path d="M105 340Q180 317 187 267Q192 219 177 191Q162 162 86 154L110 147Q161 150 181 171Q172 142 153 123L173 112L197 159L207 94L219 88L213 159L254 75L271 66Q252 119 226 157L300 88V104Q216 173 212 215Q205 286 260 328Z" fill="url(#shade)"/>
+<path d="M114 340Q199 302 189 206Q183 169 84 156L98 151Q168 157 182 184Q177 150 150 125L160 119Q187 149 192 179L206 96L213 90L201 184Q214 164 231 130L252 75L261 70Q243 137 210 179L300 94V100Q211 176 207 211Q192 292 233 340Z" fill="url(#paper)"/>
+<path d="M140 340Q205 300 192 191Q214 294 191 340Z" fill="url(#glass)"/>
+<path d="M300 181Q255 198 254 233Q248 265 300 279V290Q202 275 218 227Q233 186 300 171Z" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<title>深圳湾大桥</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#a4a39e"/><stop offset="1" stop-color="#d1cfc8"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f0efeb"/><stop offset="1" stop-color="#e5e3dd"/></linearGradient>
+</defs>
+<g transform="translate(0 28)">
+<path d="M0 242 42 231 67 238 135 202 174 223 235 203 300 220V257H0Z" fill="url(#mist)"/>
+<path d="M10 264l215 -2 -20 3Z" fill="url(#side)"/>
+<path d="M38 272l190 -2 -20 3Z" fill="url(#mist)"/>
+<path d="M66 280l165 -2 -20 3Z" fill="url(#side)"/>
+<path d="M94 288l140 -2 -20 3Z" fill="url(#mist)"/>
+<path d="M122 296l115 -2 -20 3Z" fill="url(#side)"/>
+<path d="M150 304l90 -2 -20 3Z" fill="url(#mist)"/>
+<path d="M192 51L15 232M192 51L331 185" fill="none" stroke="#b8b6af" stroke-width="1.5"/>
+<path d="M188 67L32 230M188 67L310 189" fill="none" stroke="#b8b6af" stroke-width="1.5"/>
+<path d="M184 83L49 228M184 83L289 193" fill="none" stroke="#b8b6af" stroke-width="1.5"/>
+<path d="M180 99L66 226M180 99L268 197" fill="none" stroke="#b8b6af" stroke-width="1.5"/>
+<path d="M176 115L83 224M176 115L247 201" fill="none" stroke="#b8b6af" stroke-width="1.5"/>
+<path d="M172 131L100 222M172 131L226 205" fill="none" stroke="#b8b6af" stroke-width="1.5"/>
+<path d="M168 147L117 220M168 147L205 209" fill="none" stroke="#b8b6af" stroke-width="1.5"/>
+<path d="M195 40 157 254 125 256 188 43Z" fill="url(#paper)"/>
+<path d="M195 40 162 256H148Z" fill="url(#shade)"/>
+<path d="M188 43 133 256H125Z" fill="url(#side)"/>
+<path d="M6 237l9 -3v17h-7Z" fill="url(#side)"/>
+<path d="M82 228l13 -3v30h-10Z" fill="url(#side)"/>
+<path d="M158 219l17 -3v43h-13Z" fill="url(#side)"/>
+<path d="M234 210l21 -3v56h-16Z" fill="url(#side)"/>
+<path d="M-1 237Q177 210 300 159V191Q183 222 -2 245Z" fill="url(#paper)"/>
+<path d="M0 241Q170 216 300 180V193Q162 222 0 246Z" fill="url(#shade)"/>
+<path d="M0 234Q141 214 300 155" fill="none" stroke="#cdccc6" stroke-width="2"/>
+<path d="M127 252h36l13 9 -63 -2Z" fill="url(#shade)"/>
+<path d="M140 271 107 339H117L150 271Z" fill="url(#mist)"/>
+</g>
+</svg>

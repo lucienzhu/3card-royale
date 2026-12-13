@@ -13,7 +13,7 @@
   --cw:calc((100cqw - 3 * var(--gutter))/4);
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:var(--gutter);
+  gap:var(--gutter);align-items:start;
 }
 .exhibit {display:block;text-align:left;cursor:zoom-in;outline-offset:7px}
 .dk-plate,#detail-card {
@@ -51,8 +51,10 @@
 #collection:not(.all) .exhibit:nth-child(4) .dk-leaf {transition-delay:120ms}
 .dk-caption {display:block;margin-top:clamp(16px,1.6vw,25px)}
 .dk-caption-name {gap:10px;font-size:clamp(17px,1.25vw,21px);line-height:1.25}
-.dk-caption-name strong {font-weight:680;letter-spacing:-.02em;min-width:0}
-.dk-caption-name .face {font-size:1.03em}
+.dk-caption-name strong {font-weight:650;letter-spacing:-.012em;min-width:0;text-wrap:balance;line-height:1.38}
+.dk-what .face{margin-right:4px;color:var(--ink)}
+.dk-what .face.hot{color:var(--accent)}
+.dk-caption-name>.i{flex:none}
 .dk-caption-name>.i {color:var(--muted);width:18px;margin-left:auto;transition:transform .2s}
 .dk-what {display:block;color:var(--muted);font-size:14px;margin-top:5px}
 .deck-bottom {
@@ -88,18 +90,25 @@
 .deck-live{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
 #collection.all .deck-bottom {display:none}
 #collection.all #gallery {
-  grid-template-columns:1fr;
-  --step:clamp(5px,.82vw,14px);
-  --cw:calc((100cqw - 13 * var(--step))/14);
-  --plate-shadow:0 2px 4px #13271c18;
-  gap:clamp(15px,2.2svh,30px);
+  grid-template-columns:minmax(0,1fr);
+  --step:clamp(12px,1.65vw,22px);
+  --cw:calc((100cqw - 6 * var(--step))/7);
+  --plate-shadow:0 2px 3px #13271c0d,0 7px 17px -11px #13271c42;
+  gap:clamp(32px,4vw,52px);
 }
-.deck-suit {display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:var(--step)}
-.deck-suit h2 {font:570 14px/1.3 var(--ui);gap:9px;flex-direction:column;justify-content:center}
-.deck-suit h2 .pip {width:25px;height:25px}
+.deck-suit {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:24px var(--step);align-items:start}
+.deck-suit+.deck-suit {border-top:1px solid var(--line);padding-top:clamp(32px,4vw,52px)}
+.deck-suit h2 {font:660 clamp(16px,1.48vw,22px)/1.3 var(--ui);gap:5px;flex-direction:column;justify-content:center;height:calc(var(--cw)*1.4);text-align:center}
+.deck-suit h2 .pip {font-size:1.6em;margin-bottom:9px}
+.deck-suit h2 small{font-size:13px;color:var(--muted);font-weight:480}
 .deck-suit:nth-child(even) h2 .pip {color:var(--accent)}
-
+.dk-caption,#detail-title,#detail-note{overflow-wrap:anywhere;text-wrap:pretty}
+#detail-title{text-wrap:balance}
+.dk-plate .pc:not(.wild) .engraving {opacity:.96}
 .all .exhibit {transition:transform .22s var(--ease)}
+.all .dk-caption {font-size:clamp(13px,1.07vw,15px);line-height:1.4;font-weight:540;margin:12px 0 0;text-align:center;text-wrap:balance}
+.atlas-actions {margin-top:28px;text-align:center}
+.atlas-actions a{color:var(--muted);font-size:14px}
 .all .dk-leaf {transition-duration:.43s}
 
 /* Close inspection uses the same vector card at a larger physical size. */
@@ -174,7 +183,7 @@ html:has(#viewer[open]) {overflow:hidden}
 #suit-list button:nth-child(even) {color:var(--accent)}
 #suit-list button[aria-pressed=true]::before {background:var(--ink)}
 #suit-list button[aria-pressed=true] {color:var(--bg)}
-#detail-title {font:720 clamp(36px,3.7vw,63px)/1.13 var(--ui);letter-spacing:-.05em}
+#detail-title {font:720 clamp(29px,3vw,45px)/1.22 var(--ui);letter-spacing:-.05em}
 #detail-title .face {font-size:.91em;vertical-align:baseline}
 #detail-note {font-size:clamp(16px,1.32vw,21px);line-height:1.5;color:var(--muted);margin-top:12px;min-height:3em}
 .detail-tools {gap:clamp(16px,2.4vw,35px);margin-block:15px 35px;flex-wrap:wrap}
@@ -192,7 +201,6 @@ html:has(#viewer[open]) {overflow:hidden}
   .deck-bottom {margin-top:22px;padding-top:10px}
 }
 @media (max-width:1050px) {
-  .deck-suit h2 {font-size:11px}
   .dk-caption-name {gap:6px;font-size:15px}
   .dk-what {font-size:13px}
   .detail-inner {column-gap:4vw;grid-template-columns:1.1fr 1fr}
@@ -200,21 +208,21 @@ html:has(#viewer[open]) {overflow:hidden}
   .detail-tools {gap:16px}
 }
 @media (min-width:821px) and (max-width:955px) {
-  .deck-suit h2 span {position:absolute;clip-path:inset(50%);overflow:hidden}
   .dk-caption-name>.i {display:none}
 }
 @media (max-width:820px) {
   #gallery {--cw:calc((100cqw - var(--gutter))/2);grid-template-columns:1fr 1fr;row-gap:24px}
   #collection {--gutter:20px}
-  #collection.all #gallery {--cw:calc((100cqw - 6 * var(--step))/7)}
-  .deck-suit {grid-template-columns:repeat(7,minmax(0,1fr))}
+  #collection.all #gallery {--cw:calc((100cqw - 4 * var(--step))/5)}
+  .deck-suit {grid-template-columns:repeat(5,minmax(0,1fr))}
+  .deck-suit h2 {grid-column:span 2;font-size:20px;align-items:start}
   .deck-bottom {align-items:stretch;gap:14px;flex-direction:column}
   #heart {align-self:center}
   .detail-inner {grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding-bottom:28px;max-width:610px}
   .detail-stage {--cw:min(58vw,36svh,385px);padding-block:24px}
   .detail-copy {text-align:center}
   #suit-list,.detail-tools {justify-content:center;margin-block:0 12px}
-  #detail-title {font-size:clamp(26px,5.4vw,38px)}
+  #detail-title {font-size:clamp(23px,5.4vw,34px)}
   #detail-note {font-size:15px;min-height:1.5em;margin-top:5px}
   .detail-tools {margin-block:10px 12px;gap:26px}
   #detail-ranks {padding-top:10px}
@@ -223,14 +231,16 @@ html:has(#viewer[open]) {overflow:hidden}
 @media (max-width:540px) {
   #collection {--gutter:15px}
   #gallery {row-gap:17px}
-  .deck-suit h2 span {position:absolute;clip-path:inset(50%);overflow:hidden}
-  .deck-suit h2 .pip {width:20px;height:20px}
+  #collection.all #gallery {--cw:calc((100cqw - 2 * var(--step))/3)}
+  .deck-suit {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:17px}
+  .all .dk-caption {margin-top:9px;font-size:12px}
+  #collection.all .page-actions{justify-content:space-between;width:100%}
   .dk-link {font-size:13px;gap:5px}
   .dk-link .i,.dk-link img {width:16px;height:16px}
   .dk-caption {margin-top:11px}
   .dk-caption-name {gap:7px;font-size:15px}
   .dk-caption-name>.i {width:15px}
-  .dk-what {display:none}
+  .dk-what {font-size:13px;line-height:1.4;margin-top:4px}
   .deck-bottom {padding-top:9px;margin-top:22px;gap:5px}
   .rank-list button,#detail-ranks button {font-size:14px}
   #detail-note {font-size:14px}
@@ -254,7 +264,9 @@ html:has(#viewer[open]) {overflow:hidden}
 }
 @media (max-height:685px) and (max-width:820px) {
   .detail-inner {padding-bottom:4px}
-  .detail-stage {--cw:min(52vw,35svh,calc(90vw - 100px));padding-block:12px}
+  .detail-stage {--cw:min(52vw,35svh,calc(90vw - 100px));padding-block:9px}
+  #detail-title {font-size:21px}
+  #detail-note {font-size:13px;line-height:1.4}
   .detail-head {padding-block:3px}
   #suit-list {margin-bottom:4px}
   .detail-tools {margin-block:3px}
@@ -278,13 +290,14 @@ html:has(#viewer[open]) {overflow:hidden}
 
 /* Keep the rank and wild controls in reach before the small two-column grid. */
 @media(max-width:820px){
-  #collection:not(.all){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title title" "actions wild" "ranks ranks" "gallery gallery";align-items:center}
+  #collection:not(.all){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title title" "actions wild" "ranks ranks" "gallery gallery" "pdf pdf";align-items:center}
   #collection:not(.all) :is(.page-heading,.deck-bottom){display:contents}
   #collection:not(.all) .page-heading>div:first-child{grid-area:title;margin-bottom:9px}
   #collection:not(.all) .page-actions{grid-area:actions;justify-content:start;gap:16px}
   #collection:not(.all) #rank-list{grid-area:ranks;width:100%;margin:5px 0 18px}
   #collection:not(.all) #heart{grid-area:wild;justify-self:end}
-  #collection:not(.all) #gallery{grid-area:gallery}
+  #collection:not(.all) #gallery{grid-area:gallery;align-items:start}
+  #collection:not(.all) .atlas-actions{grid-area:pdf}
   #collection:not(.all) #heart .switch{transform:scale(.86);transform-origin:right}
 }
 @media(max-width:540px){

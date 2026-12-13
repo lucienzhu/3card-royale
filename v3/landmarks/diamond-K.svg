@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<title>七娘山</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#a4a39e"/><stop offset="1" stop-color="#d1cfc8"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f0efeb"/><stop offset="1" stop-color="#e5e3dd"/></linearGradient>
+</defs>
+<path d="M0 211L60 151L96 168L146 135L181 152L248 91L300 131V340H0Z" fill="url(#mist)"/>
+<path d="M0 240L88 164L123 179L157 116L195 58L212 83L239 152L260 126L300 165V340H0Z" fill="url(#shade)"/>
+<path d="M0 240L88 164L65 211L155 139L195 58L185 126L163 139L143 195L91 222L48 269Z" fill="url(#paper)"/>
+<path d="M195 58L212 83L221 135L205 112L205 168L184 188L189 134Z" fill="url(#side)"/>
+<path d="M29 263L134 203L184 149L152 229L263 121L225 193L195 208L150 254Z" fill="url(#mist)"/>
+<path d="M0 248Q76 252 148 214L119 239Q220 198 297 192Q234 203 179 238L300 221V340H0Z" fill="url(#paper)"/>
+<path d="M0 296L104 249L94 268L201 215L221 229L300 176V340H0Z" fill="url(#side)"/>
+<path d="M0 322Q98 274 211 261Q99 296 85 319Q167 281 300 259V340H0Z" fill="url(#mist)"/>
+<path d="M0 340Q151 324 300 255L300 278Q197 296 134 340Z" fill="url(#paper)"/>
+<path d="M300 245L258 262L199 318L159 340H300Z" fill="url(#shade)"/>
+<path d="M300 245L259 266L238 296L222 300L199 318L256 288Z" fill="url(#paper)"/>
+</svg>

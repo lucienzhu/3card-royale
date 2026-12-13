@@ -51,7 +51,7 @@
     const plate=wild?'wild':['spade','heart','club','diamond'][s];
     return `<span class="pc ${plate}-print${s%2?' red':''}${wild?' wild':''}${declared?' declared':''}" data-face="${id}" role="img" aria-label="${label}">
       <span class="idx"><span class="${SZSuit.rankClass(rank)}">${rank}</span>${pip(s)}</span>
-      ${wild?'<span class="watermark"></span>':'<span class="engraving"></span>'}${alias}</span>`;
+      ${wild?'<span class="watermark"></span>':`<span class="engraving" style="--plate:url('landmarks/${plate}-${rank}.svg')"></span>`}${alias}</span>`;
   }
   // Preserve the same channel meanings across pages and changing themes.
   // Brand, suit and player colours are shared with the classic game. Surfaces

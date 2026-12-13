@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<title>深圳市天文台</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#a4a39e"/><stop offset="1" stop-color="#d1cfc8"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f0efeb"/><stop offset="1" stop-color="#e5e3dd"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#d3d4d0"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#c4c5c0"/></linearGradient>
+</defs>
+<circle cx="251" cy="66" r="29" fill="url(#mist)"/>
+<path d="M0 240H300V340H0Z" fill="url(#glass)"/>
+<path d="M0 241Q18 209 45 229Q71 207 116 240Z" fill="url(#mist)"/>
+<path d="M0 247H116M22 255H70M0 269H65M33 291H96M4 319H48" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M61 340L83 284L112 262L116 231L159 208L218 192L262 213L300 202V340Z" fill="url(#side)"/>
+<path d="M61 340L83 284L112 262L104 301L124 277L161 233L145 278L92 340ZM142 340L231 221L202 284L177 302L175 340Z" fill="url(#mist)"/>
+<path d="M145 212V143H243V212Q195 233 145 212Z" fill="url(#paper)"/>
+<path d="M201 222Q232 219 243 212V143H201Z" fill="url(#side)"/>
+<ellipse cx="194" cy="147" rx="49" ry="13" fill="url(#shade)"/>
+<path d="M145 144A49 49 0 0 1 243 144Q194 164 145 144Z" fill="url(#paper)"/>
+<path d="M194 95Q237 103 243 144Q230 152 203 154Q224 103 194 95Z" fill="url(#side)"/>
+<path d="M179 97Q146 111 149 146L165 150Q162 108 190 95Z" fill="url(#shade)"/>
+<path d="M189 95Q159 109 165 150M176 98Q146 112 148 145" fill="none" stroke="#ffffff" stroke-width="3"/>
+<path d="M145 168Q192 185 243 168V180Q194 199 145 179Z" fill="url(#shade)"/>
+<path d="M154.8 166L154.8 190M164.6 166L164.6 190M174.4 166L174.4 190M184.2 166L184.2 190M194 166L194 190M203.8 166L203.8 190M213.6 166L213.6 190M223.4 166L223.4 190M233.2 166L233.2 190" fill="none" stroke="#f6f5f2" stroke-width="2.2"/>
+<path d="M129 206Q193 232 259 206V218Q192 245 129 217Z" fill="url(#paper)"/>
+<path d="M107 340L226 270L151 250L262 215L300 221V233L205 250L283 266L180 340Z" fill="url(#shade)"/>
+<path d="M80 340L220 269L142 249L260 213L300 217V223L184 249L262 266L144 340Z" fill="url(#paper)"/>
+<path d="M90 334.9L152.4 334.7M100 329.9L160.9 329.4M110 324.8L169.3 324.1M120 319.7L177.7 318.9M130 314.6L186.1 313.6M140 309.6L194.6 308.3M150 304.5L203 303M160 299.4L211.4 297.7M170 294.4L219.9 292.4M180 289.3L228.3 287.1M190 284.2L236.7 281.9M200 279.1L245.1 276.6M210 274.1L253.6 271.3" fill="none" stroke="#cdccc6" stroke-width="2"/>
+<path d="M87 330L220 262L142 241L259 205M201 249L270 264L157 336" fill="none" stroke="#ffffff" stroke-width="2.1"/>
+</svg>

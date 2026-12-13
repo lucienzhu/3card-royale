@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<title>福田红树林生态公园</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#a4a39e"/><stop offset="1" stop-color="#d1cfc8"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f0efeb"/><stop offset="1" stop-color="#e5e3dd"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#d3d4d0"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#c4c5c0"/></linearGradient>
+</defs>
+<path d="M0 192Q17 163 49 179Q76 149 119 173Q178 159 205 164Q262 161 300 126V340H0Z" fill="url(#mist)"/>
+<path d="M0 191Q68 172 151 196T300 169V218H0Z" fill="url(#side)"/>
+<rect x="0" y="206" width="300" height="134" fill="url(#mist)"/>
+<g transform="translate(38 219) rotate(0) scale(0.7)">
+<path d="M-49 0L4 -1L46 0L-4 2ZM-22 7L10 6L36 7Z M-6 13L29 12L43 13Z" fill="#ffffff"/>
+<path d="M-26 3L7 2L34 3L-6 4Z M-35 10H5L-16 11Z" fill="url(#side)"/>
+</g>
+<g transform="translate(281 237) rotate(0) scale(0.9)">
+<path d="M-49 0L4 -1L46 0L-4 2ZM-22 7L10 6L36 7Z M-6 13L29 12L43 13Z" fill="#ffffff"/>
+<path d="M-26 3L7 2L34 3L-6 4Z M-35 10H5L-16 11Z" fill="url(#side)"/>
+</g>
+<g transform="translate(0 19) rotate(0) scale(1)">
+<ellipse cx="167" cy="297" rx="91" ry="12" fill="url(#side)"/>
+<ellipse cx="164" cy="295" rx="91" ry="12" fill="url(#paper)"/>
+<ellipse cx="162" cy="295" rx="48" ry="6" fill="url(#mist)"/>
+<path d="M170 197L157 244L160 296L142 298M188 194L197 236L183 288L164 292" fill="none" stroke="#aeada7" stroke-width="6"/>
+<circle cx="157" cy="245" r="5" fill="url(#shade)"/>
+<circle cx="197" cy="236" r="5" fill="url(#shade)"/>
+<path d="M155 92C215 89 150 168 204 158Q248 152 285 202L258 204C215 231 124 227 119 185C116 152 165 135 146 119Q141 107 155 92Z" fill="url(#side)"/>
+<path d="M149 87C208 81 138 166 203 155Q246 148 284 198L245 204C181 228 118 203 120 176C122 153 151 134 143 113Q138 98 149 87Z" fill="url(#paper)"/>
+<path d="M151 171Q206 127 270 196L242 192L254 200L224 193L236 201Q176 196 151 171Z" fill="url(#glass)"/>
+<path d="M162 171Q207 145 248 188M171 177Q204 165 227 188" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M161 102Q161 116 147 122L58 190C33 217 9 192 45 179L142 112Q148 95 161 102Z" fill="url(#shade)"/>
+<path d="M151 109L46 184" fill="none" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="152" cy="106" r="4" fill="#ffffff"/>
+<circle cx="152" cy="106" r="2.4" fill="url(#shade)"/>
+</g>
+<g transform="translate(62 255) rotate(0) scale(0.94)">
+<path d="M-49 0L4 -1L46 0L-4 2ZM-22 7L10 6L36 7Z M-6 13L29 12L43 13Z" fill="#ffffff"/>
+<path d="M-26 3L7 2L34 3L-6 4Z M-35 10H5L-16 11Z" fill="url(#side)"/>
+</g>
+<g transform="translate(256 324) rotate(0) scale(1.11)">
+<path d="M-49 0L4 -1L46 0L-4 2ZM-22 7L10 6L36 7Z M-6 13L29 12L43 13Z" fill="#ffffff"/>
+<path d="M-26 3L7 2L34 3L-6 4Z M-35 10H5L-16 11Z" fill="url(#side)"/>
+</g>
+</svg>

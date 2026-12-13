@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<title>深圳湾体育中心</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#a4a39e"/><stop offset="1" stop-color="#d1cfc8"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f0efeb"/><stop offset="1" stop-color="#e5e3dd"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#d3d4d0"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#c4c5c0"/></linearGradient>
+<linearGradient id="shadow" x2="1" y2=".22"><stop offset="0" stop-color="#77736c" stop-opacity="0.32"/><stop offset="1" stop-color="#77736c" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M0 302L300 256V340H0Z" fill="url(#mist)"/>
+<path d="M0 318Q177 296 300 270Q185 312 0 332Z" fill="#ffffff"/>
+<path d="M20 295C231 325 295 257 294 218Q256 289 20 279Z" fill="url(#shadow)"/>
+<path d="M14 285C54 246 208 186 290 199C284 270 181 293 14 285Z" fill="url(#shade)"/>
+<path d="M76.3 259.1L76.3 279.9M87.6 256.1L87.6 277.8M98.8 253.2L98.8 275.7M110.1 250.2L110.1 273.6M121.4 247.3L121.4 271.4M132.7 244.3L132.7 269.3M143.9 241.4L143.9 267.2M155.2 238.4L155.2 265.1M166.5 235.5L166.5 263M177.8 232.6L177.8 260.9M189.1 229.6L189.1 258.8M200.3 226.7L200.3 256.7M211.6 223.7L211.6 254.6M222.9 220.8L222.9 252.4M234.2 217.8L234.2 250.3M245.4 214.9L245.4 248.2M256.7 211.9L256.7 246.1" fill="none" stroke="#cdccc6" stroke-width="2.4"/>
+<path d="M8 287C60 246 85 155 207 132C255 123 293 158 291 211C241 257 178 229 8 287Z" fill="url(#paper)"/>
+<path d="M8 287Q95 251 154 201Q211 176 269 171Q289 184 291 211C241 257 178 229 8 287Z" fill="url(#side)"/>
+<path d="M8 287Q133 233 192 221Q254 212 284 175L291 211C238 264 155 234 8 287Z" fill="url(#glass)"/>
+<path d="M26 274Q115 211 163 145M57 269Q143 210 188 137M93 258Q175 193 214 132M125 251Q196 200 238 134M157 245Q227 192 260 144M187 240Q243 200 276 159M222 236Q259 209 286 179M251 232Q277 216 291 199" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+<path d="M53 239Q69 260 81 262M73 214Q85 249 109 254M90 194Q107 236 137 249M106 179Q131 226 167 243M124 165Q142 207 195 239M141 155Q157 201 225 236M169 142Q193 196 253 230M194 136Q222 193 273 223M219 131Q251 183 290 210M248 137Q265 164 288 183" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M117 207C142 160 224 131 261 157C226 187 179 200 117 207Z" fill="#ffffff"/>
+<path d="M127 201C155 164 218 142 254 158Q216 196 127 201Z" fill="url(#shade)"/>
+<path d="M134 198Q204 178 249 160Q214 193 134 198Z" fill="url(#side)"/>
+<path d="M8 287C178 229 241 257 291 211" fill="none" stroke="#ffffff" stroke-width="3.5"/>
+<path d="M64 340Q226 318 300 274V287Q227 329 119 340Z" fill="url(#paper)"/>
+</svg>

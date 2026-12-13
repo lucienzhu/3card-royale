@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<title>蛇口邮轮母港</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#a4a39e"/><stop offset="1" stop-color="#d1cfc8"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f0efeb"/><stop offset="1" stop-color="#e5e3dd"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#d3d4d0"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#c4c5c0"/></linearGradient>
+</defs>
+<path d="M134 229 182 197 202 205 227 184 300 214V260H134Z" fill="url(#mist)"/>
+<g transform="translate(129 120)">
+<path d="M49 33 47 10 69 4 66 35" fill="url(#side)"/>
+<rect x="102" y="18" width="3" height="19" fill="#b8b6af"/>
+<path d="M0 96 11 57 30 54 35 33 111 30 135 46 129 60 147 69 157 93Z" fill="url(#paper)"/>
+<path d="M34 41l92 -2" fill="none" stroke="#cdccc6" stroke-width="3" stroke-dasharray="4 2"/>
+<path d="M30 52l97 -2" fill="none" stroke="#cdccc6" stroke-width="3" stroke-dasharray="4 2"/>
+<path d="M26 63l102 -2" fill="none" stroke="#cdccc6" stroke-width="3" stroke-dasharray="4 2"/>
+<path d="M22 74l107 -2" fill="none" stroke="#cdccc6" stroke-width="3" stroke-dasharray="4 2"/>
+<path d="M5 95Q85 96 167 74L140 135H13Z" fill="url(#glass)"/>
+<path d="M167 74 140 135H118Q143 89 167 74" fill="url(#side)"/>
+</g>
+<path d="M-4 177Q45 199 109 201T222 251V269L-4 282" fill="url(#glass)"/>
+<path d="M0 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M10 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M20 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M30 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M40 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M50 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M60 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M70 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M80 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M90 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M100 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M110 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M120 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M130 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M140 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M150 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M160 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M170 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M180 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M190 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M200 196l-8 73" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M-8 155C55 217 143 139 227 251Q125 201 83 237T-8 241" fill="url(#paper)"/>
+<path d="M-8 155C55 217 143 139 227 251C139 175 90 239 -8 175Z" fill="url(#side)"/>
+<path d="M-6 219Q47 176 103 222T228 246C173 293 93 223 69 222Q24 209 -6 242Z" fill="url(#paper)"/>
+<path d="M-4 271 238 257 231 269 -4 284Z" fill="url(#shade)"/>
+<path d="M10 291l215 -2 -20 3Z" fill="url(#side)"/>
+<path d="M38 299l190 -2 -20 3Z" fill="url(#mist)"/>
+<path d="M66 307l165 -2 -20 3Z" fill="url(#side)"/>
+<path d="M94 315l140 -2 -20 3Z" fill="url(#mist)"/>
+<path d="M122 323l115 -2 -20 3Z" fill="url(#side)"/>
+<path d="M150 331l90 -2 -20 3Z" fill="url(#mist)"/>
+</svg>

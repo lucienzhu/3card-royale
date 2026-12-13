@@ -17,8 +17,8 @@ function write(name,asset){
   if(process.argv.includes('--check'))require('node:assert/strict').ok(fs.readFileSync(file,'utf8')===asset,'Refresh '+name+' with node scripts/v3-identity.cjs');
   else fs.writeFileSync(file,asset);
 }
-// The three lobes share one contour at 120° intervals. Cut the actual
-// playing-card heart out of the middle, including on transparent surfaces.
+// The three bracts share a contour. The gold inlay and the single-ink
+// aperture both use the card heart, optically centred on their junction.
 const {SZSuit}=(()=>{
   const scope={window:{}};
   require('node:vm').runInNewContext(read('app/card-face.js'),scope);
@@ -27,18 +27,28 @@ const {SZSuit}=(()=>{
 const outline='M60 3C76 21 100 38 84.25 55C106.85 49.86 109.57 79.14 117.16 102C93.57 106.86 66.85 119.14 60 97C53.15 119.14 26.43 106.86 2.84 102C10.43 79.14 13.15 49.86 35.75 55C20 38 44 21 60 3Z';
 const pip=SZSuit.svg(1).match(/<path d="([^"]+)"/)[1];
 const round=n=>+n.toFixed(2);
-function mark(color,size=1.9) {
+const foil=`<defs>
+  <linearGradient id="heart-gold" x1=".08" y1=".09" x2=".89" y2=".95">
+    <stop stop-color="#edb748"/><stop offset=".38" stop-color="#ffe49a"/>
+    <stop offset=".64" stop-color="${ds.brand.gold}"/><stop offset="1" stop-color="#da9e37"/>
+  </linearGradient>
+</defs>`;
+function mark(color,size=2.02,finish='gold') {
   const heart=pip.replace(/([\d.]+) ([\d.]+)/g,(_,x,y)=>round(60+(x-12)*size)+' '+round(61+(y-10)*size));
-  return `<path fill-rule="evenodd" fill="${color}" d="${outline}${heart}"/>`;
+  if(finish==='open')return `<path fill-rule="evenodd" fill="${color}" d="${outline}${heart}"/>`;
+  const gradient=finish==='gold';
+  const centre=gradient?'url(#heart-gold)':finish==='rival'?ds.brand.red:ds.brand.gold;
+  return `${gradient?foil:''}<path class="petals" fill="${color}" d="${outline}"/>
+<path fill="${centre}" d="${heart}"/>`;
 }
 const label='深圳花牌 · 3Card Royale';
 const red=ds.brand.red;
 write('petal',svg('0 0 120 120',label,mark(red)));
-write('petal-gold',svg('0 0 120 120',label,mark(ds.light.gold)));
-write('mono',svg('0 0 120 120',label,mark('currentColor')));
-// Keep the aperture open at tab size. The system crops app icons itself.
-write('favicon',svg('0 0 120 120',label,`<style>@media(prefers-color-scheme:dark){path{fill:${ds.dark.redText}}}</style>
-${mark(red,2.06)}`));
+write('petal-gold',svg('0 0 120 120',label,mark(ds.light.gold,2.02,'rival')));
+write('mono',svg('0 0 120 120',label,mark('currentColor',2.02,'open')));
+// Use a larger, flat gold inlay at tab size. The system crops app icons itself.
+write('favicon',svg('0 0 120 120',label,`<style>@media(prefers-color-scheme:dark){.petals{fill:${ds.dark.redText}}}</style>
+${mark(red,2.18,'small')}`));
 write('app-icon',svg('0 0 160 160',label,`<defs>
   <linearGradient id="paper" x1=".13" y1="0" x2=".85" y2="1">
     <stop stop-color="#fff1cf"/><stop offset=".58" stop-color="#f5e1b2"/><stop offset="1" stop-color="${ds.brand.goldBase}"/>

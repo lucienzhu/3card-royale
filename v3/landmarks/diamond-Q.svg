@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<title>东西涌海岸线</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#a4a39e"/><stop offset="1" stop-color="#d1cfc8"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f0efeb"/><stop offset="1" stop-color="#e5e3dd"/></linearGradient>
+</defs>
+<path d="M0 187L81 159L114 166L160 140L249 148V224H0Z" fill="url(#mist)"/>
+<rect x="0" y="204" width="300" height="136" fill="url(#side)"/>
+<path d="M30 219L92 205L117 184L176 178L176 234Z" fill="url(#paper)"/>
+<path d="M300 37L221 65L186 123L148 137L123 192L84 222L139 245L266 292L300 290Z" fill="url(#shade)"/>
+<path d="M300 37L221 65L186 123L148 137L123 192L84 222L142 232L158 171L209 130L232 103Z" fill="url(#paper)"/>
+<path d="M300 37L236 128L203 148L154 242L199 212L210 228L240 181L274 169L300 115Z" fill="url(#side)"/>
+<path d="M300 121L263 157L228 257L255 251L270 196L298 183ZM186 130L143 153L120 211L150 196Z" fill="url(#mist)"/>
+<path d="M0 280Q36 243 69 235Q38 259 96 240Q130 228 124 213Q145 223 126 237Q174 253 205 230Q201 247 255 278Q177 254 129 264Q110 257 78 265Z" fill="url(#paper)"/>
+<path d="M0 308Q81 258 148 275Q52 272 0 340Z M83 340Q159 270 260 299L185 304Z" fill="url(#mist)"/>
+<path d="M246 263L300 226V340H183L167 319L208 303Z" fill="url(#shade)"/>
+<path d="M246 263L300 226L278 267L233 303L167 319L208 303Z" fill="url(#paper)"/>
+<path d="M277 266L234 302L211 340H197L232 300Z" fill="url(#side)"/>
+<g transform="translate(88 152) rotate(7) scale(0.58)">
+<path d="M-47 -15Q-20 -20 0 -5Q17 -26 41 -23Q20 -18 4 3L-5 4Q-16 -10 -47 -15Z" fill="url(#shade)"/>
+<path d="M-47 -15Q-19 -26 0 -5Q21 -31 41 -23Q18 -21 1 1Q-17 -16 -47 -15Z" fill="url(#paper)"/>
+</g>
+<g transform="translate(159 119) rotate(3) scale(0.37)">
+<path d="M-47 -15Q-20 -20 0 -5Q17 -26 41 -23Q20 -18 4 3L-5 4Q-16 -10 -47 -15Z" fill="url(#shade)"/>
+<path d="M-47 -15Q-19 -26 0 -5Q21 -31 41 -23Q18 -21 1 1Q-17 -16 -47 -15Z" fill="url(#paper)"/>
+</g>
+</svg>

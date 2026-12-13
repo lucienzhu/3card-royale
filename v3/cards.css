@@ -13,20 +13,16 @@
   display:flex;align-items:center;flex-direction:column;
   position:absolute;left:.15em;top:.23em;z-index:1;
 }
-.pc .rank{width:1em;letter-spacing:-.05em;text-align:center}
+.pc .rank{white-space:nowrap;width:1em;letter-spacing:-.05em;text-align:center}
 .pc .ten{letter-spacing:-.12em;transform:scaleX(.82)}
 .pip{display:block;width:1em;height:1em}
 .idx .pip{width:.69em;height:.69em;margin-top:.08em}
 .pc.red{color:var(--heart)}
-.pc.spade-print{--plate:url(relief.svg)}
-.pc.heart-print{--plate:url(wheel.svg)}
-.pc.club-print{--plate:url(shoot.svg);--plate-size:90%}
-.pc.diamond-print{--plate:url(bayfront.svg)}
 .pc:not(.wild) .engraving{
-  position:absolute;inset:20% 0 0;pointer-events:none;
+  position:absolute;inset:19.0476% 0 0;pointer-events:none;
   border-bottom-left-radius:inherit;border-bottom-right-radius:inherit;
-  background:var(--plate) 40% 100%/var(--plate-size,100%) 100% no-repeat;
-  opacity:.78;
+  background:var(--plate) center bottom/100% 100% no-repeat;
+  opacity:.87;
 }
 .pc.wild,.pc.back{
   --edge-color:#98702b47;--stock:linear-gradient(122deg,#fef6df 5%,var(--wild-paper) 58%,var(--gold-base) 112%);
@@ -49,7 +45,7 @@
   .pc.wild.declared .watermark{width:45%;right:27.5%;top:34%;bottom:auto;opacity:1}
 }
 @container card (max-width:110px){
-  .pc:not(.wild) .engraving{top:28%}
+  .pc:not(.wild) .engraving{top:27%;opacity:.68}
 }
 @container card (max-width:48px){
   .pc .idx{left:.08em;top:.16em}

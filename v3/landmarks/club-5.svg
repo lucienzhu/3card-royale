@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<title>深圳市当代艺术与城市规划馆</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#a4a39e"/><stop offset="1" stop-color="#d1cfc8"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f0efeb"/><stop offset="1" stop-color="#e5e3dd"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#d3d4d0"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#c4c5c0"/></linearGradient>
+<linearGradient id="shadow" x2="1" y2=".22"><stop offset="0" stop-color="#77736c" stop-opacity="0.32"/><stop offset="1" stop-color="#77736c" stop-opacity="0"/></linearGradient>
+</defs>
+<g transform="translate(0 34) scale(1 0.9)">
+<path d="M0 279L300 252V340H0Z" fill="url(#mist)"/>
+<path d="M18 287L119 238L300 255V287L130 321Z" fill="url(#shadow)"/>
+<path d="M24 272V176L180 105L275 146V258L152 290Z" fill="url(#glass)"/>
+<path d="M24 272V176L152 210V290Z" fill="url(#shade)"/>
+<path d="M35.6 179.1L35.6 273.6M47.3 182.2L47.3 275.3M58.9 185.3L58.9 276.9M70.5 188.4L70.5 278.5M82.2 191.5L82.2 280.2M93.8 194.5L93.8 281.8M105.5 197.6L105.5 283.5M117.1 200.7L117.1 285.1M128.7 203.8L128.7 286.7M140.4 206.9L140.4 288.4" fill="none" stroke="#cdccc6" stroke-width="1.5"/>
+<path d="M162.3 204.7L162.3 287.3M172.5 199.3L172.5 284.7M182.8 194L182.8 282M193 188.7L193 279.3M203.3 183.3L203.3 276.7M213.5 178L213.5 274M223.8 172.7L223.8 271.3M234 167.3L234 268.7M244.3 162L244.3 266M254.5 156.7L254.5 263.3M264.8 151.3L264.8 260.7" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+<path d="M152 223.3L275 164.7M152 236.7L275 183.3M152 250L275 202M152 263.3L275 220.7M152 276.7L275 239.3" fill="none" stroke="#ffffff" stroke-width="1.25"/>
+<path d="M24 272L66 202L117 185L187 229L151 290L131 255L80 249Z" fill="url(#side)"/>
+<path d="M24 272L66 202L80 249Z" fill="url(#paper)"/>
+<path d="M131 255L117 185L187 229L151 290Z" fill="url(#paper)"/>
+<path d="M151 290L187 229L233 199L192 258Z" fill="url(#shade)"/>
+<path d="M15 162L175 96L284 132L235 209L151 241L78 197L31 203Z" fill="url(#paper)"/>
+<path d="M15 162L175 96L150 151Z" fill="url(#mist)"/>
+<path d="M31 203L15 162L78 197L152 187L151 241L235 209L284 132L210 156L175 96L152 187L78 197Z" fill="url(#side)"/>
+<path d="M151 241L210 156L284 132L235 209Z" fill="url(#glass)"/>
+<path d="M151 241L78 197L152 187ZM235 209L284 132L271 202L218 235Z" fill="url(#shade)"/>
+<path d="M15 162L150 151L175 96M78 197L150 151L152 187L151 241L210 156L284 132M150 151L210 156" fill="none" stroke="#ffffff" stroke-width="1.75"/>
+<path d="M0 286L152 307L300 273V277L152 314L0 292Z" fill="url(#paper)"/>
+<path d="M12 340L103 307M184 306L262 340" fill="none" stroke="#cdccc6" stroke-width="1"/>
+</g>
+</svg>

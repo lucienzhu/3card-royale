@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<title>深圳宝安国际机场 T3</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f0efeb"/><stop offset="1" stop-color="#e5e3dd"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#d3d4d0"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#c4c5c0"/></linearGradient>
+</defs>
+<path d="M0 213 300 155V290L0 274Z" fill="url(#glass)"/>
+<path d="M0 183v104" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M19 183v104" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M38 183v104" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M57 183v104" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M76 183v104" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M95 183v104" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M114 183v104" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M133 183v104" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M152 183v104" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M171 183v104" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M190 183v104" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M209 183v104" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M228 183v104" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M247 183v104" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M266 183v104" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M285 183v104" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M304 183v104" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M5 234C71 183 141 230 170 128S260 53 307 86V178C249 139 207 218 159 220L12 247Z" fill="url(#side)"/>
+<path d="M0 228Q32 200 89 192C200 181 128 39 266 64L304 74V146C208 100 229 232 102 216Q43 210 0 237Z" fill="url(#paper)"/>
+<path d="M182 108l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#mist)"/>
+<path d="M192 124l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#mist)"/>
+<path d="M182 140l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#mist)"/>
+<path d="M192 156l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#mist)"/>
+<path d="M182 172l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#mist)"/>
+<path d="M213 92l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#side)"/>
+<path d="M203 108l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#side)"/>
+<path d="M213 124l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#side)"/>
+<path d="M203 140l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#side)"/>
+<path d="M213 156l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#side)"/>
+<path d="M234 92l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#mist)"/>
+<path d="M224 108l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#mist)"/>
+<path d="M234 124l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#mist)"/>
+<path d="M224 140l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#mist)"/>
+<path d="M245 76l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#side)"/>
+<path d="M255 92l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#side)"/>
+<path d="M245 108l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#side)"/>
+<path d="M266 76l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#mist)"/>
+<path d="M276 92l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#mist)"/>
+<path d="M266 108l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#mist)"/>
+<path d="M287 76l6 -4 6 3 0 7 -6 4 -6 -3Z" fill="url(#side)"/>
+<path d="M11 285l-7 -53 13 57 11 -72 -4 69Z" fill="url(#side)"/>
+<path d="M50 285l-7 -53 13 57 11 -72 -4 69Z" fill="url(#side)"/>
+<path d="M89 285l-7 -53 13 57 11 -72 -4 69Z" fill="url(#side)"/>
+<path d="M128 285l-7 -53 13 57 11 -72 -4 69Z" fill="url(#side)"/>
+<path d="M167 285l-7 -53 13 57 11 -72 -4 69Z" fill="url(#side)"/>
+<path d="M206 285l-7 -53 13 57 11 -72 -4 69Z" fill="url(#side)"/>
+<path d="M245 285l-7 -53 13 57 11 -72 -4 69Z" fill="url(#side)"/>
+<path d="M284 285l-7 -53 13 57 11 -72 -4 69Z" fill="url(#side)"/>
+<path d="M-1 272 300 286V301L0 278Z" fill="url(#paper)"/>
+<path d="M-2 278 300 301V306L0 282Z" fill="url(#side)"/>
+<path d="M144 304 275 340H238Z" fill="url(#mist)"/>
+</svg>

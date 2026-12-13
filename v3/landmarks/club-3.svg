@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<title>深圳大运中心</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#a4a39e"/><stop offset="1" stop-color="#d1cfc8"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f0efeb"/><stop offset="1" stop-color="#e5e3dd"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#d3d4d0"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#c4c5c0"/></linearGradient>
+</defs>
+<path d="M0 250Q56 190 94 208L171 179Q259 132 300 192V280H0Z" fill="url(#mist)"/>
+<path d="M0 257L300 242V340H0Z" fill="url(#glass)"/>
+<path d="M2 256L24 224L42 229L77 189L89 222L109 214L123 255Z" fill="url(#paper)"/>
+<path d="M2 256L42 229L28 255M42 229L77 189L70 254M70 254L109 214L89 254Z" fill="url(#side)"/>
+<path d="M89 256L102 170L128 179L176 84L198 145L251 112L244 168L291 160L272 253Z" fill="url(#paper)"/>
+<path d="M89 256L128 179L111 247L176 84L174 251L198 145L244 168L251 112L216 248L291 160L272 253Z" fill="url(#side)"/>
+<path d="M89 256L111 247L102 170M174 251L176 84L198 145M216 248L244 168L291 160Z" fill="url(#shade)"/>
+<path d="M111 247L154 199L176 84M174 251L216 248L244 168M244 168L256 236L291 160Z" fill="url(#glass)"/>
+<path d="M102 170L111 247L176 84L174 251L198 145L244 168L216 248L291 160M128 179L154 199L174 251L208 192L244 168M154 199L198 145L216 248" fill="none" stroke="#ffffff" stroke-width="2.3"/>
+<path d="M0 257L228 244L300 248V252L0 264Z" fill="url(#paper)"/>
+<path d="M46 263L77 288L90 265L108 279L112 258L131 284L175 332L190 301L197 309L220 267L252 289L247 265L292 279L270 254Z" fill="url(#side)" opacity=".55"/>
+<path d="M16 272H113M218 270H286M113 282H183M155 301H212M48 314H193M120 322H260" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+</svg>

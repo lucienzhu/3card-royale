@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<title>何香凝美术馆</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#a4a39e"/><stop offset="1" stop-color="#d1cfc8"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f0efeb"/><stop offset="1" stop-color="#e5e3dd"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#d3d4d0"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#c4c5c0"/></linearGradient>
+</defs>
+<path d="M0 256V159Q13 127 50 148Q69 126 92 164Q138 137 150 205Q172 181 188 207V256Z" fill="url(#mist)"/>
+<path d="M206 254Q223 201 220 159Q191 175 177 152Q160 117 184 105Q171 73 222 67Q244 36 270 67Q293 59 300 73V233Z" fill="url(#mist)"/>
+<path d="M21 256L39 218L35 194L12 168L38 189L43 146L47 194L75 168L45 207L44 254ZM258 225L274 133L250 97L277 123L288 87L283 145L300 131V142L282 162L280 226Z" fill="url(#side)"/>
+<path d="M0 260L300 232V340H0Z" fill="url(#glass)"/>
+<path d="M25 254V208L93 183L210 191L269 185V245Z" fill="url(#side)"/>
+<path d="M45 245V201L172 189V238Z" fill="url(#shade)"/>
+<path d="M55.6 200L55.6 244.4M66.2 199L66.2 243.8M76.8 198L76.8 243.3M87.3 197L87.3 242.7M97.9 196L97.9 242.1M108.5 195L108.5 241.5M119.1 194L119.1 240.9M129.7 193L129.7 240.3M140.3 192L140.3 239.8M150.8 191L150.8 239.2M161.4 190L161.4 238.6" fill="none" stroke="#ffffff" stroke-width="1.9"/>
+<path d="M32 207V188L154 171V191Z" fill="url(#paper)"/>
+<path d="M140 244V143L202 129L261 143V244Z" fill="url(#paper)"/>
+<path d="M202 129L261 143V244L202 242Z" fill="url(#side)"/>
+<path d="M152 242V159L191 152V242Z" fill="url(#glass)"/>
+<path d="M152 242V159L191 152V157L157 164V242Z" fill="url(#shade)"/>
+<path d="M168 161V242M180 158V241M156 184L191 179M156 205L191 201" fill="none" stroke="#ffffff" stroke-width="1.7"/>
+<path d="M117 245V203L183 195L219 199V205L129 211V245Z" fill="url(#paper)"/>
+<path d="M129 211L183 204V242L129 245Z" fill="url(#shade)"/>
+<path d="M138 216L176 213V242L138 245Z" fill="url(#side)"/>
+<path d="M0 340L128 242L201 238L270 340Z" fill="url(#paper)"/>
+<path d="M0 340L128 242L150 242L71 340ZM201 238L270 340H238Z" fill="url(#side)"/>
+<path d="M116.8 250.9L206.2 247.3M105.6 259.8L211.4 256.5M94.5 268.7L216.5 265.8M83.3 277.6L221.7 275.1M72.1 286.5L226.9 284.4M60.9 295.5L232.1 293.6M49.7 304.4L237.3 302.9M38.5 313.3L242.5 312.2M27.4 322.2L247.6 321.5M16.2 331.1L252.8 330.7" fill="none" stroke="#e9e8e3" stroke-width="1.6"/>
+<path d="M0 302L128 231H143M264 340L203 225H190" fill="none" stroke="#aeada7" stroke-width="4"/>
+<path d="M0 300L128 229H143M262 340L202 224H190" fill="none" stroke="#ffffff" stroke-width="4"/>
+<path d="M18.3 290.9L18.3 326.3M36.6 280.7L36.6 312.6M54.9 270.6L54.9 298.9M73.1 260.4L73.1 285.1M91.4 250.3L91.4 271.4M109.7 240.1L109.7 257.7" fill="none" stroke="#ffffff" stroke-width="3"/>
+<path d="M212 244.2L207.3 257.5M222 263.3L212.7 274M232 282.5L218 290.5M242 301.7L223.3 307M252 320.8L228.7 323.5" fill="none" stroke="#ffffff" stroke-width="3"/>
+</svg>

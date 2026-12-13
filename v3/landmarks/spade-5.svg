@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<title>深圳北站</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#a4a39e"/><stop offset="1" stop-color="#d1cfc8"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f0efeb"/><stop offset="1" stop-color="#e5e3dd"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#d3d4d0"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#c4c5c0"/></linearGradient>
+</defs>
+<g transform="translate(0 27)">
+<path d="M0 188 190 131 300 153V260H0Z" fill="url(#glass)"/>
+<path d="M0 158v94" fill="none" stroke="#ffffff" stroke-width="3"/>
+<path d="M23 158v94" fill="none" stroke="#ffffff" stroke-width="3"/>
+<path d="M46 158v94" fill="none" stroke="#ffffff" stroke-width="3"/>
+<path d="M69 158v94" fill="none" stroke="#ffffff" stroke-width="3"/>
+<path d="M92 158v94" fill="none" stroke="#ffffff" stroke-width="3"/>
+<path d="M115 158v94" fill="none" stroke="#ffffff" stroke-width="3"/>
+<path d="M138 158v94" fill="none" stroke="#ffffff" stroke-width="3"/>
+<path d="M161 158v94" fill="none" stroke="#ffffff" stroke-width="3"/>
+<path d="M184 158v94" fill="none" stroke="#ffffff" stroke-width="3"/>
+<path d="M207 158v94" fill="none" stroke="#ffffff" stroke-width="3"/>
+<path d="M230 158v94" fill="none" stroke="#ffffff" stroke-width="3"/>
+<path d="M253 158v94" fill="none" stroke="#ffffff" stroke-width="3"/>
+<path d="M276 158v94" fill="none" stroke="#ffffff" stroke-width="3"/>
+<path d="M299 158v94" fill="none" stroke="#ffffff" stroke-width="3"/>
+<path d="M-5 171 194 86 304 123 241 170 0 218Z" fill="url(#paper)"/>
+<path d="M-3 197 227 126 307 138 296 153 224 178 0 219Z" fill="url(#side)"/>
+<path d="M-4 196 222 125 300 136 301 143 222 139 -2 203" fill="#ffffff"/>
+<path d="M0 207l10 -2 -4 48h-8Z" fill="url(#paper)"/>
+<path d="M54 200l10 -2 -4 48h-8Z" fill="url(#paper)"/>
+<path d="M108 193l10 -2 -4 48h-8Z" fill="url(#paper)"/>
+<path d="M162 186l10 -2 -4 48h-8Z" fill="url(#paper)"/>
+<path d="M216 179l10 -2 -4 48h-8Z" fill="url(#paper)"/>
+<path d="M270 172l10 -2 -4 48h-8Z" fill="url(#paper)"/>
+<path d="M0 284 300 264V290L0 290Z" fill="url(#side)"/>
+<path d="M-5 220 152 224Q194 226 231 252L269 271Q285 281 266 285L-3 297Z" fill="url(#paper)"/>
+<path d="M137 232 176 233Q196 233 221 252L181 250Z" fill="url(#shade)"/>
+<rect x="0" y="238" width="15" height="12" fill="url(#side)" rx="3"/>
+<rect x="20" y="238" width="15" height="12" fill="url(#side)" rx="3"/>
+<rect x="40" y="238" width="15" height="12" fill="url(#side)" rx="3"/>
+<rect x="60" y="238" width="15" height="12" fill="url(#side)" rx="3"/>
+<rect x="80" y="238" width="15" height="12" fill="url(#side)" rx="3"/>
+<rect x="100" y="238" width="15" height="12" fill="url(#side)" rx="3"/>
+<path d="M0 261 191 265Q246 274 261 281Q218 272 183 272L0 273Z" fill="url(#glass)"/>
+<path d="M0 292 269 283 241 293 0 308Z" fill="url(#shade)"/>
+<path d="M0 317 300 293 0 328Z" fill="url(#mist)"/>
+</g>
+</svg>

@@ -46,7 +46,7 @@ async function journey(p){
       getComputedStyle(layer).backgroundImage,el.querySelector('.idx').textContent.trim()];
   });
   const gold=await face('.fan .wild'),ace=await face('.fan .spade-print');
-  assert.match(gold[2],/petal.svg/);assert.match(ace[2],/relief.svg/);
+  assert.match(gold[2],/petal.svg/);assert.match(ace[2],/landmarks\/spade-A\.svg/);
   const nav=async id=>{
     await p.click('.mobile-nav summary');
     await p.click('.mobile-nav a[href^="'+id+'"]');
@@ -62,6 +62,22 @@ async function journey(p){
   assert.ok(await p.isVisible('#viewer'));await p.click('#exit');
   await p.click('#layout');
   assert.equal(new Set(await p.locator('#gallery [data-face]').evaluateAll(els=>els.map(e=>e.dataset.face))).size,52);
+  const deck=await p.locator('#gallery .exhibit').evaluateAll(els=>els.map(el=>{
+    const id=+el.querySelector('[data-face]').dataset.face;
+    const key=['spade','heart','club','diamond'][GK.suit(id)]+'-'+GK.rankLabel(GK.rank(id));
+    const plate=getComputedStyle(el.querySelector('.engraving')).backgroundImage;
+    return {id,key,plate,caption:el.querySelector('.dk-caption').textContent,place:SZLandmarks[id].zh};
+  }));
+  assert.equal(new Set(deck.map(c=>c.plate)).size,52);
+  assert.equal(new Set(deck.map(c=>c.caption)).size,52);
+  const tens=await p.locator('#gallery .ten').evaluateAll(nodes=>nodes.map(el=>
+    el.getBoundingClientRect().height/parseFloat(getComputedStyle(el).lineHeight)));
+  assert.equal(tens.length,4);
+  assert.ok(tens.every(lines=>lines<1.1),'A two-digit rank must fit on one line');
+  for(const c of deck){
+    assert.equal(c.caption,c.place);
+    assert.ok(c.plate.includes('/landmarks/'+c.key+'.svg'),c.key);
+  }
   await nav('design-system.html');
   assert.deepEqual(await face('#ds-wild .wild'),gold);
   assert.equal(await p.inputValue('#ds-theme'),'dark');
