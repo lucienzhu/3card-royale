@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="face" x2="1" y2=".2">
+  <stop stop-color="#ededeb"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#f8f9f7"/>
+ </linearGradient>
+ <linearGradient id="side" x2=".81" y2=".5">
+  <stop stop-color="#cccac6"/><stop offset="1" stop-color="#f1f1ed"/>
+ </linearGradient>
+ <linearGradient id="rim" x1=".12" y1=".1" x2=".84" y2=".9">
+  <stop stop-color="#d4d3ce"/><stop offset=".48" stop-color="#ebeae7"/><stop offset="1" stop-color="#dad9d4"/>
+ </linearGradient>
+ <linearGradient id="capsule" x2=".32" y2="1">
+  <stop stop-color="#fdfdfb"/><stop offset=".52" stop-color="#e7e6e1"/><stop offset="1" stop-color="#cecdc6"/>
+ </linearGradient>
+ <g id="car">
+  <rect x="-8" y="-91" width="16" height="12" rx="6" fill="url(#capsule)"/>
+  <path d="M-8-85Q-8-93 3-91Q-5-91-8-85" fill="white"/>
+ </g>
+ <g id="quarter">
+  <path d="M-1 0V-78H1V0L38-68L40-66L1 1L66-40L68-38L0 2Z" fill="#e4e3df"/>
+  <use href="#car"/><use href="#car" transform="rotate(30)"/><use href="#car" transform="rotate(60)"/>
+ </g>
+</defs>
+<!-- The print occupies the lower four fifths of the card. -->
+<g transform="translate(105 234) scale(1 1.25)">
+ <circle cx="3" cy="4" r="79" fill="none" stroke="#e7e6e2" stroke-width="9"/>
+ <circle r="79" fill="none" stroke="url(#rim)" stroke-width="10"/>
+ <circle cx="-1" cy="-2" r="79" fill="none" stroke="#fff" stroke-width="4"/>
+ <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/>
+ <use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+ <path d="M0-6L56 115H31L0 13L-33 115H-56Z" fill="url(#face)"/>
+ <path d="M0-6L56 115H44Z M0-6L-44 115H-33L0 13Z" fill="url(#side)"/>
+ <circle r="12" fill="url(#side)"/><circle cx="-2" cy="-2" r="9" fill="url(#face)"/>
+</g>
+<path d="M0 377Q62 331 120 353T300 366V420H0Z" fill="url(#side)"/>
+<path d="M0 376Q62 330 120 352T300 365V380Q199 398 119 367Q60 346 0 396Z" fill="url(#face)"/>
+</svg>

@@ -11,7 +11,8 @@
   const title=t('设计系统','Design System');
   document.title=title+' · '+t('深圳花牌','3Card Royale');
   byId('title').textContent=title;
-  byId('print').innerHTML=card(12)+card(25)+card(null,{back:true});
+  byId('summary').textContent=t('三片花瓣，一枚红桃。','Three petals, one heart.');
+  byId('print').innerHTML=[12,25,38,51].map(id=>card(id)).join('');
   // On file: the SVG already exists on disk. Chrome opens local SVGs as
   // documents, so keep the guide open and label the links as previews.
   const local=location.protocol==='file:';
@@ -29,28 +30,29 @@
     ['app-icon.png','1024 × 1024 PNG']
   ].map(([file,name])=>`<a class="text-link" ${local?'target="_blank" rel="noopener"':'download'} href="${file}">${name} ${icon(local?'upRight':'download')}</a>`).join('');
   byId('print-note').textContent=t('从左到右依次是牌背、手里的花牌和打出的花牌。首页的两张黑 A 加上红桃 2，正好补成三炸。','From left to right, the back, a wild in hand and the played wild. The two black aces from the home page become a triple with the wild 2 of hearts.');
-  byId('paper').innerHTML=`<a class="text-link" href="deck.html">${t('城市版图鉴','City edition')} ${icon('next')}</a><br>${t('图鉴收录四种城市插画。实战牌面以点数和花色为主。','Explore four city illustrations in the collection. In play, the indices take priority.')}`;
-  byId('wild').innerHTML=card(null,{back:true})+card(13,{level:2})+card(13,{level:2,move:GK.evaluate([12,38,13],2)});
+  byId('paper').innerHTML=t('四种花色共用白色纸底。压纹依次是福田、宝安、后海和深圳湾。','Four suits on white paper. The reliefs show Futian, Bao’an, Houhai and Shenzhen Bay.')+` <a href="${V3.query.get('from')==='table'?V3.tableLink('deck.html'):'deck.html'}">${t('牌面图鉴','Deck')} ${icon('next')}</a>`;
+  byId('lesson').innerHTML=t('试打这手','Try this hand')+icon('next');
+  byId('wild').innerHTML=card(null,{back:true})+card(13,{level:2})+card(13,{level:2,move:GK.evaluate(V3.coverHand,2)});
   byId('corners').textContent=t('看花牌的两个角。左上是你拿到的牌，右下是它在这一手里代替的牌。只有在牌桌上确定用法后，才会出现第二个角标。','Read the flower card from top left to bottom right. The first index shows the card you hold. The second appears at the table to show what it stands for in that play.');
   byId('index').setAttribute('aria-label',t('本页目录','On this page'));
-  sections.forEach(([id,label,heading],i)=>{
-    byId('index').insertAdjacentHTML('beforeend',`<a href="#${id}">${label}</a>`);
-    byId(id).innerHTML=`<small>0${i+1}</small>${heading}`;
+  sections.forEach(([id,label,heading])=>{
+    byId('index').insertAdjacentHTML('beforeend',`<a class="text-link" href="#${id}">${label}</a>`);
+    byId(id).textContent=heading;
   });
 
   const picker=byId('theme');
   picker.setAttribute('aria-label',t('主题','Theme'));
-  picker.innerHTML=[['dark',t('主板','Mainboard')],['light',t('绿牌','Pale green')],['system',t('跟随系统','System')]]
+  picker.innerHTML=V3.themes
     .map(([value,name])=>`<option value="${value}">${name}</option>`).join('');
   picker.insertAdjacentHTML('afterend',icon('chevron'));
   const palette=[
-    ['primary',t('红花','Flower')],['day',t('绿牌','Day')],['night',t('主板','Night')],
-    ['gold-base',t('金牌','Gold card')],['rival',t('对手金','Rival')],['green',t('电路板绿','Circuit')],
+    ['primary',t('三角梅','Flower')],['gold-base',t('金牌','Gold card')],['rival',t('对手','Rival')],
+    ['green',t('留牌','Reserved')],['face',t('牌面','Card face')],['spade',t('黑色花色','Black suit')],
     ['bg',t('页面','Page')],['panel',t('面板','Panel')],['mat',t('牌桌','Table')],
-    ['ink',t('正文','Text')],['accent',t('红字','Red text')],['gold',t('金字','Gold text')]
+    ['ink',t('正文','Text')],['accent',t('红字','Rose text')],['leaf',t('胜出','Winner')]
   ];
-  byId('proof').textContent=t('首页与实战牌面样张 · 63 × 88 mm','Cover and playing cards · 63 × 88 mm');
-  byId('story').textContent=t('三角梅的三片苞片，恰好是一手牌的张数。红花代表你，金色代表对手。昼夜切换，实战牌背和花牌的金底保持不变。','Three bougainvillea bracts echo a three-card hand. Red marks your side and gold marks your rival. The gold card back and wild card stay the same in both themes.');
+  byId('proof').innerHTML=t('实尺寸样张 · 63 × 88 mm','Card proof · 63 × 88 mm')+icon('download');
+  byId('story').textContent=t('玫红代表你，金色代表对手，绿色标记留牌。切换外观时，纸色和花色保持不变。','Rose marks your side, gold your rival and green your reserved cards. Paper and suits stay the same in both themes.');
   const copyTip=t('点选色块，复制当前主题的色值。','Select a swatch to copy its hex value.');
   let feedback;
   function paint(){
@@ -86,14 +88,22 @@
     },2400);
   });
 
-  const view={hand:[13,10,11,12,25,38,51,17],table:[],role:'attack',flowerLevel:2};
-  const plans=V3Tactics.suggest(view);
-  let selected=new Set([13,10,11]);
+  const view={hand:[13,12,25,38,51,11,10,17],table:[],role:'attack',flowerLevel:2};
+  let selected=new Set(V3.coverHand);
   const hand=byId('hand');
   hand.setAttribute('aria-label',t('示例手牌，红桃 2 是花牌','Sample hand. The two of hearts is wild.'));
   hand.innerHTML=view.hand.map(id=>`<button data-card="${id}" aria-label="${GK.label(id)}${id===13?t(' 花牌',' wild'):''}">${card(id,{level:2})}</button>`).join('');
   const buttons=[...hand.querySelectorAll('button')];
-  const sizes=[['S',54,8,6.5],['M',84,10.5,8],['L',104,12.7,9.4]];
+  byId('settings-title').textContent=t('牌桌控件','Table controls');
+  byId('settings-note').textContent=t('与实战共用设置。改变排序，上方手牌会随之排列。','These settings also apply at the table. Change the sort order to rearrange the hand above.');
+  byId('fields').innerHTML=V3.tableControls(['sort','speed','auto']);
+  function arrange(){
+    V3.sorted(view.hand,view.flowerLevel).forEach(id=>hand.append(buttons.find(b=>+b.dataset.card===id)));
+  }
+  arrange();
+  window.addEventListener('pageshow',arrange);
+  document.addEventListener('change',e=>{if(e.target.dataset.pref==='sort')arrange()});
+  const sizes=[['S',54,11,6.5],['M',84,15,8],['L',104,19,9.4]];
   byId('size').setAttribute('aria-label',t('牌面大小','Card size'));
   function resize(size){
     const [,width,mobile,desktop]=sizes[size];
@@ -110,10 +120,10 @@
   });
   resize(1);
   const samples=[
-    ['power',t('五炸','Five of a kind')],['reserve',t('四炸','Four of a kind')],
+    ['aces',t('三炸','Three of a kind')],['reserve',t('四炸','Four of a kind')],['power',t('五炸','Five of a kind')],
     ['deal',icon('cards')+t('演示发牌','Replay deal')],['clear',icon('undo')+t('清空','Clear')]
   ];
-  byId('controls').innerHTML=samples.map(([key,label])=>`<button class="btn${key==='power'?' primary':''}" data-example="${key}">${label}</button>`).join('');
+  byId('controls').innerHTML=samples.map(([key,label])=>`<button class="btn${key==='aces'?' primary':''}" data-example="${key}">${label}</button>`).join('');
   const result=byId('eval');
   function evaluate(){
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(selected.has(Number(b.dataset.card)))));
@@ -142,7 +152,7 @@
   });
   function deal(){
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    buttons.forEach((b,i)=>{
+    [...hand.children].forEach((b,i)=>{
       b.getAnimations?.().forEach(a=>a.cancel());
       b.animate?.([{opacity:0,transform:'translate(-42%, -16%) rotate(-7deg)'},{opacity:1,transform:'none'}],
         {duration:310,delay:i*45,easing:'cubic-bezier(.2,.78,.24,1)',fill:'backwards'});
@@ -151,8 +161,8 @@
   byId('controls').addEventListener('click',e=>{
     const action=e.target.closest('[data-example]')?.dataset.example;
     if(!action)return;
-    const plan=plans.find(p=>p.style===action);
-    selected=new Set(plan?.cards||[]);
+    const examples={aces:V3.coverHand,reserve:[12,25,38,51],power:[13,12,25,38,51]};
+    selected=new Set(examples[action]||[]);
     evaluate();
     if(action==='deal')deal();
     sound(action==='deal'?'deal':action==='clear'?'undo':'play');
@@ -177,4 +187,5 @@
   syncAudio();
   document.addEventListener('click',e=>{if(e.target.closest('[data-sound]'))syncAudio()});
   window.addEventListener('pageshow',syncAudio);
+  window.addEventListener('storage',syncAudio);
 })();

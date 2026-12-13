@@ -51,18 +51,42 @@
     const plate=wild?'wild':['spade','heart','club','diamond'][s];
     return `<span class="pc ${plate}-print${s%2?' red':''}${wild?' wild':''}${declared?' declared':''}" data-face="${id}" role="img" aria-label="${label}">
       <span class="idx"><span class="${SZSuit.rankClass(rank)}">${rank}</span>${pip(s)}</span>
-      <span class="engraving"></span><span class="watermark">${wild?'':pip(s)}</span>${alias||`<span aria-hidden="true" class="echo">${rank}${pip(s)}</span>`}</span>`;
+      ${wild?'<span class="watermark"></span>':'<span class="engraving"></span>'}${alias}</span>`;
   }
   // Preserve the same channel meanings across pages and changing themes.
+  // Brand, suit and player colours are shared with the classic game. Surfaces
+  // change with the room, while both sides of the physical cards stay fixed.
+  const surfaces={
+    light:{bg:'#F7F7F6',panel:'#FFFFFF',mat:'#EAF0EC',ink:'#1E211F',muted:'#555F5B',line:'#D7DDDA',tint:'#E9ECEA',accent:'#AA2B51',leaf:'#12634F',gold:'#805C11'},
+    dark:{bg:'#111514',panel:'#232A28',mat:'#1B2B26',ink:'#F6F6F4',muted:'#B5BFBA',line:'#384640',tint:'#2C3632',accent:'#F090A8',leaf:'#83D2BB',gold:'#E8C56E'}
+  };
+  const themes=[['system',t('跟随系统','System')],['light',t('浅色','Light')],['dark',t('深色','Dark')]];
+  function sorted(ids,level){
+    const bySuit=store.get('sort')==='suit';
+    return ids.slice().sort((a,b)=>Number(GK.wild(b,level))-Number(GK.wild(a,level))||
+      (bySuit?GK.suit(a)-GK.suit(b):0)||GK.rank(b)-GK.rank(a)||a-b);
+  }
+  const preferences={
+    ai:[t('对手','Opponent'),'standard',[['easy',t('休闲','Easy')],['standard',t('标准','Standard')]]],
+    sort:[t('手牌排序','Sort by'),'rank',[['rank',t('点数','Rank')],['suit',t('花色','Suit')]]],
+    speed:[t('对手节奏','Pace'),'normal',[['slow',t('慢速','Slow')],['normal',t('正常','Normal')],['fast',t('快速','Fast')]]],
+    theme:[t('外观','Theme'),'light',themes]
+  };
+  function tableControls(keys){
+    return keys.map(k=>{
+      if(k==='auto')return `<label class="field">${t('结算后自动继续','Auto-advance')}<span class="auto-toggle"><input type="checkbox" id="auto" ${store.get('auto',true)?'checked':''}><span class="switch"></span></span></label>`;
+      const [name,fallback,values]=preferences[k],active=store.get(k,fallback);
+      return `<label class="field">${name}<span class="select-field"><select data-pref="${k}">${values.map(([key,v])=>`<option value="${key}" ${active===key?'selected':''}>${v}</option>`).join('')}</select>${icon('chevron')}</span></label>`;
+    }).join('');
+  }
   function applyPalette(theme){
-    const ds=window.SZThemeTokens,p=ds[theme];
-    const vars={day:ds.light.paper,night:ds.dark.paper,bg:p.paper,panel:p.panel,ink:p.ink,muted:p.muted,line:p.line,accent:p.redText,
-      gold:p.goldText,leaf:p.greenText,tint:p.table,mat:p.table,primary:ds.brand.red,'primary-ink':ds.card.face,
-      face:ds.card.face,spade:ds.card.ink,heart:ds.card.red,'card-edge':ds.card.edge,selected:ds.card.selected,
-      'gold-base':ds.brand.goldBase,'gold-edge':ds.brand.goldEdge,'gold-center':ds.brand.gold,rival:p.gold,
-      'red-tint':p.redTint,'gold-tint':p.goldTint,'green-tint':p.greenTint,'green':p.green};
+    const ds=window.SZThemeTokens,p=ds[theme],room=surfaces[theme];
+    const vars={day:surfaces.light.bg,night:surfaces.dark.bg,...room,
+      primary:ds.brand.red,'primary-ink':'#FFFFFF',face:'#FFFFFF',spade:'#171C1A',heart:ds.card.red,
+      'card-edge':'#CBD0CC','wild-paper':'#F5E6C4','gold-base':ds.brand.goldBase,'gold-center':ds.brand.gold,
+      rival:ds.light.gold,'red-tint':p.redTint,'gold-tint':p.goldTint,'green-tint':p.greenTint,green:ds.light.green};
     for(const [name,value] of Object.entries(vars))document.documentElement.style.setProperty('--'+name,value);
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content',p.paper);
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content',room.bg);
   }
   const face=id=>`<b class="face${GK.suit(id)%2?' hot':''}">${GK.rankLabel(GK.rank(id))}${pip(GK.suit(id))}</b>`;
   function wildAs(m){
@@ -76,6 +100,8 @@
   function setTheme(v){
     const theme=v==='system'?(system.matches?'dark':'light'):v==='dark'?'dark':'light';
     applyPalette(theme);document.documentElement.dataset.theme=theme;
+    document.querySelectorAll('.signature').forEach(el=>el.src='signature-'+theme+'.svg');
+    document.querySelectorAll('[data-theme-select],[data-pref="theme"]').forEach(el=>el.value=v);
     document.querySelectorAll('[data-theme-btn]').forEach(b=>{
       b.innerHTML=icon(theme==='dark'?'sun':'moon');
       b.title=theme==='dark'?t('浅色模式','Light mode'):t('深色模式','Dark mode');
@@ -104,27 +130,54 @@
       b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(on));
     });
   }
-  const brand=`<a class="brand" href="index.html"><img src="petal.svg" alt="">${page==='home'?'3Card Royale':t('深圳花牌','3Card Royale')}</a>`;
-  const languages=`<label class="lang">${icon('globe')}<span>${t('简体中文','English')}</span>${icon('chevron')}<select data-lang aria-label="${t('语言','Language')}"><option value="zh-CN" ${en?'':'selected'}>简体中文</option><option value="en" ${en?'selected':''}>English</option></select></label>`;
+  const brandName=t('深圳花牌','3Card Royale');
+  const brand=`<a class="brand" href="index.html" aria-label="${brandName} · ${t('首页','Home')}"><img src="petal.svg" alt="">3Card Royale</a>`;
+  const languages=`<label class="lang"><span>${t('简体中文','English')}</span>${icon('chevron')}<select data-lang aria-label="${t('语言','Language')}"><option value="zh-CN" ${en?'':'selected'}>简体中文</option><option value="en" ${en?'selected':''}>English</option></select></label>`;
   const coverHand=Object.freeze([12,38,13]);
-  const pages=[['home','index.html',t('首页','Home')],['play','play.html',t('牌桌','Play')],['rules','rules.html',t('玩法规则','Rules')],['design','design-system.html',t('设计系统','Design')]];
-  const classic=['about.html','index.html','rules.html','design-system.html'][Math.max(0,pages.findIndex(x=>x[0]===page))];
-  const route=pages.find(x=>x[0]===page)?.[1]||'index.html';
-  const versions=`<a href="../${classic}?lang=${lang}">${t('经典版','Classic')} V1</a><a href="../v2/${route}?lang=${lang}">V2 · Bloom</a><a aria-current="page" href="${page==='deck'?'deck.html':route}">V3${icon('check')}</a>`;
-  const menu=pages.slice();
-  menu.splice(3,0,['deck','deck.html',t('图鉴','Deck')]);
-  const links=(page==='home'?`<a href="#lesson">${t('练习','Practice')}</a>`:'')+menu.map(([id,url,name])=>`<a href="${url}" ${id===page?'aria-current="page"':''}>${name}</a>`).join('');
+  // Quick rules and the deck can be visited in the middle of a hand. Only
+  // carry the deal identity along, never replay a start or strike command.
+  const returning=query.get('from')==='table';
+  function tableLink(file='play.html'){
+    const args=new URLSearchParams();
+    if(!file.startsWith('play.html'))args.set('from','table');
+    if(page==='play'||returning){
+      for(const k of ['lesson','daily','seed','first'])if(query.has(k))args.set(k,query.get(k));
+    }
+    return file+(args.toString()?'?'+args.toString():'');
+  }
+  const playLabel=returning?t('返回牌桌','Back to table'):t('进入牌桌','Play a game');
+  const pages=[
+    ['play','play.html',returning?playLabel:t('牌桌','Play'),'index.html'],
+    ['practice','index.html#lesson',t('练习','Practice')],
+    ['rules','rules.html',t('玩法规则','Rules'),'rules.html'],
+    ['deck','deck.html',t('牌面图鉴','Deck')],
+    ['design','design-system.html',t('设计系统','Design'),'design-system.html']
+  ];
+  const current=pages.find(x=>x[0]===page);
+  const classic=current?.[3]||'about.html',route=current?.[1]||'index.html';
+  const versions=`<a href="../${classic}?lang=${lang}">${t('经典版','Classic')} V1</a><a href="../v2/${page==='deck'?'index.html':route}?lang=${lang}">V2 · Bloom</a><a aria-current="page" href="${route}">V3${icon('check')}</a>`;
+  const links=pages.map(([id,url,name])=>{
+    if(page==='home'&&id==='practice')url='#lesson';
+    if(returning&&['play','deck','rules','design'].includes(id))url=tableLink(url);
+    return `<a href="${url}" ${id===page?'aria-current="page"':''}>${name}</a>`;
+  }).join('');
   if($('#nav'))$('#nav').innerHTML=`<div class="nav-in wrap">
-    <div class="row">${brand}</div>
-    <nav class="navlinks">${links}</nav>
+    ${brand}<nav class="navlinks" aria-label="${t('主导航','Main')}">${links}</nav>
     <div class="tools row"><button class="ib" data-sound></button><button class="ib" data-theme-btn></button>${languages}
-    <details class="mobile-nav"><summary class="ib" aria-label="${t('导航','Menu')}">${icon('menu')}</summary><nav class="popover">${links}${languages}</nav></details></div></div>`;
-  if($('#foot'))$('#foot').innerHTML=`<div class="wrap foot-in">${brand}<nav><details class="versions"><summary>V3 ${icon('chevron')}</summary><div class="popover">${versions}</div></details><a href="../arena.html?lang=${lang}">${t('AI 竞技场','AI Arena')}</a><a href="../probability.html?lang=${lang}">${t('概率研究','Odds')}</a><a href="../brand.html?lang=${lang}">${t('品牌','Identity')}</a><a href="https://github.com/lucienzhu/3card-royale">GitHub ${icon('upRight')}</a></nav></div>`;
+    <details class="mobile-nav"><summary class="ib" aria-label="${t('导航','Menu')}">${icon('menu')}</summary><nav class="popover"><a href="index.html" ${page==='home'?'aria-current="page"':''}>${t('首页','Home')}</a>${links}${languages}</nav></details></div></div>`;
+  if($('#foot'))$('#foot').innerHTML=`<div class="wrap foot-in"><a class="brand" href="index.html"><img class="signature" src="signature-light.svg" alt="深圳花牌 · 3Card Royale"></a>
+    <nav aria-label="${t('相关资源','Resources')}"><details class="versions"><summary>V3 ${icon('chevron')}</summary><div class="popover">${versions}</div></details><a href="design-system.html#identity">${t('品牌资产','Brand assets')}</a><a href="../arena.html?lang=${lang}">${t('AI 竞技场','AI Arena')} ${icon('upRight')}</a><a href="../probability.html?lang=${lang}">${t('概率研究','Odds')} ${icon('upRight')}</a><a href="https://github.com/lucienzhu/3card-royale">GitHub ${icon('upRight')}</a></nav></div>`;
   document.addEventListener('change',e=>{
     if(e.target.matches('[data-lang]')){
       const url=new URL(location.href);
       url.searchParams.set('lang',e.target.value);location.replace(url.href);
     }
+    const k=e.target.dataset.pref;
+    if(k&&Object.hasOwn(preferences,k)){
+      store.set(k,e.target.value);
+      if(k==='theme')setTheme(e.target.value);
+    }
+    if(e.target.id==='auto')store.set('auto',e.target.checked);
     if(e.target.matches('[data-theme-select]')){store.set('theme',e.target.value); setTheme(e.target.value)}
   });
   document.addEventListener('click',e=>{
@@ -135,19 +188,31 @@
     if(e.target.closest('[data-sound]')){store.set('sound',!store.get('sound',false)); updateSound();sound('swap')}
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.versions[open],.mobile-nav[open]').forEach(x=>x.open=false)});
-  const refresh=()=>{setTheme(themePref());updateSound()};
+  const refresh=()=>{
+    setTheme(themePref());updateSound();
+    document.querySelectorAll('[data-pref]').forEach(el=>{
+      const key=el.dataset.pref;
+      el.value=store.get(key,preferences[key][1]);
+    });
+    document.querySelectorAll('#auto').forEach(el=>el.checked=store.get('auto',true));
+  };
   refresh(); window.addEventListener('pageshow',refresh);
+  window.addEventListener('storage',e=>{if(e.key==='sz3.theme'||e.key==='sz3.sound')refresh()});
   function daily(){
     const d=new Date();return Number([d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join(''));
   }
-  const rankExamples=[[1,19,37],[7,20,37],[2,16,30],[40,45,50],[10,23,36],[30,31,32],[5,18,31,44],[12,25,38,51,13]];
-  function reference(){
-    return `<ol class="reference">${rankExamples.map(ids=>({ids,v:GK.evaluate(ids,2)})).sort((a,b)=>b.v.score-a.v.score).map(({ids,v})=>{
-      return `<li><b>${v.score}</b><span>${kind(v.kind)}</span><div>${ids.map(x=>face(x)).join(' ')}</div></li>`;
-    }).join('')}</ol>`;
+  // Avoid using the level heart as a normal card. The fifth copy of a rank
+  // must also differ from the physical level heart.
+  function reference(level=2){
+    const quad=level===14?11:12;
+    const hands=[[1,45,37],[7,46,37],[2,42,30],[40,45,50],[10,49,36],[30,31,32],[5,18,31,44],
+      [quad,quad+13,quad+26,quad+39,level+11]];
+    // Four of a kind is shown with a natural rank distinct from the wild.
+    if(level===7)hands[6]=[6,19,32,45];
+    return `<ol class="reference">${hands.map(ids=>({ids,v:GK.evaluate(ids,level)})).sort((a,b)=>b.v.score-a.v.score).map(({ids,v})=>
+      `<li><b>${v.score}</b><span>${kind(v.kind)}</span><div>${ids.map(x=>face(x)).join(' ')}</div></li>`).join('')}</ol>`;
   }
-  // Use the same component of rankKey in the preview, the table and the replay.
-  // For a pair this can be the kicker. For a flush it can be the third card.
+  // Show the deciding rank even when the second or third card breaks the tie.
   function decidingRanks(a,b){
     const i=a.rankKey.findIndex((r,i)=>r!==b.rankKey[i]);
     return [a.rankKey[i],b.rankKey[i]];
@@ -189,5 +254,5 @@
     });
     return `<div class="spread${cards.length>3?' long':''}">${cards.join('')}${'<span class="empty"></span>'.repeat(Math.max(0,3-cards.length))}</div>`;
   }
-  window.V3={t,en,lang,coverHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,face,wildAs,store,sound,themePref,refresh,brand,languages,versions,daily,reference};
+  window.V3={t,en,lang,coverHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,face,wildAs,store,sound,themePref,themes,sorted,tableControls,refresh,brand,brandName,tableLink,playLabel,languages,versions,daily,reference};
 })();

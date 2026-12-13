@@ -3,33 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f6">
   <title>设计系统 · 深圳花牌</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="design.css">
 </head>
 <body data-page="design">
   <header id="nav"></header>
-  <main class="wrap">
-    <div class="spec-cover">
-      <div>
-        <span class="eyebrow">3Card Royale · V3</span>
-        <h1 id="ds-title"></h1>
-        <nav id="ds-index"></nav>
-      </div>
-      <img class="stock-sample" src="petal.svg" alt="">
-    </div>
+  <main class="wrap interior">
+    <header class="page-heading">
+      <div><h1 id="ds-title"></h1><p id="ds-summary"></p></div>
+      <nav class="page-actions" id="ds-index"></nav>
+    </header>
     <section id="identity" aria-labelledby="ds-identity">
-      <div class="spec-head"><h2 id="ds-identity"></h2></div>
+      <div class="section-heading"><h2 id="ds-identity"></h2></div>
       <div id="ds-assets"></div>
       <p class="spec-note" id="ds-usage"></p>
       <div id="ds-formats"></div>
     </section>
     <section id="palette" aria-labelledby="ds-palette">
-      <div class="spec-head">
+      <div class="section-heading">
         <h2 id="ds-palette"></h2>
-        <label class="spec-select">
+        <label class="select-field">
           <select id="ds-theme" data-theme-select></select>
         </label>
       </div>
@@ -38,9 +35,9 @@
       <div class="spec-note" id="ds-copy" role="status"></div>
     </section>
     <section id="cards" aria-labelledby="ds-cards">
-      <div class="spec-head">
+      <div class="section-heading">
         <h2 id="ds-cards"></h2>
-        <div class="spec-segment" id="ds-size" role="group"></div>
+        <div class="segment" id="ds-size" role="group"></div>
       </div>
       <p id="ds-corners" class="spec-note"></p>
       <div class="spec-board">
@@ -48,17 +45,21 @@
         <div id="ds-eval" role="status" aria-atomic="true"></div>
       </div>
       <div id="ds-controls"></div>
-      <div class="spec-story"><div class="spec-note" id="ds-print-note"></div><div id="ds-wild"></div></div>
-      <div class="spec-story"><div id="ds-print" aria-hidden="true"></div>
-        <div><p class="spec-note" id="ds-paper"></p><a href="card-proof.pdf" id="ds-proof"></a></div>
+      <section id="ds-settings" aria-labelledby="ds-settings-title">
+        <div><h3 id="ds-settings-title"></h3><p class="spec-note" id="ds-settings-note"></p></div>
+        <div id="ds-fields"></div>
+      </section>
+      <div class="spec-story">
+        <div><div id="ds-wild"></div><p class="spec-note" id="ds-print-note"></p><a class="text-link" id="ds-lesson" href="play.html?lesson=aces&amp;start=1"></a></div>
+        <div><div id="ds-print"></div><p class="spec-note" id="ds-paper"></p><a class="text-link" id="ds-proof" href="card-proof.pdf" target="_blank" rel="noopener"></a></div>
       </div>
     </section>
     <section id="details" aria-labelledby="ds-details">
-      <div class="spec-head"><h2 id="ds-details"></h2></div>
+      <div class="section-heading"><h2 id="ds-details"></h2></div>
       <div class="spec-split">
         <div id="ds-type"></div>
         <div id="ds-sound">
-          <div class="spec-head">
+          <div class="section-heading">
             <h3 id="ds-sound-title"></h3>
             <button class="ib" data-sound></button>
           </div>

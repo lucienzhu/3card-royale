@@ -3,9 +3,9 @@
   const {t,card,face,pip,icon,sound}=V3;
   const $=id=>document.getElementById(id);
   const suits=[
-    [t('黑桃','Spades'),t('福田','Futian'),t('平安金融中心与市民中心','Ping An Finance Center and Civic Center')],
+    [t('黑桃','Spades'),t('福田','Futian'),t('平安金融中心','Ping An Finance Center')],
     [t('红桃','Hearts'),t('宝安','Bao’an'),t('湾区之光摩天轮','Bay Glory Ferris wheel')],
-    [t('梅花','Clubs'),t('后海','Houhai'),t('春笋与春茧','Spring Bamboo and Spring Cocoon')],
+    [t('梅花','Clubs'),t('后海','Houhai'),t('春笋','Spring Bamboo')],
     [t('方块','Diamonds'),t('深圳湾','Shenzhen Bay'),t('滨海天际线','Waterfront skyline')]
   ];
   const ranks=[14,2,3,4,5,6,7,8,9,10,11,12,13];
@@ -26,9 +26,9 @@
   let level=ranks.find(r=>rankName(r)===query.get('wild'))||null;
   let suit=0,largeRank=rank,largeBack=false,zoomed=false;
 
-  const edition=t('城市版','City edition');
-  $('deck-title').innerHTML=title+'<small>'+edition+'</small>';
-  document.title=title+' · '+edition+' · '+t('深圳花牌','3Card Royale');
+  $('deck-title').textContent=title;
+  $('deck-note').textContent=t('从福田到深圳湾，四处风景藏在牌面的压纹里。','Four suits, four Shenzhen landmarks embossed on the cards.');
+  document.title=title+' · '+V3.brandName;
   $('exit').innerHTML=icon('close');
   $('exit').setAttribute('aria-label',t('关闭大图','Close viewer'));
   for(const [key,label] of [['prev',t('上一张','Previous card')],['next',t('下一张','Next card')]]){
@@ -67,8 +67,8 @@
     if(url.href!==location.href)history.replaceState(null,'',url.href);
   }
   function subject(s,r,isBack){
-    if(isBack)return [t('牌背','Card back'),t('三角梅纹样','Bougainvillea motif')];
-    if(s===1&&r===level)return [t('三角梅','Bougainvillea'),t('本局花牌，可作任意一张牌','The flower card is wild for this game')];
+    if(isBack)return [t('牌背','Card back'),t('金底三角梅','Bougainvillea on gold')];
+    if(s===1&&r===level)return [t('花牌','Wild card'),t('本局打 '+rankName(r)+'，红桃 '+rankName(r)+' 可以代替任意一张牌。','At level '+rankName(r)+', this heart can stand for any card.')];
     return suits[s].slice(1);
   }
   // The two faces share an axis. Tilt belongs to a separate parent so a flip
@@ -93,7 +93,7 @@
     $('turn-set').innerHTML=icon('flip')+t(reverse?'看正面':'看背面',reverse?'Faces':'Backs');
     $('turn-set').setAttribute('aria-label',reverse?showFace:showBack);
     $('heart').setAttribute('aria-checked',String(level===rank));
-    $('heart').innerHTML='<img src="plates/bloom.svg" alt="">'+t('红桃作花牌','Wild heart')+'<span class="dk-switch"></span>';
+    $('heart').innerHTML='<img src="petal.svg" alt="">'+t('红桃作花牌','Wild heart')+'<span class="switch"></span>';
     updateQuery();
   }
   function renderGallery(){
@@ -134,7 +134,7 @@
   function detailText(){
     const [where,what]=subject(suit,largeRank,largeBack);
     const pos=4*ranks.indexOf(largeRank)+suit+1;
-    $('detail-index').textContent=edition+'　'+String(pos).padStart(2,'0')+' / 52';
+    $('detail-index').textContent=title+'　'+String(pos).padStart(2,'0')+' / 52';
     $('detail-title').innerHTML=face(idFor(suit,largeRank))+' '+where;
     $('detail-note').textContent=what;
     detail.setAttribute('aria-label',zoomed?t('拖动查看，点按还原','Drag to inspect. Tap to zoom out.'):largeBack?showFace:showBack);
@@ -142,7 +142,7 @@
     $('turn-one').innerHTML=icon('flip')+(largeBack?showFace:showBack);
     $('wild-one').hidden=suit!==1;
     $('wild-one').setAttribute('aria-pressed',String(level===largeRank));
-    $('wild-one').innerHTML='<img src="plates/bloom.svg" alt="">'+(level===largeRank?t('看原牌','Original'):t('作花牌','Wild heart'));
+    $('wild-one').innerHTML='<img src="petal.svg" alt="">'+(level===largeRank?t('看原牌','Original'):t('作花牌','Wild heart'));
     pressed($('suit-list'),'suit',suit);
     pressed($('detail-ranks'),'rank',largeRank);
   }
@@ -200,6 +200,7 @@
   viewer.addEventListener('close',()=>{
     const last=document.activeElement?.closest('.exhibit');
     rank=largeRank;
+    if(!all&&level!==rank)level=null;
     renderGallery();
     if(last){
       const selector=all?'[data-value="'+rank+'"]':'';

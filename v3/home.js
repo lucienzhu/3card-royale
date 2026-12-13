@@ -10,7 +10,7 @@
   function dailyPreview(){
     const seed=daily(),day=String(seed);
     const deal=new GK.Game(seed,{record:false}).view(0);
-    const previewHand=deal.hand.slice().sort((a,b)=>Number(b===13)-Number(a===13)||GK.rank(b)-GK.rank(a)||a-b);
+    const previewHand=V3.sorted(deal.hand,deal.flowerLevel);
     const progress=store.get('daily')?.game;
     const active=progress?.seed===seed&&progress.phase!=='match_over';
     $('.hero-foot').innerHTML=`<a href="play.html?daily=1">
@@ -111,23 +111,23 @@
   }
   start();
   window.addEventListener('pageshow',()=>{played=ignoreTap=false;reset();start()});
-  $('.foot-in .brand').innerHTML=`<img class="signature" src="signature-light.svg" alt="深圳花牌 · 3Card Royale">`;
-  const syncSignature=()=>$('.signature').src='signature-'+document.documentElement.dataset.theme+'.svg';
-  syncSignature();
-  new MutationObserver(syncSignature).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   $('#intro').innerHTML=`<h2>${t('这手，你怎么守？','How would you defend?')}</h2>
     <p>${t('对手出了同花顺。选三张牌防守，赢几分就能换几次牌。','Beat the straight flush with three cards. Each point you win earns a swap.')}</p>
     <p>${face(13)}${t(' 是花牌。用它凑四炸能多换一次。也可以留着三张 3，下一手反攻。',' is wild. Play four of a kind for an extra swap, or save three 3s for your counterattack.')}</p>
-    <div id="plans"><button data-plan="0">${icon('bolt')}${t('试试四炸','Four of a kind')}</button><button data-plan="1">${icon('stack')}${t('留住三炸','Save a triple')}</button></div>
+    <div class="segment" id="plans"><button data-plan="0">${icon('bolt')}${t('试试四炸','Four of a kind')}</button><button data-plan="1">${icon('stack')}${t('留住三炸','Save a triple')}</button></div>
     <a class="text-link" href="rules.html">${t('看牌型和规则','Hand ranks and rules')} ${icon('arrow')}</a>`;
   const g=new GK.Game(2,{first:1,record:false});
   g.aiStep();
   const v=g.view(0),plans=V3Tactics.suggest(v),selected=new Set();
-  const hand=v.hand.slice().sort((a,b)=>Number(b===13)-Number(a===13)||GK.rank(b)-GK.rank(a)||a-b);
+  const hand=V3.sorted(v.hand,v.flowerLevel);
   $('#demo').innerHTML=`<div class="op"></div>
     <div class="dealer"><span>${t('你的手牌','Your hand')}</span><button id="clear">${icon('undo')} ${t('重选','Clear')}</button></div>
     <div class="trial-hand">${hand.map(id=>`<button data-id="${id}" aria-label="${GK.label(id)}">${card(id,{level:2})}</button>`).join('')}</div>
     <div class="demo-actions"><div id="feedback" aria-live="polite"></div><button class="btn primary" id="try-play">${t('防守','Defend')}${icon('arrow')}</button></div>`;
+  window.addEventListener('pageshow',()=>{
+    const row=$('.trial-hand');
+    V3.sorted(v.hand,v.flowerLevel).forEach(id=>row.append(row.querySelector('[data-id="'+id+'"]')));
+  });
   let valid=false;
   function comparePreview(cards,value){
     const a=v.attackMove,d=cards.length?{...value,cards}:null;
@@ -178,9 +178,9 @@
   $('#try-play').onclick=()=>{if(valid)location.href='play.html?lesson='+[...selected].join('.')+'&start=1'};
   preview();
   const dirs=[
-    ['stack',t('概率研究','Odds'),t('一手三炸有多难拿到？','What are the odds of a triple?'),'../probability.html?lang='+V3.lang],
-    ['cards',t('牌型图鉴','Hand ranks'),t('从高牌到五炸，试着比一比。','Compare all eight hand types.'),'rules.html'],
-    ['trophy',t('AI 竞技场','AI Arena'),t('查看对局数据和策略排名。','Explore the policy leaderboard.'),'../arena.html?lang='+V3.lang]
+    ['book',t('玩法规则','Rules'),t('对调攻守，比较两手牌。','Compare attack and defense.'),'rules.html'],
+    ['cards',t('牌面图鉴','Deck'),t('一副牌，四处深圳风景。','One deck, four Shenzhen landmarks.'),'deck.html'],
+    ['stack',t('设计系统','Design'),t('从三角梅到一张花牌。','From the flower to the wild card.'),'design-system.html']
   ];
   $('#explore').innerHTML=dirs.map(([i,title,desc,url])=>`<a href="${url}">${icon(i)}<div><h3>${title}</h3><p>${desc}</p></div>${icon('next')}</a>`).join('');
 })();

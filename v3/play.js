@@ -1,6 +1,6 @@
 (function(){
   'use strict';
-  const {t,kind,card,face,icon,store,sound,wildAs,themePref,reference,comparison,comparator,decidingRanks,spread}=V3;
+  const {t,kind,card,face,icon,store,sound,wildAs,reference,comparison,comparator,decidingRanks,spread}=V3;
   const match=BayMatch, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
   const rank=GK.rankLabel, sheet=$('#sheet'), sel=new Set();
 
@@ -23,16 +23,16 @@
     if(sel.size<3)return null;
     try{return GK.evaluate([...sel],g.flowerLevel)}catch{return null}
   };
-  const sorted=ids=>ids.slice().sort((a,b)=>Number(b===wild())-Number(a===wild())||(store.get('sort')==='suit'?GK.suit(a)-GK.suit(b):0)||GK.rank(b)-GK.rank(a)||a-b);
+  const sorted=ids=>V3.sorted(ids,g.flowerLevel);
   const action=(act,text,style='',off=false)=>`<button data-action="${act}" class="btn ${style}" ${off?'disabled':''}>${text}</button>`;
   const tool=(act,i,text,style='')=>`<button class="ib ${style}" data-action="${act}" title="${text}" aria-label="${text}">${icon(i)}</button>`;
   const aLabel=t('进攻','Attack'),dLabel=t('防守','Defend');
   const host=t('回到首页','Home'), help=t('牌型速查','Quick rules'), setting=t('设置','Settings');
   const coach=t('出牌建议','Suggestions'), logLabel=t('逐手复盘','Review');
   document.title=`${names[match.slot]} · ${t('深圳花牌','3Card Royale')}`;
-  $('#home').innerHTML=icon('back')+'<img src="petal.svg" alt=""><span>'+t('深圳花牌','3Card Royale')+'</span>';
+  $('#home').innerHTML=icon('back')+'<img src="petal.svg" alt=""><span>3Card Royale</span>';
   $('#home').setAttribute('aria-label',host);
-  $('#tools').innerHTML=`<button class="ib large" data-sound></button>${tool('log','log',logLabel,'compact')}${tool('rules','book',help)}${tool('settings','settings',setting)}`;
+  $('#tools').innerHTML=`<button class="ib large" data-sound></button><button class="ib large" data-theme-btn></button>${tool('log','log',logLabel,'compact')}${tool('rules','book',help)}${tool('settings','settings',setting)}`;
   $('#close').innerHTML=icon('close');$('#close').setAttribute('aria-label',t('关闭','Close'));
   V3.refresh();
   function toast(msg){
@@ -303,12 +303,33 @@
     $('#you').innerHTML=seat(0);paintReserve();arena();prompt();side();
     if(active!=null)$(`[data-card="${active}"]`)?.focus({preventScroll:true});
   }
-  function step(){
+  // Only keep a temporary selection in this tab and for this exact turn.
+  // The game itself remains in its normal save. Re-entering never plays it.
+  const handKey=()=>[match.slot,g.seed,g.game,g.round,g.battleIndex,g.phase,
+    g.pendingRefresh?.remaining,g.available(0).join('.')].join('/');
+  const draftKey='sz3.draft.'+match.slot;
+  window.addEventListener('pagehide',()=>{
+    try{
+      if(picking()||swapping())sessionStorage.setItem(draftKey,JSON.stringify({turn:handKey(),cards:[...sel]}));
+      else sessionStorage.removeItem(draftKey);
+    }catch{}
+  });
+  function draft(){
+    try{
+      const entry=JSON.parse(sessionStorage.getItem(draftKey));
+      sessionStorage.removeItem(draftKey);
+      if(V3.query.has('start')||!entry||entry.turn!==handKey()||(!picking()&&!swapping()))return;
+      const ids=entry.cards;
+      if(Array.isArray(ids)&&ids.length<=(swapping()?1:5)&&ids.every(id=>g.available(0).includes(id)))return ids;
+    }catch{}
+  }
+  function step(initial){
     g=match.game;
     const before=window.TableMotion?.capture();
     sel.clear();plans=null;hint=false;
     syncReserve();
-    if(match.coverOpening&&!sel.size)V3.coverHand.forEach(id=>sel.add(id));
+    if(initial&&!sel.size)initial.forEach(id=>sel.add(id));
+    else if(match.coverOpening&&!sel.size)V3.coverHand.forEach(id=>sel.add(id));
     $('#info').innerHTML=`<button data-action="progress">${roundLabel(g)} ${icon('chevron')}</button><span>${t('花牌','Wild')} ${face(wild())}</span>`;
     $('#progress').innerHTML=progress();redraw();
     window.TableMotion?.run(before);
@@ -472,21 +493,19 @@
       <div class="pair-actions">${action('last',logLabel)}${action('nextGame',over?t('再来一场','Play again'):t('下一局','Next game'),'primary')}</div></div>`,'result');
   }
   function rules(){
-    open(help,`<p>${t('进攻赢，分差变成伤牌。防守赢，分差变成换牌次数。同型比点，赢 1 分。完全相同则平手。','Win by points to deal wounds on attack or earn swaps on defense. A tiebreak is worth one. Exact ties have no effect.')}</p>
-      ${reference()}<p>${t('表中以红桃 2 为花牌。伤牌可以打，补回不减伤。双方各进攻一次后，手牌补到 8 张。','Examples use a wild 2♥. Played wounds refill. Each player attacks once, then hands refill to 8.')}</p>
+    const level=rank(g.flowerLevel);
+    open(help,`<div class="rule-wild">${card(wild(),{level:g.flowerLevel})}<div><h3>${t('本局花牌','Wild card')} ${face(wild())}</h3><p>${t('可以代替任意一张牌。右下角显示它代替的牌。','It can stand for any card. The bottom-right corner shows its use.')}</p></div></div><p>${t('进攻赢，分差变成伤牌。防守赢，分差变成换牌次数。同型比点，赢 1 分。完全相同则平手。','Win by points to deal wounds on attack or earn swaps on defense. A tiebreak is worth one. Exact ties have no effect.')}</p>
+      ${reference(g.flowerLevel)}<p>${t('伤牌可以打，补回不减伤。双方各进攻一次后，手牌补到 8 张。','Played wounds refill without healing. Each player attacks once, then hands refill to 8.')}</p>
       <p>${t('满 5 伤输掉小局，赢家按总伤差升级。赢下自己打级的 A 局才算赢整场。','Five wounds lose the game. The winner advances by the full gap. Win your own Ace game to take the match.')}</p>
-      <a class="btn" href="rules.html">${t('完整规则','Full rules')}${icon('arrow')}</a>`);
+      <div class="pair-actions"><a class="btn" href="${V3.tableLink('deck.html')}&amp;rank=${level}&amp;wild=${level}">${t('牌面图鉴','Deck')}</a><a class="btn primary" href="${V3.tableLink('rules.html')}">${t('完整规则','Full rules')}${icon('arrow')}</a></div>`);
   }
   function settings(){
-    const select=(k,name,values,active)=>`<label class="field">${name}<select data-pref="${k}">${values.map(([key,v])=>`<option value="${key}" ${active===key?'selected':''}>${v}</option>`).join('')}</select></label>`;
+    const keys=['sort','speed','auto','theme'];
+    if(match.slot==='match')keys.unshift('ai');
     open(setting,`<div class="prefs">
-      ${match.slot==='match'?select('ai',t('对手','Opponent'),[['easy',t('休闲','Easy')],['standard',t('标准','Standard')]],store.get('ai','standard')):''}
-      ${select('sort',t('手牌排序','Sort by'),[['rank',t('点数','Rank')],['suit',t('花色','Suit')]],store.get('sort','rank'))}
-      ${select('speed',t('对手节奏','Pace'),[['slow',t('慢速','Slow')],['normal',t('正常','Normal')],['fast',t('快速','Fast')]],store.get('speed','normal'))}
-      <label class="field">${t('结算后自动继续','Auto-advance')}<input type="checkbox" id="auto" ${automatic()?'checked':''}></label>
-      ${select('theme',t('外观','Theme'),[['system',t('跟随系统','System')],['dark',t('主板','Mainboard')],['light',t('绿牌','Pale green')]],themePref())}
+      ${V3.tableControls(keys)}
       <div class="field">${t('音效','Sounds')}<button class="ib" data-sound></button></div>
-      <div class="field">${t('语言','Language')}${V3.languages}</div>
+      <label class="field">${t('语言','Language')}<span class="select-field"><select data-lang><option value="zh-CN" ${V3.en?'':'selected'}>简体中文</option><option value="en" ${V3.en?'selected':''}>English</option></select>${icon('chevron')}</span></label>
       <p>${t('数字选牌 · 回车出牌 · H 建议 · S 排序 · L 复盘 · Esc 清空','Number keys to pick · Enter to play · H tips · S sort · L review · Esc clear')}</p>
       <p>${names[match.slot]} · #${g.seed}</p>
       ${action('share',icon('share')+t('复制同局开局链接','Copy opening link'))}
@@ -543,8 +562,7 @@
   });
   document.addEventListener('change',e=>{
     const k=e.target.dataset.pref;
-    if(k){store.set(k,e.target.value);if(k==='theme')V3.refresh();if(k==='ai'||k==='sort')redraw()}
-    if(e.target.id==='auto')store.set('auto',e.target.checked);
+    if(k==='ai'||k==='sort')redraw();
   });
   document.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||sheet.open)return;
@@ -562,6 +580,6 @@
     else if(k==='h')actions.hint();
     else if(k==='l')actions.log();
   });
-  step();
+  step(draft());
   window.TableMotion?.opening(match);
 })();

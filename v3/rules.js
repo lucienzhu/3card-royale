@@ -1,45 +1,46 @@
 (() => {
   'use strict';
 
-  const { t, en, lang, card, kind, icon } = window.V3;
+  const {t, lang, en, kind, face, icon, spread, comparison, comparator, coverHand} = V3;
   const $ = selector => document.querySelector(selector);
   const all = selector => Array.from(document.querySelectorAll(selector));
   const level = 2;
-
   document.title = t('玩法规则 · 深圳花牌', 'How to play · 3Card Royale');
-  $('#rb-edition').textContent = t('标准规则 1.0', 'Standard rules 1.0');
   $('#rb-title').textContent = t('玩法规则', 'How to play');
-  $('#rb-intro').textContent = t('每人 8 张牌，每轮各攻一次。5 伤输掉小局，赢下自己的 A 局就赢得整场。',
-    'Eight cards each. Attack once a round. Five wounds lose the game. Win your own Ace game to take the match.');
-  $('#rb-pdf').href = '../docs/shenzhen-flower-rules-a4.' + (en ? 'en' : 'zh-CN') + '.pdf';
-  $('#rb-pdf').innerHTML = icon('download') + '<span>A4 <span>' + t('规则卡 · ', 'rules card · ') + '</span>PDF</span>';
-  $('#rb-pdf').setAttribute('aria-label', t('下载 A4 规则卡 PDF', 'Download A4 rules card PDF'));
-  $('#rb-play').href = 'play.html?lang=' + lang;
-  $('#rb-play').innerHTML = t('上桌试试', 'Play a game') + icon('arrow');
-  $('#rb-try').textContent = t('换个牌型，比一比', 'Compare hands');
+  $('#rb-intro').textContent = t('每人 8 张，每轮一攻一守。满 5 伤输掉小局，赢下自己的 A 局就赢得整场。',
+    'Eight cards each. Attack and defend once per round. Five wounds lose a game. Win your own Ace game to take the match.');
+  $('#rb-ranks').innerHTML = icon('cards') + t('牌型与分数', 'Hand ranks');
+  $('#rb-pdf').href = 'rules-print.' + lang + '.pdf';
+  $('#rb-pdf').innerHTML = icon('download') + t('规则卡 PDF', 'Rules PDF');
+  $('#rb-pdf').setAttribute('aria-label', t('查看 A4 规则卡 PDF', 'Open the A4 rules PDF'));
+  $('#rb-play').href = V3.tableLink();
+  $('#rb-play').innerHTML = V3.playLabel + icon('arrow');
+  $('#rb-try').textContent = t('攻防演示', 'Compare hands');
   $('#rb-all').textContent = t('完整规则', 'Full rules');
   $('#rb-switch').title = t('对调攻守', 'Switch attack and defense');
   $('#rb-switch').setAttribute('aria-label', $('#rb-switch').title);
 
-  // Rows are indexed by points, not the engine's kind ID. The two decks of
-  // examples use disjoint ranks, except for the single shared wildcard.
+  // Each column is indexed by points, not the engine's hand type. Keep the
+  // two pools physically disjoint, even after changing just one selection.
   const rows = [
-    ['♠3 ♦5 ♣9', '♥8 ♥9 ♣9', '♠3 ♥4 ♦5', '♦3 ♦5 ♦9', '♦3 ♦4 ♦5', '♣7 ♥7 ♦7', '♠7 ♥7 ♣7 ♦7', '♠7 ♥7 ♣7 ♦7 ♥2'],
-    ['♣6 ♦J ♠A', '♠K ♥K ♣J', '♣J ♥Q ♠K', '♠6 ♠J ♠A', '♦J ♦Q ♦K', '♠Q ♥Q ♣Q', '♠A ♥A ♣A ♦A', '♠A ♥A ♣A ♦A ♥2']
+    ['♠3 ♦5 ♣9', '♥8 ♥9 ♣9', '♠3 ♥4 ♦5', '♦3 ♦5 ♦9', '♦4 ♦5 ♦6', '♠A ♥A ♣A', '♠A ♥A ♣A ♦A', '♠A ♥A ♣A ♦A ♥2'],
+    ['♣7 ♦J ♠K', '♠K ♥K ♣J', '♣J ♥Q ♠K', '♣7 ♣J ♣Q', '♦J ♦Q ♦K', '♠Q ♥Q ♣Q', '♠K ♥K ♣K ♦K', '♠K ♥K ♣K ♦K ♥2']
   ];
-  function ids(example) {
-    return example.split(' ').map(face =>
-      13 * GK.SUITS.indexOf(face[0]) + '23456789TJQKA'.indexOf(face[1]));
+  function id(suit, rank) {
+    return 13 * GK.SUITS.indexOf(suit) + '23456789TJQKA'.indexOf(rank);
   }
-  const evaluate = hand => GK.evaluate(hand, level, GK.VERSION);
+  function ids(example) {
+    return example.split(' ').map(f => id(f[0], f[1]));
+  }
+  const evaluate = cards => ({cards, ...GK.evaluate(cards, level, GK.VERSION)});
   const options = rows[0].map((example, index) => {
     const ev = evaluate(ids(example));
     return '<option value="' + index + '">' + kind(ev.kind) + '</option>';
   }).reverse().join('');
   const presets = [
-    { title: t('进攻打伤', 'Wounds'), scores: [3, 1] },
-    { title: t('防守换牌', 'Swaps'), scores: [2, 5] },
-    { title: t('花牌比点', 'Wild card'), scores: [4, 4] },
+    { title: t('进攻胜', 'Attack'), scores: [5, 3], lesson: 'aces' },
+    { title: t('防守胜', 'Defense'), scores: [2, 5] },
+    { title: t('比点数', 'Ranks'), scores: [4, 4], lesson: 'defense' },
     { title: t('平手', 'Tie'), scores: [1, 1], tie: true }
   ];
   const players = all('.rb-player');
@@ -49,62 +50,61 @@
 
   function deal(i) {
     if (tie) return ids(i ? '♦9 ♣9 ♠K' : '♠9 ♥9 ♣K');
-    // When the other hand needs ♥2 for five of a kind, use a natural run.
-    if (i === 1 && scores[i] === 4 && scores[0] !== 7) return ids('♦J ♦Q ♥2');
+    // The two playable lessons reproduce the opening exchanges of deals
+    // 103 and 2. A five of a kind always takes priority for the one wild.
+    if (i === 0 && scores[0] === 5 && scores[1] !== 7) return coverHand.slice();
+    if (i === 1 && scores[1] === 4 && ![5, 7].includes(scores[0])) return ids('♦J ♦Q ♥2');
     return ids(rows[i][scores[i]]);
   }
 
-  function explain(a, d) {
-    const { effectiveDelta: delta, reason } = GK.outcome(a, d, GK.VERSION);
+  function explain(a, d, result) {
+    const {effectiveDelta: delta} = GK.outcome(a, d, GK.VERSION);
     const n = Math.abs(delta);
-    const result = delta > 0 ? t('进攻胜，防守方受 ' + n + ' 伤', 'Attack wins. Defender takes ' + n + (n === 1 ? ' wound' : ' wounds'))
+    const summary = delta > 0 ? t('进攻胜，防守方受 ' + n + ' 伤', 'Attack wins. Defender takes ' + n + (n === 1 ? ' wound' : ' wounds'))
       : delta < 0 ? t('防守胜，可换牌 ' + n + ' 次', 'Defense wins ' + n + (n === 1 ? ' swap' : ' swaps'))
       : t('平手，无伤也不换牌', 'Tie. No wounds or swaps');
-    const detail = [];
-    const wild = a.wild ? a : d.wild ? d : null;
-    if (wild) {
-      const rank = GK.rankLabel(wild.rankKey[0]);
-      detail.push(wild.score === 7 ? t('♥2 补成第五张 ' + rank, '♥2 is a fifth ' + rank)
-        : t('花牌 ♥2 当作 ', '♥2 plays as ') + GK.label(wild.wild.as));
+    const details = [];
+    const m = a.wild ? a : d.wild ? d : null;
+    if (m) {
+      const rank = GK.rankLabel(m.rankKey[0]);
+      details.push(face(m.wild.physical) + (m.kind === 7 ? t(' 补成第五张 ' + rank, ' is a fifth ' + rank)
+        : t(' 当 ', ' plays as ') + face(m.wild.as)));
     }
-    if (reason === 'type') {
+    if (result.mode === 'points') {
       const diff = Math.max(a.score, d.score) + ' − ' + Math.min(a.score, d.score) + ' = ' + n;
-      detail.push(t('分差为 ', 'Score gap ') + diff);
-      if (delta >= 5) detail.push(t('伤势达到 5，进攻方赢下小局', 'Five or more wounds end the game'));
+      details.push(t('分差 ', 'Score gap ') + diff);
+      if (delta >= 5) details.push(t('伤势达到 5，小局结束', 'Five or more wounds end the game'));
     } else if (delta) {
-      const ranks = [a, d].map(e => GK.rankLabel(e.rankKey[0]));
-      const lead = delta > 0 ? ranks[0] : ranks[1];
-      const trail = delta > 0 ? ranks[1] : ranks[0];
-      detail.push(t('同为' + kind(a.kind) + '，' + lead + ' 大于 ' + trail + '，按 1 分算',
-        'Same hand type. ' + lead + ' beats ' + trail + ' for a one-point win'));
+      const lead = result.values[result.winner], trail = result.values[1 - result.winner];
+      details.push(t('同为' + kind(a.kind) + '，' + lead + ' 大于 ' + trail + '，按 1 分算',
+        'Same hand type. ' + lead + ' beats ' + trail + ' for one point'));
     } else {
-      detail.push(t('两边都是一对 9 带 K，花色不分大小', 'Both have a pair of nines with a king. Suits do not break ties'));
+      details.push(t('两边都是一对 9 带 K，花色不分大小', 'Both have a pair of nines with a king. Suits do not break ties'));
     }
-    $('#rb-outcome').innerHTML = '<strong>' + result + '</strong><span>' + detail.join(' · ') + '</span>';
+    $('#rb-outcome').innerHTML = '<strong>' + summary + '</strong><span>' + details.join(' · ') + '</span>';
   }
 
   function render() {
     const hands = [deal(0), deal(1)];
     if (flipped) hands.reverse();
     const values = hands.map(evaluate);
-    const outcome = GK.outcome(values[0], values[1], GK.VERSION);
+    const result = comparison(...values);
+    $('#rb-comparison').innerHTML = comparator(result);
     players.forEach((player, i) => {
-      const ev = values[i];
-      player.classList.toggle('rb-winner', i ? outcome.effectiveDelta < 0 : outcome.effectiveDelta > 0);
-      player.querySelector('.rb-info').innerHTML = labels[i] + ' <b>' + ev.score + t(' 分', ev.score === 1 ? ' pt' : ' pts') + '</b>';
-      const group = player.querySelector('.rb-cards');
-      group.innerHTML = hands[i].map(id => card(id, { level, move: ev })).join('');
-      group.setAttribute('role', 'img');
-      group.setAttribute('aria-label', hands[i].map(GK.label).join(' '));
-      selects[i].value = ev.score;
+      const m = values[i];
+      player.classList.toggle('winner', result.winner === i);
+      player.querySelector('.rb-info').innerHTML = labels[i] + ' · ' + m.score + t(' 分', m.score === 1 ? ' pt' : ' pts');
+      player.querySelector('.rb-cards').innerHTML = spread(m, level, result.keys?.[i]);
+      selects[i].value = m.score;
       selects[i].querySelector('[value="7"]').disabled = values[1 - i].score === 7;
     });
-    all('#rb-examples button').forEach((button, i) => {
-      const p = presets[i];
-      const active = !flipped && tie === !!p.tie && p.scores.every((s, j) => s === scores[j]);
-      button.setAttribute('aria-pressed', String(active));
-    });
-    explain(...values);
+    const active = presets.findIndex(p => !flipped && tie === !!p.tie && p.scores.every((s, j) => s === scores[j]));
+    all('#rb-examples button').forEach((button, i) => button.setAttribute('aria-pressed', String(active === i)));
+    const lesson = presets[active]?.lesson;
+    const link = $('#rb-practice');
+    link.href = lesson ? 'play.html?lesson=' + lesson + '&start=1' : V3.tableLink();
+    link.innerHTML = (lesson ? t('试打这手', 'Try this hand') : V3.playLabel) + icon('next');
+    explain(...values, result);
   }
 
   function example(p) {
@@ -156,6 +156,15 @@
       chapters.append(chapter);
     } else if (content) {
       if (el.tagName === 'TABLE') {
+        // Keep the published rules but use the same suit symbols as the table.
+        if (el.rows[0].cells.length === 4) {
+          el.className = 'rb-ranks';
+          for (const row of Array.from(el.rows).slice(1)) {
+            const example = row.cells[3];
+            example.innerHTML = example.textContent.replace(/([23456789TJQKA])([♠♥♣♦])|([♠♥♣♦])([23456789TJQKA])/g,
+              (_, r, s, prefix, suffix) => face(id(s || prefix, r || suffix)));
+          }
+        }
         const wrap = document.createElement('div');
         wrap.className = 'rb-scroll';
         wrap.tabIndex = 0;
@@ -167,6 +176,7 @@
   const sections = all('#rb-chapters details');
   const expanded = () => sections.every(section => section.open);
   const sync = () => {
+    $('#rb-expand').setAttribute('aria-expanded', String(expanded()));
     $('#rb-expand').textContent = expanded() ? t('全部收起', 'Collapse all') : t('全部展开', 'Expand all');
   };
   $('#rb-expand').addEventListener('click', () => {
@@ -182,6 +192,9 @@
       target.scrollIntoView();
     }
   }
+  $('#rb-ranks').addEventListener('click', () => {
+    if (location.hash === '#rule-3') openHash();
+  });
   window.addEventListener('hashchange', openHash);
   openHash();
   sync();
