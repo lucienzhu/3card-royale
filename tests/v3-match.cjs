@@ -70,16 +70,52 @@ assert.equal(practice.slot, 'lesson');
 demo.play(0, power.cards);
 assert.deepEqual(practice.game.save(), demo.save());
 assert.equal(practice.game.pendingRefresh.remaining, 2);
+assert.deepEqual([...practice.history[0].swaps], []);
 practice.game.skipRefresh();
 practice = reload(practice, url);
+assert.deepEqual(practice.history[0].swaps, ['skip']);
 assert.equal(practice.game.pendingRefresh.remaining, 1);
 practice.game.refresh(practice.game.refreshOptions().find(o => o.exchange === 'opponent'));
 assert.equal(practice.game.phase, 'resolved');
 assert.equal(practice.history.length, 1);
 practice = reload(practice, url);
+assert.deepEqual(practice.history[0].swaps, ['skip', 'opponent']);
+assert.equal(practice.history[0].swapOrderUnknown, undefined);
 practice.game.advance();
 assert.equal(practice.game.currentActor(), 0);
 assert.equal(practice.game.players[0].hand.length, 4); // no mid-round refill
+practice.play(GK.choosePlay(practice.game.view(0)));
+practice.ai();
+assert.equal(practice.game.pendingRefresh.remaining, 3);
+const fork = 'lesson.' + power.cards.join('.');
+practice.persist();
+const earlier = open(url);
+while (practice.game.phase === 'refresh') practice.ai();
+assert.deepEqual([...practice.history[1].swaps], ['opponent', 'opponent', 'opponent']);
+practice = reload(practice, url);
+assert.equal(practice.history[1].refill, undefined);
+practice.game.advance();
+practice = reload(practice, url);
+assert.equal(practice.history[0].refill, undefined);
+assert.deepEqual(practice.history[1].refill, [7, 6]);
+
+// A legacy save knows the types of exchanges and the last event, but not
+// where an earlier skip occurred. Do not fabricate a timeline.
+earlier.game.skipRefresh();
+earlier.persist();
+earlier.game.refresh(earlier.game.refreshOptions().find(o => o.exchange === 'deck'));
+earlier.persist();
+earlier.game.refresh(earlier.game.refreshOptions().find(o => o.exchange === 'opponent'));
+earlier.persist();
+assert.deepEqual([...earlier.history[1].swaps], ['skip', 'deck', 'opponent']);
+assert.equal(earlier.history[1].swapOrderUnknown, undefined);
+const old = store.get(fork);
+for (const entry of old.history) delete entry.swaps;
+store.set(fork, old);
+const recovered = reload(open(url), url);
+assert.equal(recovered.history[0].swaps, undefined);
+assert.equal(recovered.history[1].swapOrderUnknown, true);
+assert.deepEqual(recovered.history[1].swaps.slice().sort(), ['deck', 'opponent', 'skip']);
 const alternative = open(lesson(reserve));
 assert.equal(alternative.game.pendingRefresh.remaining, 1);
 assert.equal(alternative.history[0].reason, 'rank_defend');
@@ -95,6 +131,27 @@ shared.ai();
 reload(shared, '?seed=2&first=1');
 assert.equal(open('?seed=2&first=0').game.currentActor(), 0);
 assert.equal(open('?seed=3&first=1').game.seed, 3);
+// Both players have wounds here. Record which pool changed, never a private
+// card or target index. A previous round's refill stays on its second play.
+const woundRoute = '?seed=21&first=0';
+let wounds = open(woundRoute);
+wounds.play([44, 5, 31]);
+wounds.ai();
+wounds.game.advance();
+wounds.ai();
+wounds.play([0, 1, 9]);
+wounds.game.advance();
+wounds = reload(wounds, woundRoute);
+wounds.ai();
+wounds.play([13, 41, 2]);
+for (const who of [0, 1]) {
+  wounds.game.refresh(wounds.game.refreshOptions().find(o => o.exchange === 'card' && o.who === who));
+  wounds = reload(wounds, woundRoute);
+}
+assert.deepEqual(wounds.history[2].swaps, ['own', 'wound']);
+assert.equal(wounds.history[2].refill, undefined);
+assert.deepEqual(wounds.history[1].refill, [6, 6]);
+assert.equal(wounds.history[1].swaps, undefined);
 const daily = open('?daily=1');
 assert.equal(daily.game.seed, today);
 reload(daily, '?daily=1');
@@ -116,6 +173,7 @@ for (let step = 0; free.game.phase !== 'match_over'; step++) {
   else if (g.currentActor() === 1) free.ai();
   else if (g.phase === 'refresh') g.refresh(GK.chooseRefresh(g.view(0)));
   else free.play(GK.choosePlay(g.view(0)));
+  assert.ok(free.persist());
 }
 assert.deepEqual(free.game.save(), baseline.save());
 assert.equal(free.history.length, baseline.stats.battles);
@@ -125,6 +183,13 @@ for (const entry of free.history) {
   const delta = GK.outcome(entry.moves[entry.attacker], entry.moves[1 - entry.attacker]);
   assert.equal(entry.effectiveDelta, delta.effectiveDelta);
   assert.equal(entry.reason, delta.reason);
+  if (entry.action === 'refresh') {
+    assert.equal(entry.swaps.length, entry.amount);
+    assert.equal(entry.swapOrderUnknown, undefined);
+    assert.ok(entry.swaps.every(kind => ['deck', 'opponent', 'own', 'wound', 'skip'].includes(kind)));
+  } else assert.equal(entry.swaps, undefined);
+  const dealt = entry.battle === 1 && entry.round < baseline.results[entry.game - 1].rounds;
+  assert.equal(Array.isArray(entry.refill), dealt);
 }
 assert.ok(free.persist());
 assert.notEqual(open().game.seed, baseline.seed); // fresh free play after a completed match

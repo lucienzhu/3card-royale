@@ -89,6 +89,8 @@ async function checkReliefs(p,deck){
 async function journey(p){
   await p.setViewportSize({width:390,height:844});
   await p.goto(url('index.html?lang=zh-CN'));
+  // No preference yet. Keep the level heart first, then ♠ ♥ ♣ ♦, high to low.
+  assert.deepEqual(await p.locator('.trial-hand button').evaluateAll(nodes=>nodes.map(b=>+b.dataset.id)),[13,1,19,14,28,49,48,40]);
   await p.evaluate(()=>{V3.store.set('theme','light');V3.refresh()});
   await p.click('[data-theme-btn]');
   const face=sel=>p.locator(sel).first().evaluate(el=>{
@@ -141,8 +143,17 @@ async function journey(p){
     assert.equal(await p.locator('#ds-hand [aria-pressed=true]').count(),count);
     assert.match(await p.innerText('#ds-eval'),/炸/);
   }
+  const order=()=>p.locator('#ds-hand button').evaluateAll(nodes=>nodes.map(b=>+b.dataset.card));
+  const bySuit=[13,12,11,10,25,17,38,51],byRank=[13,12,25,38,51,11,10,17];
+  assert.equal(await p.inputValue('[data-pref=sort]'),'suit');
+  assert.deepEqual(await order(),bySuit);
+  await p.selectOption('[data-pref=sort]','rank');
+  assert.deepEqual(await order(),byRank);
+  await p.reload();
+  assert.equal(await p.inputValue('[data-pref=sort]'),'rank');
+  assert.deepEqual(await order(),byRank);
   await p.selectOption('[data-pref=sort]','suit');
-  assert.deepEqual(await p.locator('#ds-hand button').evaluateAll(nodes=>nodes.map(b=>+b.dataset.card)),[13,12,11,10,25,17,38,51]);
+  assert.deepEqual(await order(),bySuit);
   await p.uncheck('#auto');
   await nav('rules.html');
   assert.deepEqual(await face('#compare .spade-print'),ace);
@@ -152,6 +163,7 @@ async function journey(p){
   assert.equal(await p.locator('#rb-chapters details').count(),8);
   await p.click('#rb-practice');
   await p.waitForSelector('.rack .pick');
+  assert.deepEqual(await p.locator('.rack .pick').evaluateAll(nodes=>nodes.map(b=>+b.dataset.card)),[13,12,7,2,0,21,38,41]);
   assert.deepEqual(await face('.rack .wild'),gold);
   assert.deepEqual(await face('#battle .declared'),alias);
   await p.click('[data-action=settings]');

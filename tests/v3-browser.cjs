@@ -99,6 +99,8 @@ async function run() {
       await p.tap('#try-play');
       await p.waitForSelector('[data-action=skip]');
       assert.equal(await p.evaluate(()=>BayMatch.game.pendingRefresh.remaining),swaps);
+      assert.equal(await p.innerText('.turn-name'),'你换牌');
+      assert.equal(await p.locator('.swap-count i').count(),swaps);
     }
     // Cover a real blind trade and verify that pausing a review suspends the clock.
     await p.tap('[data-card="19"]');
@@ -107,6 +109,7 @@ async function run() {
     assert.equal(await p.evaluate(()=>BayMatch.game.players[0].hand.includes(4)),true);
     await p.reload();
     await p.tap('[data-action=last]');
+    assert.match(await p.innerText('#body'),/盲换/);
     await p.tap('[data-alt]');
     await p.waitForTimeout(1600);
     assert.equal(await p.evaluate(()=>BayMatch.game.phase),'resolved');
@@ -116,6 +119,15 @@ async function run() {
     await p.waitForSelector('.pick');
     const selected = () => p.locator('.rack [aria-pressed="true"]').count();
     assert.equal(await p.locator('.plan:visible').count(),0);
+    assert.equal(await p.innerText('.turn-name'),'你防守');
+    assert.match(await p.innerText('#prompt'),/同花顺 · 4 分/);
+    await p.tap('[data-action=progress]');
+    assert.equal(await p.locator('#body .track span').count(),13);
+    assert.match(await p.innerText('#body [aria-current=step]'),/对手先攻/);
+    await p.tap('#body [data-action=log]');
+    assert.equal(await p.locator('#body .log-live .pc').count(),3);
+    assert.equal(await p.locator('#body [data-review]').count(),0);
+    await p.tap('#close');
     await p.tap('[data-action=hint]');
     assert.equal(await selected(),0);
     assert.equal(await p.locator('.suggested').count(),4);
@@ -123,10 +135,19 @@ async function run() {
     assert.ok(await p.locator('dialog .plan').count()>=2);
     await p.tap('#close');
     await p.tap('[data-action=clear]');
+    // The flush is contiguous in rank order. Switching back must keep the selected cards.
+    const rack = () => p.locator('.rack .pick').evaluateAll(nodes => nodes.map(b=>+b.dataset.card));
+    const bySuit = [13,1,19,14,28,49,48,40];
+    assert.deepEqual(await rack(),bySuit);
+    await p.keyboard.press('s');
+    assert.deepEqual(await rack(),[13,49,48,19,28,1,14,40]);
     await swipe(p,'touchCancel');
     assert.equal(await selected(),0);
     await swipe(p,'touchEnd');
     assert.equal(await selected(),3);
+    await p.keyboard.press('s');
+    assert.deepEqual(await rack(),bySuit);
+    assert.deepEqual(await hand(),[13,48,49]);
     assert.match(await p.innerText('#prompt'),/同花顺/);
     assert.equal(await p.innerText('#battle .alias .rank'),'K');
     assert.equal(await p.locator('.rack .alias').count(),0);
@@ -148,6 +169,8 @@ async function run() {
     await p.tap('[data-action=settings]');
     assert.ok(await p.isChecked('#auto'));
     await p.uncheck('#auto');
+    assert.ok(await p.isChecked('#tips'));
+    await p.uncheck('#tips');
     await p.tap('#close');
     await p.tap('[data-action=play]');
     await p.waitForSelector('[data-action=advance]');
@@ -155,6 +178,18 @@ async function run() {
     assert.equal(await p.evaluate(()=>BayMatch.game.phase),'resolved');
     await p.tap('[data-action=advance]');
     await p.waitForFunction(()=>BayMatch.game.round===2);
+    await p.reload();
+    assert.equal(await p.innerText('.turn-name'),'你进攻');
+    assert.match(await p.innerText('#prompt'),/选 3 张牌进攻/);
+    await p.tap('[data-action=log]');
+    const log=await p.innerText('#body .logs');
+    for(const label of ['本轮你先攻','轮末补牌','交换攻守','摸新牌'])assert.ok(log.includes(label),label);
+    assert.equal(await p.locator('#body [data-review]').count(),2);
+    assert.equal(await p.locator('#body [data-review="0"] .log-cards .wild .rank').innerText(),'K');
+    await p.tap('#body [data-review="0"]');
+    await p.tap('[data-action=backToLog]');
+    assert.ok(await p.isVisible('#body [data-review="0"]:focus'));
+    await p.tap('#close');
 
     // Keep a deterministic full rack, including the ten, in view at narrow sizes.
     await p.evaluate(()=>{

@@ -35,18 +35,53 @@
       game=GK.Game.restore(saved.game);
       history=saved.history;firstPlay=saved.first;frame=saved.frame;
       reserve=saved.reserve??null;
-      return Array.isArray(history)&&!(slot==='match'&&game.phase==='match_over');
+      if(!Array.isArray(history)||(slot==='match'&&game.phase==='match_over'))return false;
+      syncHistory();
+      return true;
     }catch{return false}
   }
+  // A battle enters history before either player spends their swaps. Keep
+  // just the public actions, never the hand indices or the cards received.
+  function syncHistory(){
+    const m=history.at(-1);
+    if(!m||m.game!==game.game)return;
+    const refill=game.lastRefill;
+    if(m.battle===1&&refill?.round===m.round&&game.round===m.round+1){
+      m.refill??=refill.drawn.slice();
+      return;
+    }
+    const combat=game.lastCombat;
+    if(m.round!==game.round||m.battle!==game.battleIndex||
+      m.action!=='refresh'||combat?.action!=='refresh')return;
+    const {refreshes,skipped:totalSkips=0}=combat;
+    if(!Array.isArray(refreshes)||!Number.isInteger(totalSkips)||totalSkips<0||totalSkips+refreshes.length>m.amount)return;
+    const swaps=m.swaps??=[];
+    if(swaps.length===refreshes.length+totalSkips)return;
+    const skipped=swaps.filter(kind=>kind==='skip').length;
+    const moreSkips=totalSkips-skipped;
+    const moreSwaps=refreshes.slice(swaps.length-skipped).map(item=>
+      item.exchange==='deck'?'deck':item.exchange==='opponent'?'opponent':item.who===combat.actor?'own':'wound');
+    // Older saves tracked swaps and skips separately. The last event fixes
+    // the final action, but may leave earlier steps in an unknown order.
+    const lastEvent=game.lastEvent?.kind;
+    const lastSwap=moreSkips>0&&lastEvent==='refresh'?moreSwaps.pop():null;
+    if(moreSwaps.length&&moreSkips>(lastEvent==='refresh_skip'?1:0))m.swapOrderUnknown=true;
+    swaps.push(...moreSwaps);
+    for(let i=0;i<moreSkips;i++)swaps.push('skip');
+    if(lastSwap)swaps.push(lastSwap);
+  }
   function persist(){
+    syncHistory();
     // No engine event snapshots are needed. The review log contains public plays and our own pool.
     return store.set(key,{v:1,game:game.save(),history:history.slice(-200),frame,reserve,first:firstPlay,firstOption:first??null});
   }
   function log(){
-    if(!game.lastCombat||!frame)return;
-    const {moves,attacker,after,amount,action,reason,effectiveDelta}=game.lastCombat;
-    history.push({...frame,moves,attacker,after,amount,action,reason,effectiveDelta,game:game.game,round:game.round,battle:game.battleIndex});
-    frame=null;
+    if(game.lastCombat&&frame){
+      const {moves,attacker,after,amount,action,reason,effectiveDelta}=game.lastCombat;
+      history.push({...frame,moves,attacker,after,amount,action,reason,effectiveDelta,game:game.game,round:game.round,battle:game.battleIndex});
+      frame=null;
+    }
+    syncHistory();
   }
   function play(cards){
     const view=game.view(0);

@@ -137,6 +137,7 @@
   }
   arrange();
   window.addEventListener('pageshow',arrange);
+  window.addEventListener('storage',e=>{if(!e.key||e.key==='sz3.sort')arrange()});
   document.addEventListener('change',e=>{if(e.target.dataset.pref==='sort')arrange()});
   const sizes=[['S',54,11,6.5],['M',84,15,8],['L',104,19,9.4]];
   byId('size').setAttribute('aria-label',t('牌面大小','Card size'));

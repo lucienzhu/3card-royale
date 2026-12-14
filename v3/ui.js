@@ -145,21 +145,29 @@
     dark:{bg:'#111514',panel:'#232A28',mat:'#1B2B26',ink:'#F6F6F4',muted:'#B5BFBA',line:'#384640',tint:'#2C3632',accent:'#F090A8',leaf:'#83D2BB',gold:'#E8C56E'}
   };
   const themes=[['system',t('跟随系统','System')],['light',t('浅色','Light')],['dark',t('深色','Dark')]];
+  const sortPref=()=>preference('sort');
   function sorted(ids,level){
-    const bySuit=store.get('sort')==='suit';
+    const bySuit=sortPref()==='suit';
     return ids.slice().sort((a,b)=>Number(GK.wild(b,level))-Number(GK.wild(a,level))||
       (bySuit?GK.suit(a)-GK.suit(b):0)||GK.rank(b)-GK.rank(a)||a-b);
   }
   const preferences={
     ai:[t('对手','Opponent'),'standard',[['easy',t('休闲','Easy')],['standard',t('标准','Standard')]]],
-    sort:[t('手牌排序','Sort by'),'rank',[['rank',t('点数','Rank')],['suit',t('花色','Suit')]]],
+    sort:[t('手牌排序','Sort by'),'suit',[['suit',t('花色','Suit')],['rank',t('点数','Rank')]]],
     speed:[t('对手节奏','Pace'),'normal',[['slow',t('慢速','Slow')],['normal',t('正常','Normal')],['fast',t('快速','Fast')]]],
     theme:[t('外观','Theme'),'light',themes]
   };
+  function preference(key){
+    const [,fallback,choices]=preferences[key],saved=store.get(key);
+    return choices.some(([value])=>value===saved)?saved:fallback;
+  }
   function tableControls(keys){
     return keys.map(k=>{
-      if(k==='auto')return `<label class="field">${t('结算后自动继续','Auto-advance')}<span class="auto-toggle"><input type="checkbox" id="auto" ${store.get('auto',true)?'checked':''}><span class="switch"></span></span></label>`;
-      const [name,fallback,values]=preferences[k],active=store.get(k,fallback);
+      if(k==='auto'||k==='tips'){
+        const label=k==='auto'?t('结算后自动继续','Auto-advance'):t('首局新手提示','First-game tips');
+        return `<label class="field">${label}<span class="auto-toggle"><input type="checkbox" id="${k}" ${store.get(k,true)?'checked':''}><span class="switch"></span></span></label>`;
+      }
+      const [name,,values]=preferences[k],active=preference(k);
       return `<label class="field">${name}<span class="select-field"><select data-pref="${k}">${values.map(([key,v])=>`<option value="${key}" ${active===key?'selected':''}>${v}</option>`).join('')}</select>${icon('chevron')}</span></label>`;
     }).join('');
   }
@@ -272,7 +280,7 @@
       store.set(k,e.target.value);
       if(k==='theme')setTheme(e.target.value);
     }
-    if(e.target.id==='auto')store.set('auto',e.target.checked);
+    if(e.target.id==='auto'||e.target.id==='tips')store.set(e.target.id,e.target.checked);
     if(e.target.matches('[data-theme-select]')){store.set('theme',e.target.value); setTheme(e.target.value)}
   });
   const disclosures='details.versions[open],.mobile-nav[open]';
@@ -299,13 +307,12 @@
   const refresh=()=>{
     setTheme(themePref());updateSound();
     document.querySelectorAll('[data-pref]').forEach(el=>{
-      const key=el.dataset.pref;
-      el.value=store.get(key,preferences[key][1]);
+      el.value=preference(el.dataset.pref);
     });
-    document.querySelectorAll('#auto').forEach(el=>el.checked=store.get('auto',true));
+    document.querySelectorAll('#auto,#tips').forEach(el=>el.checked=store.get(el.id,true));
   };
   refresh(); window.addEventListener('pageshow',refresh);
-  window.addEventListener('storage',e=>{if(['sz3.theme','sz3.sound','sz3.sort','sz3.auto','sz3.ai','sz3.speed'].includes(e.key)||!e.key)refresh()});
+  window.addEventListener('storage',e=>{if(['sz3.theme','sz3.sound','sz3.sort','sz3.auto','sz3.tips','sz3.ai','sz3.speed'].includes(e.key)||!e.key)refresh()});
   function daily(){
     const d=new Date();return Number([d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join(''));
   }
@@ -362,5 +369,5 @@
     });
     return `<div class="spread${cards.length>3?' long':''}">${cards.join('')}${'<span class="empty"></span>'.repeat(Math.max(0,3-cards.length))}</div>`;
   }
-  window.V3={t,en,lang,coverHand,flushHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,setGold,setDeclaration,revealWild,previewWild,face,wildAs,store,sound,themePref,themes,sorted,tableControls,refresh,brand,brandName,tableLink,playLabel,languages,versions,daily,reference};
+  window.V3={t,en,lang,coverHand,flushHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,setGold,setDeclaration,revealWild,previewWild,face,wildAs,store,sound,themePref,themes,sortPref,sorted,tableControls,refresh,brand,brandName,tableLink,playLabel,languages,versions,daily,reference};
 })();
