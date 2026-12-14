@@ -60,7 +60,7 @@ async function checkReliefs(p,deck){
     }
     const fixture=document.createElement('div');
     fixture.style.cssText='position:fixed;top:0;left:0;visibility:hidden';
-    fixture.innerHTML=V3.card(8)+V3.card(13,{level:2});
+    fixture.innerHTML=V3.card(8)+V3.card(13,{level:2})+V3.card(13,{level:2,move:GK.evaluate(V3.coverHand,2)});
     document.body.append(fixture);
     for(const width of [32,48,62,78,110,111,115,180,300]){
       fixture.style.setProperty('--cw',width+'px');
@@ -70,6 +70,16 @@ async function checkReliefs(p,deck){
         if(Math.abs(plate.height-plate.width*340/300)>.1)throw Error('Distorted relief at '+width);
         if(idx.bottom>plate.top+plate.width*130/300||idx.right>plate.left+plate.width*138/300)
           throw Error('Index outside safe area at '+width);
+        if(face.classList.contains('wild')){
+          const foil=face.querySelector('.cast')||face.querySelector('.original');
+          if(!getComputedStyle(foil).maskImage.includes('radial-gradient'))throw Error('Missing flower clearance');
+          // On the large home and print faces the entire wheel should be
+          // visible below the declared flower, even at the size breakpoint.
+          if(width>=115&&face.classList.contains('declared')){
+            const mark=face.querySelector('.watermark').getBoundingClientRect();
+            if(mark.bottom>plate.top+plate.width*130/300)throw Error('Flower overlaps Bay Glory at '+width);
+          }
+        }
       }
     }
     fixture.remove();

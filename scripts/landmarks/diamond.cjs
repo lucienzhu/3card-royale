@@ -256,9 +256,9 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
         beach('M0 226Q21 212 49 219Q81 223 99 206L120 202Q160 197 177 217Q239 209 255 198Q277 186 300 188','mist')+
         repeat(10,i=>grove(i*32,248,.44+.1*(i%3)))+
         rect(0,245,300,36,'mist')+
-        repeat(7,i=>rect(92+i*27,233,4.5,32,'shade'))+
-        rect(80,230,220,8,'paper')+rect(80,236,220,4,'side')+
-        rail(76,213,206,18,19)+
+        [84,113,198,227,256,285].map(x=>rect(x,218,4,47,'side')+rect(x,218,1.3,47,'paper')).join('')+
+        rect(80,214,220,8,'paper')+rect(80,220,220,4,'side')+
+        rail(76,197,206,18,19)+
         [0,1,2].map(i=>at([55,4,278][i],[266,269,273][i],[1,.7,1.15][i],
         path('M-9-53L-3-44 13-52 7-41 8-26C10-18 27-28 28 0H25Q23-16 7-21L3-9 6 0H3Q-3-10-2-22Q-15-19-17-7L-20 0H-23Q-19-20-5-26L-6-35Q-36-26-36-5H-38Q-42-25-8-40Z','shade')+
         line('M-10 0Q-10-18 0-24M-31 0Q-34-15-18-20L-17-28M17 0Q18-15 10-20M33 0Q30-19 24-19Q14-27 16-32L5-39','edge',1.75)+
@@ -269,7 +269,8 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
         [0,1].map(i=>at(135+54*i,277+i,1-i*.25,
         group(i?'translate(-7 0) scale(-1 1)':'',line('M-4 0L-2-15M5 0L3-18','edge',2)+
         path('M-20-23Q-7-27 4-24Q10-28 7-34Q5-43 12-44L29-39 13-40Q10-37 13-32Q18-8-2-12Z','side')+
-        path('M-23-25Q-5-31 3-25Q8-27 6-34Q3-46 11-46L27-41 11-43Q7-42 10-35Q15-20 1-16L-10-17Z')))).join('')+
+        path('M-23-25Q-5-31 3-25Q8-27 6-34Q3-46 11-46L27-41 11-43Q7-42 10-35Q15-20 1-16L-10-17Z')+
+        path('M13-45L29-40L13-42Z','shade')+circle(10,-43,1.45,'edge')))).join('')+
         line('M0 271H55M11 278H81M253 278H300M267 264H296M83 270H108M20 266H90M243 273H300','side',1.5)+flight(183,161,.8)+flight(210,138,.47)
     },
     {
@@ -278,7 +279,7 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
       detail:"The elevated Red Bridge meets a lookout tower among the trees. Follow the flights of stairs to its open terraces.",
       art:
         beach('M0 223L35 204Q59 195 78 193T133 205Q151 201 182 183Q242 151 300 184','mist')+
-        trees([12,265,.94],[58,254,.95],[94,243,.7],[130,246,.92],[265,232,.77],[300,241,.72])+
+        trees([12,265,.94],[58,271,1.12],[94,269,1.03],[130,267,1.1],[265,263,.97],[300,241,.72])+
         rect(157,132,64,127,'side')+
         repeat(4,i=>at(155,239-i*29,1,
         rect(0,-25,68,24,'shade')+
@@ -291,7 +292,7 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
         path('M0 181Q62 194 142 194H171V207Q67 205 0 193Z','paper')+
         repeat(34,i=>rect(i*5,181+13*(1-(1-i/34)**2),2,12,'side'))+
         line('M0 181Q68 195 171 194M0 196Q70 207 171 208','edge',2)+
-        grove(20,281,1.11)+grove(87,281,.85)+grove(146,281,1.06)+grove(203,281,1.38)+grove(243,281,1.09)+grove(279,281,1.96)
+        grove(91,281,1.17)+grove(20,281,1.11)+grove(63,281,.9)+grove(146,281,1.06)+grove(203,281,1.38)+grove(243,281,1.09)+grove(279,281,1.96)
     },
     {
       rank:'10', zh:'大梅沙海滨公园', en:'Dameisha Beach Park', area:'盐田', district:'Yantian',

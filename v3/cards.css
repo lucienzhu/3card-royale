@@ -37,10 +37,14 @@
 }
 .pc .imprint{
   mix-blend-mode:multiply;opacity:.54;filter:sepia(.23) saturate(1.32) contrast(1.25);
-  mask-image:linear-gradient(to top,#000 6%,transparent 85%);
+  /* Let the relief fade into the stock just before it meets the petals. */
+  --fade-end:71%;--clear:32% 24% at 55% 27%;
+  mask-image:linear-gradient(to top,#000 10%,transparent var(--fade-end)),
+    radial-gradient(ellipse var(--clear),transparent 62%,#000);
+  mask-composite:intersect;
 }
 .pc .imprint.cast{
-  opacity:0;
+  --fade-end:78%;--clear:29% 19% at 55% 20%;opacity:0;
 }
 /* The gold originates at the printed heart, never over the corner itself. */
 @property --gold-radius{syntax:"<percentage>";inherits:false;initial-value:0%}
@@ -55,7 +59,7 @@
 .pc.convertible:not([data-as]) .watermark{transition:opacity .25s,scale .35s var(--ease)}
 .pc.convertible.wild:not([data-as]) .watermark{transition-delay:.1s}
 .pc .watermark{
-  position:absolute;pointer-events:none;right:43%;bottom:43%;width:52%;aspect-ratio:1;
+  position:absolute;pointer-events:none;right:41%;bottom:51%;width:48%;aspect-ratio:1;
   translate:50% 50%;background:url(petal.svg) center/100% no-repeat;
 }
 .pc .alias.black{color:var(--spade)}
@@ -68,22 +72,23 @@
 }
 .pc[data-as] .imprint{transition:opacity calc(var(--beat)*.8) ease var(--wait)}
 .pc.declared:not(.setting) .imprint.original:has(+.cast){opacity:0}
-.pc.declared:not(.setting) .imprint.cast{opacity:.76;mask-image:linear-gradient(to top,#000 12%,transparent 89%)}
-.pc.declared:not(.setting) .watermark{right:43%;bottom:48%;width:42%}
+.pc.declared:not(.setting) .imprint.cast{opacity:.76}
+.pc.declared:not(.setting) .watermark{right:41%;bottom:56%;width:40%}
 .pc.setting *{transition:none!important}
 /* The face scales optically. A fanned, finger-sized card needs a larger corner. */
 .pc{container:card / inline-size}
 @container card (min-width:115px){
   .pc .idx{top:.34em;left:.22em}
-  .pc .watermark{right:48%;bottom:49%;width:52%}
-  .pc.declared:not(.setting) .watermark{right:48%;bottom:52%;width:43%}
+  .pc .watermark{right:45%;bottom:58.5%;width:47%}
+  .pc.declared:not(.setting) .watermark{right:45%;bottom:64%;width:39%}
 }
-@container card (max-width:110px){
+@container card (width < 115px){
   /* Keep the full elevation at every size. The index clears its skyline. */
   .pc .idx{top:.16em}
-  .pc .engraving{opacity:.68}
-  .pc .imprint.original{opacity:.32}
-  .pc.declared:not(.setting) .imprint.cast{opacity:.46}
+  .pc .engraving{opacity:.79}
+  .pc .imprint.original{opacity:.4;--clear:32% 26% at 59% 35%}
+  .pc .imprint.cast{--clear:30% 24% at 59% 29%}
+  .pc.declared:not(.setting) .imprint.cast{opacity:.57}
 }
 @container card (max-width:48px){
   .pc .idx{left:.08em}

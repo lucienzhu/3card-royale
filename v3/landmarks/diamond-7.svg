@@ -4,12 +4,13 @@
 <linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#e9e7e0"/></linearGradient>
 <linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#bdbbb4"/><stop offset="1" stop-color="#d8d6cf"/></linearGradient>
 <linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#918f88"/><stop offset="1" stop-color="#b6b3ab"/></linearGradient>
-<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f3f2ef"/><stop offset="1" stop-color="#e4e2dc"/></linearGradient>
-<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#c0c0ba"/><stop offset="0.5" stop-color="#f4f3ee"/><stop offset="1" stop-color="#a5a49e"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f3f2ef"/><stop offset="1" stop-color="#e6e4df"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#babbb4"/><stop offset="0.5" stop-color="#f1f0eb"/><stop offset="1" stop-color="#9e9e97"/></linearGradient>
 </defs>
 <defs>
 <linearGradient id="ground" x2="0" y2="1">
-<stop stop-color="#efeee9"/>
+<stop stop-color="#cccac3"/>
+<stop offset="0.12" stop-color="#efeee9"/>
 <stop offset="1" stop-color="#faf9f6"/>
 </linearGradient>
 </defs>
@@ -17,7 +18,7 @@
 <path d="M0 191L27 177Q43 158 61 158L76 154 89 161 103 159 122 174 133 171 158 192 183 199 226 188 258 204 265 203 300 180 V281H0Z" fill="url(#mist)"/>
 <path d="M78 155Q56 176 53 188L0 212V190Q36 173 49 161Z" fill="url(#paper)"/>
 <path d="M87 161L110 170 131 198 105 188 96 188Z" fill="url(#side)"/>
-<path d="M188 78V137" fill="none" stroke="#aaa8a0" stroke-width="2.2"/>
+<path d="M188 78V137" fill="none" stroke="#a4a39b" stroke-width="2.2"/>
 <rect x="185" y="96" width="6" height="31" fill="url(#side)"/>
 <path d="M182 120H194L198 179H178Z" fill="url(#glass)"/>
 <path d="M170 136H206L201 147H175Z" fill="url(#shade)"/>
@@ -28,7 +29,7 @@
 <path d="M175 178V166H201V178H211V183H141V165H155V170H162V166H175Z" fill="url(#side)"/>
 <rect x="143" y="164" width="13" height="4" fill="url(#paper)"/>
 <rect x="165" y="166" width="9" height="9" fill="url(#paper)"/>
-<path d="M149 166V151" fill="none" stroke="#aaa8a0" stroke-width="1.6"/>
+<path d="M149 166V151" fill="none" stroke="#a4a39b" stroke-width="1.6"/>
 <path d="M0 233L48 215 60 218 98 203 106 193 121 189 142 177 153 180 177 171 199 176 206 176 231 193 239 194 252 202 284 222 300 223 V281H0Z" fill="url(#side)"/>
 <path d="M0 233L50 215 60 218 95 205 124 188 140 179 164 177Q136 192 123 210L92 223 83 240 52 256H0Z" fill="url(#paper)"/>
 <path d="M199 176L206 176 235 194 246 197 285 222 299 222V252L269 244 258 232 234 224 218 199Z" fill="url(#shade)"/>
@@ -56,7 +57,7 @@
 </g>
 </g>
 <rect x="0" y="281" width="300" height="59" fill="url(#ground)"/>
-<path d="M0 282H300L199 286H49Z" fill="url(#side)" opacity=".45"/>
-<path d="M0 287H300M23 292H156" fill="none" stroke="#ffffff" stroke-width="1.2"/>
-<path d="M0 281H300" fill="none" stroke="#aaa8a0" stroke-width="1.25" opacity=".68"/>
+<path d="M0 282H300" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+<path d="M0 287H300" fill="none" stroke="#ffffff" stroke-width="0.9" opacity=".65"/>
+<path d="M0 281H300" fill="none" stroke="#a4a39b" stroke-width="1.25" opacity=".68"/>
 </svg>

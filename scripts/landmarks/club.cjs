@@ -93,17 +93,25 @@ module.exports = ({path, rect, group, repeat, line}) => {
         path('M8 281V259H19V249H35V263H54V241H74V260H127V230H147V265H196V248H214V236H228V261H269V254H292V281Z','mist')+
         block(35,225,18)+block(122,252,19)+block(159,218,17)+block(181,208,16)+
         block(238,211,13)+block(255,211,13)+rect(247,211,12,6,'mist')+
-        path('M92 132C110 157 114 230 107 281H77C70 230 74 157 92 132Z','glass')+
-        path('M92 132C110 157 114 230 107 281H93C105 237 104 168 92 132Z','shade')+
-        path('M92 132C81 161 80 235 86 281H81C73 239 79 159 92 132Z','side')+
-        repeat(9,i=>{
-          const d=i-4;
-          return line(`M92 134Q${92+d*5.2} 165 ${92+d*4.5} 248L${92+Math.round(d/2)*7} 280`,'light',1.3);
-        })+
-        line('M77 280C70 230 74 157 92 133C110 157 114 230 107 280','side',1.3)+
-        line('M78 179L95 149M81 190L98 154M87 190L103 161M106 179L89 149M103 190L86 154M97 190L81 161','paper',1.4)+
+        // The crown lattice sits on dark glazing. Rib pairs merge at the foot.
+        path('M92 132C111 155 116 228 109 281H75C68 228 73 155 92 132Z','alloy')+
+        path('M92 132C111 155 116 228 109 281H94C104 232 104 169 92 132Z','flank')+
+        path('M92 132C74 160 73 243 82 281H76C68 226 74 154 92 132Z','side')+
+        inside('ribs','M92 132C111 155 116 228 109 281H75C68 228 73 155 92 132Z',
+          repeat(8,i=>{
+            const d=i-3.5,x=92+d*4.25;
+            const foot=92+(Math.floor(i/2)-1.5)*8.6;
+            return line(`M${x} 178Q${92+d*5.95} 213 ${92+d*5.1} 249L${foot} 281`,'light',1.65)+
+              line(`M${x} 178l${i%2?30:-30} -45`,'paper',1.4);
+          })+
+          line('M78 178L108 133M106 178L76 133M77 164L98 133M107 164L86 133','paper',1.4))+
+        line('M75 280C68 228 73 155 92 133C111 155 116 228 109 280','lead',1.7)+
+        // Separate the low waterfront from the shadows at the foot of the tower.
+        rect(143,240,12,41,'side')+rect(145,237,7,3,'mist')+
+        rect(125,250,28,5,'paper')+band(199,250,16,31,3)+
+        courses(183,212,11,7,5,'paper',1.9)+courses(37,230,11,7,4,'paper',1.7)+
         path('M12 281V270H26V264H52V268H69V275H73V281H112V271H141V263H149V256H168V275H206V269H226V276H291V281Z','side')+
-        rect(115,269,32,4,'light')+band(171,258,32,23,5,'side')+
+        rect(115,269,32,4,'light')+band(171,258,32,23,5,'shade')+
         path('M168 260Q179 248 200 253L217 260Z','paper')+
         trees([30,274,4],[59,274,5],[130,276,4],[218,274,5],[280,276,4])
     },
@@ -112,7 +120,8 @@ module.exports = ({path, rect, group, repeat, line}) => {
       note:'从海湾看春茧，菱形网壳在临海看台前留出一道弧形开口。',
       detail:'Seen from the bay, the diamond lattice opens in a wide arch in front of the stands.',
       art:
-        block(22,231,18)+block(39,211,12)+block(54,227,19)+block(247,209,18)+block(267,222,15)+
+        // Keep clear air above the roof, including the two shoulders.
+        block(22,259,18)+block(258,259,18)+
         inside('bay',cocoon,
           path(cocoon,'glass')+
           path('M5 176H291V248Q277 204 150 203Q23 204 5 248Z','mist')+

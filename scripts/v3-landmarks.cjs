@@ -4,9 +4,11 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const GK=require('../gamecore.js');
 const dir=path.join(__dirname,'..','v3');
 const inks={
-  light:'#ffffff',edge:'#aaa8a0',paper:['#fffefa','#e9e7e0'],
+  light:'#ffffff',edge:'#a4a39b',paper:['#fffefa','#e9e7e0'],
+  // Reserve the deepest values for narrow ribs that would dissolve at hand size.
+  lead:'#83847d',alloy:['#93958f','#d0d0ca','#82857f'],flank:['#767970','#a3a49b'],
   side:['#bdbbb4','#d8d6cf'],shade:['#918f88','#b6b3ab'],
-  mist:['#f3f2ef','#e4e2dc'],glass:['#c0c0ba','#f4f3ee','#a5a49e'],shadow:['#77736c','#77736c']
+  mist:['#f3f2ef','#e6e4df'],glass:['#babbb4','#f1f0eb','#9e9e97']
 };
 const clean=s=>String(s).replace(/-?\d+\.\d{3,}/g,v=>String(+Number(v).toFixed(2)));
 const ink=k=>Array.isArray(inks[k])?'url(#'+k+')':inks[k]||k;
@@ -14,7 +16,7 @@ function defs(art){
   const ids=Object.keys(inks).filter(k=>art.includes('url(#'+k+')'));
   return ids.map(k=>{
     const colors=inks[k];
-    const stops=colors.map((c,i)=>`<stop offset="${i/(colors.length-1)}" stop-color="${c}"${k==='shadow'?` stop-opacity="${i===0?.32:0}"`:''}/>`).join('');
+    const stops=colors.map((c,i)=>`<stop offset="${i/(colors.length-1)}" stop-color="${c}"/>`).join('');
     return `<linearGradient id="${k}" x2="${k==='paper'?'.45':'1'}" y2="${k==='paper'?'.85':'.22'}">${stops}</linearGradient>`;
   }).join('\n');
 }
@@ -44,28 +46,36 @@ function elevation(art,suit,rank){
   const water=kind!=='land';
   const {path,line,rect,repeat}=tools;
   const pool=kind==='lake';
-  const waves=water?repeat(10,i=>{
-    const y=284+i*5;
-    const start=((i*67)%80)-47;
-    return repeat(3,j=>{
-      const x=start+j*127+(i*j%7)*5;
-      const length=(pool?74:49)+(i*23+j*17)%44;
-      return path(`M${x} ${y+j%2}l${length} -.65 -12 ${pool?1.6:2.1}Z`,i%4===2?'side':'light');
-    });
-  }):'';
+  // A quiet lake holds the image longer. At sea shorten it and use
+  // shorter, more frequent breaks in the reflected edges.
+  const depth=pool ? .92 : .72;
+  const floor=water?'#e8e7e2':'#efeee9';
   let ground=rect(0,281,300,59,'url(#ground)');
   if(water){
-    ground+='<g mask="url(#ripple)"><use href="#profile" transform="translate(0 561) scale(1 -1)"/></g>'+waves;
+    ground+='<g mask="url(#ripple)"><use href="#profile" transform="translate(0 281) scale(1 -'+depth+') translate(0 -281)"/></g>';
+    ground+=repeat(pool?6:9,i=>{
+      const y=284+i*(pool?6.7:4.8)+i*i*.124;
+      return repeat(3,j=>{
+        const x=(i*79+j*111)%347-53;
+        const w=(pool?56:27)+(i*23+j*17)%43;
+        const h=(pool?1.1:1.55)+i*.09;
+        return path(`M${x} ${y+j%2}l${w*.75} -.5 ${w*.25} .65 ${-w*.8} ${h}Z`,'light','opacity=".86"');
+      });
+    });
     if(kind==='marsh')ground+=path('M0 305C40 298 112 309 167 302Q195 301 210 304Q82 313 0 311ZM67 325Q190 315 300 311V340H0Z','paper');
     if(kind==='beach')ground+=path('M0 302C68 307 166 340 300 315V340H0Z','paper')+line('M0 305C63 310 187 342 300 319','light',2);
   }else{
-    // A soft edge under a horizontal cut. Long lines stay parallel on the paper.
-    ground+=path('M0 282H300L199 286H49Z','side','opacity=".45"')+
-      line('M0 287H300M23 292H156','light',1.2);
+    // Short contact shadow and a paper lip, free of diagonal seams.
+    ground+=line('M0 282H300','light',1.6)+line('M0 287H300','light',.9,'opacity=".65"');
   }
   return '<defs>'+
-    '<linearGradient id="ground" x2="0" y2="1"><stop stop-color="'+(water?'#e8e7e2':'#efeee9')+'"/><stop offset="1" stop-color="#faf9f6"/></linearGradient>'+
-    (water?'<linearGradient id="fade" x2="0" y2="1"><stop stop-color="white" stop-opacity=".58"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient><mask maskUnits="userSpaceOnUse" x="0" y="281" width="300" height="59" id="ripple"><rect y="281" width="300" height="59" fill="url(#fade)"/></mask>':'')+
+    '<linearGradient id="ground" x2="0" y2="1">'+
+      (water?'':'<stop stop-color="#cccac3"/>')+
+      '<stop offset="'+(water?0:.12)+'" stop-color="'+floor+'"/><stop offset="1" stop-color="#faf9f6"/></linearGradient>'+
+    (water?'<linearGradient id="fade" x2="0" y2="1">'+
+      '<stop stop-color="white" stop-opacity=".6"/><stop offset=".48" stop-color="white" stop-opacity="'+(pool ? .28 : .2)+'"/>'+
+      '<stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>'+
+      '<mask maskUnits="userSpaceOnUse" x="0" y="281" width="300" height="59" id="ripple"><rect y="281" width="300" height="59" fill="url(#fade)"/></mask>':'')+
     '</defs><g id="profile" stroke-linejoin="round" stroke-linecap="round">'+art+'</g>'+ground+
     line('M0 281H300','edge',1.25,'opacity=".68"');
 }
