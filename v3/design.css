@@ -41,7 +41,7 @@
 .spec-story p a{color:var(--accent);white-space:nowrap}
 .spec-story p a .i{width:14px}
 #ds-wild{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);--cw:clamp(128px,12.5vw,172px);--depth:var(--lift);margin-bottom:14px;scroll-margin-top:14vh}
-#ds-wild .demo-card{display:block;border-radius:12px;--beat:600ms}
+#ds-wild .demo-card{display:block;border-radius:12px}
 #ds-wild .pc{--beat:600ms}
 #ds-wild [role=group]{display:grid;gap:5px}
 #ds-wild [data-stage]{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding-inline:14px;border-radius:12px;font-size:15px}

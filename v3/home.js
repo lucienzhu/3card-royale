@@ -21,7 +21,7 @@
   dailyPreview();
   window.addEventListener('pageshow',e=>{if(e.persisted)dailyPreview()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)dailyPreview()});
-  // Keep the 2♥ face up and reveal the same second index as on the table.
+  // The same printed corner changes from 2♥ to A♥ and back.
   const aces=GK.evaluate(V3.coverHand,2),fan=$('.fan'),label=$('#flip-label');
   const ask=t('花牌怎么玩','How it works');
   const [spade,club,wild]=V3.coverHand;

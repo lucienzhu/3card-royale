@@ -43,22 +43,30 @@
     const url=plates[GK.suit(id)]+'-'+GK.rankLabel(GK.rank(id));
     return `<span class="${layer}" style="--plate:url('landmarks/${url}.svg')"></span>`;
   }
+  const describe=id=>{
+    const r=GK.rankLabel(GK.rank(id)),s=GK.suit(id);
+    return t(['黑桃','红桃','梅花','方块'][s]+' '+r,r+' of '+['spades','hearts','clubs','diamonds'][s]);
+  };
+  const corner=(id,fifth=false)=>{
+    const rank=GK.rankLabel(GK.rank(id));
+    return `<span class="${SZSuit.rankClass(rank)}">${rank}</span>${fifth?'':pip(GK.suit(id))}`;
+  };
   function card(id,{level,back=false,move,convertible=false}={}){
     if(back)return '<span class="pc back" aria-hidden="true"></span>';
-    const s=GK.suit(id),wild=GK.wild(id,level),rank=GK.rankLabel(GK.rank(id));
+    const s=GK.suit(id),wild=GK.wild(id,level);
     const as=wild&&move?.wild?.physical===id?move.wild.as:null;
     const declared=as!=null&&(as!==id||move.kind===7);
     // In a five of a kind the engine supplies a rank placeholder, never a fifth suit.
     const fifth=declared&&move.kind===7;
     const target=declared?GK.rankLabel(GK.rank(as)):'';
-    const label=GK.label(id)+(wild?t(' 花牌',' wild'):'')+(declared?t(' 当 ',' as ')+(fifth?t('第 5 张 ','a fifth ')+target:GK.label(as)):'');
-    const alias=declared?`<span class="idx alias${fifth?' fifth':GK.suit(as)%2?'':' black'}"><span class="${SZSuit.rankClass(target)}">${target}</span>${fifth?'':pip(GK.suit(as))}</span>`:'';
+    const label=describe(id)+(wild?t(' 花牌',' wild'):'')+(declared?t(' 当 ',' as ')+(fifth?t('第 5 张 ','a fifth ')+target:describe(as)):'');
+    const ink=declared&&!fifth&&GK.suit(as)%2===0?' black':'';
     const canTurn=convertible&&s===1;
     const gold=wild||canTurn;
     const art=gold?`<span class="gilt">${relief(id,'imprint original')}${declared&&!fifth?relief(as,'imprint cast'):''}</span><span class="watermark"></span>`:'';
     return `<span class="pc ${wild?'wild':plates[s]}-print${s%2?' red':''}${wild?' wild':''}${declared?' declared':''}${canTurn?' convertible':''}" data-face="${id}"${declared?' data-as="'+(fifth?'fifth-'+target:as)+'"':''} role="img" aria-label="${label}">
-      <span class="idx"><span class="${SZSuit.rankClass(rank)}">${rank}</span>${pip(s)}</span>
-      ${!wild||canTurn?relief(id,'engraving'):''}${art}${alias}</span>`;
+      <span class="idx${declared?' alias'+ink:''}${fifth?' fifth':''}">${corner(declared?as:id,fifth)}</span>
+      ${!wild||canTurn?relief(id,'engraving'):''}${art}</span>`;
   }
   // The gallery keeps the original engraving, paper and corner in the same leaf.
   function setGold(el,on){
@@ -66,18 +74,44 @@
     el.classList.toggle('wild',on);
     el.classList.toggle('wild-print',on);
     el.classList.toggle('heart-print',!on);
-    el.setAttribute('aria-label',GK.label(+el.dataset.face)+(on?t(' 花牌',' wild'):''));
+    el.setAttribute('aria-label',describe(+el.dataset.face)+(on?t(' 花牌',' wild'):''));
   }
-  // The cover is one reversible card. Its corner never turns over or moves.
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  // Only the printed value changes. The physical ID stays intact for selections,
+  // saved turns, card motion and replays. A heart staying a heart never blinks.
+  function settleCorner(el,delay=0,duration=150,direction=1){
+    if(reduced.matches||document.hidden||!el.animate)return;
+    const target=+el.dataset.as;
+    const sameSuit=Number.isFinite(target)&&GK.suit(+el.dataset.face)===GK.suit(target);
+    const parts=el.querySelectorAll(sameSuit?'.idx .rank':'.idx > *');
+    for(const part of parts){
+      part.animate([
+        {translate:'0 '+(.19*direction)+'em',opacity:.18,scale:'1 .78'},
+        {translate:'0 0',opacity:1,scale:'1 1'}
+      ],{duration,delay,easing:'cubic-bezier(.2,.72,.22,1)',fill:'backwards'});
+    }
+  }
   function setDeclaration(el,on){
     el.dataset.resolvedLabel??=el.getAttribute('aria-label');
     if(on&&!el.classList.contains('wild'))setGold(el,true);
+    if(el.classList.contains('declared')===on)return;
+    const index=el.querySelector('.idx');
+    const fifth=on&&el.dataset.as.startsWith('fifth-');
+    const id=+(on?el.dataset.as:el.dataset.face);
     el.classList.toggle('declared',on);
-    el.setAttribute('aria-label',on?el.dataset.resolvedLabel:GK.label(+el.dataset.face)+t(' 花牌',' wild'));
+    index.classList.toggle('alias',on);
+    index.classList.toggle('fifth',fifth);
+    index.classList.toggle('black',!fifth&&GK.suit(id)%2===0);
+    if(fifth){
+      const target=el.dataset.as.slice('fifth-'.length);
+      index.innerHTML=`<span class="${SZSuit.rankClass(target)}">${target}</span>`;
+    }else index.innerHTML=corner(id);
+    el.setAttribute('aria-label',on?el.dataset.resolvedLabel:describe(id)+t(' 花牌',' wild'));
+    settleCorner(el,0,255,on?1:-1);
   }
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   function revealWild(el,from,delay=0){
     if(!el?.classList.contains('declared')||reduced.matches||document.hidden)return;
+    settleCorner(el,delay);
     const mark=el.querySelector('.watermark');
     if(from){
       mark.style.right=from.right;
@@ -138,7 +172,7 @@
     for(const [name,value] of Object.entries(vars))document.documentElement.style.setProperty('--'+name,value);
     document.querySelector('meta[name=theme-color]')?.setAttribute('content',room.bg);
   }
-  const face=id=>`<b class="face${GK.suit(id)%2?' hot':''}">${GK.rankLabel(GK.rank(id))}${pip(GK.suit(id))}</b>`;
+  const face=id=>`<b class="face${GK.suit(id)%2?' hot':''}" role="img" aria-label="${describe(id)}">${GK.rankLabel(GK.rank(id))}${pip(GK.suit(id))}</b>`;
   function wildAs(m){
     if(!m?.wild)return '';
     const {physical,as}=m.wild;
@@ -184,6 +218,7 @@
   const brand=`<a class="brand" href="index.html" aria-label="${brandName} · ${t('首页','Home')}"><img src="petal.svg" alt="">3Card Royale</a>`;
   const languages=`<label class="lang"><span>${t('简体中文','English')}</span>${icon('chevron')}<select data-lang aria-label="${t('语言','Language')}"><option value="zh-CN" ${en?'':'selected'}>简体中文</option><option value="en" ${en?'selected':''}>English</option></select></label>`;
   const coverHand=Object.freeze([12,38,13]);
+  const flushHand=Object.freeze([13,49,48]);
   // Quick rules and the deck can be visited in the middle of a hand. Only
   // carry the deal identity along, never replay a start or strike command.
   const returning=query.get('from')==='table';
@@ -304,5 +339,5 @@
     });
     return `<div class="spread${cards.length>3?' long':''}">${cards.join('')}${'<span class="empty"></span>'.repeat(Math.max(0,3-cards.length))}</div>`;
   }
-  window.V3={t,en,lang,coverHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,setGold,setDeclaration,revealWild,previewWild,face,wildAs,store,sound,themePref,themes,sorted,tableControls,refresh,brand,brandName,tableLink,playLabel,languages,versions,daily,reference};
+  window.V3={t,en,lang,coverHand,flushHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,setGold,setDeclaration,revealWild,previewWild,face,wildAs,store,sound,themePref,themes,sorted,tableControls,refresh,brand,brandName,tableLink,playLabel,languages,versions,daily,reference};
 })();

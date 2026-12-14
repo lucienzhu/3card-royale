@@ -497,7 +497,7 @@
   }
   function rules(){
     const level=rank(g.flowerLevel);
-    open(help,`<div class="rule-wild">${card(wild(),{level:g.flowerLevel})}<div><h3>${t('本局花牌','Wild card')} ${face(wild())}</h3><p>${t('可以代替任意一张牌。右下角显示它代替的牌。','It can stand for any card. The bottom-right corner shows its use.')}</p></div></div><p>${t('进攻赢，分差变成伤牌。防守赢，分差变成换牌次数。同型比点，赢 1 分。完全相同则平手。','Win by points to deal wounds on attack or earn swaps on defense. A tiebreak is worth one. Exact ties have no effect.')}</p>
+    open(help,`<div class="rule-wild">${card(wild(),{level:g.flowerLevel})}<div><h3>${t('本局花牌','Wild card')} ${face(wild())}</h3><p>${t('可以代替任意一张牌。手中显示原牌，桌面显示代替后的点数和花色。','It can stand for any card. The table shows its new rank and suit. Your hand keeps the original.')}</p></div></div><p>${t('进攻赢，分差变成伤牌。防守赢，分差变成换牌次数。同型比点，赢 1 分。完全相同则平手。','Win by points to deal wounds on attack or earn swaps on defense. A tiebreak is worth one. Exact ties have no effect.')}</p>
       ${reference(g.flowerLevel)}<p>${t('伤牌可以打，补回不减伤。双方各进攻一次后，手牌补到 8 张。','Played wounds refill without healing. Each player attacks once, then hands refill to 8.')}</p>
       <p>${t('满 5 伤输掉小局，赢家按总伤差升级。赢下自己打级的 A 局才算赢整场。','Five wounds lose the game. The winner advances by the full gap. Win your own Ace game to take the match.')}</p>
       <div class="pair-actions"><a class="btn" href="${V3.tableLink('deck.html')}&amp;rank=${level}&amp;wild=${level}">${t('牌面图鉴','Deck')}</a><a class="btn primary" href="${V3.tableLink('rules.html')}">${t('完整规则','Full rules')}${icon('arrow')}</a></div>`);
@@ -583,6 +583,8 @@
     else if(k==='h')actions.hint();
     else if(k==='l')actions.log();
   });
-  step(draft());
+  // Preview the same straight flush as the design sample, without playing it.
+  const flush=V3.query.get('lesson')==='flush'&&V3.query.get('start')==='1';
+  step(draft()??(flush?V3.flushHand:null));
   window.TableMotion?.opening(match);
 })();

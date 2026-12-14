@@ -40,7 +40,6 @@
   mask-image:linear-gradient(to top,#000 6%,transparent 85%);
 }
 .pc .imprint.cast{
-  mask-image:linear-gradient(112deg,#000 39%,transparent 83%);
   opacity:0;
 }
 /* The gold originates at the printed heart, never over the corner itself. */
@@ -55,64 +54,38 @@
 .pc.convertible:not(.wild) .watermark{opacity:0;scale:.72}
 .pc.convertible:not([data-as]) .watermark{transition:opacity .25s,scale .35s var(--ease)}
 .pc.convertible.wild:not([data-as]) .watermark{transition-delay:.1s}
-.pc .idx.alias,.pc .watermark{font-size:clamp(.274em,calc(.222em + 9px),.319em)}
 .pc .watermark{
   position:absolute;pointer-events:none;right:43%;bottom:43%;width:52%;aspect-ratio:1;
   translate:50% 50%;background:url(petal.svg) center/100% no-repeat;
 }
-.pc .idx.alias{top:auto;left:auto;right:.15em;bottom:.23em}
 .pc .alias.black{color:var(--spade)}
-/* The stamp lands on the precise centre of the incoming pip.
-   At hand size the suit sits .15 + .5 em from the edge, .23 + .345 em up. */
-.pc[data-as]{
-  --beat:210ms;--wait:0ms;--arrive:calc(var(--wait) + .47 * var(--beat));
-  --glide:cubic-bezier(.35,.03,.16,1);
-}
+/* The original and substitute share one corner. Keep the flower as the visual
+   cue that this is a gold card even after it takes a new rank and suit. */
+.pc[data-as]{--beat:210ms;--wait:0ms}
 .pc[data-as] .watermark{
-  transition:width calc(var(--beat)*.78) var(--glide) var(--wait),
-    right calc(var(--beat)*.78) var(--glide) var(--wait),
-    bottom calc(var(--beat)*.78) var(--glide) var(--wait),
-    opacity calc(var(--beat)*.23) ease var(--arrive);
+  transition:width var(--beat) var(--ease) var(--wait),right var(--beat) var(--ease) var(--wait),
+    bottom var(--beat) var(--ease) var(--wait),opacity .18s,scale .32s var(--ease);
 }
-.pc.declared:not(.setting) .watermark{right:.65em;bottom:.575em;width:.62em;opacity:0}
-.pc[data-as] .imprint{transition:opacity calc(var(--beat)*.72) ease var(--wait)}
+.pc[data-as] .imprint{transition:opacity calc(var(--beat)*.8) ease var(--wait)}
 .pc.declared:not(.setting) .imprint.original:has(+.cast){opacity:0}
-.pc.declared:not(.setting) .imprint.cast{opacity:1}
-.pc[data-as] .alias .pip,.pc[data-as] .alias .rank{
-  transition:opacity calc(var(--beat)*.32) ease var(--arrive),
-    translate calc(var(--beat)*.48) var(--ease) var(--arrive);
-}
-.pc[data-as]:not(.declared) .alias .rank,.pc.setting .alias .rank{opacity:0;translate:0 .35em}
-.pc[data-as]:not(.declared) .alias .pip,.pc.setting .alias .pip{opacity:0}
-.pc[data-as]:not(.declared){--arrive:0ms}
-.pc[data-as]:not(.declared) .watermark{
-  transition:width calc(var(--beat)*.8) var(--glide),right calc(var(--beat)*.8) var(--glide),
-    bottom calc(var(--beat)*.8) var(--glide),opacity calc(var(--beat)*.27) ease,
-    scale calc(var(--beat)*.6) var(--ease);
-}
-.pc.convertible[data-as]:not(.wild) .watermark{
-  transition:opacity .19s,scale .3s var(--ease);
-}
-.pc .alias.fifth{bottom:.38em}
+.pc.declared:not(.setting) .imprint.cast{opacity:.76;mask-image:linear-gradient(to top,#000 12%,transparent 89%)}
+.pc.declared:not(.setting) .watermark{right:43%;bottom:48%;width:42%}
 .pc.setting *{transition:none!important}
 /* The face scales optically. A fanned, finger-sized card needs a larger corner. */
 .pc{container:card / inline-size}
 @container card (min-width:115px){
   .pc .idx{top:.34em;left:.22em}
-  .pc .idx.alias{top:auto;left:auto;right:.22em;bottom:.34em;font-size:var(--index)}
-  .pc .watermark{right:48%;bottom:49%;width:52%;font-size:clamp(.274em,calc(.207em + 11px),.37em)}
-  .pc.declared:not(.setting) .watermark{right:.72em;bottom:.685em}
+  .pc .watermark{right:48%;bottom:49%;width:52%}
+  .pc.declared:not(.setting) .watermark{right:48%;bottom:52%;width:43%}
 }
 @container card (max-width:110px){
   .pc .engraving,.pc .imprint{top:27%}
   .pc .engraving{opacity:.68}
   .pc .imprint.original{opacity:.32}
-  .pc.declared:not(.setting) .imprint.cast{opacity:.78}
+  .pc.declared:not(.setting) .imprint.cast{opacity:.46}
 }
 @container card (max-width:48px){
   .pc .idx{left:.08em;top:.16em}
-  .pc .idx.alias{top:auto;left:auto;right:.08em;bottom:.16em}
-  .pc.declared:not(.setting) .watermark{right:.58em;bottom:.505em}
 }
 .spread{display:flex;align-items:center;justify-content:center;min-height:calc(var(--cw)*1.4);gap:var(--gap,5px)}
 .spread.long{gap:0}

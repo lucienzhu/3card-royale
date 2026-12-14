@@ -137,7 +137,7 @@ async function flowerStates(p){
         if(rank!==level){
           const move=GK.evaluate([...set,id],level);
           fixture.innerHTML=V3.card(id,{level,move});
-          if(!fixture.querySelector('.alias.fifth')||fixture.querySelector('.alias .pip,.cast'))throw Error('Fifth suit');
+          if(fixture.querySelector('.alias.fifth')?.textContent!==GK.rankLabel(rank)||fixture.querySelector('.alias .pip,.cast'))throw Error('Fifth suit');
           fifths++;
         }
         for(const missing of set){
@@ -145,12 +145,15 @@ async function flowerStates(p){
           const move=GK.evaluate([...set.filter(c=>c!==missing),id],level);
           fixture.innerHTML=V3.card(id,{level,move});
           const face=fixture.firstElementChild;
-          if(face.dataset.face!==String(id)||face.firstElementChild.textContent!==GK.rankLabel(level))throw Error('Physical card changed');
+          if(face.dataset.face!==String(id)||face.querySelectorAll('.idx').length!==1)throw Error('Physical card changed');
+          if(face.querySelector('.idx').textContent!==GK.rankLabel(rank))throw Error('Wrong displayed rank');
           if(rank===level){
             if(face.querySelector('.alias,.cast'))throw Error('Natural heart acquired an alias');
             originals++;
           }else{
             fixture.innerHTML=V3.card(missing);
+            if(face.querySelector('.idx').innerHTML!==fixture.querySelector('.idx').innerHTML||
+                face.querySelector('.idx').classList.contains('black')!==(GK.suit(missing)%2===0))throw Error('Wrong displayed rank or suit');
             if(face.dataset.as!==String(missing)||face.querySelector('.cast').style.cssText!==fixture.querySelector('.engraving').style.cssText)throw Error('Incorrect impression');
             aliases++;
           }
@@ -172,14 +175,34 @@ async function flowerStates(p){
         const elapsed=transitions.some(a=>a.effect.getComputedTiming().endTime>10);
         transitions.forEach(a=>a.finish());
         const visible=selector=>+getComputedStyle(card.querySelector(selector)).opacity>.9;
-        results.push([card===demo.querySelector('.pc'),index===card.firstElementChild,visible('.watermark'),visible('.alias .rank'),elapsed]);
+        const compared=document.createElement('div');
+        compared.innerHTML=V3.card(stage===2?50:13);
+        results.push([card===demo.querySelector('.pc'),index===card.firstElementChild,visible('.watermark'),
+          index.innerHTML===compared.querySelector('.idx').innerHTML,elapsed]);
       }
       return results;
     });
     for(const [i,stage] of [0,1,2,1,0,2].entries()){
-      assert.deepEqual(states[i],[true,true,stage===1,stage===2,motion==='no-preference']);
+      assert.deepEqual(states[i],[true,true,stage!==0,true,motion==='no-preference']);
     }
   }
+  await p.click('#ds-lesson');
+  await p.waitForSelector('#battle .preview .alias');
+  const selected=async()=>p.evaluate(()=>{
+    const hand=document.querySelector('.rack .wild');
+    const preview=document.querySelector('#battle .preview .wild');
+    const isFace=(el,id)=>{
+      const normal=document.createElement('div');
+      normal.innerHTML=V3.card(id);
+      return el.querySelector('.idx').innerHTML===normal.querySelector('.idx').innerHTML;
+    };
+    return [isFace(hand,13),isFace(preview,50),preview.querySelectorAll('.idx').length,BayMatch.game.phase];
+  });
+  assert.deepEqual(await selected(),[true,true,1,'defend']);
+  await p.click('.rack [data-card="49"]');
+  assert.equal(await p.innerText('#battle .preview .wild .rank'),'2');
+  await p.click('.rack [data-card="49"]');
+  assert.deepEqual(await selected(),[true,true,1,'defend']);
 }
 
 (async()=>{
