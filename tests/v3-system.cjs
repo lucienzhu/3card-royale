@@ -24,7 +24,7 @@ async function audit(p,language){
           V3.store.set('theme',theme);V3.refresh();
           await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
           const style=getComputedStyle(document.body);
-          const clipped=[...document.querySelectorAll('.section-heading,.page-actions,.nav-in,.bar,.dock,.segment,.deck-suit,.page-heading,.field,.btn,.trial-hand')]
+          const clipped=[...document.querySelectorAll('.section-heading,.page-actions,.nav-in,.bar,.dock,.segment,.deck-suit,.page-heading,.field,.btn,.trial-hand,.hero-foot a,.coast,.foot-in nav')]
             .filter(el=>el.clientWidth&&el.scrollWidth>el.clientWidth+2).map(el=>el.className);
           return [document.documentElement.lang,document.documentElement.dataset.theme,
             document.documentElement.scrollWidth,style.backgroundColor,clipped];
@@ -176,6 +176,88 @@ async function journey(p){
   })),Array(13).fill('76543210'));
 }
 
+// A daily preview must follow the actual deal and sort preference, even mid-round.
+async function resumeAndExplore(p){
+  await p.setViewportSize({width:390,height:844});
+  await p.goto(url('index.html?lang=zh-CN'));
+  const expected=await p.evaluate(()=>{
+    const g=new GK.Game(V3.daily(),{record:false});
+    for(let i=0;i<2&&g.view(0).hand.length===8;i++)g.aiStep();
+    V3.store.set('daily',{v:1,game:g.save(),first:g.first,firstOption:null,history:[]});
+    const v=g.view(0),holder=document.createElement('div');
+    holder.innerHTML=V3.sorted(v.hand,v.flowerLevel).map(id=>V3.face(id)).join('');
+    return [...holder.children].map(el=>el.getAttribute('aria-label'));
+  });
+  await p.reload();
+  assert.ok(expected.length>0&&expected.length<8);
+  assert.deepEqual(await p.locator('.deal .face').evaluateAll(els=>els.map(el=>el.getAttribute('aria-label'))),expected);
+  await p.click('#learn');
+  assert.ok(await p.isVisible('#practice.primary'));
+  assert.equal(await p.locator('#free.primary').count(),0);
+  await p.click('.mobile-nav summary');
+  await p.keyboard.press('Escape');
+  assert.ok(await p.isVisible('.mobile-nav summary:focus'));
+  assert.ok(await p.isVisible('#practice'));
+  await p.keyboard.press('Escape');
+  assert.ok(await p.isVisible('#free.primary'));
+
+  await p.click('#learn');
+  await p.click('[data-plan="1"]');
+  await p.click('#intro a');
+  await p.waitForSelector('#compare');
+  await p.goBack();
+  assert.ok(await p.isVisible('#practice'));
+  assert.equal(await p.locator('.trial-hand [aria-pressed=true]').count(),3);
+  await p.click('.mobile-nav summary');
+  await p.selectOption('.mobile-nav select','en');
+  await p.waitForSelector('html[lang=en] #practice');
+  assert.equal(await p.locator('.trial-hand [aria-pressed=true]').count(),3);
+  await p.goto(url('index.html?lang=zh-CN'));
+  assert.ok(await p.isVisible('#learn'));
+  assert.equal(await p.locator('.trial-hand [aria-pressed=true]').count(),0);
+  await p.click('.coast a[href*="spade-6"]');
+  await p.waitForSelector('#viewer[open]');
+  assert.match(await p.innerText('#detail-title'),/深圳湾大桥/);
+  await p.click('#exit');
+  await p.keyboard.press('/');
+  await p.fill('#place-input','东门');
+  await p.keyboard.press('Enter');
+  await p.waitForURL(/card=heart-2/);
+  assert.match(await p.innerText('#detail-title'),/东门老街/);
+  await p.goBack();
+  await p.waitForSelector('#viewer',{state:'hidden'});
+  await p.goForward();
+  await p.waitForSelector('#viewer[open]');
+  assert.equal(await p.getAttribute('#detail-card [data-face]','data-face'),'13');
+
+  await p.goto(url('rules.html'));
+  await p.click('#rb-expand');
+  const examples=p.locator('.rb-example');
+  assert.equal(await examples.count(),8);
+  for(let i=0;i<8;i++){
+    await examples.nth(i).click();
+    assert.equal(await p.inputValue('#rb-attack'),String(7-i));
+    const cards=await p.locator('#compare .pc').evaluateAll(els=>els.map(el=>el.dataset.face));
+    assert.equal(new Set(cards).size,cards.length);
+  }
+}
+
+async function previewSuggestion(p){
+  await p.goto(url('play.html?lesson=flush&start=1'));
+  const picked=()=>p.locator('#you .pick[aria-pressed=true]').evaluateAll(els=>els.map(el=>+el.dataset.card).sort((a,b)=>a-b));
+  assert.deepEqual(await picked(),[13,48,49]);
+  await p.click('[data-action=hint]');
+  assert.equal(await p.locator('#battle .preview .pc').count(),4);
+  assert.equal(await p.locator('#you .pick.suggested').count(),4);
+  assert.equal(await p.locator('[data-action=play]').count(),0);
+  await p.keyboard.press('Escape');
+  assert.deepEqual(await picked(),[13,48,49]);
+  await p.keyboard.press('h');
+  await p.keyboard.press('Enter');
+  assert.deepEqual(await picked(),[1,13,14,40]);
+  assert.equal(await p.evaluate(()=>BayMatch.game.phase),'defend');
+}
+
 // Cover all 13 heart levels against all four target suits, using genuine
 // four-of-a-kind moves so the missing card is unambiguous.
 async function flowerStates(p){
@@ -267,6 +349,9 @@ async function flowerStates(p){
     page.setDefaultTimeout(4500);
     await journey(page);
     await flowerStates(page);
+    await resumeAndExplore(page);
+    await previewSuggestion(page);
+    console.log('Daily progress, deep links, history, eight hand examples and hint confirmation passed.');
     console.log('Wild states passed for 624 substitutions, 13 unchanged hearts, 156 fifths and both motion preferences.');
     console.log('V3 identity, deck, rules, practice, saved picks and all 13 levels passed.');
     for(const language of ['zh-CN','en'])await audit(page,language);

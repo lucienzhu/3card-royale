@@ -2,11 +2,12 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
   <meta name="theme-color" content="#f7f7f6">
   <title>牌面图鉴 · 深圳花牌</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <script src="appearance.js"></script>
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="deck.css">
 </head>
@@ -16,6 +17,7 @@
   <header class="page-heading">
     <div><h1 id="deck-title"></h1><p id="deck-note"></p></div>
     <div class="page-actions">
+      <button class="text-link" id="find-place" aria-haspopup="dialog" aria-controls="finder" aria-keyshortcuts="/"></button>
       <button class="text-link" id="turn-set"></button>
       <button class="text-link" id="layout" aria-controls="gallery"></button>
     </div>
@@ -54,6 +56,16 @@
       <div id="detail-ranks" class="rank-list" role="group"></div>
     </section>
   </div>
+</dialog>
+<dialog id="finder" aria-labelledby="find-place">
+  <div class="finder-bar">
+    <input id="place-input" type="search" autocomplete="off" autofocus spellcheck="false" enterkeyhint="go"
+      role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="place-list">
+    <button type="button" class="ib" id="find-close"></button>
+  </div>
+  <div id="place-list" role="listbox"></div>
+  <p id="no-place" hidden></p>
+  <span id="find-live" class="deck-live" role="status"></span>
 </dialog>
 <script src="../gamecore.js"></script>
 <script src="../app/theme-tokens.js"></script>

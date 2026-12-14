@@ -7,6 +7,7 @@
   <title>设计系统 · 深圳花牌</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <script src="appearance.js"></script>
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="design.css">
 </head>
@@ -45,14 +46,27 @@
         <div id="ds-eval" role="status" aria-atomic="true"></div>
       </div>
       <div id="ds-controls"></div>
+      <div class="spec-story">
+        <section aria-labelledby="ds-wild-title">
+          <h3 id="ds-wild-title"></h3>
+          <div id="ds-wild"></div>
+          <p class="spec-note" id="ds-print-note"></p>
+          <a class="text-link" id="ds-lesson" href="play.html?lesson=flush&amp;start=1"></a>
+        </section>
+        <section aria-labelledby="ds-print-title">
+          <h3 id="ds-print-title"></h3>
+          <div id="ds-print"></div>
+          <p class="spec-note" id="ds-paper"></p>
+          <div class="spec-files">
+            <a class="text-link" id="ds-atlas" href="atlas.pdf" target="_blank" rel="noopener"></a>
+            <a class="text-link" id="ds-proof" href="card-proof.pdf" target="_blank" rel="noopener"></a>
+          </div>
+        </section>
+      </div>
       <section id="ds-settings" aria-labelledby="ds-settings-title">
         <div><h3 id="ds-settings-title"></h3><p class="spec-note" id="ds-settings-note"></p></div>
         <div id="ds-fields"></div>
       </section>
-      <div class="spec-story">
-        <div><div id="ds-wild"></div><p class="spec-note" id="ds-print-note"></p><a class="text-link" id="ds-lesson" href="play.html?lesson=flush&amp;start=1"></a></div>
-        <div><div id="ds-print"></div><p class="spec-note" id="ds-paper"></p><a class="text-link" id="ds-proof" href="card-proof.pdf" target="_blank" rel="noopener"></a></div>
-      </div>
     </section>
     <section id="details" aria-labelledby="ds-details">
       <div class="section-heading"><h2 id="ds-details"></h2></div>
@@ -75,6 +89,7 @@
   <script src="../app/card-face.js"></script>
   <script src="ui.js"></script>
   <script src="tactics.js"></script>
+  <script src="landmarks.js"></script>
   <script src="design.js"></script>
 </body>
 </html>

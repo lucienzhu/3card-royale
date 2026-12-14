@@ -25,6 +25,11 @@
   let all=query.get('view')==='all',reverse=query.get('side')==='back';
   let level=all?null:ranks.find(r=>rankName(r)===query.get('wild'))||null;
   let suit=0,largeRank=rank,largeBack=false,zoomed=false;
+  const finder=$('finder'),input=$('place-input'),results=$('place-list');
+  const places=suits.flatMap((_,s)=>ranks.map(r=>({
+    s,r,key:['spade','heart','club','diamond'][s]+'-'+rankName(r),art:SZLandmarks[idFor(s,r)]
+  })));
+  const getCard=key=>places.find(p=>p.key.toLowerCase()===key?.toLowerCase());
 
   $('deck-title').textContent=title;
   $('deck-note').textContent=t('52 张牌，52 处深圳风景。','52 cards, 52 places in Shenzhen.');
@@ -57,15 +62,43 @@
     });
   }
   function pressed(container,key,value){
-    for(const btn of container.children)btn.setAttribute('aria-pressed',String(+btn.dataset[key]===value));
+    for(const btn of container.children){
+      const selected=+btn.dataset[key]===value;
+      btn.setAttribute('aria-pressed',String(selected));
+      btn.tabIndex=selected?0:-1;
+    }
   }
-  function updateQuery(){
+  // Tab crosses a group in one step. Arrows choose its next rank or suit.
+  for(const group of [$('rank-list'),$('detail-ranks'),$('suit-list')]){
+    group.addEventListener('keydown',e=>{
+      if(e.metaKey||e.altKey||e.ctrlKey||zoomed)return;
+      const buttons=Array.from(group.children),i=buttons.indexOf(e.target);
+      const shift={ArrowRight:1,ArrowLeft:-1,Home:-i,End:buttons.length-1-i}[e.key];
+      if(i<0||shift===undefined)return;
+      e.preventDefault();
+      e.stopPropagation();
+      const next=buttons[(i+shift+buttons.length)%buttons.length];
+      next.click();
+      next.focus();
+    });
+  }
+  function updateQuery(push=false){
     const url=new URL(location.href);
     for(const [k,v] of [['rank',rank===14?'':rankName(rank)],['wild',level?rankName(level):''],['view',all?'all':''],['side',reverse?'back':'']]){
       if(v)url.searchParams.set(k,v);
       else url.searchParams.delete(k);
     }
-    if(url.href!==location.href)history.replaceState(null,'',url.href);
+    if(getCard(url.hash.slice(1)))url.hash='';
+    if(viewer.open){
+      url.searchParams.set('card',places[13*suit+ranks.indexOf(largeRank)].key);
+      if(largeBack)url.searchParams.set('flip','back');
+      else url.searchParams.delete('flip');
+    }else{
+      url.searchParams.delete('card');
+      url.searchParams.delete('flip');
+    }
+    if(push)history.pushState({deckViewer:true},'',url.href);
+    else if(url.href!==location.href)history.replaceState(history.state,'',url.href);
   }
   function subject(s,r,isBack){
     const art=SZLandmarks[idFor(s,r)];
@@ -142,8 +175,10 @@
     if(target)selectCard(+target.dataset.suit,largeRank);
   };
   const cardNumber=()=>all?13*suit+ranks.indexOf(largeRank):4*ranks.indexOf(largeRank)+suit;
+  let pendingQuery=false;
   function detailText(){
     const [name,area,note]=subject(suit,largeRank,largeBack);
+    document.title=name+' · '+title+' · '+V3.brandName;
     $('detail-index').textContent=String(cardNumber()+1).padStart(2,'0')+' / 52　'+(largeBack?title:suits[suit][1]+' · '+area);
     $('detail-title').innerHTML=face(idFor(suit,largeRank))+' '+name;
     $('detail-note').textContent=note;
@@ -155,12 +190,18 @@
     $('wild-one').innerHTML='<img src="petal.svg" alt="">'+(level===largeRank?t('看原牌','Original'):t('作花牌','Wild heart'));
     pressed($('suit-list'),'suit',suit);
     pressed($('detail-ranks'),'rank',largeRank);
+    if(viewer.open&&!pendingQuery){
+      pendingQuery=true;
+      queueMicrotask(()=>{
+        pendingQuery=false;
+        if(viewer.open)updateQuery();
+      });
+    }
   }
   function setZoom(value){
     zoomed=value;
     detail.classList.toggle('zoomed',zoomed);
-    detail.style.setProperty('--zx','50%');
-    detail.style.setProperty('--zy','50%');
+    pan(.5,largeBack ? .5 : .72);
     $('zoom').innerHTML=zoomIcon(zoomed)+(zoomed?t('还原','Zoom out'):t('放大','Zoom in'));
     $('zoom').setAttribute('aria-pressed',String(zoomed));
   }
@@ -187,19 +228,36 @@
     detailText();
     sound('swap');
   }
+  // All 52 locations share one viewer history entry. A new location updates
+  // that entry so Back always returns to the deck in one step.
+  function openCard(s,r,back=false,push=true){
+    suit=s;
+    largeRank=r;
+    largeBack=back;
+    display();
+    if(!viewer.open)viewer.showModal();
+    updateQuery(push);
+    if(push)sound('tap');
+  }
+  function restoreCard(url){
+    const place=getCard(url.hash.slice(1))||getCard(url.searchParams.get('card'));
+    if(!place)return false;
+    level=ranks.find(r=>rankName(r)===url.searchParams.get('wild'))||null;
+    openCard(place.s,place.r,url.searchParams.get('flip')==='back',false);
+    return true;
+  }
   gallery.onclick=e=>{
     const btn=e.target.closest('.exhibit');
-    if(!btn)return;
-    suit=+btn.dataset.suit;
-    largeRank=+btn.dataset.value;
-    largeBack=reverse;
-    display();
-    viewer.showModal();
-    sound('tap');
+    if(btn)openCard(+btn.dataset.suit,+btn.dataset.value,reverse);
   };
   $('prev').onclick=()=>move(-1);
   $('next').onclick=()=>move(1);
-  $('exit').onclick=()=>viewer.close();
+  function leave(){
+    if(history.state?.deckViewer)history.back();
+    else closeCard();
+  }
+  $('exit').onclick=leave;
+  viewer.addEventListener('cancel',e=>{e.preventDefault();leave()});
   $('turn-one').onclick=flip;
   $('zoom').onclick=()=>{setZoom(!zoomed);detailText()};
   $('wild-one').onclick=()=>{
@@ -210,19 +268,36 @@
     detailText();
     sound('play');
   };
-  viewer.addEventListener('close',()=>{
-    const last=document.activeElement?.closest('.exhibit');
+  function closeCard(){
+    if(!viewer.open)return;
+    viewer.close();
+    document.title=title+' · '+V3.brandName;
     rank=largeRank;
     if(all||level!==rank)level=null;
     renderGallery();
-    if(last){
-      const selector=all?'[data-value="'+rank+'"]':'';
-      gallery.querySelector('[data-suit="'+suit+'"]'+selector)?.focus({preventScroll:true});
-    }
+    const current=gallery.querySelector('[data-suit="'+suit+'"][data-value="'+rank+'"]');
+    current.focus({preventScroll:true});
+    // Restore the actual place reached by swiping, even after a jump to a
+    // different suit far below the original row.
+    requestAnimationFrame(()=>{
+      if(viewer.open||!current.isConnected)return;
+      const {top,bottom}=current.querySelector('.dk-plate').getBoundingClientRect();
+      if(top<0||bottom>innerHeight)current.scrollIntoView({block:'nearest',behavior:'instant'});
+    });
+  }
+  window.addEventListener('popstate',()=>{
+    if(!restoreCard(new URL(location.href)))closeCard();
   });
   viewer.addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey)return;
     if(e.key==='Escape'&&zoomed){e.preventDefault();setZoom(false);detailText();return}
+    if(zoomed&&e.key.startsWith('Arrow')){
+      e.preventDefault();
+      const dx=Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft');
+      const dy=Number(e.key==='ArrowDown')-Number(e.key==='ArrowUp');
+      pan(zx+dx*.15,zy+dy*.15);
+      return;
+    }
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
       e.preventDefault();
       move(e.key==='ArrowLeft'?-1:1);
@@ -255,10 +330,16 @@
     const plate=e.target.closest('.dk-plate');
     if(plate&&!plate.contains(e.relatedTarget))reset(plate);
   });
-  let start=null,dragged=false;
+  let start=null,dragged=false,zx=.5,zy=.5;
+  function pan(x,y){
+    zx=clamp(x);
+    zy=clamp(y);
+    detail.style.setProperty('--zx',100*zx+'%');
+    detail.style.setProperty('--zy',100*zy+'%');
+  }
   detail.addEventListener('pointerdown',e=>{
     if(!e.isPrimary||e.button!==0)return;
-    start={x:e.clientX,y:e.clientY};
+    start={x:e.clientX,y:e.clientY,zx,zy};
     dragged=false;
     detail.setPointerCapture(e.pointerId);
   });
@@ -266,9 +347,9 @@
     if(!e.isPrimary)return;
     if(start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>9)dragged=true;
     if(zoomed){
-      const [x,y]=position(e,detail.getBoundingClientRect());
-      detail.style.setProperty('--zx',100*x+'%');
-      detail.style.setProperty('--zy',100*y+'%');
+      if(!start)return;
+      const rect=detail.getBoundingClientRect();
+      pan(start.zx+(start.x-e.clientX)/(rect.width*1.4),start.zy+(start.y-e.clientY)/(rect.height*1.4));
     }else tilt(e,detail);
   });
   detail.addEventListener('pointerup',e=>{
@@ -285,5 +366,92 @@
     if(zoomed){setZoom(false);detailText()}
     else flip();
   };
+  // The jump list searches the same bilingual records as the gallery. It
+  // does not filter or reorder the 52 cards behind the viewer.
+  const findLabel=t('查找地点','Find a place');
+  const lens='<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>';
+  $('find-place').innerHTML=lens+findLabel;
+  input.insertAdjacentHTML('beforebegin',lens);
+  input.setAttribute('aria-label',findLabel);
+  input.placeholder=t('搜地名、区名或牌点','Search by place, district or card');
+  results.setAttribute('aria-label',findLabel);
+  $('find-close').textContent=t('取消','Cancel');
+  $('find-close').setAttribute('aria-label',t('关闭查找','Close search'));
+  $('no-place').textContent=t('没有匹配的牌，试试其他地名或牌点。','No matches. Try another place or card.');
+  const normalize=value=>value.normalize('NFKC').toLowerCase().replace(/[\s’'·.,-]/g,'');
+  function matches({s,r,key,art},q){
+    const label=rankName(r),symbol='♠♥♣♦'[s],zh=['黑桃','红桃','梅花','方块'][s];
+    const suitKey=key.split('-')[0];
+    if(/^(10|[2-9ajqk])$/.test(q))return q===label.toLowerCase();
+    return [art.zh,art.en,art.area+'区',art.district,zh+label,label+zh,suitKey+label,
+      suitKey+'s'+label,label+' of '+suitKey+'s',label+symbol,symbol+label].some(v=>normalize(v).includes(q));
+  }
+  let found=[],cursor=-1;
+  function highlight(index){
+    if(!found.length)return;
+    results.children[cursor]?.setAttribute('aria-selected','false');
+    cursor=(index+found.length)%found.length;
+    const active=results.children[cursor];
+    active.setAttribute('aria-selected','true');
+    input.setAttribute('aria-activedescendant',active.id);
+    active.scrollIntoView({block:'nearest',behavior:'instant'});
+  }
+  function listPlaces(){
+    const q=normalize(input.value);
+    found=q?places.filter(p=>matches(p,q)):places;
+    // Local names such as 春笋 and 春茧 also occur in a landmark's caption.
+    if(!found.length&&q.length>1)found=places.filter(({art})=>normalize(art.note+' '+art.detail).includes(q));
+    results.innerHTML=found.map(({s,r,art},i)=>
+      '<div role="option" id="place-'+i+'" aria-selected="false">'+face(idFor(s,r))+
+      '<span>'+t(art.zh,art.en)+'</span><small>'+t(art.area,art.district)+'</small></div>').join('');
+    $('no-place').hidden=found.length>0;
+    $('find-live').textContent=found.length?t(found.length+' 张牌',found.length+' results'):$('no-place').textContent;
+    input.removeAttribute('aria-activedescendant');
+    results.scrollTop=0;
+    highlight(0);
+  }
+  function findPlace(){
+    input.value='';
+    finder.showModal();
+    listPlaces();
+  }
+  function choose(index){
+    if(!found[index])return;
+    const {s,r}=found[index];
+    finder.close();
+    level=null;
+    reverse=false;
+    openCard(s,r);
+  }
+  $('find-place').onclick=findPlace;
+  $('find-close').onclick=()=>finder.close();
+  finder.addEventListener('click',e=>{
+    if(e.target!==finder)return;
+    const box=finder.getBoundingClientRect();
+    if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)finder.close();
+  });
+  input.addEventListener('input',listPlaces);
+  input.addEventListener('keydown',e=>{
+    if(e.isComposing)return;
+    if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+      e.preventDefault();
+      highlight(cursor+(e.key==='ArrowUp'?-1:1));
+    }else if(e.key==='Enter'){
+      e.preventDefault();
+      choose(cursor);
+    }
+  });
+  results.onclick=e=>{
+    const option=e.target.closest('[role=option]');
+    if(option)choose(+option.id.slice(6));
+  };
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='/'||e.metaKey||e.altKey||e.ctrlKey||viewer.open||finder.open||e.isComposing)return;
+    e.preventDefault();
+    findPlace();
+  });
+
+  const initial=new URL(location.href);
   renderGallery();
+  restoreCard(initial);
 })();

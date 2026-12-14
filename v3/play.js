@@ -30,7 +30,7 @@
   const host=t('回到首页','Home'), help=t('牌型速查','Quick rules'), setting=t('设置','Settings');
   const coach=t('出牌建议','Suggestions'), logLabel=t('逐手复盘','Review');
   document.title=`${names[match.slot]} · ${t('深圳花牌','3Card Royale')}`;
-  $('#home').innerHTML=icon('back')+'<img src="petal.svg" alt=""><span>3Card Royale</span>';
+  $('#home').innerHTML=icon('back')+'<img src="petal.svg" alt=""><span><img class="wordmark" src="../assets/wordmark-en.svg" alt="3Card Royale"></span>';
   $('#home').setAttribute('aria-label',host);
   $('#tools').innerHTML=`<button class="ib large" data-sound></button><button class="ib large" data-theme-btn></button>${tool('log','log',logLabel,'compact')}${tool('rules','book',help)}${tool('settings','settings',setting)}`;
   $('#close').innerHTML=icon('close');$('#close').setAttribute('aria-label',t('关闭','Close'));
@@ -44,9 +44,10 @@
     $('#actions [data-action=advance]')?.classList.remove('countdown');
   }
   function open(title,body,mode=''){
-    pause();sheet.dataset.mode=mode;
+    cancelDrag();pause();sheet.dataset.mode=mode;
     $('#heading').textContent=title;$('#body').innerHTML=body;
     if(!sheet.open)sheet.showModal();
+    else $('#close').focus({preventScroll:true});
     $('#body').scrollTop=0;
   }
   function schedule(){
@@ -86,6 +87,13 @@
     if(m.reason==='type')return t(`攻守相差 ${Math.abs(a.score-b.score)} 分。`,`Point difference: ${Math.abs(a.score-b.score)}.`);
     const [hi,lo]=decidingRanks(a,b).sort((a,b)=>b-a).map(rank);
     return t(`同型比点，${hi} 大于 ${lo}，按 1 分结算。`,`Same hand, ${hi} beats ${lo} for 1.`);
+  }
+  function settled(m){
+    if(m.action!=='refresh')return outcome(m);
+    const swaps=m.refreshes?.length||0,skips=m.skipped||0;
+    const used=swaps?t(`已换 ${swaps} 次`,`${swaps} swapped`):'';
+    const passed=skips?t(`跳过 ${skips} 次`,`${skips} skipped`):'';
+    return [who(1-m.attacker),used,passed].filter(Boolean).join(' · ');
   }
   const source=()=>sel.values().next().value;
   // Resolve destinations from current engine options, never from a hidden card ID.
@@ -173,7 +181,7 @@
       if(!picking()&&!swapping())return front;
       const target=targets.has(String(id));
       const shown=hint&&suggestions()[0].cards.includes(id);
-      return `<button class="pick${shown?' suggested':''}" data-card="${id}" ${target?'data-target="'+id+'"':''} aria-label="${target?t('换回 ','Trade for '):''}${label}" aria-pressed="${sel.has(id)}">${front}</button>`;
+      return `<button class="pick${shown?' suggested':''}" data-card="${id}" ${target?'data-target="'+id+'"':''} aria-label="${target?t('换回 ','Trade for '):shown?t('建议 ','Suggested '):''}${label}" aria-pressed="${!hint&&sel.has(id)}">${front}</button>`;
     };
     const wounds=`<div class="wounds ${n>4?'many':''}">${n?`<small>${t('伤牌','Wounds')}</small>`:''}${p.table.map(x=>x.card===null?'<span class="empty"></span>':pick(x.card)).join('')}</div>`;
     const zone=(key,cls,label,content,style='')=>targets.has(key)?
@@ -189,17 +197,22 @@
   }
   function duel(owner,m,result,side){
     const active=g.currentActor()===owner&&!g.lastCombat;
-    const preview=active&&owner===0&&picking()&&sel.size>0;
+    const preview=active&&owner===0&&picking()&&(hint||sel.size>0);
+    const laneLabel=preview&&hint?t('建议出牌','Suggestion'):`${side?dLabel:aLabel} · ${who(owner)}`;
     const key=result?.keys?.[side];
     const rankText=key==null?'':`<span class="key-rank">${rank(key)}${t(' 点','')}</span>`;
     const info=m?.kind!=null?`${kind(m.kind)} · <span class="hand-score">${m.score}</span>${rankText}`
       :active&&owner?t('思考中…','Thinking…'):owner===0&&picking()?t('选牌中','Selecting'):t('等待出牌','Waiting');
-    return `<div class="lane${preview?' preview':''}${active?' active':''}${result?.winner===side?' winner':''}"><div class="lane-label">${side?dLabel:aLabel} · ${who(owner)}</div>${spread(m,g.flowerLevel,key)}<strong>${info}</strong></div>`;
+    return `<div class="lane${preview?' preview':''}${active?' active':''}${result?.winner===side?' winner':''}"><div class="lane-label">${laneLabel}</div>${spread(m,g.flowerLevel,key)}<strong>${info}</strong></div>`;
   }
   function arena(){
     const attack=g.lastCombat?.attacker??g.attacker,defense=1-attack;
     const moves=(g.lastCombat?.moves||g.active).slice();
-    if(picking()&&sel.size)moves[0]={cards:[...sel],...valid()};
+    // Keep the draft untouched behind the suggestion until the player accepts it.
+    if(picking()&&hint){
+      const plan=suggestions()[0];
+      moves[0]={cards:plan.cards,...plan.eval};
+    }else if(picking()&&sel.size)moves[0]={cards:[...sel],...valid()};
     const result=comparison(moves[attack],moves[defense]);
     const field=$('#battle');
     const render=()=>{field.innerHTML=duel(attack,moves[attack],result,0)+comparator(result)+duel(defense,moves[defense],result,1)};
@@ -209,14 +222,15 @@
   function prompt(){
     let title,sub,controls='';
     if(picking()){
-      const m=valid(),def=g.phase==='defend';
+      const plan=hint?suggestions()[0]:null;
+      const m=plan?.eval??valid(),def=g.phase==='defend';
       title=def?t('轮到你防守','Your defense'):t('轮到你进攻','Your attack');
       sub=sel.size?t(`再选 ${3-sel.size} 张`,`Select ${3-sel.size} more`):g.players[0].table.length?t('手牌和公开伤牌可以一起出。','Play from your hand or wounds.'):t('点选或滑选 3 张，也可出四炸、五炸。','Tap or swipe to select three cards, or four or five of a kind.');
       if(m){
         const result=def?GK.outcome(g.active[1],m):null;
         const survives=!def||g.players[0].table.length+result.effectiveDelta<5;
-        const keep=g.battleIndex===0&&survives?V3Tactics.remaining(g.view(0),[...sel]):null;
-        title=`${points(m)}${result?' · '+previewEffect(result.effectiveDelta,sel.size):''}`;
+        const keep=!hint&&g.battleIndex===0&&survives?V3Tactics.remaining(g.view(0),[...sel]):null;
+        title=`${points(m)}${result?' · '+previewEffect(result.effectiveDelta,plan?.cards.length??sel.size):''}`;
         const alias=wildAs(m);
         if(keep){
           const pinned=match.reserve&&sameSelection(match.reserve.draft);
@@ -232,19 +246,29 @@
         sub=reserveLink(GK.evaluate(match.reserve.cards,g.flowerLevel),false);
       }
       if(hint){
-        title=points(suggestions()[0].eval)+` <button class="compare-plans" data-action="advice">${t('比较出法','Options')}${icon('next')}</button>`;
-        sub=t('再点灯泡选中这组牌','Tap the bulb again to select');
+        const label=suggestions().length>1?t('比较出法','Compare options'):t('查看建议','View suggestion');
+        sub=`<button class="compare-plans" data-action="advice">${label}${icon('next')}</button>`;
       }
-      controls=tool('hint','idea',coach,'hint')+tool('clear','undo',t('清空选择','Clear'),sel.size||hint?'':'vacant')+action('play',def?dLabel:aLabel,'primary',!m);
+      controls=hint
+        ?tool('hint','idea',t('选用建议','Use suggestion'),'hint active')+tool('clear','undo',t('取消建议','Dismiss suggestion'))+action('adopt',t('选用','Select'),'primary')
+        :tool('hint','idea',coach,'hint')+tool('clear','undo',t('清空选择','Clear'),sel.size?'':'vacant')+action('play',def?dLabel:aLabel,'primary',!m);
     }else if(swapping()){
       const left=g.pendingRefresh.remaining;
-      title=sel.size?t('交出 ','Give ')+face(source())+t('，换回哪张？',' for…'):t(`守住了 · 可换 ${left} 次`,`${left} swap${left===1?'':'s'} left`);
-      sub=sel.size?t('点牌背盲换，或点亮起的牌。','Tap a back for a blind swap or a lit card.'):t('先点一张手牌或伤牌。','Pick a hand card or wound.');
+      const leftLabel=t(`还可换 ${left} 次`,`${left} swap${left===1?'':'s'} left`);
+      title=sel.size?t('交出 ','Give ')+face(source())+' · '+leftLabel:leftLabel;
+      sub=t('先选一张手牌或伤牌。','Pick a hand card or wound.');
+      if(sel.size){
+        const targets=destinations(),blind=targets.has('opponent');
+        const lit=targets.size>(blind?2:1);
+        sub=blind&&lit?t('点牌背盲换，或选亮起的牌。','Tap a back or a lit card.')
+          :blind?t('点对手牌背盲换，或摸新牌。','Tap a back or draw.')
+          :lit?t('选亮起的牌，或摸新牌。','Pick a lit card or draw.'):t('从牌库摸一张新牌。','Draw from the deck.');
+      }
       if(sel.size&&match.reserve?.cards.includes(source()))sub=t('这是留牌，再点一次取消。','Marked. Tap again to cancel.');
       controls=action('skip',left>1?t('跳过一次','Skip one'):t('跳过','Skip'))+
         action('draw',t('摸新牌','Draw'),'primary',!sel.size);
     }else if(g.phase==='resolved'){
-      title=outcome(g.lastCombat);
+      title=settled(g.lastCombat);
       sub=why(g.lastCombat);
       controls=tool('last','log',logLabel)+action('advance',g.battleIndex?t('补牌继续','Refill'):t('交换攻守','Switch sides'),'primary');
     }else if(done()){
@@ -269,7 +293,7 @@
       return `<div class="note"><h3>${t('本局花牌','Wild card')} ${face(wild())}</h3><p>${t('手牌和伤牌里的花牌都能百搭。系统自动选最强牌型。','The wild card works in your hand or wounds and takes its best legal value.')}</p>${reference()}</div>`;
     }
     return `<div class="advice">${suggestions().map((p,i)=>{
-      const chosen=p.cards.length===sel.size&&p.cards.every(id=>sel.has(id));
+      const chosen=hint?i===0:sameSelection(p.cards);
       return `<button class="plan" data-plan="${i}" aria-pressed="${chosen}">
         <span class="plan-label"><b>${labels[p.style]}</b>${chosen?icon('check'):icon('next')}</span>
         <span class="plan-row">${lineup(sorted(p.cards))}</span>
@@ -283,14 +307,16 @@
     const move=g.active[1];
     const live=!g.lastCombat&&move?`<div class="live-play"><small>${roundLabel(g)} · ${t('对手进攻','Rival attack')}</small><strong>${points(move)}</strong><div>${lineup(V3.ordered(move))}</div></div>`:'';
     return live+(match.history.length?`<div class="logs">${match.history.map((m,i)=>`<button data-review="${i}">
-      <small>${roundLabel(m)} · ${who(m.attacker)} ${aLabel}</small><strong>${outcome(m)} ${icon('next')}</strong>
+      <small>${roundLabel(m)} · ${t('第 '+(m.battle+1)+' 手','Play '+(m.battle+1))} · ${who(m.attacker)} ${aLabel}</small><strong>${outcome(m)} ${icon('next')}</strong>
       <div>${lineup(V3.ordered(m.moves[m.attacker]))} <i>vs</i> ${lineup(V3.ordered(m.moves[1-m.attacker]))}</div></button>`).reverse().join('')}</div>`:
       live?'':match.coverOpening?`<p class="empty-log">${t('进攻时，你比对手多几分，对手就受几伤。先受满 5 伤的一方输掉这一局。','Attack to deal the point difference in wounds. The first player to take five wounds loses the game.')}</p>`:`<div class="empty-log"><p>${t('打完第一手，就能在这里回看双方出牌。','Finish one exchange to review both plays here.')}</p><div>${t('选好后，上滑任一已选牌也能出牌。','Swipe up on a selected card to play.')}</div></div>`);
   }
   function side(){
-    $('#tabs').innerHTML=[['log',logLabel],['advice',coach]].map(([k,v])=>`<button data-tab="${k}" aria-pressed="${k===tab}">${v}</button>`).join('');
-    if(tab==='advice')$('#panel').innerHTML=advice();
-    else $('#panel').innerHTML=log();
+    if(!$('#tabs').childElementCount)$('#tabs').innerHTML=[['log',logLabel],['advice',coach]].map(([k,v])=>`<button data-tab="${k}">${v}</button>`).join('');
+    $$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab));
+    const focused=document.activeElement?.dataset.plan;
+    $('#panel').innerHTML=tab==='advice'?advice():log();
+    if(focused!=null)$('#panel [data-plan="'+focused+'"]')?.focus({preventScroll:true});
   }
   const roundLabel=m=>t(`第 ${m.game} 局 · 第 ${m.round} 轮`,`Game ${m.game} · Round ${m.round}`);
   function progress(){
@@ -301,10 +327,12 @@
   }
   function redraw(){
     const active=document.activeElement?.dataset.card;
+    const byAction=document.activeElement?.dataset.action;
     $('#rival').innerHTML=seat(1);
     $$('#rival .backs > .back').forEach((el,i)=>el.style.setProperty('--n',i));
     $('#you').innerHTML=seat(0);paintReserve();arena();prompt();side();
     if(active!=null)$(`[data-card="${active}"]`)?.focus({preventScroll:true});
+    else if(['sort','hint'].includes(byAction))$(`[data-action="${byAction}"]`)?.focus({preventScroll:true});
   }
   // Only keep a temporary selection in this tab and for this exact turn.
   // The game itself remains in its normal save. Re-entering never plays it.
@@ -353,6 +381,7 @@
       redraw();sound(cancel?'undo':'tap');return;
     }
     if(!picking())return;
+    if(hint)sel.clear();
     if(sel.has(id)){sel.delete(id);sound('undo')}
     else if(sel.size<5){sel.add(id);sound()}
     else{toast(t('最多选 5 张，点已选的牌可取消。','Five cards maximum. Tap to unselect.'));return}
@@ -365,7 +394,11 @@
   }
   function selectionChanged(){
     if(!drag)clearChangedDraft();
-    hint=false;$$('.suggested').forEach(el=>el.classList.remove('suggested'));
+    if(hint){
+      hint=false;
+      redraw();
+      return;
+    }
     $$('#you [data-card]').forEach(b=>b.setAttribute('aria-pressed',sel.has(+b.dataset.card)));
     arena();prompt();if(tab==='advice')side();
   }
@@ -393,7 +426,7 @@
   cardsArea.addEventListener('pointerdown',e=>{
     skipClick=null;
     const b=e.target.closest('.pick');
-    if(!b||!picking()||!e.isPrimary||e.button!==0)return;
+    if(!b||!picking()||hint||!e.isPrimary||e.button!==0)return;
     const row=[...b.parentElement.querySelectorAll('.pick')];
     drag={pid:e.pointerId,game:g,button:b,x:e.clientX,y:e.clientY,before:new Set(sel),
       slots:row.map(el=>({id:Number(el.dataset.card),left:el.getBoundingClientRect().left})),
@@ -509,7 +542,9 @@
       ${V3.tableControls(keys)}
       <div class="field">${t('音效','Sounds')}<button class="ib" data-sound></button></div>
       <label class="field">${t('语言','Language')}<span class="select-field"><select data-lang><option value="zh-CN" ${V3.en?'':'selected'}>简体中文</option><option value="en" ${V3.en?'selected':''}>English</option></select>${icon('chevron')}</span></label>
-      <p>${t('数字选牌 · 回车出牌 · H 建议 · S 排序 · L 复盘 · Esc 清空','Number keys to pick · Enter to play · H tips · S sort · L review · Esc clear')}</p>
+      <div class="key-guide">${[['1–9',t('选牌','Pick')],['Enter',t('确认','Confirm')],['Esc',t('取消','Cancel')],
+        ['H',t('建议','Hint')],['S',t('排序','Sort')],['L',t('复盘','Review')]].map(([key,label])=>`<span><kbd>${key}</kbd> ${label}</span>`).join('')}</div>
+      <p class="touch-guide">${t('点按或横滑选牌，上滑已选牌打出。<br>松手前滑回原位即可取消。','Tap or swipe across cards to select. Swipe up on a selected card to play, or slide back before releasing to cancel.')}</p>
       <p>${names[match.slot]} · #${g.seed}</p>
       ${action('share',icon('share')+t('复制同局开局链接','Copy opening link'))}
       <div class="pair-actions">${match.slot!=='match'?`<a class="btn" href="play.html">${names.match}</a>`:''}${action('reset',match.slot==='match'?t('新开一场','New match'):t('重打本局','Restart'),'primary')}</div>
@@ -524,15 +559,16 @@
       if(hint){choose(0);return}
       hint=true;redraw();sound('tap');
     },
+    adopt(){if(hint)choose(0)},
     log:()=>open(logLabel,log(),'log'),
     prev:()=>replay(reviewIndex-1),next:()=>replay(reviewIndex+1),last:()=>replay(match.history.length-1),
     progress:()=>open(names[match.slot],`${progress()}<p>${t('这局由','Level owner ')} ${who(g.levelOwner)} ${t('打级，花牌为','· wild')} ${face(wild())}</p><p>${t('双方各攻一次后补牌。伤牌满 5 张输掉小局，按总伤差升级。','Refill after both attacks. Five wounds end the game. Advance by the final gap.')}</p>${action('log',logLabel)}`),
-    clear(){sel.clear();if(swapping())redraw();else selectionChanged();sound('undo')},
+    clear(){if(!hint)sel.clear();if(swapping())redraw();else selectionChanged();sound('undo')},
     sort(){
       const by=store.get('sort')==='suit'?'rank':'suit';store.set('sort',by);
       toast(by==='suit'?t('已按花色排好','Sorted by suit'):t('已按点数排好','Sorted by rank'));redraw();
     },
-    play(){if(picking()&&valid()){match.play([...sel]);sound('play');step()}},
+    play(){if(picking()&&!hint&&valid()){match.play([...sel]);sound('play');step()}},
     skip(){if(swapping()){g.skipRefresh();step()}},
     nextGame(){if(!done())return;sheet.close();if(g.phase==='game_over')g.nextGame();else match.begin();step();sound('deal')},
     reset(){open(t('重新开始？','Restart?'),`<p>${t('将替换当前模式的进度，其他模式不受影响。','This replaces progress in this mode only.')}</p><div class="pair-actions">${action('close',t('取消','Cancel'))}${action('restart',t('确认重开','Restart'),'primary')}</div>`)},
@@ -541,8 +577,19 @@
       const url=new URL('play.html',location.href);
       url.searchParams.set('seed',String(g.seed));
       if(g.firstWasChosen)url.searchParams.set('first',String(match.first));
-      if(url.protocol==='file:')return open(t('同局开局','Same deal'),`<p>${t('在另一台设备的 V3 牌桌地址末尾加上下面的参数。','Append this query to another V3 table URL.')}</p><input class="copy" readonly value="${url.search}">`);
-      try{await navigator.clipboard.writeText(url.href);toast(t('已复制开局链接','Link copied'))}catch{open(t('复制开局链接','Copy opening link'),'<input class="copy" readonly>');$('.copy').value=url.href;$('.copy').select()}
+      const button=$('#sheet [data-action=share]');
+      if(url.protocol!=='file:'){
+        try{
+          await navigator.clipboard.writeText(url.href);
+          button.innerHTML=icon('check')+t('已复制开局链接','Opening link copied');
+          return;
+        }catch{if(!button.isConnected)return}
+      }
+      const local=url.protocol==='file:';
+      const label=local?t('同局开局参数','Opening query'):t('同局开局链接','Opening link');
+      const help=local?t('将这段参数加在另一台设备的 V3 牌桌地址末尾。','Append the query to the other V3 table address.'):t('复制下方链接，分享同一手开局。','Copy the link to share this opening.');
+      open(label,`<p>${help}</p><input class="copy" aria-label="${label}" readonly>`);
+      $('.copy').value=local?url.search:url.href;$('.copy').select();
     }
   };
   function choose(i){
@@ -555,7 +602,7 @@
     if(d.action)actions[d.action]?.();
     else if(d.target!=null)exchange(d.target);
     else if(d.card!=null)select(+d.card);
-    else if(d.tab){tab=d.tab;side()}
+    else if(d.tab&&d.tab!==tab){tab=d.tab;side();$('#panel').scrollTop=0}
     else if(d.plan!=null)choose(+d.plan);
     else if(d.review!=null)replay(+d.review);
     else if(d.alt!=null){
@@ -571,13 +618,20 @@
     if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||sheet.open)return;
     const k=e.key.toLowerCase();
     if(drag){if(k==='escape')cancelDrag();return}
+    if((k==='arrowleft'||k==='arrowright')&&e.target.matches('#you .pick')){
+      const row=[...e.target.parentElement.querySelectorAll('.pick')];
+      const index=row.indexOf(e.target)+(k==='arrowleft'?-1:1);
+      e.preventDefault();
+      row[index]?.focus({preventScroll:true});
+      return;
+    }
     if(k==='enter'&&swapping()&&e.target.closest('button'))return;
     if(k==='enter'&&e.target.closest('button,a')&&!e.target.closest('[data-card]'))return;
     if(/^[1-9]$/.test(k)){
       const b=[...$$('.rack [data-card]'),...$$('.wounds [data-card]')][+k-1];if(b)select(+b.dataset.card);
     }else if(k==='enter'){
       e.preventDefault();
-      if(picking())actions.play();else if(swapping()&&sel.size)actions.draw();else if(done())result();else advance();
+      if(hint)actions.adopt();else if(picking())actions.play();else if(swapping()&&sel.size)actions.draw();else if(done())result();else advance();
     }else if(k==='escape')actions.clear();
     else if(k==='s')actions.sort();
     else if(k==='h')actions.hint();

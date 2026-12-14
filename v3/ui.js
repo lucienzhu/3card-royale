@@ -180,9 +180,9 @@
     return `${face(physical)} → ${m.kind===7?t('第 5 张 ','5th ')+GK.rankLabel(GK.rank(as)):face(as)}`;
   }
   const themePref=()=>store.get('theme','light');
-  const system=matchMedia('(prefers-color-scheme: dark)');
+  const system=window.V3Appearance?.dark;
   function setTheme(v){
-    const theme=v==='system'?(system.matches?'dark':'light'):v==='dark'?'dark':'light';
+    const theme=window.V3Appearance?.resolve(v)??'light';
     applyPalette(theme);document.documentElement.dataset.theme=theme;
     document.querySelectorAll('.signature').forEach(el=>el.src='signature-'+theme+'.svg');
     document.querySelectorAll('[data-theme-select],[data-pref="theme"]').forEach(el=>el.value=v);
@@ -192,7 +192,7 @@
       b.setAttribute('aria-label',b.title);
     });
   }
-  system.addEventListener?.('change',()=>setTheme(themePref()));
+  system?.addEventListener('change',()=>{if(themePref()==='system')setTheme('system')});
   let audio;
   function sound(key='tap'){
     if(!store.get('sound',false))return;
@@ -215,8 +215,7 @@
     });
   }
   const brandName=t('深圳花牌','3Card Royale');
-  const brand=`<a class="brand" href="index.html" aria-label="${brandName} · ${t('首页','Home')}"><img src="petal.svg" alt="">3Card Royale</a>`;
-  const languages=`<label class="lang"><span>${t('简体中文','English')}</span>${icon('chevron')}<select data-lang aria-label="${t('语言','Language')}"><option value="zh-CN" ${en?'':'selected'}>简体中文</option><option value="en" ${en?'selected':''}>English</option></select></label>`;
+  const languages=`<label class="lang"><select data-lang aria-label="${t('语言','Language')}"><option lang="zh-CN" value="zh-CN" ${en?'':'selected'}>简体中文</option><option lang="en" value="en" ${en?'selected':''}>English</option></select>${icon('chevron')}</label>`;
   const coverHand=Object.freeze([12,38,13]);
   const flushHand=Object.freeze([13,49,48]);
   // Quick rules and the deck can be visited in the middle of a hand. Only
@@ -230,6 +229,8 @@
     }
     return file+(args.toString()?'?'+args.toString():'');
   }
+  const homeUrl=returning?tableLink('index.html'):'index.html';
+  const brand=`<a class="brand" href="${homeUrl}" aria-label="${brandName} · ${t('首页','Home')}"><img src="petal.svg" alt="" width="26" height="26"><img class="wordmark" src="../assets/wordmark-en.svg" alt="3Card Royale"></a>`;
   const playLabel=returning?t('返回牌桌','Back to table'):t('进入牌桌','Play a game');
   const pages=[
     ['play','play.html',returning?playLabel:t('牌桌','Play'),'index.html'],
@@ -240,22 +241,31 @@
   ];
   const current=pages.find(x=>x[0]===page);
   const classic=current?.[3]||'about.html',route=current?.[1]||'index.html';
-  const versions=`<a href="../${classic}?lang=${lang}">${t('经典版','Classic')} V1</a><a href="../v2/${page==='deck'?'index.html':route}?lang=${lang}">V2 · Bloom</a><a aria-current="page" href="${route}">V3${icon('check')}</a>`;
+  const versions=`<a href="../${classic}?lang=${lang}">${t('经典版','Classic')} V1</a><a href="../v2/${page==='deck'?'index.html':route}?lang=${lang}">V2 · Bloom</a><a aria-current="page" href="">V3${icon('check')}</a>`;
   const links=pages.map(([id,url,name])=>{
     if(page==='home'&&id==='practice')url='#lesson';
-    if(returning&&['play','deck','rules','design'].includes(id))url=tableLink(url);
+    if(returning&&id!=='practice')url=tableLink(url);
+    if(returning&&id==='practice'&&page!=='home')url=homeUrl+'#lesson';
     return `<a href="${url}" ${id===page?'aria-current="page"':''}>${name}</a>`;
   }).join('');
+  const main=$('main');
+  if($('#nav')&&main){
+    main.id||='main-content';main.tabIndex=-1;
+  }
   if($('#nav'))$('#nav').innerHTML=`<div class="nav-in wrap">
-    ${brand}<nav class="navlinks" aria-label="${t('主导航','Main')}">${links}</nav>
+    <a class="skip-link" href="#${main?.id}">${t('跳到正文','Skip to content')}</a>${brand}<nav class="navlinks" aria-label="${t('主导航','Main')}">${links}</nav>
     <div class="tools row"><button class="ib" data-sound></button><button class="ib" data-theme-btn></button>${languages}
-    <details class="mobile-nav"><summary class="ib" aria-label="${t('导航','Menu')}">${icon('menu')}</summary><nav class="popover"><a href="index.html" ${page==='home'?'aria-current="page"':''}>${t('首页','Home')}</a>${links}${languages}</nav></details></div></div>`;
-  if($('#foot'))$('#foot').innerHTML=`<div class="wrap foot-in"><a class="brand" href="index.html"><img class="signature" src="signature-light.svg" alt="深圳花牌 · 3Card Royale"></a>
-    <nav aria-label="${t('相关资源','Resources')}"><details class="versions"><summary>V3 ${icon('chevron')}</summary><div class="popover">${versions}</div></details><a href="design-system.html#identity">${t('品牌资产','Brand assets')}</a><a href="../arena.html?lang=${lang}">${t('AI 竞技场','AI Arena')} ${icon('upRight')}</a><a href="../probability.html?lang=${lang}">${t('概率研究','Odds')} ${icon('upRight')}</a><a href="https://github.com/lucienzhu/3card-royale">GitHub ${icon('upRight')}</a></nav></div>`;
+    <details class="mobile-nav"><summary class="ib" aria-label="${t('导航','Menu')}">${icon('menu')}</summary><nav class="popover" aria-label="${t('主导航','Main')}"><a href="${homeUrl}" ${page==='home'?'aria-current="page"':''}>${t('首页','Home')}</a>${links}${languages}</nav></details></div></div>`;
+  if($('#foot'))$('#foot').innerHTML=`<div class="wrap foot-in"><a class="brand" href="${homeUrl}"><img class="signature" src="signature-light.svg" alt="深圳花牌 · 3Card Royale"></a>
+    <nav aria-label="${t('相关资源','Resources')}"><details class="versions"><summary>V3 ${icon('chevron')}</summary><div class="popover">${versions}</div></details><a href="${returning?tableLink('design-system.html'):'design-system.html'}#identity">${t('品牌资产','Brand assets')}</a><a href="../arena.html?lang=${lang}">${t('AI 竞技场','AI Arena')} ${icon('upRight')}</a><a href="../probability.html?lang=${lang}">${t('概率研究','Odds')} ${icon('upRight')}</a><a href="https://github.com/lucienzhu/3card-royale">GitHub ${icon('upRight')}</a></nav></div>`;
   document.addEventListener('change',e=>{
     if(e.target.matches('[data-lang]')){
       const url=new URL(location.href);
-      url.searchParams.set('lang',e.target.value);location.replace(url.href);
+      store.set('lang',e.target.value);
+      url.searchParams.set('lang',e.target.value);
+      // Preserve the current history entry, including a hand in the home demo.
+      try{history.replaceState(history.state,'',url.href)}catch{location.replace(url.href);return}
+      location.reload();
     }
     const k=e.target.dataset.pref;
     if(k&&Object.hasOwn(preferences,k)){
@@ -265,14 +275,27 @@
     if(e.target.id==='auto')store.set('auto',e.target.checked);
     if(e.target.matches('[data-theme-select]')){store.set('theme',e.target.value); setTheme(e.target.value)}
   });
+  const disclosures='details.versions[open],.mobile-nav[open]';
   document.addEventListener('click',e=>{
-    document.querySelectorAll('details.versions[open],.mobile-nav[open]').forEach(el=>{if(!el.contains(e.target)||e.target.closest('a'))el.open=false});
+    document.querySelectorAll(disclosures).forEach(el=>{if(!el.contains(e.target)||e.target.closest('a'))el.open=false});
     if(e.target.closest('[data-theme-btn]')){
       const v=document.documentElement.dataset.theme==='dark'?'light':'dark';store.set('theme',v);setTheme(v);
     }
     if(e.target.closest('[data-sound]')){store.set('sound',!store.get('sound',false)); updateSound();sound('swap')}
   });
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.versions[open],.mobile-nav[open]').forEach(x=>x.open=false)});
+  document.addEventListener('focusin',e=>{
+    document.querySelectorAll(disclosures).forEach(menu=>{if(!menu.contains(e.target))menu.open=false});
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape')return;
+    document.querySelectorAll(disclosures).forEach(menu=>{
+      menu.open=false;menu.querySelector('summary').focus({preventScroll:true});
+      e.preventDefault();
+    });
+  });
+  window.addEventListener('pagehide',()=>{
+    document.querySelectorAll(disclosures).forEach(menu=>menu.open=false);
+  });
   const refresh=()=>{
     setTheme(themePref());updateSound();
     document.querySelectorAll('[data-pref]').forEach(el=>{
@@ -282,7 +305,7 @@
     document.querySelectorAll('#auto').forEach(el=>el.checked=store.get('auto',true));
   };
   refresh(); window.addEventListener('pageshow',refresh);
-  window.addEventListener('storage',e=>{if(e.key==='sz3.theme'||e.key==='sz3.sound')refresh()});
+  window.addEventListener('storage',e=>{if(['sz3.theme','sz3.sound','sz3.sort','sz3.auto','sz3.ai','sz3.speed'].includes(e.key)||!e.key)refresh()});
   function daily(){
     const d=new Date();return Number([d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join(''));
   }

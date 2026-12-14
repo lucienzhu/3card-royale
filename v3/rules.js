@@ -17,6 +17,7 @@
   $('#rb-play').innerHTML = V3.playLabel + icon('arrow');
   $('#rb-try').textContent = t('攻防演示', 'Compare hands');
   $('#rb-all').textContent = t('完整规则', 'Full rules');
+  $('#rb-hint').textContent = t('进攻赢，让对手受伤。防守赢，可以换牌。', 'Win on attack to deal wounds. Win on defense to earn swaps.');
   $('#rb-switch').title = t('对调攻守', 'Switch attack and defense');
   $('#rb-switch').setAttribute('aria-label', $('#rb-switch').title);
 
@@ -46,9 +47,13 @@
   const players = all('.rb-player');
   const selects = all('.rb-choice select');
   const labels = [t('进攻', 'Attack'), t('防守', 'Defense')];
-  let scores, flipped, tie;
+  // The manual uses different examples from the opening lessons. None of these
+  // replies share physical cards with a published example except the single wild.
+  const replies = ['♣2 ♦5 ♠J', '♠J ♥J ♣5', '♠T ♥J ♦Q', '♠5 ♠8 ♠J', '♦4 ♦5 ♦6', '♠J ♥J ♣J', '♠J ♥J ♣J ♦J', '♠J ♥J ♣J ♦J ♥2'];
+  let scores, flipped, tie, manualHand;
 
   function deal(i) {
+    if (manualHand) return i === 0 ? manualHand : ids(replies[scores[1]]);
     if (tie) return ids(i ? '♦9 ♣9 ♠K' : '♠9 ♥9 ♣K');
     // The two playable lessons reproduce the opening exchanges of deals
     // 103 and 2. A five of a kind always takes priority for the one wild.
@@ -99,7 +104,7 @@
       selects[i].value = m.score;
       selects[i].querySelector('[value="7"]').disabled = values[1 - i].score === 7;
     });
-    const active = presets.findIndex(p => !flipped && tie === !!p.tie && p.scores.every((s, j) => s === scores[j]));
+    const active = manualHand ? -1 : presets.findIndex(p => !flipped && tie === !!p.tie && p.scores.every((s, j) => s === scores[j]));
     all('#rb-examples button').forEach((button, i) => button.setAttribute('aria-pressed', String(active === i)));
     const lesson = presets[active]?.lesson;
     const link = $('#rb-practice');
@@ -109,6 +114,7 @@
   }
 
   function example(p) {
+    manualHand = null;
     scores = p.scores.slice();
     tie = !!p.tie;
     flipped = false;
@@ -128,7 +134,9 @@
     select.setAttribute('aria-label', labels[i] + t('牌型', ' hand'));
     select.parentElement.insertAdjacentHTML('beforeend', icon('chevron'));
     select.addEventListener('change', () => {
-      scores[flipped ? 1 - i : i] = Number(select.value);
+      const side = flipped ? 1 - i : i;
+      if (side === 0) manualHand = null;
+      scores[side] = Number(select.value);
       tie = false;
       render();
     });
@@ -138,6 +146,20 @@
     render();
   });
   example(presets[0]);
+
+  // Put the exact printed cards on the attack side. Start with the next
+  // lower type, or a pair against high card, then allow any legal response.
+  function compareExample(button, cards) {
+    const score = evaluate(cards).score;
+    button.addEventListener('click', () => {
+      manualHand = cards;
+      scores = [score, score ? score - 1 : 1];
+      flipped = tie = false;
+      render();
+      $('#rb-try').focus({preventScroll:true});
+      $('#compare').scrollIntoView({block:'start'});
+    });
+  }
 
   // Reuse the canonical rule text so the table, PDF and web manual stay in sync.
   const source = document.createElement('template');
@@ -160,15 +182,28 @@
         // Keep the published rules but use the same suit symbols as the table.
         if (el.rows[0].cells.length === 4) {
           el.className = 'rb-ranks';
+          el.rows[0].cells[3].textContent = t('例牌 · 点按比牌', 'Example · tap to compare');
           for (const row of Array.from(el.rows).slice(1)) {
             const example = row.cells[3];
-            example.innerHTML = example.textContent.replace(/([23456789TJQKA])([♠♥♣♦])|([♠♥♣♦])([23456789TJQKA])/g,
-              (_, r, s, prefix, suffix) => face(id(s || prefix, r || suffix)));
+            const cards = [];
+            const faces = example.textContent.replace(/(10|[23456789TJQKA])([♠♥♣♦])|([♠♥♣♦])(10|[23456789TJQKA])/g,
+              (_, r, s, prefix, suffix) => {
+                const card = id(s || prefix, (r || suffix).replace('10', 'T'));
+                cards.push(card);
+                return face(card);
+              });
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'rb-example';
+            button.setAttribute('aria-label', t('用这手进攻', 'Attack with') + ' ' + row.cells[0].textContent + ' ' + example.textContent);
+            button.innerHTML = '<span>' + faces + '</span>' + icon('next');
+            compareExample(button, cards);
+            example.replaceChildren(button);
           }
         }
         const wrap = document.createElement('div');
         wrap.className = 'rb-scroll';
-        wrap.tabIndex = 0;
+        if (!el.classList.contains('rb-ranks')) wrap.tabIndex = 0;
         wrap.append(el);
         content.append(wrap);
       } else content.append(el);

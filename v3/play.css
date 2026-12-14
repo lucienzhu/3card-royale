@@ -12,11 +12,20 @@ body{--bar:66px;--pad:clamp(12px,1.75vw,26px);--edge:var(--line);--dock:94px;bac
 .left{display:grid;grid-template-rows:minmax(0,1fr) var(--dock);min-width:0;min-height:0}
 .felt{position:relative;container-type:size;isolation:isolate;background:var(--mat);border-radius:var(--curve);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:33% 31% 36%;overflow:hidden}
 .rack{--depth:var(--lift)}
-.lane.preview .pc{opacity:.83}
+.lane.preview .pc{opacity:.94}
+#battle .empty{opacity:.68}
+#actions .hint.active{background:var(--green-tint);color:var(--leaf);border-color:transparent}
+#battle:has(.preview) .score:not(.compare){color:var(--muted)}
+#you .pick:focus-visible{outline:none}
+#you .pick:focus-visible .idx{outline:2px solid var(--accent);outline-offset:1px;border-radius:4px}
 .vacant{visibility:hidden}
-.pick.suggested .pc{outline:2px dashed var(--leaf);outline-offset:-3px}
+/* Draw above the gold sheet as well as the white relief. */
+.pick.suggested .pc:before,.pick[data-target] .pc:before{content:"";position:absolute;inset:0;z-index:2;border:2px solid var(--green);border-radius:inherit;pointer-events:none}
+.pick.suggested .pc:before{border-style:dashed}
+#battle:has(+ #you .suggested) .preview .lane-label{color:var(--leaf)}
+#you .rack .pick.suggested{transform:translateY(calc(-.11 * var(--cw)))}
 .compare-plans{display:inline-flex;align-items:center;font:500 13px var(--ui);color:var(--leaf);min-height:30px}
-.compare-plans .i{width:14px}
+.compare-plans .i{width:14px;margin-left:2px}
 .live-play{display:grid;gap:5px;border-bottom:1px solid var(--line)}
 .live-play small{font-size:12px;color:var(--muted)}
 .live-play div{font-size:17px;word-spacing:5px}
@@ -26,8 +35,7 @@ body{--bar:66px;--pad:clamp(12px,1.75vw,26px);--edge:var(--line);--dock:94px;bac
 button.backs{position:relative;isolation:isolate}
 button.backs:before,button.pile:before{content:"";position:absolute;inset:-6px -9px;outline:2px solid var(--leaf);border-radius:10px;background:var(--green-tint);z-index:-1}
 button.pile{color:var(--leaf)}
-.pick[data-target] .pc{outline:2px solid var(--leaf);outline-offset:-2px}
-@media(hover:hover){button.backs:hover:before,button.pile:hover:before,.pick[data-target]:hover .pc{outline-width:3px}}
+@media(hover:hover){button.backs:hover:before,button.pile:hover:before{outline-width:3px}.pick[data-target]:hover .pc:before{border-width:3px}}
 
 #rival:not(:has(.wounds .pc)) .wounds{display:none}
 .seat{position:relative;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;min-height:0}
@@ -85,10 +93,11 @@ button.pile{color:var(--leaf)}
 
 .score i{font-weight:400;font-style:normal;font-size:.83em;opacity:.7}
 .dock{justify-content:space-between;gap:12px;padding:0 8px}
-#prompt strong{font-size:clamp(17px,1.45vw,22px)}
+#prompt strong{font-size:clamp(17px,1.45vw,22px);font-variant-numeric:tabular-nums}
 #prompt>div,.advice p,.note p,.empty-log,.logs small,.plan small,#body p,.other,.track{color:var(--muted);font-size:14px}
 #prompt>div{margin-top:4px}
-#actions{gap:10px}
+#actions{gap:10px;flex-shrink:0}
+#prompt{line-height:1.36;min-width:0;text-wrap:pretty}
 #actions .btn.primary{min-width:142px;min-height:50px;font-size:17px;border-radius:32px}
 #actions .ib{border:1px solid var(--line);width:44px;height:44px}
 .rail{display:flex;flex-direction:column;min-height:0;overflow:hidden;margin-bottom:var(--pad);border-left:1px solid var(--line);padding-left:clamp(13px,1.6vw,24px)}
@@ -103,7 +112,8 @@ button.pile{color:var(--leaf)}
 .track.them>span.here{background:var(--gold-base);color:var(--spade)}
 #tabs{display:grid;grid-template-columns:1fr 1fr;flex:none}
 #tabs button{min-height:36px}
-#panel{min-height:0;overflow:auto;scrollbar-width:thin}
+#panel{min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#panel button:focus-visible{outline-offset:-2px;border-radius:10px}
 #panel>:not(.logs){padding:18px 0}
 #panel>.advice{padding-top:0}
 .advice,.note,.plan{display:grid;gap:12px}
@@ -122,7 +132,7 @@ button.pile{color:var(--leaf)}
 .logs small{font-size:12px}
 .logs strong{display:flex;justify-content:space-between;font-size:15px}
 .logs button div{font-size:14px}.logs i{font-size:12px;color:var(--muted)}
-#toast{position:fixed;left:50%;top:calc(var(--bar) + 16px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:16px;font-size:14px;box-shadow:var(--shadow);white-space:nowrap;z-index:20}
+#toast{pointer-events:none;position:fixed;left:50%;top:calc(var(--bar) + 16px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:16px;font-size:14px;box-shadow:var(--shadow);white-space:nowrap;z-index:20}
 dialog{color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:0;box-shadow:var(--shadow);border-radius:16px;width:min(480px,95vw);max-width:95vw;max-height:92dvh;overflow:hidden}
 dialog[open]{display:flex;flex-direction:column;animation:appear .19s var(--ease)}
 dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
@@ -136,11 +146,20 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
 .picker{flex-wrap:wrap;gap:8px;--cw:clamp(38px,11vw,52px);padding:6px 0}
 .picker button{display:flex}
 .prefs,.result,.review,.what{display:grid;gap:16px}
-.copy{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--bg);font-size:14px}
+.copy{user-select:all;-webkit-user-select:all;cursor:text;width:100%;font-family:var(--ui);border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--bg);font-size:14px}
 .rule-wild{display:flex;align-items:center;gap:20px;background:var(--mat);padding:18px;border-radius:var(--curve);--cw:70px}
 .rule-wild h3{margin-bottom:5px}
 .other{justify-content:space-around;margin-top:6px}
 .other [aria-current]{color:var(--accent)}
+.key-guide{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px;color:var(--muted)}
+.key-guide span{display:flex;align-items:center;gap:6px}
+.key-guide kbd{font:500 12px/1.65 var(--ui);color:var(--ink);background:var(--bg);min-width:25px;text-align:center;border:1px solid var(--line);border-radius:5px;padding-inline:5px}
+@media(max-width:380px){.key-guide{grid-template-columns:repeat(2,1fr)}}
+.touch-guide{display:none;text-wrap:balance}
+@media(pointer:coarse){
+ .key-guide{display:none}
+ .touch-guide{display:block}
+}
 .review,.result{text-align:center}
 .replay-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}
 .replay-pair .spread{--cw:min(8.8vw,46px);margin:10px auto}
@@ -198,7 +217,8 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  .sort{top:6%;right:2%}#you:has(.wounds .pc) .sort{display:none}
  .dock{padding:4px 7px calc(4px + env(safe-area-inset-bottom));gap:4px}
  #prompt strong{font-size:15px}#prompt>div{font-size:12px;line-height:1.42;margin-top:3px}
- #actions{gap:5px}#actions .ib{width:35px;height:38px;border:none}
+ #actions{gap:5px}#actions .ib{width:40px;height:40px;border:none}
+ #tools .ib{height:42px}
  #actions .btn,#actions .btn.primary{min-width:0;min-height:45px;padding-inline:14px;font-size:15px}
  #actions .btn.primary{min-width:78px}
  .picker{gap:7px}
@@ -217,7 +237,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
 @media(max-width:400px){
  #info{left:47px;gap:6px;font-size:12px}
  #home img{display:none}#home{width:36px;justify-content:center}
- #tools .ib{width:32px}
+ #tools .ib{width:36px}
  .player .meter>span:first-child{display:none}
  #prompt strong{font-size:14px}#actions{gap:2px}
  .dock{padding-inline:4px}
@@ -226,7 +246,8 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
 }
 @media(max-width:359px){
  .bar{padding:0 3px}#info{left:38px;font-size:11px}#info>span{padding-inline:5px}#tools .ib{width:29px}
- #actions .btn,#actions .btn.primary{padding-inline:9px;font-size:13px}#actions .ib{width:31px}
+ #actions .btn,#actions .btn.primary{padding-inline:9px;font-size:13px}#actions .ib{width:34px}
+ #prompt{line-height:1.27}
  .replay-pair{font-size:12px}
  #body{padding-inline:12px}
 }
@@ -271,7 +292,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
 
 /* A quiet surface keeps each corner visible during motion. */
 #battle:before,#battle:after{background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent)}
-.rack .pick[aria-pressed=true]{touch-action:none}
+#you .pick[aria-pressed=true]{touch-action:none}
 #you.raise .pick[aria-pressed=true]{translate:0 var(--throw);z-index:2}
 #you.release .pick[aria-pressed=true] .pc{--selection:var(--leaf)}
 #actions{position:relative}

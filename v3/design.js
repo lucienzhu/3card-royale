@@ -12,7 +12,14 @@
   document.title=title+' · '+t('深圳花牌','3Card Royale');
   byId('title').textContent=title;
   byId('summary').textContent=t('三片花瓣，一枚红桃。','Three petals, one heart.');
-  byId('print').innerHTML=[12,25,38,51].map(id=>card(id)).join('');
+  byId('wild-title').textContent=t('花牌变化','How the wild changes');
+  byId('print-title').textContent=t('深圳五十二景','52 views of Shenzhen');
+  const deck=V3.query.get('from')==='table'?V3.tableLink('deck.html'):'deck.html';
+  byId('print').innerHTML=['spade','heart','club','diamond'].map((suit,i)=>{
+    const id=12+13*i,place=SZLandmarks[id];
+    const href=deck+(deck.includes('?')?'&':'?')+'card='+suit+'-A';
+    return `<a href="${href}" title="${t(place.zh,place.en)}" aria-label="${t('查看','Open')} ${t(place.zh,place.en)}">${card(id)}</a>`;
+  }).join('');
   // On file: the SVG already exists on disk. Chrome opens local SVGs as
   // documents, so keep the guide open and label the links as previews.
   const local=location.protocol==='file:';
@@ -57,11 +64,13 @@
     const control=e.target.closest('button');
     if(control)showStage(control.hasAttribute('data-stage')?+control.dataset.stage:stage===1?2:1);
   };
-  byId('paper').innerHTML=t('52 幅深圳浮雕共用一条地平线。建筑取正面或侧面，山脊由近到远逐层变浅，水中的倒影从岸边延伸开来。','All 52 views share a horizon. Buildings face us head-on or in profile. Distant hills fade into the paper and reflections start at the waterline.')+` <a href="${V3.query.get('from')==='table'?V3.tableLink('deck.html'):'deck.html'}">${t('牌面图鉴','Deck')} ${icon('next')}</a>　<a href="atlas.pdf" target="_blank" rel="noopener">${t('五十二景 PDF','Atlas PDF')} ${icon('upRight')}</a>`;
+  byId('paper').innerHTML=t('每张牌画一处深圳风景，52 幅浮雕共用一条地平线。点按上方任意一张 A，放大看细节。','The 52 reliefs share a single horizon. Tap any ace above to explore its landmark.')+` <a href="${deck}">${t('牌面图鉴','Deck')} ${icon('next')}</a>`;
+  byId('atlas').innerHTML=t('图鉴 PDF','Atlas PDF')+icon('upRight');
   byId('lesson').innerHTML=t('试打这手','Try this hand')+icon('next');
   byId('corners').textContent=t('手牌显示原牌，桌面显示这手用到的点数和花色。金底和三角梅始终保留。五炸只补点数。','In your hand, the gold card shows its original rank and suit. On the table, it shows the card it stands for. Five of a kind adds a rank without a suit.');
   byId('index').setAttribute('aria-label',t('本页目录','On this page'));
   sections.forEach(([id,label,heading])=>{
+    if(id==='details')byId('index').insertAdjacentHTML('beforeend',`<a class="text-link" href="#ds-wild">${t('花牌','Wild')}</a>`);
     byId('index').insertAdjacentHTML('beforeend',`<a class="text-link" href="#${id}">${label}</a>`);
     byId(id).textContent=heading;
   });
@@ -77,7 +86,7 @@
     ['bg',t('页面','Page')],['panel',t('面板','Panel')],['mat',t('牌桌','Table')],
     ['ink',t('正文','Text')],['accent',t('红字','Rose text')],['leaf',t('胜出','Winner')]
   ];
-  byId('proof').innerHTML=t('实尺寸样张 · 63 × 88 mm','Card proof · 63 × 88 mm')+icon('download');
+  byId('proof').innerHTML=t('样张 · 63 × 88 mm','Proof · 63 × 88 mm')+icon('upRight');
   byId('story').textContent=t('玫红代表你，金色代表对手，绿色标记留牌。切换外观时，纸色和花色保持不变。','Rose marks your side, gold your rival and green your reserved cards. Paper and suits stay the same in both themes.');
   const copyTip=t('点选色块，复制当前主题的色值。','Select a swatch to copy its hex value.');
   let feedback;
@@ -121,7 +130,7 @@
   hand.innerHTML=view.hand.map(id=>`<button data-card="${id}" aria-label="${GK.label(id)}${id===13?t(' 花牌',' wild'):''}">${card(id,{level:2})}</button>`).join('');
   const buttons=[...hand.querySelectorAll('button')];
   byId('settings-title').textContent=t('牌桌控件','Table controls');
-  byId('settings-note').textContent=t('与实战共用设置。改变排序，上方手牌会随之排列。','These settings also apply at the table. Change the sort order to rearrange the hand above.');
+  byId('settings-note').innerHTML=t('更改后自动保存，实战中同步生效。','These settings are saved for your games.')+` <a href="#cards">${t('查看手牌排序','Check hand order')} ${icon('next')}</a>`;
   byId('fields').innerHTML=V3.tableControls(['sort','speed','auto']);
   function arrange(){
     V3.sorted(view.hand,view.flowerLevel).forEach(id=>hand.append(buttons.find(b=>+b.dataset.card===id)));
@@ -141,6 +150,7 @@
   sizes.forEach(([label],i)=>{
     const button=document.createElement('button');
     button.textContent=label;
+    button.setAttribute('aria-label',t(['小号牌面','中号牌面','大号牌面'][i],['Small cards','Medium cards','Large cards'][i]));
     button.onclick=()=>resize(i);
     byId('size').append(button);
   });
@@ -149,10 +159,17 @@
     ['aces',t('三炸','Three of a kind')],['reserve',t('四炸','Four of a kind')],['power',t('五炸','Five of a kind')],
     ['deal',icon('cards')+t('演示发牌','Replay deal')],['clear',icon('undo')+t('清空','Clear')]
   ];
-  byId('controls').innerHTML=samples.map(([key,label])=>`<button class="btn${key==='aces'?' primary':''}" data-example="${key}">${label}</button>`).join('');
+  const examples={aces:V3.coverHand,reserve:[12,25,38,51],power:[13,12,25,38,51]};
+  byId('controls').innerHTML=samples.map(([key,label])=>`<button class="btn" data-example="${key}">${label}</button>`).join('');
   const result=byId('eval');
   function evaluate(){
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(selected.has(Number(b.dataset.card)))));
+    for(const [key,ids] of Object.entries(examples)){
+      const active=selected.size===ids.length&&ids.every(id=>selected.has(id));
+      const button=byId('controls').querySelector('[data-example='+key+']');
+      button.setAttribute('aria-pressed',String(active));
+      button.classList.toggle('primary',active);
+    }
     byId('controls').querySelector('[data-example=clear]').disabled=selected.size===0;
     const ids=Array.from(selected);
     let value;
@@ -164,7 +181,7 @@
       result.innerHTML=`<strong>${ids.length} / 3</strong> ${t('点选三张牌，或试试四炸和五炸。','Choose three cards, or try four or five of a kind.')}`;return;
     }
     const remaining=V3Tactics.remaining(view,ids);
-    result.innerHTML=`<strong>${kind(value.kind)} · ${value.score} ${t('分','pts')}</strong>${wildAs(value)}
+    result.innerHTML=`<strong>${kind(value.kind)} · ${value.score} ${t('分',value.score===1?'pt':'pts')}</strong>${wildAs(value)}
       ${remaining?`<span>${t('余牌最强','Best left')} · ${remaining.cards.map(face).join(' ')} ${kind(remaining.eval.kind)}</span>`:''}`;
   }
   hand.addEventListener('click',e=>{
@@ -187,7 +204,6 @@
   byId('controls').addEventListener('click',e=>{
     const action=e.target.closest('[data-example]')?.dataset.example;
     if(!action)return;
-    const examples={aces:V3.coverHand,reserve:[12,25,38,51],power:[13,12,25,38,51]};
     selected=new Set(examples[action]||[]);
     evaluate();
     if(action==='deal')deal();
