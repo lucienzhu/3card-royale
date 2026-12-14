@@ -253,15 +253,36 @@ async function run() {
     await click('hint');
     await click('adopt');
     assert.equal(await bloom.count(),0);
+    const piles=()=>p.locator('.supplies [data-count]').evaluateAll(els=>els.map(el=>+el.dataset.count));
+    assert.deepEqual(await piles(),[36,0]);
+    assert.ok(await p.isVisible('.verdict.forecast.won'));
     await click('play');
+    assert.deepEqual(await piles(),[36,7]);
+    assert.ok(await p.isVisible('.verdict.settled.won'));
     assert.equal(await bloom.locator('i').count(),1);
     assert.equal(await bloom.evaluate(el=>el.classList.contains('gilded')),false);
     await p.waitForFunction(()=>!document.querySelector('.petal-flight'));
     await p.tap('[data-card="19"]');
-    await p.tap('.pile[data-target=deck]');
+    const paths=await p.evaluate(()=>{
+      document.querySelector('.pile[data-target=deck]').click();
+      return [...document.querySelectorAll('[data-flight]')].map(el=>el.dataset.flight);
+    });
+    assert.deepEqual(paths,['discard','turn']);
+    assert.deepEqual(await piles(),[35,8]);
     assert.equal(await bloom.count(),0);
     await p.reload();
     assert.equal(await bloom.count(),0);
+    await click('skip');
+    const collection=await p.evaluate(()=>{
+      document.querySelector('[data-action=advance]').click();
+      return Array.from(document.querySelectorAll('[data-flight]'),el=>{
+        if(el.hasAttribute('data-face')||el.getAttribute('aria-hidden')!=='true'||getComputedStyle(el).pointerEvents!=='none')throw Error('Interactive copy');
+        return el.dataset.flight;
+      });
+    });
+    assert.deepEqual(collection,[...Array(7).fill('collect'),'packet']);
+    await p.waitForFunction(()=>!document.querySelector('[data-flight]'));
+    assert.deepEqual(await piles(),[35,8],'Gathering the public copies must not discard twice');
     await p.goto(url('play.html?lesson=aces&start=1'));
     await click('play');
     assert.equal(await bloom.count(),1);
@@ -275,6 +296,10 @@ async function run() {
     await click('play');
     assert.equal(await bloom.count(),0);
 
+    await click('skip');
+    await click('skip');
+    await click('advance');
+    assert.equal(await p.locator('[data-flight]').count(),0);
     assert.deepEqual(errors,[]);
     console.log('V3 Chrome passed. Flower, defense, swaps, auto/manual advance, hint, reload, review, touch, five of a kind, sorting, blooms, reduced motion and six sizes.');
   } finally {

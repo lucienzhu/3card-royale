@@ -39,6 +39,25 @@ function table(lang = 'zh-CN', first = 1) {
 const faces = (html, decisive = false) => [...html.matchAll(/class="pc([^"]*)" data-face="(\d+)"/g)]
   .filter(m => !decisive || m[1].includes('decisive')).map(m => Number(m[2]));
 function expectComparison(html, mode, a, sign, b) {
+  if (html.includes('score verdict')) {
+    assert.ok(html.includes('is-'+mode));
+    assert.doesNotMatch(html,/class="sign"/);
+    if (mode==='tie') {
+      assert.equal(a,b);
+      assert.match(html,/Exact tie<\/small><b>Draw/);
+      return;
+    }
+    const attackWins=sign==='&gt;';
+    assert.ok(html.includes(attackWins?'left-side':'right'));
+    assert.ok(html.includes(`进攻 ${a}，防守 ${b}`) || html.includes(`attack ${a}, defense ${b}`));
+    const amount=mode==='rank'?1:Math.abs(Number(a)-Number(b));
+    assert.ok(html.includes('<em>'+amount+'</em>'));
+    if(mode==='rank'){
+      const [hi,lo]=attackWins?[a,b]:[b,a];
+      assert.ok(html.includes(hi+' 胜 '+lo) || html.includes(hi+' beats '+lo));
+    }
+    return;
+  }
   assert.ok(html.includes('score compare is-' + mode));
   const values = [...html.matchAll(/class="(?:lhs|sign|rhs)">([^<]+)/g)].map(m => m[1]);
   assert.deepEqual(values, [a, sign, b]);
@@ -50,19 +69,23 @@ assert.match(html('#rival'), /--count:5/);
 const before = game.save();
 click({ plan: '0' });
 expectComparison(html(), 'points', '4', '&lt;', '6');
+assert.match(html(),/forecast is-points won right/);
+assert.match(html(),/可换 <em>2<\/em> 次/);
 assert.deepEqual(faces(html(), true), []);
 click({ plan: '1' });
 expectComparison(html(), 'rank', '6', '&lt;', 'K');
-assert.match(html(), />比点</);
+assert.match(html(), /K 胜 6/);
+assert.match(html(), /可换 <em>1<\/em> 次/);
 assert.deepEqual(faces(html(), true), [43, 13]); // ♦6 and ♥2 played as ♦K
 assert.deepEqual(faces(html()), [41, 42, 43, 48, 49, 13]);
 click({ card: '19' }); // an invalid four-card selection
 assert.match(html(), />VS</);
-assert.doesNotMatch(html(), /compare|decisive|winner/);
+assert.doesNotMatch(html(), /compare|verdict|decisive|winner/);
 click({ card: '19' });
 assert.deepEqual(game.save(), before, 'previews never modify the match');
 click({ action: 'play' });
 assert.equal(game.phase, 'refresh');
+assert.match(html(),/settled is-rank won right/);
 expectComparison(html(), 'rank', '6', '&lt;', 'K');
 click({ action: 'skip' });
 assert.equal(game.phase, 'resolved');
@@ -88,7 +111,7 @@ function compare(left, right) {
 const wheel = compare([1, 12, 0], [28, 26, 27]);
 assert.deepEqual(faces(wheel), [12, 0, 1, 26, 27, 28]); // A 2 3 before 2 3 4
 expectComparison(wheel, 'rank', '3', '&lt;', '4');
-assert.match(wheel, />Ranks</);
+assert.match(wheel, /4 beats 3/);
 const lowStraight = compare([1, 38, 0], [28, 39, 27]);
 assert.deepEqual(faces(lowStraight), [38, 0, 1, 39, 27, 28]);
 expectComparison(lowStraight, 'rank', '3', '&lt;', '4');

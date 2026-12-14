@@ -24,7 +24,7 @@
   background:var(--plate) center bottom/100% 100% no-repeat;
   opacity:.87;
 }
-.pc.wild,.pc.back,.pc.convertible{
+.pc.wild,.pc.back,.pc.convertible,.stock .pile-art{
   --stock:linear-gradient(128deg,#fff4d9 2%,#f1d597 54%,#f9e6b9 81%,#edcf89 103%);
   color:var(--heart);
 }

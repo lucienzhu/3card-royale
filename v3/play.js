@@ -51,12 +51,12 @@
     else $('#close').focus({preventScroll:true});
     $('#body').scrollTop=0;
   }
-  function schedule(){
+  function schedule(motionTime=0){
     pause();
     if(sheet.open||document.hidden)return;
     if(g.currentActor()===1)timer=setTimeout(()=>{
       match.ai();sound(g.phase==='refresh'?'swap':'play');step();
-    },speed());
+    },Math.max(speed(),motionTime));
     else if(g.phase==='resolved'&&automatic()){
       const wait=speed()+750,button=$('#actions [data-action=advance]');
       button.style.setProperty('--wait',wait+'ms');
@@ -65,8 +65,8 @@
       timer=setTimeout(advance,wait);
     }
   }
-  document.addEventListener('visibilitychange',schedule);
-  sheet.addEventListener('close',schedule);
+  document.addEventListener('visibilitychange',()=>schedule());
+  sheet.addEventListener('close',()=>schedule());
   sheet.addEventListener('click',e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()}});
   function effect(n){
     return n>0?t(`受 ${n} 伤`,`${n} wound${n===1?'':'s'}`):n<0?t(`换牌 ${-n} 次`,`${-n} swap${n===-1?'':'s'}`):t('平手','Tie');
@@ -199,20 +199,51 @@
       }).join('')}</div>`;
     const order=bySuit?t('花色','Suit'):t('点数','Rank');
     const switchOrder=bySuit?t('按花色排列，切换为按点数','By suit. Switch to rank'):t('按点数排列，切换为按花色','By rank. Switch to suit');
-    const detail=i?zone('deck','pile',t('弃掉所选的牌，摸一张新牌','Discard and draw'),
-      `${icon('stack')} ${t('牌库','Deck')} ${g.stock.length}<br>${t('弃牌','Discard')} ${g.discard.length}`):
+    const stack=(type,label,count)=>`<span class="stack ${type}" data-count="${count}" title="${label} ${count}">
+      <span class="pile-art" aria-hidden="true"></span><span class="pile-meta"><span>${label}</span><b>${count}</b></span></span>`;
+    const detail=i?`<div class="supplies">
+      ${zone('deck','pile',t('弃掉所选的牌，摸一张新牌','Discard and draw'),stack('stock',t('牌库','Deck'),g.stock.length))}
+      ${stack('discard',t('弃牌','Discard'),g.discard.length)}</div>`:
       `<div class="sort"><button data-action="sort" aria-label="${switchOrder}" title="${switchOrder} (S)">${icon('sort')}${order}</button></div>`;
     return `${badge}${detail}${i?rack+wounds:wounds+rack}`;
   }
   function duel(owner,m,result,side){
     const active=g.currentActor()===owner&&!g.lastCombat;
     const preview=active&&owner===0&&picking()&&(hint||sel.size>0);
-    const laneLabel=preview&&hint?t('建议出牌','Suggestion'):`${side?dLabel:aLabel} · ${who(owner)}`;
+    const laneLabel=preview?(hint?t('建议出牌','Suggestion'):t((side?dLabel:aLabel)+'预览','Preview')):`${side?dLabel:aLabel} · ${who(owner)}`;
     const key=result?.keys?.[side];
     const rankText=key==null?'':`<span class="key-rank">${rank(key)}${t(' 点','')}</span>`;
-    const info=m?.kind!=null?`${kind(m.kind)} · <span class="hand-score">${m.score}</span>${rankText}`
+    const info=m?.kind!=null?`${kind(m.kind)} · <span class="hand-score">${m.score}${t(' 分','')}</span>${rankText}`
       :active&&owner?t('思考中…','Thinking…'):owner===0&&picking()?t('选牌中','Selecting'):t('等待出牌','Waiting');
     return `<div class="lane${preview?' preview':''}${active?' active':''}${result?.winner===side?' winner':''}" data-kind="${m?.kind??''}"><div class="lane-label">${laneLabel}</div>${spread(m,g.flowerLevel,key)}<strong>${info}</strong></div>`;
+  }
+  // Show the consequence here. Replay keeps the full comparison for review.
+  function verdict(result,attack,defense){
+    if(!result)return comparator(null);
+    const {winner,mode,values,delta}=result;
+    const preview=!g.lastCombat,defender=1-attack,n=Math.abs(delta);
+    const state=preview?'forecast':'settled';
+    if(winner===null)return `<div class="score verdict ${state} is-tie"><small>${t('同型同点','Exact tie')}</small><b>${t('平手','Draw')}</b></div>`;
+    const won=(winner?defender:attack)===0;
+    const top=won?(preview?t('你占优','You lead'):winner?t('你守住了','You held'):t('你攻下这手','You won'))
+      :(preview?t('对手占优','Rival leads'):winner?t('对手守住了','Rival held'):t('对手攻下这手','Rival won'));
+    const caption=mode==='rank'?t(`${values[winner]} 胜 ${values[1-winner]}`,`${values[winner]} beats ${values[1-winner]}`):top;
+    const amount=`<em>${n}</em>`;
+    let impact;
+    if(winner){
+      const noSwap=preview?(!g.players[defender].table.length&&defense.cards.length===g.players[defender].hand.length):g.lastCombat.action==='none';
+      if(noSwap)impact=t('无牌可换','No swaps');
+      else {
+        const swaps=defender?`对手换 ${amount} 次`:preview?`可换 ${amount} 次`:`获 ${amount} 次换牌`;
+        impact=t(swaps,`${amount} swap${n===1?'':'s'}`);
+      }
+    }else{
+      impact=t(`${who(defender)}受 ${amount} 伤`,`${amount} wound${n===1?'':'s'}`);
+    }
+    const arrow=icon('arrow');
+    const label=t(`${mode==='rank'?'比点':'比牌型'}，进攻 ${values[0]}，防守 ${values[1]}`,`${mode==='rank'?'Ranks':'Points'}, attack ${values[0]}, defense ${values[1]}`);
+    return `<div class="score verdict ${state} is-${mode} ${won?'won':'lost'} ${winner?'right':'left-side'}" title="${label}">
+      <small>${winner?'':arrow}${caption}${winner?arrow:''}</small><b>${impact}</b></div>`;
   }
   function arena(){
     const attack=g.lastCombat?.attacker??g.attacker,defense=1-attack;
@@ -224,7 +255,7 @@
     }else if(picking()&&sel.size)moves[0]={cards:[...sel],...valid()};
     const result=comparison(moves[attack],moves[defense]);
     const field=$('#battle');
-    const render=()=>{field.innerHTML=duel(attack,moves[attack],result,0)+comparator(result)+duel(defense,moves[defense],result,1)};
+    const render=()=>{field.innerHTML=duel(attack,moves[attack],result,0)+verdict(result,attack,moves[defense])+duel(defense,moves[defense],result,1)};
     if(picking())V3.previewWild(field,render);
     else render();
   }
@@ -529,9 +560,10 @@
       if(Array.isArray(ids)&&ids.length<=(swapping()?1:5)&&ids.every(id=>g.available(0).includes(id)))return ids;
     }catch{}
   }
-  function step(initial){
+  function step(initial,restart=false){
     g=match.game;
-    const before=window.TableMotion?.capture();
+    if(restart)window.TableMotion?.reset();
+    const before=restart?null:window.TableMotion?.capture();
     sel.clear();plans=null;hint=false;
     syncReserve();
     if(initial&&!sel.size)initial.forEach(id=>sel.add(id));
@@ -543,8 +575,8 @@
     if(!match.history.length)logLimit=pageSize;
     redraw();
     if(tab==='log')$('#panel').scrollTop=0;
-    window.TableMotion?.run(before,g.lastCombat);
-    schedule();
+    const motionTime=window.TableMotion?.run(before,g.lastCombat,g.attacker);
+    schedule(motionTime);
     if(done()){
       if(!g.results.at(-1).winner)sound('win');
       if(before)timer=setTimeout(result,760);
@@ -772,9 +804,9 @@
     },
     play(){if(picking()&&!hint&&valid()){match.play([...sel]);sound('play');step()}},
     skip(){if(swapping()){g.skipRefresh();step()}},
-    nextGame(){if(!done())return;sheet.close();if(g.phase==='game_over')g.nextGame();else match.begin();step();sound('deal')},
+    nextGame(){if(!done())return;sheet.close();if(g.phase==='game_over')g.nextGame();else match.begin();step(null,true);sound('deal')},
     reset(){open(t('重新开始？','Restart?'),`<p>${t('将替换当前模式的进度，其他模式不受影响。','This replaces progress in this mode only.')}</p><div class="pair-actions">${action('close',t('取消','Cancel'))}${action('restart',t('确认重开','Restart'),'primary')}</div>`)},
-    restart(){sheet.close();match.begin();step();sound('deal')},
+    restart(){sheet.close();match.begin();step(null,true);sound('deal')},
     async share(){
       const url=new URL('play.html',location.href);
       url.searchParams.set('seed',String(g.seed));

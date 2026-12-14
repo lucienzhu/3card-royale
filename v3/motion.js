@@ -11,7 +11,7 @@
   }
   function reset(){stop();clearBlooms()}
   reduce.addEventListener('change',reset);
-  window.addEventListener('resize',clearBlooms);
+  window.addEventListener('resize',reset);
   window.addEventListener('pagehide',reset);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});
 
@@ -95,7 +95,9 @@
     const host=lane.closest('.felt'),spread=lane.querySelector('.spread');
     const kind=Number(lane.dataset.kind),strong=kind>=6;
     // Hold the contact for just a few frames, without changing the deal timer.
-    animate(spread,[{scale:strong?'1.07':'1.025'},{scale:strong?'.952':'.976',offset:.3},{scale:'1'}],205,delay-28);
+    animate(spread,[{scale:'1'},{scale:strong?'.952':'.976',offset:.32},{scale:'1'}],172,delay-30);
+    const verdict=host.querySelector('.verdict.settled');
+    if(verdict)animate(verdict,[{translate:'0 4px',opacity:.25},{translate:'0 0',opacity:1}],190,delay-55);
     if(strong||kind===4||kind===5||spread.querySelector('.wild')){
       bloom(host,strong?lane.parentElement:spread,kind,delay);
     }
@@ -103,7 +105,7 @@
       const enemy=combat.attacker===0;
       const wounds=host.querySelector(enemy?'#rival .wounds':'#you .wounds');
       scatter(host,wounds,{gold:enemy,count:Math.min(12,4+combat.amount*2),
-        reach:Math.min(118,host.clientHeight*.15),delay:delay+92});
+        reach:Math.min(118,host.clientHeight*.15),delay:delay+170});
     }
   }
   function preview(host,target,kind){
@@ -141,25 +143,21 @@
 
   function capture(){
     stop();
-    const pile=document.querySelector('#rival .pile');
-    if(!pile||!canMove())return null;
+    if(!canMove()||!document.querySelector('#rival .supplies'))return null;
     const faces=selector=>new Map(Array.from(document.querySelectorAll(selector),el=>[el.dataset.face,box(el)]));
-    const deck=box(pile);
-    if(deck.w)deck.w=Math.min(32,deck.w*.6);
-    else{
-      // In short landscape layouts the deck counter is hidden.
-      const edge=pile.closest('.seat').getBoundingClientRect();
-      Object.assign(deck,{x:edge.right-16,y:edge.top+16,w:20});
-    }
+    const pile=type=>{
+      const stack=document.querySelector('#rival .'+type);
+      return {...box(stack.querySelector('.pile-art')),type,count:Number(stack.dataset.count)};
+    };
     return {
-      deck,counts:pile.textContent,
+      deck:pile('stock'),discard:pile('discard'),center:box(document.getElementById('battle')),
       seats:faces('.seat .pc[data-face]'),
       battle:faces('#battle .lane:not(.preview) .spread .pc[data-face]'),
       backs:Array.from(document.querySelectorAll('#rival .backs > .back'),box)
     };
   }
-  function animate(el,frames,duration,delay=0,temporary=false){
-    const a=el.animate(frames,{duration,delay,fill:temporary?'both':'backwards',easing:'cubic-bezier(.22,.68,.28,1)'});
+  function animate(el,frames,duration,delay=0,temporary=false,easing='cubic-bezier(.22,.68,.28,1)'){
+    const a=el.animate(frames,{duration,delay,fill:temporary?'both':'backwards',easing});
     active.set(a,temporary?el:null);
     a.onfinish=a.oncancel=()=>{
       active.delete(a);
@@ -168,11 +166,13 @@
   }
   // Only cards that left the DOM need a temporary copy. Keep these out of the
   // board, keyboard order, accessibility tree and all card identity queries.
-  function copy(from){
-    const el=from.el.cloneNode(true);
+  function copy(from,flight){
+    const el=from.type?document.createElement('span'):from.el.cloneNode(true);
+    if(from.type)el.className=from.type==='discard'?'pile-art sealed':'pc back';
+    el.dataset.flight=flight;
     el.removeAttribute('data-face');
     el.setAttribute('aria-hidden','true');
-    el.style.cssText=`position:fixed;pointer-events:none;z-index:8;--cw:${from.w}px;left:${from.x-from.w/2}px;top:${from.y-from.w*.7}px`;
+    el.style.cssText=`position:fixed;pointer-events:none;z-index:8;--cw:${from.w}px;--tile:${from.w}px;left:${from.x-from.w/2}px;top:${from.y-from.w*.7}px`;
     document.body.append(el);
     return el;
   }
@@ -186,79 +186,159 @@
   function move(from,to,delay=0){
     if(!from||!to||!from.w||!to.w)return;
     if(Math.hypot(from.x-to.x,from.y-to.y)<1&&Math.abs(from.w-to.w)<1)return;
-    const draw=from.el.classList.contains('pile');
     // Independent transforms preserve the fan angle and the winning card's lift.
     animate(to.el,[
-      {translate:offset(from,to),scale:String(from.w/to.w),opacity:draw ? .25 : 1},
+      {translate:offset(from,to),scale:String(from.w/to.w),opacity:1},
       {translate:'0px 0px',scale:'1',opacity:1}
     ],180,delay);
   }
-  function reveal(back,face,delay){
-    // Turn an anonymous back edge-on, then show the newly public face.
-    const width=(back.w+face.w)/2;
-    animate(copy(back),[
-      {translate:'0px 0px',scale:'1'},
-      {translate:shift(face,back,.5),scale:`.04 ${width/back.w}`}
-    ],75,delay,true);
-    animate(face.el,[
-      {translate:offset(back,face,.5),scale:`.04 ${width/face.w}`,opacity:0},
-      {translate:'0px 0px',scale:'1',opacity:1}
-    ],115,delay+75);
+  // A card travels as a back up to the turning point. Only the publicly
+  // visible face at the destination is needed for the rest of the flight.
+  function deliver(from,to,delay,{turn=false,play=false}={}){
+    const dx=from.x-to.x,dy=from.y-to.y;
+    const height=Math.min(play?32:20,Math.hypot(dx,dy)*.115);
+    const mid={x:to.x+dx*.54,y:to.y+dy*.54-height};
+    const width=(from.w+to.w)*.52;
+    const tilt=dx>0?-5:5;
+    const duration=play?270:224;
+    const flip=turn?duration*.43:0;
+    if(turn){
+      animate(copy(from,'turn'),[
+        {translate:'0 0',scale:'1',rotate:'0deg'},
+        {translate:shift(mid,from),scale:`.025 ${width/from.w}`,rotate:tilt+'deg',opacity:1,offset:.99},
+        {translate:shift(mid,from),scale:`.025 ${width/from.w}`,rotate:tilt+'deg',opacity:0}
+      ],flip,delay,true,'cubic-bezier(.34,.04,.72,.58)');
+    }
+    const start=turn?[
+      {translate:offset(mid,to),scale:`.025 ${width/to.w}`,rotate:tilt+'deg',opacity:0},
+      {offset:.1,opacity:1}
+    ]:[
+      {translate:offset(from,to),scale:String(from.w/to.w),rotate:((from.angle||0)-to.angle)+'deg'},
+      {translate:offset(mid,to),scale:String(width/to.w),rotate:tilt+'deg',offset:.43}
+    ];
+    animate(to.el,[...start,
+      {translate:'0 1px',scale:'1',rotate:'0deg',offset:turn ? .73 : .86},
+      {translate:'0 0',scale:'1',rotate:'0deg'}
+    ],duration-flip,delay+flip,false,turn?'cubic-bezier(.19,.68,.36,1)':'cubic-bezier(.24,.16,.28,1)');
   }
   function give(from,to){
-    animate(copy(from),[
-      {translate:'0px 0px',scale:'1',opacity:1},
+    const peak={x:(from.x+to.x)*.5,y:(from.y+to.y)*.5-Math.min(44,from.w*.46)};
+    animate(copy(from,to.type||'trade'),[
+      {translate:'0 0',scale:'1',rotate:'0deg'},
+      {translate:shift(peak,from),scale:String((from.w+to.w)*.54/from.w),rotate:'-8deg',offset:.45},
+      {translate:shift(to,from),scale:String(to.w/from.w),rotate:'6deg',opacity:1,offset:.93},
       {translate:shift(to,from),scale:String(to.w/from.w),opacity:0}
-    ],175,0,true);
+    ],285,0,true,'cubic-bezier(.39,.08,.26,1)');
+  }
+  function settlePile(pile,delay){
+    animate(pile.el,[{scale:'1'},{scale:'.91',offset:.32},{scale:'1'}],180,delay);
+  }
+  function countChange(before,pile,delay){
+    const el=pile.el.closest('.stack').querySelector('b');
+    // The accessible count updates with the game. Visually switch digits
+    // at contact, even when the player interrupts a flight to act again.
+    const old=el.cloneNode(false);
+    old.textContent=before.count;
+    old.setAttribute('aria-hidden','true');
+    el.after(old);
+    animate(old,[{opacity:1,translate:'0 0'},{opacity:0,translate:'0 -5px'}],105,delay,true);
+    animate(el,[{opacity:0,translate:'0 5px'},{opacity:1,translate:'0 0'}],135,delay);
+    settlePile(pile,delay);
+  }
+  function collect(prev,next){
+    // The rules have already discarded these plays at resolution. Gather the
+    // public copies once, including when they have since been shuffled back in.
+    const cards=[...prev.battle.values()];
+    const dest=next.discard.count<cards.length?next.deck:next.discard;
+    const width=Math.min(82,cards[0].w*.94);
+    const stack={x:prev.center.x,y:prev.center.y+width*.08};
+    const hinge={x:stack.x+(dest.x-stack.x)*.36,y:stack.y+(dest.y-stack.y)*.55};
+    // Close the fan first. Once squared up, all cards turn together instead
+    // of chasing one another across the other player's hand.
+    for(const [i,card] of cards.entries()){
+      const d=i-(cards.length-1)*.5;
+      const rest={x:stack.x+d*width*.043,y:stack.y-d*.85};
+      const angle=(d*1.65)+'deg',scale=String(width/card.w);
+      animate(copy(card,'collect'),[
+        {translate:'0 0',scale:'1',rotate:'0deg',easing:'cubic-bezier(.38,.04,.24,1)'},
+        {translate:shift(rest,card),rotate:angle,scale,offset:.49+i*.014},
+        {translate:shift(rest,card),rotate:angle,scale,offset:.68,easing:'ease-in'},
+        {translate:shift(hinge,card),rotate:'-6deg',scale:`.015 ${width*.74/card.w}`,opacity:1,offset:.992},
+        {translate:shift(hinge,card),rotate:'-6deg',scale:`.015 ${width*.74/card.w}`,opacity:0}
+      ],356,0,true,'linear');
+    }
+    const tilt=dest.type==='stock'?'0deg':'6deg';
+    animate(copy(dest,'packet'),[
+      {translate:shift(hinge,dest),scale:`.02 ${width*.74/dest.w}`,rotate:'-6deg',opacity:0},
+      {opacity:1,offset:.04},
+      {translate:'0 0',scale:'1',rotate:tilt,opacity:1,offset:.93},
+      {translate:'0 0',scale:'1',rotate:tilt,opacity:0}
+    ],186,350,true,'cubic-bezier(.18,.6,.34,1)');
+    settlePile(dest,502);
+    animate(document.getElementById('battle'),[{opacity:0},{opacity:1}],195,200);
+    return 536;
   }
   // The before/after table contains all necessary information. In particular,
   // never look up a rival's hand, a blind index or the next card in the deck.
-  function run(prev,combat){
+  function run(prev,combat,attacker){
     if(!prev)return;
     const next=capture();
     if(!next)return;
+    const clearing=prev.battle.size&&!next.battle.size;
+    let busy=0;
+    if(!next.battle.size)clearBlooms();
+    if(clearing)busy=collect(prev,next);
     let backIndex=next.backs.length,playDelay=0,landed;
     for(const [id,to] of next.battle){
       if(prev.battle.has(id))move(prev.battle.get(id),to);
       else{
         landed=to.el.closest('.lane');
         const from=prev.seats.get(id);
-        if(from)move(from,to,playDelay);
-        else if(prev.backs[backIndex])reveal(prev.backs[backIndex++],to,playDelay);
-        V3.revealWild(to.el,from?.stamp,playDelay+(from?0:75));
-        playDelay+=7;
+        const origin=from||prev.backs[backIndex++];
+        if(origin)deliver(origin,to,playDelay,{turn:!from,play:true});
+        V3.revealWild(to.el,from?.stamp,playDelay+(from?12:116));
+        playDelay+=16;
       }
     }
-    if(landed)land(landed,combat,145+playDelay);
-    if(!next.battle.size)clearBlooms();
-    if(!next.battle.size)for(const from of prev.battle.values()){
-      animate(copy(from),[{opacity:1,scale:'1'},{opacity:0,scale:'.9',translate:'0 -10px'}],125,0,true);
+    if(landed){
+      land(landed,combat,205+playDelay);
+      busy=270+playDelay;
     }
-
-    // Both plays remain visible during exchanges. A changed deck counter
-    // distinguishes a redraw from a blind trade, even when the AI initiates it.
+    // A discard and draw changes the two counts. Public and blind exchanges,
+    // including a skipped swap, never take a card from the stock.
     const exchange=next.battle.size&&prev.battle.size===next.battle.size;
-    const usedDeck=prev.counts!==next.counts;
+    const usedDeck=prev.deck.count!==next.deck.count||prev.discard.count!==next.discard.count;
     const sent=exchange&&[...prev.seats.keys()].find(id=>!next.seats.has(id));
     const blind=sent&&!usedDeck&&prev.backs.at(-1);
-    if(sent)give(prev.seats.get(sent),blind||next.deck);
-    const hiddenDraw=exchange&&usedDeck&&!sent;
-    if(hiddenDraw&&prev.backs.length)give(prev.backs.at(-1),next.deck);
-
-    let drawDelay=playDelay?65:0;
+    const hiddenDraw=exchange&&usedDeck&&!sent&&combat?.actor===1&&combat.refreshes?.at(-1)?.source.zone==='hand';
+    const recycled=next.discard.count<prev.discard.count||next.deck.count>prev.deck.count;
+    if(sent)give(prev.seats.get(sent),blind||prev.discard);
+    if(hiddenDraw&&prev.backs.length)give(prev.backs.at(-1),prev.discard);
+    const drawStart=clearing?420:landed?190:exchange?105:0;
+    if(prev.discard.count!==next.discard.count)countChange(prev.discard,next.discard,exchange?240:landed?220:350);
+    if(prev.deck.count!==next.deck.count)countChange(prev.deck,next.deck,drawStart);
+    if(recycled&&!clearing)give(prev.discard,next.deck);
+    const draws=[[],[]];
     for(const [id,to] of next.seats){
       if(prev.seats.has(id))move(prev.seats.get(id),to);
-      else if(blind)reveal(blind,to,0);
-      else{
-        move(prev.deck,to,drawDelay);
-        drawDelay+=7;
-      }
+      else if(blind)deliver(blind,to,0,{turn:true});
+      else draws[to.el.closest('#you')?0:1].push(to);
     }
     next.backs.forEach((to,i)=>{
       const redraw=hiddenDraw&&i===next.backs.length-1;
       if(prev.backs[i]&&!redraw)move(prev.backs[i],to);
-      else move(prev.deck,to,Math.max(0,i-prev.backs.length)*7);
+      else draws[1].push(to);
     });
+    const first=combat?.attacker??attacker;
+    let stagger=0;
+    for(const side of [first,1-first]){
+      for(const to of draws[side]){
+        deliver(prev.deck,to,drawStart+stagger,{turn:!to.el.classList.contains('back')});
+        busy=Math.max(busy,drawStart+stagger+224);
+        stagger+=clearing?19:28;
+      }
+    }
+    return busy;
   }
   // The three cards retain their screen positions across the file: navigation.
   // The animation is presentational only. Cancelling it never runs a game action.
@@ -278,8 +358,7 @@
       else if(match.history.length&&match.game.lastCombat)land(document.querySelector('#battle .lane:last-child'),match.game.lastCombat,120);
     }
     if(!fresh||(!fromHome&&match.history.length))return;
-    const start=document.querySelector('.pile').getBoundingClientRect();
-    const deck={x:start.width?start.x:innerWidth*.77,y:start.width?start.bottom:65};
+    const deck={...box(document.querySelector('.stock .pile-art')),type:'stock'};
     const row=fromHome&&transfer.strike?'#battle .lane:first-child .pc':'.rack .pc';
     for(const el of document.querySelectorAll(row)){
       const old=cards.find(c=>c.id===Number(el.dataset.face));
@@ -293,9 +372,9 @@
       document.querySelectorAll(zone+' .pc').forEach((el,i)=>{
         if(cards.some(c=>c.id===Number(el.dataset.face)))return;
         const to=box(el);
-        animate(el,[{translate:offset(deck,to),scale:'.4',opacity:.05},{translate:'0 0',scale:'1',opacity:1}],218,i*19);
+        deliver(deck,to,i*25+(zone==='.rack'?12:0),{turn:zone==='.rack'});
       });
     }
   }
-  window.TableMotion={capture,run,opening,handPositions,reorder,preview,clearBlooms};
+  window.TableMotion={capture,run,opening,handPositions,reorder,preview,clearBlooms,reset};
 })();

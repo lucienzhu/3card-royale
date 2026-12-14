@@ -339,7 +339,7 @@
     const keys=mode==='rank'?decidingRanks(a,b):null;
     const values=keys?keys.map(GK.rankLabel):[a.score,b.score];
     const winner=effectiveDelta>0?0:effectiveDelta<0?1:null;
-    return {mode,keys,values,winner};
+    return {mode,keys,values,winner,delta:effectiveDelta};
   }
   function comparator(result){
     if(!result)return '<div class="score"><b>VS</b></div>';
