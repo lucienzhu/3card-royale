@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="xMidYMax meet">
 <title>莲花山公园</title>
 <defs>
-<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#e9e7e0"/></linearGradient>
-<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#bdbbb4"/><stop offset="1" stop-color="#d8d6cf"/></linearGradient>
-<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#918f88"/><stop offset="1" stop-color="#b6b3ab"/></linearGradient>
-<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f3f2ef"/><stop offset="1" stop-color="#e6e4df"/></linearGradient>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#ebe9e2"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c5c3bd"/><stop offset="1" stop-color="#dcdad3"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#9e9c96"/><stop offset="1" stop-color="#bfbcb5"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f4f3f0"/><stop offset="1" stop-color="#e8e6e1"/></linearGradient>
 </defs>
 <defs>
 <linearGradient id="ground" x2="0" y2="1">
-<stop stop-color="#cccac3"/>
-<stop offset="0.12" stop-color="#efeee9"/>
+<stop stop-color="#d1cfc9"/>
+<stop offset="0.12" stop-color="#f0efea"/>
 <stop offset="1" stop-color="#faf9f6"/>
 </linearGradient>
 </defs>
@@ -33,7 +33,7 @@
 <g transform="translate(114 240) scale(0.65)">
 <path d="M-23 0L-19-96 0-158 19-96 23 0Z" fill="url(#paper)"/>
 <path d="M0-158 19-96 23 0H0Z" fill="url(#side)"/>
-<path d="M0-158-10-95-12 0M0-158 10-95 12 0" fill="none" stroke="#e8e7e2" stroke-width="2"/>
+<path d="M0-158-10-95-12 0M0-158 10-95 12 0" fill="none" stroke="#eae9e4" stroke-width="2"/>
 </g>
 <path d="M-4 224Q42 186 64 201T104 211Q115 225 146 224T218 216Q266 191 305 182V250H-4Z" fill="url(#mist)"/>
 <g transform="translate(10 253) scale(1.28)">
@@ -90,8 +90,8 @@
 <path d="M0 246Q159 239 300 246 V281H0Z" fill="url(#paper)"/>
 <path d="M0 250Q104 256 300 247Q127 261 0 260Z" fill="url(#mist)"/>
 <path d="M32 278Q215 270 294 254L300 279Z" fill="url(#mist)"/>
-<path d="M153 254Q197 193 210 111M98 247Q139 212 159 149" fill="none" stroke="#a4a39b" stroke-width="1.4"/>
-<path d="M207 242Q245 197 264 140M202 124Q207 138 190 147T182 171M210 123Q218 139 202 157" fill="none" stroke="#c3c1ba" stroke-width="2"/>
+<path d="M153 254Q197 193 210 111M98 247Q139 212 159 149" fill="none" stroke="#afaea7" stroke-width="1.4"/>
+<path d="M207 242Q245 197 264 140M202 124Q207 138 190 147T182 171M210 123Q218 139 202 157" fill="none" stroke="#cac8c2" stroke-width="2"/>
 <g transform="translate(163 145) rotate(18) scale(0.39)">
 <path d="M0-24 21-3 0 32-21-3Z" fill="url(#paper)"/>
 <path d="M0-24 21-3 0 32Z" fill="url(#side)"/>
@@ -114,5 +114,5 @@
 <rect x="0" y="281" width="300" height="59" fill="url(#ground)"/>
 <path d="M0 282H300" fill="none" stroke="#ffffff" stroke-width="1.6"/>
 <path d="M0 287H300" fill="none" stroke="#ffffff" stroke-width="0.9" opacity=".65"/>
-<path d="M0 281H300" fill="none" stroke="#a4a39b" stroke-width="1.25" opacity=".68"/>
+<path d="M0 281H300" fill="none" stroke="#afaea7" stroke-width="1.25" opacity=".68"/>
 </svg>

@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="xMidYMax meet">
 <title>仙湖植物园</title>
 <defs>
-<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#e9e7e0"/></linearGradient>
-<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#bdbbb4"/><stop offset="1" stop-color="#d8d6cf"/></linearGradient>
-<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#918f88"/><stop offset="1" stop-color="#b6b3ab"/></linearGradient>
-<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f3f2ef"/><stop offset="1" stop-color="#e6e4df"/></linearGradient>
-<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#babbb4"/><stop offset="0.5" stop-color="#f1f0eb"/><stop offset="1" stop-color="#9e9e97"/></linearGradient>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#ebe9e2"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c5c3bd"/><stop offset="1" stop-color="#dcdad3"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#9e9c96"/><stop offset="1" stop-color="#bfbcb5"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f4f3f0"/><stop offset="1" stop-color="#e8e6e1"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#c2c3bd"/><stop offset="0.5" stop-color="#f2f1ec"/><stop offset="1" stop-color="#aaaaa3"/></linearGradient>
 </defs>
 <defs>
 <linearGradient id="ground" x2="0" y2="1">
-<stop offset="0" stop-color="#e8e7e2"/>
+<stop offset="0" stop-color="#eae9e4"/>
 <stop offset="1" stop-color="#faf9f6"/>
 </linearGradient>
 <linearGradient id="fade" x2="0" y2="1">
@@ -86,15 +86,15 @@
 <path d="M95 185Q122 191 134 161H194Q206 191 233 185L221 199H107Z" fill="url(#shade)"/>
 <path d="M94 182Q119 193 133 157H195Q210 192 234 182L220 193H108Z" fill="url(#paper)"/>
 <path d="M179 157H195Q209 192 234 182L220 193H199Z" fill="url(#side)"/>
-<path d="M135 162l-11 27" fill="none" stroke="#e8e7e2" stroke-width="1.5"/>
-<path d="M143 162l-8 27" fill="none" stroke="#e8e7e2" stroke-width="1.5"/>
-<path d="M151 162l-5 27" fill="none" stroke="#e8e7e2" stroke-width="1.5"/>
-<path d="M159 162l-2 27" fill="none" stroke="#e8e7e2" stroke-width="1.5"/>
-<path d="M167 162l1 27" fill="none" stroke="#e8e7e2" stroke-width="1.5"/>
-<path d="M175 162l4 27" fill="none" stroke="#e8e7e2" stroke-width="1.5"/>
-<path d="M183 162l7 27" fill="none" stroke="#e8e7e2" stroke-width="1.5"/>
-<path d="M191 162l10 27" fill="none" stroke="#e8e7e2" stroke-width="1.5"/>
-<path d="M127 151Q129 158 139 158H189Q199 158 201 151" fill="none" stroke="#a4a39b" stroke-width="2.5"/>
+<path d="M135 162l-11 27" fill="none" stroke="#eae9e4" stroke-width="1.5"/>
+<path d="M143 162l-8 27" fill="none" stroke="#eae9e4" stroke-width="1.5"/>
+<path d="M151 162l-5 27" fill="none" stroke="#eae9e4" stroke-width="1.5"/>
+<path d="M159 162l-2 27" fill="none" stroke="#eae9e4" stroke-width="1.5"/>
+<path d="M167 162l1 27" fill="none" stroke="#eae9e4" stroke-width="1.5"/>
+<path d="M175 162l4 27" fill="none" stroke="#eae9e4" stroke-width="1.5"/>
+<path d="M183 162l7 27" fill="none" stroke="#eae9e4" stroke-width="1.5"/>
+<path d="M191 162l10 27" fill="none" stroke="#eae9e4" stroke-width="1.5"/>
+<path d="M127 151Q129 158 139 158H189Q199 158 201 151" fill="none" stroke="#afaea7" stroke-width="2.5"/>
 <rect x="65" y="232" width="171" height="2" fill="url(#side)"/>
 <rect x="65" y="234" width="171" height="1.5" fill="#ffffff"/>
 <rect x="65" y="232" width="2" height="15" fill="url(#shade)"/>
@@ -152,5 +152,5 @@
 <path d="M-5 320.6l63.75 -.5 21.25 .65 -68 1.55Z" fill="#ffffff" opacity=".86"/>
 <path d="M106 321.6l44.25 -.5 14.75 .65 -47.2 1.55Z" fill="#ffffff" opacity=".86"/>
 <path d="M217 320.6l57 -.5 19 .65 -60.8 1.55Z" fill="#ffffff" opacity=".86"/>
-<path d="M0 281H300" fill="none" stroke="#a4a39b" stroke-width="1.25" opacity=".68"/>
+<path d="M0 281H300" fill="none" stroke="#afaea7" stroke-width="1.25" opacity=".68"/>
 </svg>

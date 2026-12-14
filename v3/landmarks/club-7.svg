@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="xMidYMax meet">
 <title>深圳图书馆北馆</title>
 <defs>
-<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#e9e7e0"/></linearGradient>
-<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#bdbbb4"/><stop offset="1" stop-color="#d8d6cf"/></linearGradient>
-<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#918f88"/><stop offset="1" stop-color="#b6b3ab"/></linearGradient>
-<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f3f2ef"/><stop offset="1" stop-color="#e6e4df"/></linearGradient>
-<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#babbb4"/><stop offset="0.5" stop-color="#f1f0eb"/><stop offset="1" stop-color="#9e9e97"/></linearGradient>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#ebe9e2"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c5c3bd"/><stop offset="1" stop-color="#dcdad3"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#9e9c96"/><stop offset="1" stop-color="#bfbcb5"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f4f3f0"/><stop offset="1" stop-color="#e8e6e1"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#c2c3bd"/><stop offset="0.5" stop-color="#f2f1ec"/><stop offset="1" stop-color="#aaaaa3"/></linearGradient>
 </defs>
 <defs>
 <linearGradient id="ground" x2="0" y2="1">
-<stop stop-color="#cccac3"/>
-<stop offset="0.12" stop-color="#efeee9"/>
+<stop stop-color="#d1cfc9"/>
+<stop offset="0.12" stop-color="#f0efea"/>
 <stop offset="1" stop-color="#faf9f6"/>
 </linearGradient>
 </defs>
@@ -24,7 +24,7 @@
 <rect x="276" y="205" width="10" height="76" fill="url(#mist)"/>
 <rect x="283" y="205" width="3" height="76" fill="url(#side)"/>
 <rect x="46" y="202" width="208" height="79" fill="url(#shade)"/>
-<path d="M54 202v78.25M62 202v78.25M70 202v78.25M78 202v78.25M86 202v78.25M94 202v78.25M102 202v78.25M110 202v78.25M118 202v78.25M126 202v78.25M134 202v78.25M142 202v78.25M150 202v78.25M158 202v78.25M166 202v78.25M174 202v78.25M182 202v78.25M190 202v78.25M198 202v78.25M206 202v78.25M214 202v78.25M222 202v78.25M230 202v78.25M238 202v78.25M246 202v78.25" fill="none" stroke="#f8f7f4" stroke-width="1.5"/>
+<path d="M54 202v78.25M62 202v78.25M70 202v78.25M78 202v78.25M86 202v78.25M94 202v78.25M102 202v78.25M110 202v78.25M118 202v78.25M126 202v78.25M134 202v78.25M142 202v78.25M150 202v78.25M158 202v78.25M166 202v78.25M174 202v78.25M182 202v78.25M190 202v78.25M198 202v78.25M206 202v78.25M214 202v78.25M222 202v78.25M230 202v78.25M238 202v78.25M246 202v78.25" fill="none" stroke="#f8f7f5" stroke-width="1.5"/>
 <path d="M48 272L110 235H120L58 272ZM159 272L221 235H231L169 272Z" fill="url(#glass)"/>
 <rect x="45" y="254" width="211" height="3" fill="url(#paper)"/>
 <defs>
@@ -142,25 +142,25 @@
 <path d="M-10 0Q-12 -6 -5 -7Q-2 -13 4 -9Q10 -9 10 -3Q14 2 8 6Q5 9 0 7Q-7 10 -8 5Q-13 4 -10 0Z" fill="url(#mist)"/>
 <path d="M-9 5Q7 6 8 -8Q11 -6 10 -3Q14 2 8 6Q4 9 0 7Q-6 9 -9 5Z" fill="url(#side)"/>
 </g>
-<path d="M15 265V280" fill="none" stroke="#a4a39b" stroke-width="1.5"/>
+<path d="M15 265V280" fill="none" stroke="#afaea7" stroke-width="1.5"/>
 <g transform="translate(34 267) scale(0.8)">
 <path d="M-10 0Q-12 -6 -5 -7Q-2 -13 4 -9Q10 -9 10 -3Q14 2 8 6Q5 9 0 7Q-7 10 -8 5Q-13 4 -10 0Z" fill="url(#mist)"/>
 <path d="M-9 5Q7 6 8 -8Q11 -6 10 -3Q14 2 8 6Q4 9 0 7Q-6 9 -9 5Z" fill="url(#side)"/>
 </g>
-<path d="M34 270V280" fill="none" stroke="#a4a39b" stroke-width="1.5"/>
+<path d="M34 270V280" fill="none" stroke="#afaea7" stroke-width="1.5"/>
 <g transform="translate(266 266) scale(0.9)">
 <path d="M-10 0Q-12 -6 -5 -7Q-2 -13 4 -9Q10 -9 10 -3Q14 2 8 6Q5 9 0 7Q-7 10 -8 5Q-13 4 -10 0Z" fill="url(#mist)"/>
 <path d="M-9 5Q7 6 8 -8Q11 -6 10 -3Q14 2 8 6Q4 9 0 7Q-6 9 -9 5Z" fill="url(#side)"/>
 </g>
-<path d="M266 269V280" fill="none" stroke="#a4a39b" stroke-width="1.5"/>
+<path d="M266 269V280" fill="none" stroke="#afaea7" stroke-width="1.5"/>
 <g transform="translate(287 261) scale(1.1)">
 <path d="M-10 0Q-12 -6 -5 -7Q-2 -13 4 -9Q10 -9 10 -3Q14 2 8 6Q5 9 0 7Q-7 10 -8 5Q-13 4 -10 0Z" fill="url(#mist)"/>
 <path d="M-9 5Q7 6 8 -8Q11 -6 10 -3Q14 2 8 6Q4 9 0 7Q-6 9 -9 5Z" fill="url(#side)"/>
 </g>
-<path d="M287 264V280" fill="none" stroke="#a4a39b" stroke-width="1.5"/>
+<path d="M287 264V280" fill="none" stroke="#afaea7" stroke-width="1.5"/>
 </g>
 <rect x="0" y="281" width="300" height="59" fill="url(#ground)"/>
 <path d="M0 282H300" fill="none" stroke="#ffffff" stroke-width="1.6"/>
 <path d="M0 287H300" fill="none" stroke="#ffffff" stroke-width="0.9" opacity=".65"/>
-<path d="M0 281H300" fill="none" stroke="#a4a39b" stroke-width="1.25" opacity=".68"/>
+<path d="M0 281H300" fill="none" stroke="#afaea7" stroke-width="1.25" opacity=".68"/>
 </svg>

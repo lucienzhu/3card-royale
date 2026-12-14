@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="xMidYMax meet">
 <title>深圳美术馆（新馆）</title>
 <defs>
-<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#e9e7e0"/></linearGradient>
-<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#bdbbb4"/><stop offset="1" stop-color="#d8d6cf"/></linearGradient>
-<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#918f88"/><stop offset="1" stop-color="#b6b3ab"/></linearGradient>
-<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f3f2ef"/><stop offset="1" stop-color="#e6e4df"/></linearGradient>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#ebe9e2"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c5c3bd"/><stop offset="1" stop-color="#dcdad3"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#9e9c96"/><stop offset="1" stop-color="#bfbcb5"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f4f3f0"/><stop offset="1" stop-color="#e8e6e1"/></linearGradient>
 </defs>
 <defs>
 <linearGradient id="ground" x2="0" y2="1">
-<stop stop-color="#cccac3"/>
-<stop offset="0.12" stop-color="#efeee9"/>
+<stop stop-color="#d1cfc9"/>
+<stop offset="0.12" stop-color="#f0efea"/>
 <stop offset="1" stop-color="#faf9f6"/>
 </linearGradient>
 </defs>
@@ -21,7 +21,7 @@
 <rect x="264" y="194" width="18" height="87" fill="url(#mist)"/>
 <rect x="279" y="194" width="3" height="87" fill="url(#side)"/>
 <rect x="42" y="205" width="216" height="76" fill="url(#shade)"/>
-<path d="M54 205v75.3M66 205v75.3M78 205v75.3M90 205v75.3M102 205v75.3M114 205v75.3M126 205v75.3M138 205v75.3M150 205v75.3M162 205v75.3M174 205v75.3M186 205v75.3M198 205v75.3M210 205v75.3M222 205v75.3M234 205v75.3M246 205v75.3" fill="none" stroke="#f8f7f4" stroke-width="1.4"/>
+<path d="M54 205v75.3M66 205v75.3M78 205v75.3M90 205v75.3M102 205v75.3M114 205v75.3M126 205v75.3M138 205v75.3M150 205v75.3M162 205v75.3M174 205v75.3M186 205v75.3M198 205v75.3M210 205v75.3M222 205v75.3M234 205v75.3M246 205v75.3" fill="none" stroke="#f8f7f5" stroke-width="1.4"/>
 <rect x="44" y="205" width="48" height="76" fill="url(#side)"/>
 <rect x="208" y="205" width="48" height="76" fill="url(#side)"/>
 <rect x="43" y="211" width="213" height="23" fill="url(#shade)"/>
@@ -164,15 +164,15 @@
 <path d="M-10 0Q-12 -6 -5 -7Q-2 -13 4 -9Q10 -9 10 -3Q14 2 8 6Q5 9 0 7Q-7 10 -8 5Q-13 4 -10 0Z" fill="url(#mist)"/>
 <path d="M-9 5Q7 6 8 -8Q11 -6 10 -3Q14 2 8 6Q4 9 0 7Q-6 9 -9 5Z" fill="url(#side)"/>
 </g>
-<path d="M25 269V280" fill="none" stroke="#a4a39b" stroke-width="1.5"/>
+<path d="M25 269V280" fill="none" stroke="#afaea7" stroke-width="1.5"/>
 <g transform="translate(274 266) scale(1.1)">
 <path d="M-10 0Q-12 -6 -5 -7Q-2 -13 4 -9Q10 -9 10 -3Q14 2 8 6Q5 9 0 7Q-7 10 -8 5Q-13 4 -10 0Z" fill="url(#mist)"/>
 <path d="M-9 5Q7 6 8 -8Q11 -6 10 -3Q14 2 8 6Q4 9 0 7Q-6 9 -9 5Z" fill="url(#side)"/>
 </g>
-<path d="M274 269V280" fill="none" stroke="#a4a39b" stroke-width="1.5"/>
+<path d="M274 269V280" fill="none" stroke="#afaea7" stroke-width="1.5"/>
 </g>
 <rect x="0" y="281" width="300" height="59" fill="url(#ground)"/>
 <path d="M0 282H300" fill="none" stroke="#ffffff" stroke-width="1.6"/>
 <path d="M0 287H300" fill="none" stroke="#ffffff" stroke-width="0.9" opacity=".65"/>
-<path d="M0 281H300" fill="none" stroke="#a4a39b" stroke-width="1.25" opacity=".68"/>
+<path d="M0 281H300" fill="none" stroke="#afaea7" stroke-width="1.25" opacity=".68"/>
 </svg>

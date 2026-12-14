@@ -3,12 +3,14 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const GK=require('../gamecore.js');
 const dir=path.join(__dirname,'..','v3');
+// Use the same low-contrast relief on paper, gold and standalone SVGs.
+// Lift deep shadows more than highlights to preserve the lightest ridges.
 const inks={
-  light:'#ffffff',edge:'#a4a39b',paper:['#fffefa','#e9e7e0'],
+  light:'#ffffff',edge:'#afaea7',paper:['#fffefa','#ebe9e2'],
   // Reserve the deepest values for narrow ribs that would dissolve at hand size.
-  lead:'#83847d',alloy:['#93958f','#d0d0ca','#82857f'],flank:['#767970','#a3a49b'],
-  side:['#bdbbb4','#d8d6cf'],shade:['#918f88','#b6b3ab'],
-  mist:['#f3f2ef','#e6e4df'],glass:['#babbb4','#f1f0eb','#9e9e97']
+  lead:'#92938d',alloy:['#a0a29c','#d5d5cf','#91948e'],flank:['#868981','#aeafa7'],
+  side:['#c5c3bd','#dcdad3'],shade:['#9e9c96','#bfbcb5'],
+  mist:['#f4f3f0','#e8e6e1'],glass:['#c2c3bd','#f2f1ec','#aaaaa3']
 };
 const clean=s=>String(s).replace(/-?\d+\.\d{3,}/g,v=>String(+Number(v).toFixed(2)));
 const ink=k=>Array.isArray(inks[k])?'url(#'+k+')':inks[k]||k;
@@ -21,7 +23,7 @@ function defs(art){
   }).join('\n');
 }
 // Zero-width or zero-height strokes cannot use objectBoundingBox gradients.
-const pen={paper:'#f8f7f4',side:'#c3c1ba',shade:'#9f9e97',mist:'#e8e7e2',glass:'#cecec8'};
+const pen={paper:'#f8f7f5',side:'#cac8c2',shade:'#abaaa3',mist:'#eae9e4',glass:'#d3d3cd'};
 const attr=s=>s?' '+s:'';
 const shape=(name,geometry,color='paper',extra)=>`<${name} ${geometry} fill="${ink(color)}"${attr(extra)}/>`;
 const tools={
@@ -49,7 +51,7 @@ function elevation(art,suit,rank){
   // A quiet lake holds the image longer. At sea shorten it and use
   // shorter, more frequent breaks in the reflected edges.
   const depth=pool ? .92 : .72;
-  const floor=water?'#e8e7e2':'#efeee9';
+  const floor=water?'#eae9e4':'#f0efea';
   let ground=rect(0,281,300,59,'url(#ground)');
   if(water){
     ground+='<g mask="url(#ripple)"><use href="#profile" transform="translate(0 281) scale(1 -'+depth+') translate(0 -281)"/></g>';
@@ -70,7 +72,7 @@ function elevation(art,suit,rank){
   }
   return '<defs>'+
     '<linearGradient id="ground" x2="0" y2="1">'+
-      (water?'':'<stop stop-color="#cccac3"/>')+
+      (water?'':'<stop stop-color="#d1cfc9"/>')+
       '<stop offset="'+(water?0:.12)+'" stop-color="'+floor+'"/><stop offset="1" stop-color="#faf9f6"/></linearGradient>'+
     (water?'<linearGradient id="fade" x2="0" y2="1">'+
       '<stop stop-color="white" stop-opacity=".6"/><stop offset=".48" stop-color="white" stop-opacity="'+(pool ? .28 : .2)+'"/>'+

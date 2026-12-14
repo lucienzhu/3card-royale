@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="xMidYMax meet">
 <title>海上世界文化艺术中心</title>
 <defs>
-<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#e9e7e0"/></linearGradient>
-<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#bdbbb4"/><stop offset="1" stop-color="#d8d6cf"/></linearGradient>
-<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#918f88"/><stop offset="1" stop-color="#b6b3ab"/></linearGradient>
-<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f3f2ef"/><stop offset="1" stop-color="#e6e4df"/></linearGradient>
-<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#babbb4"/><stop offset="0.5" stop-color="#f1f0eb"/><stop offset="1" stop-color="#9e9e97"/></linearGradient>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#ebe9e2"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c5c3bd"/><stop offset="1" stop-color="#dcdad3"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#9e9c96"/><stop offset="1" stop-color="#bfbcb5"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f4f3f0"/><stop offset="1" stop-color="#e8e6e1"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#c2c3bd"/><stop offset="0.5" stop-color="#f2f1ec"/><stop offset="1" stop-color="#aaaaa3"/></linearGradient>
 </defs>
 <defs>
 <linearGradient id="ground" x2="0" y2="1">
-<stop offset="0" stop-color="#e8e7e2"/>
+<stop offset="0" stop-color="#eae9e4"/>
 <stop offset="1" stop-color="#faf9f6"/>
 </linearGradient>
 <linearGradient id="fade" x2="0" y2="1">
@@ -25,7 +25,7 @@
 <path d="M8 281V233L51 199L67 205L122 176Q152 183 182 212L218 209L250 189L292 211V281Z" fill="url(#mist)"/>
 <rect x="33" y="229" width="236" height="52" fill="url(#paper)"/>
 <rect x="44" y="232" width="211" height="43" fill="url(#shade)"/>
-<path d="M54.55 232v43M65.1 232v43M75.65 232v43M86.2 232v43M96.75 232v43M107.3 232v43M117.85 232v43M128.4 232v43M138.95 232v43M149.5 232v43M160.05 232v43M170.6 232v43M181.15 232v43M191.7 232v43M202.25 232v43M212.8 232v43M223.35 232v43M233.9 232v43M244.45 232v43" fill="none" stroke="#f8f7f4" stroke-width="2"/>
+<path d="M54.55 232v43M65.1 232v43M75.65 232v43M86.2 232v43M96.75 232v43M107.3 232v43M117.85 232v43M128.4 232v43M138.95 232v43M149.5 232v43M160.05 232v43M170.6 232v43M181.15 232v43M191.7 232v43M202.25 232v43M212.8 232v43M223.35 232v43M233.9 232v43M244.45 232v43" fill="none" stroke="#f8f7f5" stroke-width="2"/>
 <rect x="41" y="252" width="220" height="4" fill="#ffffff"/>
 <rect x="38" y="229" width="224" height="6" fill="url(#side)"/>
 <path d="M32 228V222Q36 214 42 219Q46 210 52 218V228ZM101 228V214Q105 210 110 216V228ZM197 228V217Q201 206 208 215V228Z" fill="url(#side)"/>
@@ -33,14 +33,14 @@
 <rect x="51" y="218" width="51" height="10" fill="url(#glass)"/>
 <rect x="112" y="170" width="84" height="49" fill="url(#paper)"/>
 <rect x="120" y="176" width="68" height="35" fill="url(#glass)"/>
-<path d="M128.5 176v35M137 176v35M145.5 176v35M154 176v35M162.5 176v35M171 176v35M179.5 176v35" fill="none" stroke="#f8f7f4" stroke-width="1.45"/>
+<path d="M128.5 176v35M137 176v35M145.5 176v35M154 176v35M162.5 176v35M171 176v35M179.5 176v35" fill="none" stroke="#f8f7f5" stroke-width="1.45"/>
 <rect x="111" y="217" width="86" height="4" fill="#ffffff"/>
 <rect x="116" y="221" width="75" height="9" fill="url(#shade)"/>
 <rect x="207" y="186" width="60" height="40" fill="url(#paper)"/>
 <rect x="205" y="219" width="65" height="9" fill="url(#side)"/>
-<path d="M50 217V194H102V217M112 216V170H196V216M207 218V186H267V218" fill="none" stroke="#c3c1ba" stroke-width="1.35"/>
+<path d="M50 217V194H102V217M112 216V170H196V216M207 218V186H267V218" fill="none" stroke="#cac8c2" stroke-width="1.35"/>
 <rect x="218" y="192" width="45" height="20" fill="url(#glass)"/>
-<path d="M233 192v20M248 192v20" fill="none" stroke="#f8f7f4" stroke-width="1.35"/>
+<path d="M233 192v20M248 192v20" fill="none" stroke="#f8f7f5" stroke-width="1.35"/>
 <rect x="29" y="227" width="242" height="4" fill="#ffffff"/>
 <path d="M14 281L75 233H99V281Z" fill="url(#side)"/>
 <rect x="14" y="277" width="5" height="4" fill="url(#paper)"/>
@@ -67,17 +67,17 @@
 <path d="M-10 0Q-12 -6 -5 -7Q-2 -13 4 -9Q10 -9 10 -3Q14 2 8 6Q5 9 0 7Q-7 10 -8 5Q-13 4 -10 0Z" fill="url(#mist)"/>
 <path d="M-9 5Q7 6 8 -8Q11 -6 10 -3Q14 2 8 6Q4 9 0 7Q-6 9 -9 5Z" fill="url(#side)"/>
 </g>
-<path d="M94 268V280" fill="none" stroke="#a4a39b" stroke-width="1.5"/>
+<path d="M94 268V280" fill="none" stroke="#afaea7" stroke-width="1.5"/>
 <g transform="translate(272 268) scale(0.9)">
 <path d="M-10 0Q-12 -6 -5 -7Q-2 -13 4 -9Q10 -9 10 -3Q14 2 8 6Q5 9 0 7Q-7 10 -8 5Q-13 4 -10 0Z" fill="url(#mist)"/>
 <path d="M-9 5Q7 6 8 -8Q11 -6 10 -3Q14 2 8 6Q4 9 0 7Q-6 9 -9 5Z" fill="url(#side)"/>
 </g>
-<path d="M272 271V280" fill="none" stroke="#a4a39b" stroke-width="1.5"/>
+<path d="M272 271V280" fill="none" stroke="#afaea7" stroke-width="1.5"/>
 <g transform="translate(285 272) scale(0.6)">
 <path d="M-10 0Q-12 -6 -5 -7Q-2 -13 4 -9Q10 -9 10 -3Q14 2 8 6Q5 9 0 7Q-7 10 -8 5Q-13 4 -10 0Z" fill="url(#mist)"/>
 <path d="M-9 5Q7 6 8 -8Q11 -6 10 -3Q14 2 8 6Q4 9 0 7Q-6 9 -9 5Z" fill="url(#side)"/>
 </g>
-<path d="M285 275V280" fill="none" stroke="#a4a39b" stroke-width="1.5"/>
+<path d="M285 275V280" fill="none" stroke="#afaea7" stroke-width="1.5"/>
 </g>
 <rect x="0" y="281" width="300" height="59" fill="url(#ground)"/>
 <g mask="url(#ripple)">
@@ -110,5 +110,5 @@
 <path d="M232 330.34l29.25 -.5 9.75 .65 -31.2 2.27Z" fill="#ffffff" opacity=".86"/>
 <path d="M-4 331.34l42 -.5 14 .65 -44.8 2.27Z" fill="#ffffff" opacity=".86"/>
 <path d="M107 330.34l22.5 -.5 7.5 .65 -24 2.27Z" fill="#ffffff" opacity=".86"/>
-<path d="M0 281H300" fill="none" stroke="#a4a39b" stroke-width="1.25" opacity=".68"/>
+<path d="M0 281H300" fill="none" stroke="#afaea7" stroke-width="1.25" opacity=".68"/>
 </svg>
