@@ -113,3 +113,14 @@
   content:"";position:absolute;inset:0 32% auto;height:clamp(2px,.055em,4px);
   background:var(--primary);border-radius:0 0 4px 4px;
 }
+
+/* A bloom stays on the felt, behind the cards, score and hit targets. */
+.petal-flight{position:absolute;z-index:-1;pointer-events:none;display:block;width:0;height:0;--petal:var(--primary)}
+.petal-flight.gilded{--petal:var(--rival)}
+.petal-flight>span,.petal-flight>i{position:absolute;display:block;left:0;top:0;translate:-50% -50%;color:var(--petal)}
+.petal-flight>i{border:1.5px solid;border-radius:50%}
+.petal-flight>span:nth-child(3n){color:color-mix(in srgb,var(--petal) 68%,white)}
+.petal-flight svg{width:100%;height:auto;display:block}
+.petal-flight .blossom{aspect-ratio:1;background:url(petal.svg) center/contain no-repeat}
+.petal-flight.gilded .blossom{background-image:url(petal-gold.svg)}
+.petal-flight .pollen{aspect-ratio:1;background:var(--gold-center);border-radius:50%}

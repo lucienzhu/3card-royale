@@ -67,7 +67,7 @@
   byId('paper').innerHTML=t('每张牌画一处深圳风景，52 幅浮雕共用一条地平线。点按上方任意一张 A，放大看细节。','The 52 reliefs share a single horizon. Tap any ace above to explore its landmark.')+` <a href="${deck}">${t('牌面图鉴','Deck')} ${icon('next')}</a>`;
   byId('atlas').innerHTML=t('图鉴 PDF','Atlas PDF')+icon('upRight');
   byId('lesson').innerHTML=t('试打这手','Try this hand')+icon('next');
-  byId('corners').textContent=t('手牌显示原牌，桌面显示这手用到的点数和花色。金底和三角梅始终保留。五炸只补点数。','In your hand, the gold card shows its original rank and suit. On the table, it shows the card it stands for. Five of a kind adds a rank without a suit.');
+  byId('corners').textContent=t('手牌显示原牌，桌面显示这手用到的点数和花色。金底和三角梅始终保留。五炸只补点数。点下方的三炸、四炸或五炸，可以重看落牌效果。','In your hand, the gold card shows its original rank and suit. On the table, it shows the card it stands for. Five of a kind adds a rank without a suit. Tap a three, four or five of a kind below to replay the bloom.');
   byId('index').setAttribute('aria-label',t('本页目录','On this page'));
   sections.forEach(([id,label,heading])=>{
     if(id==='details')byId('index').insertAdjacentHTML('beforeend',`<a class="text-link" href="#ds-wild">${t('花牌','Wild')}</a>`);
@@ -184,6 +184,7 @@
     const remaining=V3Tactics.remaining(view,ids);
     result.innerHTML=`<strong>${kind(value.kind)} · ${value.score} ${t('分',value.score===1?'pt':'pts')}</strong>${wildAs(value)}
       ${remaining?`<span>${t('余牌最强','Best left')} · ${remaining.cards.map(face).join(' ')} ${kind(remaining.eval.kind)}</span>`:''}`;
+    return value;
   }
   hand.addEventListener('click',e=>{
     const button=e.target.closest('[data-card]');
@@ -206,7 +207,9 @@
     const action=e.target.closest('[data-example]')?.dataset.example;
     if(!action)return;
     selected=new Set(examples[action]||[]);
-    evaluate();
+    const value=evaluate();
+    if(value)TableMotion.preview(hand.closest('.spec-board'),hand,value.kind);
+    else TableMotion.clearBlooms();
     if(action==='deal')deal();
     sound(action==='deal'?'deal':action==='clear'?'undo':'play');
   });

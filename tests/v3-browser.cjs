@@ -217,6 +217,8 @@ async function run() {
 
       const issues = await p.evaluate(()=>{
         const r = document.querySelector('.felt').getBoundingClientRect(),errors=[];
+        const sort=document.querySelector('.sort button'),s=sort.getBoundingClientRect();
+        if(!sort.contains(document.elementFromPoint(s.x+s.width/2,s.y+s.height/2)))errors.push('sorting unavailable');
         for (const el of document.querySelectorAll('.felt .pc')) {
           const a=el.getBoundingClientRect(),index=el.querySelector('.idx');
           if(a.left<r.left-1 || a.right>r.right+1 || a.top<r.top-1 || a.bottom>r.bottom+1)errors.push(['clipped card',el.dataset.face,a.toJSON(),r.toJSON()]);
@@ -229,8 +231,52 @@ async function run() {
       });
       assert.deepEqual(issues,[],width+'px');
     }
+    // Motion follows committed plays only. Sorting preserves the selected hand.
+    await p.setViewportSize({width:390,height:844});
+    await p.emulateMedia({reducedMotion:'no-preference'});
+    const click = action => p.evaluate(name => document.querySelector(`[data-action="${name}"]`).click(),action);
+    const bloom = p.locator('.felt .petal-flight');
+    const five = await hand();
+    await p.tap('.sort button');
+    assert.deepEqual(await hand(),five);
+    await click('play');
+    assert.equal(await bloom.locator('i').count(),1);
+    assert.ok(await bloom.evaluate(el=>el.classList.contains('gilded') && getComputedStyle(el).pointerEvents==='none'));
+    await p.goto(url('play.html?lesson=defense&start=1'));
+    const moving = await p.evaluate(()=>{
+      document.querySelector('.sort button').click();
+      return Array.from(document.querySelector('.rack').children)
+        .some(el=>el.getAnimations().some(a=>a.effect.getKeyframes()[0].translate));
+    });
+    assert.ok(moving);
+    assert.deepEqual(await rack(),bySuit);
+    await click('hint');
+    await click('adopt');
+    assert.equal(await bloom.count(),0);
+    await click('play');
+    assert.equal(await bloom.locator('i').count(),1);
+    assert.equal(await bloom.evaluate(el=>el.classList.contains('gilded')),false);
+    await p.waitForFunction(()=>!document.querySelector('.petal-flight'));
+    await p.tap('[data-card="19"]');
+    await p.tap('.pile[data-target=deck]');
+    assert.equal(await bloom.count(),0);
+    await p.reload();
+    assert.equal(await bloom.count(),0);
+    await p.goto(url('play.html?lesson=aces&start=1'));
+    await click('play');
+    assert.equal(await bloom.count(),1);
+    await p.waitForSelector('#rival .wounds .pc');
+    await p.waitForSelector('.felt .petal-flight.gilded',{state:'attached'});
+    await p.emulateMedia({reducedMotion:'reduce'});
+    await p.waitForFunction(()=>!document.querySelector('.petal-flight'));
+    await p.goto(url('play.html?lesson=defense&start=1'));
+    await click('hint');
+    await click('adopt');
+    await click('play');
+    assert.equal(await bloom.count(),0);
+
     assert.deepEqual(errors,[]);
-    console.log('V3 Chrome passed. Flower, defense, swaps, auto/manual advance, hint, reload, review, touch, five of a kind and six sizes.');
+    console.log('V3 Chrome passed. Flower, defense, swaps, auto/manual advance, hint, reload, review, touch, five of a kind, sorting, blooms, reduced motion and six sizes.');
   } finally {
     await browser.close();
   }

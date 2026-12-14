@@ -176,14 +176,14 @@
     const badge=`<div class="player ${i?'enemy':''}"><div><span class="emblem" aria-hidden="true"></span><b>${tag}</b><span>Lv. ${rank(p.level)}</span></div>
         <div class="meter"><span>${t('伤势','Wounds')}</span><span class="marks">${[1,2,3,4,5].map(j=>`<svg class="${j<=n?'hit':''}" viewBox="22 11 20 26" aria-hidden="true">${SZBloomAssets.bract}<circle cx="32" cy="30.6" r="2.4"/></svg>`).join('')}</span>${n}/5</div></div>`;
     const targets=destinations();
-    const pick=(id,gap=false)=>{
+    const pick=(id,gap=false,off=null)=>{
       const label=GK.label(id)+(id===wild()?t(' 花牌',' wild'):'');
       const front=card(id,{level:g.flowerLevel});
       if(i)return targets.has(String(id))?`<button class="pick" data-target="${id}" aria-label="${t('换对手伤牌 ','Swap for rival wound ')}${label}">${front}</button>`:front;
       if(!picking()&&!swapping())return front;
       const target=targets.has(String(id));
       const shown=hint&&suggestions()[0].cards.includes(id);
-      return `<button class="pick${gap?' suit-start':''}${shown?' suggested':''}" data-card="${id}" ${target?'data-target="'+id+'"':''} aria-label="${target?t('换回 ','Trade for '):shown?t('建议 ','Suggested '):''}${label}" aria-pressed="${!hint&&sel.has(id)}">${front}</button>`;
+      return `<button class="pick${gap?' suit-start':''}${shown?' suggested':''}" data-card="${id}" ${off==null?'':'style="--off:'+off+'"'} ${target?'data-target="'+id+'"':''} aria-label="${target?t('换回 ','Trade for '):shown?t('建议 ','Suggested '):''}${label}" aria-pressed="${!hint&&sel.has(id)}">${front}</button>`;
     };
     const wounds=`<div class="wounds ${n>4?'many':''}">${n?`<small>${t('伤牌','Wounds')}</small>`:''}${p.table.map(x=>x.card===null?'<span class="empty"></span>':pick(x.card)).join('')}</div>`;
     const zone=(key,cls,label,content,style='')=>targets.has(key)?
@@ -194,7 +194,8 @@
       Array.from({length:p.hand.length},()=>card(0,{back:true})).join(''),'--count:'+p.hand.length):
       `<div class="rack">${sorted(p.hand).map((id,j,ids)=>{
         const gap=bySuit&&j>0&&(ids[j-1]===wild()||GK.suit(id)!==GK.suit(ids[j-1]));
-        return picking()||swapping()?pick(id,gap):`<span class="held${gap?' suit-start':''}">${pick(id)}</span>`;
+        const off=j-(ids.length-1)/2;
+        return picking()||swapping()?pick(id,gap,off):`<span class="held${gap?' suit-start':''}" style="--off:${off}">${pick(id)}</span>`;
       }).join('')}</div>`;
     const order=bySuit?t('花色','Suit'):t('点数','Rank');
     const switchOrder=bySuit?t('按花色排列，切换为按点数','By suit. Switch to rank'):t('按点数排列，切换为按花色','By rank. Switch to suit');
@@ -211,7 +212,7 @@
     const rankText=key==null?'':`<span class="key-rank">${rank(key)}${t(' 点','')}</span>`;
     const info=m?.kind!=null?`${kind(m.kind)} · <span class="hand-score">${m.score}</span>${rankText}`
       :active&&owner?t('思考中…','Thinking…'):owner===0&&picking()?t('选牌中','Selecting'):t('等待出牌','Waiting');
-    return `<div class="lane${preview?' preview':''}${active?' active':''}${result?.winner===side?' winner':''}"><div class="lane-label">${laneLabel}</div>${spread(m,g.flowerLevel,key)}<strong>${info}</strong></div>`;
+    return `<div class="lane${preview?' preview':''}${active?' active':''}${result?.winner===side?' winner':''}" data-kind="${m?.kind??''}"><div class="lane-label">${laneLabel}</div>${spread(m,g.flowerLevel,key)}<strong>${info}</strong></div>`;
   }
   function arena(){
     const attack=g.lastCombat?.attacker??g.attacker,defense=1-attack;
@@ -497,12 +498,14 @@
     panel.innerHTML=advice();
     if(focused!=null)$('#panel [data-plan="'+focused+'"]')?.focus({preventScroll:true});
   }
-  function redraw(){
+  function redraw(resort=false){
+    const positions=resort?window.TableMotion?.handPositions():null;
     const active=document.activeElement?.dataset.card;
     const byAction=document.activeElement?.dataset.action;
     $('#rival').innerHTML=seat(1);
     $$('#rival .backs > .back').forEach((el,i)=>el.style.setProperty('--n',i));
     $('#you').innerHTML=seat(0);paintReserve();arena();prompt();side();
+    if(positions)window.TableMotion.reorder(positions);
     if(active!=null)$(`[data-card="${active}"]`)?.focus({preventScroll:true});
     else if(['sort','hint'].includes(byAction))$(`[data-action="${byAction}"]`)?.focus({preventScroll:true});
   }
@@ -540,9 +543,13 @@
     if(!match.history.length)logLimit=pageSize;
     redraw();
     if(tab==='log')$('#panel').scrollTop=0;
-    window.TableMotion?.run(before);
-    if(done()){if(!g.results.at(-1).winner)sound('win');result()}
+    window.TableMotion?.run(before,g.lastCombat);
     schedule();
+    if(done()){
+      if(!g.results.at(-1).winner)sound('win');
+      if(before)timer=setTimeout(result,760);
+      else result();
+    }
   }
   function advance(){
     if(g.phase!=='resolved')return;
@@ -760,7 +767,8 @@
     clear(){if(!hint)sel.clear();if(swapping())redraw();else selectionChanged();sound('undo')},
     sort(){
       const by=V3.sortPref()==='suit'?'rank':'suit';store.set('sort',by);
-      toast(by==='suit'?t('已按花色排好','Sorted by suit'):t('已按点数排好','Sorted by rank'));redraw();
+      redraw(true);
+      if(!$('#you .sort').offsetWidth)toast(by==='suit'?t('已按花色排好','Sorted by suit'):t('已按点数排好','Sorted by rank'));
     },
     play(){if(picking()&&!hint&&valid()){match.play([...sel]);sound('play');step()}},
     skip(){if(swapping()){g.skipRefresh();step()}},
@@ -806,12 +814,12 @@
   });
   window.addEventListener('storage',e=>{
     if(e.key==='sz3.tips'||e.key===null)logRevision++;
-    if(e.key==='sz3.sort'||e.key==='sz3.tips'||e.key===null){cancelDrag();redraw()}
+    if(e.key==='sz3.sort'||e.key==='sz3.tips'||e.key===null){cancelDrag();redraw(e.key!=='sz3.tips')}
   });
   document.addEventListener('change',e=>{
     const k=e.target.dataset.pref;
     if(e.target.id==='tips'){logRevision++;redraw()}
-    if(k==='ai'||k==='sort')redraw();
+    if(k==='ai'||k==='sort')redraw(k==='sort');
   });
   document.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||sheet.open)return;
