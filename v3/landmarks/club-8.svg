@@ -1,39 +1,177 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="xMidYMax meet">
 <title>深圳美术馆（新馆）</title>
 <defs>
-<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edebe5"/></linearGradient>
-<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c3c1bb"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
-<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#a4a39e"/><stop offset="1" stop-color="#d1cfc8"/></linearGradient>
-<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f0efeb"/><stop offset="1" stop-color="#e5e3dd"/></linearGradient>
-<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#d3d4d0"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#c4c5c0"/></linearGradient>
-<linearGradient id="shadow" x2="1" y2=".22"><stop offset="0" stop-color="#77736c" stop-opacity="0.32"/><stop offset="1" stop-color="#77736c" stop-opacity="0"/></linearGradient>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#e9e7e0"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#bdbbb4"/><stop offset="1" stop-color="#d8d6cf"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#918f88"/><stop offset="1" stop-color="#b6b3ab"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f3f2ef"/><stop offset="1" stop-color="#e4e2dc"/></linearGradient>
 </defs>
-<g transform="translate(0 15) scale(1 0.96)">
-<path d="M0 291L300 257V340H0Z" fill="url(#mist)"/>
-<path d="M26 278L165 249L300 267V288L148 304Z" fill="url(#shadow)"/>
-<path d="M32 278V192L153 165L274 183V260L159 283Z" fill="url(#glass)"/>
-<path d="M45.4 191.5L45.4 277M58.9 191L58.9 276M72.3 190.5L72.3 275M85.8 190L85.8 274M99.2 189.5L99.2 273M112.7 189L112.7 272M126.1 188.5L126.1 271M139.6 188L139.6 270M153 187.5L153 269M166.4 187L166.4 268M179.9 186.5L179.9 267M193.3 186L193.3 266M206.8 185.5L206.8 265M220.2 185L220.2 264M233.7 184.5L233.7 263M247.1 184L247.1 262M260.6 183.5L260.6 261" fill="none" stroke="#ffffff" stroke-width="1.7"/>
-<path d="M20 278V154L185 117L287 141V207L243 218V278L174 293V215L68 201V285Z" fill="url(#paper)"/>
-<path d="M174 293V215L184 174L287 141V207L243 218V278Z" fill="url(#side)"/>
-<path d="M68 201L174 215L243 218L287 207L159 191Z" fill="url(#shade)"/>
-<path d="M69 201L113 197V269L68 285Z" fill="url(#side)"/>
-<path d="M186 223L232 216V272L186 281Z" fill="url(#glass)"/>
-<path d="M193.7 221.8L193.7 279.5M201.3 220.7L201.3 278M209 219.5L209 276.5M216.7 218.3L216.7 275M224.3 217.2L224.3 273.5" fill="none" stroke="#ffffff" stroke-width="2"/>
-<path d="M20 154l20 -4.5 -20 40Z" fill="url(#mist)"/>
-<path d="M40 149.5l20 -4.5 -20 47.6Z" fill="url(#mist)"/>
-<path d="M60 145l20 -4.5 -20 55.2Z" fill="url(#mist)"/>
-<path d="M80 140.5l20 -4.5 -20 62.8Z" fill="url(#mist)"/>
-<path d="M100 136l20 -4.5 -20 70.4Z" fill="url(#mist)"/>
-<path d="M120 131.5l20 -4.5 -20 78Z" fill="url(#mist)"/>
-<path d="M140 127l20 -4.5 -20 85.6Z" fill="url(#mist)"/>
-<path d="M160 122.5l20 -4.5 -20 93.2Z" fill="url(#mist)"/>
-<path d="M20 154L185 117L287 141L174 215L185 125Z" fill="url(#paper)"/>
-<path d="M20 154L185 117L287 141" fill="none" stroke="#e9e8e3" stroke-width="1.75"/>
-<path d="M196.9 121.8L188.1 210.5M209.8 124.5L202.3 210M222.6 127.3L216.4 209.5M235.5 130L230.5 209M248.4 132.8L244.6 208.5M261.3 135.5L258.8 208M274.1 138.3L272.9 207.5" fill="none" stroke="#e9e8e3" stroke-width="2.2"/>
-<path d="M0 287L154 304L300 266V277L154 320L0 296Z" fill="url(#paper)"/>
-<path d="M0 296L154 320L300 277V281L154 327L0 300Z" fill="url(#side)"/>
-<ellipse cx="116" cy="281" rx="33" ry="4" fill="url(#shadow)"/>
-<path d="M117 281C74 261 123 243 102 219C158 243 103 263 123 281Z" fill="url(#shade)"/>
-<path d="M115 281Q76 264 101 242Q90 267 115 264Q143 260 129 233Q171 266 115 281Z" fill="url(#glass)"/>
+<defs>
+<linearGradient id="ground" x2="0" y2="1">
+<stop stop-color="#efeee9"/>
+<stop offset="1" stop-color="#faf9f6"/>
+</linearGradient>
+</defs>
+<g id="profile" stroke-linejoin="round" stroke-linecap="round">
+<rect x="17" y="193" width="24" height="88" fill="url(#mist)"/>
+<rect x="38" y="193" width="3" height="88" fill="url(#side)"/>
+<rect x="243" y="180" width="16" height="101" fill="url(#mist)"/>
+<rect x="256" y="180" width="3" height="101" fill="url(#side)"/>
+<rect x="264" y="194" width="18" height="87" fill="url(#mist)"/>
+<rect x="279" y="194" width="3" height="87" fill="url(#side)"/>
+<rect x="42" y="205" width="216" height="76" fill="url(#shade)"/>
+<path d="M54 205v75.3M66 205v75.3M78 205v75.3M90 205v75.3M102 205v75.3M114 205v75.3M126 205v75.3M138 205v75.3M150 205v75.3M162 205v75.3M174 205v75.3M186 205v75.3M198 205v75.3M210 205v75.3M222 205v75.3M234 205v75.3M246 205v75.3" fill="none" stroke="#f8f7f4" stroke-width="1.4"/>
+<rect x="44" y="205" width="48" height="76" fill="url(#side)"/>
+<rect x="208" y="205" width="48" height="76" fill="url(#side)"/>
+<rect x="43" y="211" width="213" height="23" fill="url(#shade)"/>
+<defs>
+<g transform="scale(0.91 0.87)" id="museumUnit">
+<path d="M0 -10Q7 -7 10 0L0 10L-10 0Z" fill="url(#paper)"/>
+<path d="M-10 0L0 -10Q-2 -4 10 0Q-2 4 -10 0Z" fill="#ffffff"/>
+<path d="M-10 0Q-2 4 10 0L0 10Q2 5 -10 0Z" fill="url(#side)"/>
 </g>
+</defs>
+<defs>
+<clipPath id="museum">
+<path d="M23 163h254v52h-254Z" fill="#ffffff"/>
+</clipPath>
+</defs>
+<g clip-path="url(#museum)">
+<rect x="23" y="163" width="254" height="52" fill="url(#mist)"/>
+<use href="#museumUnit" x="23" y="163"/>
+<use href="#museumUnit" x="41.14" y="163"/>
+<use href="#museumUnit" x="59.29" y="163"/>
+<use href="#museumUnit" x="77.43" y="163"/>
+<use href="#museumUnit" x="95.57" y="163"/>
+<use href="#museumUnit" x="113.71" y="163"/>
+<use href="#museumUnit" x="131.86" y="163"/>
+<use href="#museumUnit" x="150" y="163"/>
+<use href="#museumUnit" x="168.14" y="163"/>
+<use href="#museumUnit" x="186.29" y="163"/>
+<use href="#museumUnit" x="204.43" y="163"/>
+<use href="#museumUnit" x="222.57" y="163"/>
+<use href="#museumUnit" x="240.71" y="163"/>
+<use href="#museumUnit" x="258.86" y="163"/>
+<use href="#museumUnit" x="277" y="163"/>
+<use href="#museumUnit" x="32.07" y="171.67"/>
+<use href="#museumUnit" x="50.21" y="171.67"/>
+<use href="#museumUnit" x="68.36" y="171.67"/>
+<use href="#museumUnit" x="86.5" y="171.67"/>
+<use href="#museumUnit" x="104.64" y="171.67"/>
+<use href="#museumUnit" x="122.79" y="171.67"/>
+<use href="#museumUnit" x="140.93" y="171.67"/>
+<use href="#museumUnit" x="159.07" y="171.67"/>
+<use href="#museumUnit" x="177.21" y="171.67"/>
+<use href="#museumUnit" x="195.36" y="171.67"/>
+<use href="#museumUnit" x="213.5" y="171.67"/>
+<use href="#museumUnit" x="231.64" y="171.67"/>
+<use href="#museumUnit" x="249.79" y="171.67"/>
+<use href="#museumUnit" x="267.93" y="171.67"/>
+<use href="#museumUnit" x="286.07" y="171.67"/>
+<use href="#museumUnit" x="23" y="180.33"/>
+<use href="#museumUnit" x="41.14" y="180.33"/>
+<use href="#museumUnit" x="59.29" y="180.33"/>
+<use href="#museumUnit" x="77.43" y="180.33"/>
+<use href="#museumUnit" x="95.57" y="180.33"/>
+<use href="#museumUnit" x="113.71" y="180.33"/>
+<use href="#museumUnit" x="131.86" y="180.33"/>
+<use href="#museumUnit" x="150" y="180.33"/>
+<use href="#museumUnit" x="168.14" y="180.33"/>
+<use href="#museumUnit" x="186.29" y="180.33"/>
+<use href="#museumUnit" x="204.43" y="180.33"/>
+<use href="#museumUnit" x="222.57" y="180.33"/>
+<use href="#museumUnit" x="240.71" y="180.33"/>
+<use href="#museumUnit" x="258.86" y="180.33"/>
+<use href="#museumUnit" x="277" y="180.33"/>
+<use href="#museumUnit" x="32.07" y="189"/>
+<use href="#museumUnit" x="50.21" y="189"/>
+<use href="#museumUnit" x="68.36" y="189"/>
+<use href="#museumUnit" x="86.5" y="189"/>
+<use href="#museumUnit" x="104.64" y="189"/>
+<use href="#museumUnit" x="122.79" y="189"/>
+<use href="#museumUnit" x="140.93" y="189"/>
+<use href="#museumUnit" x="159.07" y="189"/>
+<use href="#museumUnit" x="177.21" y="189"/>
+<use href="#museumUnit" x="195.36" y="189"/>
+<use href="#museumUnit" x="213.5" y="189"/>
+<use href="#museumUnit" x="231.64" y="189"/>
+<use href="#museumUnit" x="249.79" y="189"/>
+<use href="#museumUnit" x="267.93" y="189"/>
+<use href="#museumUnit" x="286.07" y="189"/>
+<use href="#museumUnit" x="23" y="197.67"/>
+<use href="#museumUnit" x="41.14" y="197.67"/>
+<use href="#museumUnit" x="59.29" y="197.67"/>
+<use href="#museumUnit" x="77.43" y="197.67"/>
+<use href="#museumUnit" x="95.57" y="197.67"/>
+<use href="#museumUnit" x="113.71" y="197.67"/>
+<use href="#museumUnit" x="131.86" y="197.67"/>
+<use href="#museumUnit" x="150" y="197.67"/>
+<use href="#museumUnit" x="168.14" y="197.67"/>
+<use href="#museumUnit" x="186.29" y="197.67"/>
+<use href="#museumUnit" x="204.43" y="197.67"/>
+<use href="#museumUnit" x="222.57" y="197.67"/>
+<use href="#museumUnit" x="240.71" y="197.67"/>
+<use href="#museumUnit" x="258.86" y="197.67"/>
+<use href="#museumUnit" x="277" y="197.67"/>
+<use href="#museumUnit" x="32.07" y="206.33"/>
+<use href="#museumUnit" x="50.21" y="206.33"/>
+<use href="#museumUnit" x="68.36" y="206.33"/>
+<use href="#museumUnit" x="86.5" y="206.33"/>
+<use href="#museumUnit" x="104.64" y="206.33"/>
+<use href="#museumUnit" x="122.79" y="206.33"/>
+<use href="#museumUnit" x="140.93" y="206.33"/>
+<use href="#museumUnit" x="159.07" y="206.33"/>
+<use href="#museumUnit" x="177.21" y="206.33"/>
+<use href="#museumUnit" x="195.36" y="206.33"/>
+<use href="#museumUnit" x="213.5" y="206.33"/>
+<use href="#museumUnit" x="231.64" y="206.33"/>
+<use href="#museumUnit" x="249.79" y="206.33"/>
+<use href="#museumUnit" x="267.93" y="206.33"/>
+<use href="#museumUnit" x="286.07" y="206.33"/>
+<use href="#museumUnit" x="23" y="215"/>
+<use href="#museumUnit" x="41.14" y="215"/>
+<use href="#museumUnit" x="59.29" y="215"/>
+<use href="#museumUnit" x="77.43" y="215"/>
+<use href="#museumUnit" x="95.57" y="215"/>
+<use href="#museumUnit" x="113.71" y="215"/>
+<use href="#museumUnit" x="131.86" y="215"/>
+<use href="#museumUnit" x="150" y="215"/>
+<use href="#museumUnit" x="168.14" y="215"/>
+<use href="#museumUnit" x="186.29" y="215"/>
+<use href="#museumUnit" x="204.43" y="215"/>
+<use href="#museumUnit" x="222.57" y="215"/>
+<use href="#museumUnit" x="240.71" y="215"/>
+<use href="#museumUnit" x="258.86" y="215"/>
+<use href="#museumUnit" x="277" y="215"/>
+</g>
+<rect x="22" y="161" width="256" height="4" fill="url(#paper)"/>
+<rect x="22" y="214" width="256" height="3" fill="#ffffff"/>
+<rect x="23" y="217" width="254" height="7" fill="url(#side)"/>
+<rect x="55" y="224" width="27" height="51" fill="url(#paper)"/>
+<rect x="77" y="224" width="5" height="51" fill="url(#side)"/>
+<rect x="218" y="224" width="27" height="51" fill="url(#paper)"/>
+<rect x="240" y="224" width="5" height="51" fill="url(#side)"/>
+<rect x="100" y="246" width="100" height="4" fill="#ffffff"/>
+<rect x="104" y="250" width="92" height="10" fill="url(#side)"/>
+<path d="M113.2 250v10M122.4 250v10M131.6 250v10M140.8 250v10M150 250v10M159.2 250v10M168.4 250v10M177.6 250v10M186.8 250v10" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="44" y="259" width="212" height="22" fill="url(#side)"/>
+<path d="M44 259h212M44 262.14h212M44 265.29h212M44 268.43h212M44 271.57h212M44 274.71h212M44 277.86h212" fill="none" stroke="#ffffff" stroke-width="1.4"/>
+<rect x="96" y="255" width="2" height="26" fill="#ffffff"/>
+<rect x="149" y="255" width="2" height="26" fill="#ffffff"/>
+<rect x="202" y="255" width="2" height="26" fill="#ffffff"/>
+<g transform="translate(25 266) scale(1.1)">
+<path d="M-10 0Q-12 -6 -5 -7Q-2 -13 4 -9Q10 -9 10 -3Q14 2 8 6Q5 9 0 7Q-7 10 -8 5Q-13 4 -10 0Z" fill="url(#mist)"/>
+<path d="M-9 5Q7 6 8 -8Q11 -6 10 -3Q14 2 8 6Q4 9 0 7Q-6 9 -9 5Z" fill="url(#side)"/>
+</g>
+<path d="M25 269V280" fill="none" stroke="#aaa8a0" stroke-width="1.5"/>
+<g transform="translate(274 266) scale(1.1)">
+<path d="M-10 0Q-12 -6 -5 -7Q-2 -13 4 -9Q10 -9 10 -3Q14 2 8 6Q5 9 0 7Q-7 10 -8 5Q-13 4 -10 0Z" fill="url(#mist)"/>
+<path d="M-9 5Q7 6 8 -8Q11 -6 10 -3Q14 2 8 6Q4 9 0 7Q-6 9 -9 5Z" fill="url(#side)"/>
+</g>
+<path d="M274 269V280" fill="none" stroke="#aaa8a0" stroke-width="1.5"/>
+</g>
+<rect x="0" y="281" width="300" height="59" fill="url(#ground)"/>
+<path d="M0 282H300L199 286H49Z" fill="url(#side)" opacity=".45"/>
+<path d="M0 287H300M23 292H156" fill="none" stroke="#ffffff" stroke-width="1.2"/>
+<path d="M0 281H300" fill="none" stroke="#aaa8a0" stroke-width="1.25" opacity=".68"/>
 </svg>

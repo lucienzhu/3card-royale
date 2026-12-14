@@ -1,338 +1,381 @@
 'use strict';
 
-// Location and architectural references, in deck order. All relief paths are original.
-// A, 4–6, K  https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf
-// 2  https://www.sz.gov.cn/szzt2010/szwtt/wtcg/tycg/content/post_11128543.html
-// 3  https://www.sz.gov.cn/szzt2010/szwtt/wtcg/tycg/content/post_11129078.html
-// 5  https://www.sz.gov.cn/szzt2010/szwtt/wthd/content/post_13019571.html
-// 7  https://wtl.sz.gov.cn/ztzl_78228/zdly/sstsg/gzdt_81822/content/post_11202989.html
-// 8  https://wtl.sz.gov.cn/ztzl_78228/zdly/ssmsg/gzdt_81831/content/post_10986220.html
-// 9  https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/mpost_11131232.html
-// 10 https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/post_12231977.html
-//    https://www.archina.com/index.php?a=show&g=works&id=6691&m=index
-// J  https://weather.sz.gov.cn/qixiangfuwu/kepufuwu/kepujidi/shenzhenshitianwentai/mindex.html
-// Q  https://zjj.sz.gov.cn/szszfhjsjwzgkml/szszfhjsjwzgkml/qt/gzdt/content/post_12746367.html
+// Photographs and building descriptions consulted for each elevation.
+// A  https://cargocollective.com/ZCSTUDIO/KPF-1
+//    https://www.kpf.com/project/china-resources-tower
+// 2  https://www.axscom.jp/ch/project/no03341/
+//    https://www.sz.gov.cn/szzt2010/szwtt/wtcg/tycg/content/post_11128543.html
+// 3  https://www.gmp.de/en/projects/531/universiade-2011-sports-center
+//    https://www.sz.gov.cn/szzt2010/szwtt/wtcg/tycg/content/post_11129078.html
+// 4  https://www.kubar.cn/photo/14791
+//    https://www.szns.gov.cn/mlns/whns/whcg/content/post_12588362.html
+// 5  https://divisare.com/projects/327337-coop-himmelb-l-au-wolf-d-prix-partner-duccio-malagamba-mocape
+//    https://new.coop-himmelblau.cn/projects/museum-of-contemporary-art-planning-exhibition-mocape/
+// 6  https://www.szyyt.com/art/choir_100000208436732.html
+//    https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf#page=12
+//    https://huacheng.gz-cmc.com/pages/2024/01/22/SF114245654ea9fbfe4f1745ceaeeb17.html
+// 7  https://www.ourchinastory.com/en/10913/Shenzhen-Travel%EF%BD%9CThree-must-see-features-of-Shenzhen-Library-North-Hall
+//    https://www.szlhq.gov.cn/english/news/content/post_11076981.html
+//    https://www.ksp-engel.com/media/pages/projekte/shenzhen-art-museum/f848e177d2-1726668263/kspengel_focus_szam.pdf#page=1
+//    https://www.sznews.com/news/content/mb/2023-12/28/content_30672628.htm
+// 8  https://www.szlhq.gov.cn/english/explore_longhua/facilities/content/post_11019366.html
+//    https://sz.people.com.cn/n2/2023/1107/c202846-40631141.html
+// 9  https://divisare.com/projects/386009-maki-and-associates-gd-lighting-design-shekou-sea-world-culture-and-arts-center
+//    https://en.capol.cn/projectdetail.aspx?NodeCode=&id=100000167449692
+// 10 https://www.eyeshenzhen.com/content/2024-12/18/content_31397717.htm
+//    https://www.trueart.com/news/384573.html
+// J  https://www.cenbaike.com/changshi/aL8VYagjdy.html
+//    https://weather.sz.gov.cn/qixiangfuwu/kepufuwu/kepujidi/shenzhenshitianwentai/content/post_3562614.html
+// Q  https://hypebeast.com/zh/2025/5/zaha-hadid-architects-shenzhen-science-and-technology-museum-opening-announcement
+//    https://www.zha.com/projects/architecture/shenzhen-science-technology-museum?disclaimer=true
+//    https://www.zaha-hadid.com/architecture/shenzhen-science-technology-museum/
+// K  https://sz.bendibao.com/tour/2019920/ly821992.html
+//    https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf#page=199
+//    https://www.sznews.com/photo/content/2018-05/28/content_19206231.htm
 
-module.exports = ({path, rect, circle, ellipse, group, repeat, line}) => {
-  // Ribs on a ruled surface. The two edges can have different vanishing points.
-  const ribs = (count, a, b, c, d, ink = 'light', weight = 1.25) => {
-    const point = (from, to, t) => from.map((x, i) => +(x + t * (to[i] - x)).toFixed(1)).join(' ');
-    return line(repeat(count, i => {
-      const t = (i + 1) / (count + 1);
-      return 'M' + point(a, b, t) + 'L' + point(c, d, t);
-    }), ink, weight);
+module.exports = ({path, rect, group, repeat, line}) => {
+  // All scenes are frontal elevations. Only the actual geometry of a roof,
+  // brise-soleil or curved glazing may bend an otherwise horizontal line.
+  const band = (x,y,w,h,n,ink='side',bar='light',width=1.5) =>
+    rect(x,y,w,h,ink) + line(repeat(n-1,i=>'M'+(x+w*(i+1)/n)+' '+y+'v'+(y+h===281?h-width/2:h)),bar,width);
+  const courses = (x,y,w,pitch,n,ink='paper',width=1.4) =>
+    line(repeat(n,i=>'M'+x+' '+(y+i*pitch)+'h'+w),ink,width);
+  const treads = (x,y,w,n) => rect(x,y,w,281-y,'side') +
+    courses(x,y,w,(281-y)/n,n,'light',1.4);
+  const bough = (x,y,r) => {
+    const canopy=group(`translate(${x} ${y}) scale(${r/10})`,
+      path('M-10 0Q-12 -6 -5 -7Q-2 -13 4 -9Q10 -9 10 -3Q14 2 8 6Q5 9 0 7Q-7 10 -8 5Q-13 4 -10 0Z','mist')+
+      path('M-9 5Q7 6 8 -8Q11 -6 10 -3Q14 2 8 6Q4 9 0 7Q-6 9 -9 5Z','side'));
+    return canopy+line('M'+x+' '+(y+3)+'V280','edge',1.5);
   };
+  const trees = (...coords) => coords.map(p=>bough(...p)).join('');
+  const inside = (id,outer,content) =>
+    '<defs><clipPath id="'+id+'">'+path(outer,'light')+'</clipPath></defs>'+
+    group('',content,'clip-path="url(#'+id+')"');
+  const block=(x,y,w)=>rect(x,y,w,281-y,'mist')+rect(x+w-3,y,3,281-y,'side');
+  const cocoon='M16 256C17 207 72 188 150 188S283 207 284 256L272 270H28Z';
+  const crystal='M16 235L37 206L48 214L79 180L98 192L123 168L150 187L177 168L202 192L221 180L252 214L263 206L284 235L267 267H33Z';
+  const shell='M22 210L112 159Q151 171 189 176L246 167L286 210L252 267H61Z';
+  const strings='M43 189L76 170L108 182L144 160L170 183L211 157L251 198V267H43Z';
+  const screen=(name,x,y,w,h,rows,cols,closed=false)=>{
+    // Longhua's two cultural buildings share a woven spindle-shaped stone screen.
+    const a=w/cols,b=h/rows;
+    const tile=name+'Unit';
+    const cell=path('M0 -10Q7 -7 10 0L0 10L-10 0Z',closed?'paper':'glass')+
+      path('M-10 0L0 -10Q-2 -4 10 0Q-2 4 -10 0Z','light')+
+      path('M-10 0Q-2 4 10 0L0 10Q2 5 -10 0Z',closed?'side':'shade');
+    return '<defs>'+group(`scale(${a/20} ${b/20})`,cell,`id="${tile}"`)+'</defs>'+
+      inside(name,`M${x} ${y}h${w}v${h}h-${w}Z`,
+        rect(x,y,w,h,closed?'mist':'side')+
+        repeat(rows*2+1,j=>repeat(cols+1,i=>{
+          const dx=x+(i+(j%2)*.5)*a,dy=y+j*b*.5;
+          return `<use href="#${tile}" x="${dx}" y="${dy}"/>`;
+        })));
+  };
+  const dome=(x,y,r)=>group(`translate(${x} ${y}) scale(${r/24})`,
+    rect(-22,0,44,22,'glass')+
+    path('M-24 0A24 24 0 0 1 24 0Z','paper')+
+    path('M0 -24A24 24 0 0 1 24 0H8Q19 -14 0 -24Z','side')+
+    path('M-9 -22Q-21 -14 -17 0H-12Q-16 -15 -5 -23Z','shade')+
+    line('M-24 0A24 24 0 0 1 24 0M0 -24Q9 -14 5 0','side',1.45)+
+    rect(-25,0,50,3,'shade')+rect(-23,3,46,2,'light')+
+    rect(-5,10,9,12,'side')+rect(16,8,3,9,'edge')+rect(-20,8,3,9,'edge'));
 
+  const sphere='M28 240Q31 229 53 221Q46 205 83 194Q81 175 150 170C233 163 271 182 277 220Q282 253 253 271H57Q31 264 28 240Z';
+  const wing='M9 216C60 278 111 216 150 216S240 278 291 216';
   return [
     {
       rank:'A', zh:'华润大厦', en:'China Resources Tower', area:'南山', district:'Nanshan',
-      note:'从深圳湾畔望向「春笋」，沿着外墙的银色竖线一直看到塔尖。',
-      detail:'From the waterfront at Shenzhen Bay, follow the silver ribs of the Bamboo Shoot up to its tip.',
+      note:'春笋的银色立柱沿弧面向上，在塔冠交织成网。',
+      detail:'Silver ribs trace the curves of the Bamboo Shoot and cross at its crown.',
       art:
-        path('M135 307V278H159V263L182 260V306H201V247L208 244H226V296H244V275H254V266H275V300H300V340H120Z','mist') +
-        path('M95 133C132 178 149 246 156 340H75Z','shadow') +
-        path('M95 133C61 171 50 260 66 323H124C140 260 129 171 95 133Z') +
-        path('M95 133C126 194 104 275 79 323H124C140 260 129 171 95 133Z','shade') +
-        path('M95 133C60 183 71 278 104 323H89C64 273 54 194 95 133Z','side') +
-        line('M95 133C67 183 65 269 76 316M95 133C79 187 80 265 86 315M95 133C89 190 91 267 96 312M95 133C114 187 111 263 105 312M95 133C125 187 123 262 116 308','light',2) +
-        line('M95 133Q67 197 111 222M95 133Q123 197 80 222M62 275Q63 304 120 320M129 275Q127 303 71 320','light',1.45) +
-        path('M0 340Q38 284 179 291Q128 296 112 340Z') +
-        path('M6 340Q59 290 179 291Q130 297 108 340Z','side') +
-        path('M23 340Q80 294 179 291Q97 297 55 340Z','light') +
-        path('M122 340C172 299 232 303 300 282V340Z','mist') +
-        path('M133 340C188 305 254 319 300 286V300C245 330 184 311 133 340Z','light')
+        // The crown and base both have paired diagonal structural ribs.
+        path('M8 281V259H19V249H35V263H54V241H74V260H127V230H147V265H196V248H214V236H228V261H269V254H292V281Z','mist')+
+        block(35,225,18)+block(122,252,19)+block(159,218,17)+block(181,208,16)+
+        block(238,211,13)+block(255,211,13)+rect(247,211,12,6,'mist')+
+        path('M92 132C110 157 114 230 107 281H77C70 230 74 157 92 132Z','glass')+
+        path('M92 132C110 157 114 230 107 281H93C105 237 104 168 92 132Z','shade')+
+        path('M92 132C81 161 80 235 86 281H81C73 239 79 159 92 132Z','side')+
+        repeat(9,i=>{
+          const d=i-4;
+          return line(`M92 134Q${92+d*5.2} 165 ${92+d*4.5} 248L${92+Math.round(d/2)*7} 280`,'light',1.3);
+        })+
+        line('M77 280C70 230 74 157 92 133C110 157 114 230 107 280','side',1.3)+
+        line('M78 179L95 149M81 190L98 154M87 190L103 161M106 179L89 149M103 190L86 154M97 190L81 161','paper',1.4)+
+        path('M12 281V270H26V264H52V268H69V275H73V281H112V271H141V263H149V256H168V275H206V269H226V276H291V281Z','side')+
+        rect(115,269,32,4,'light')+band(171,258,32,23,5,'side')+
+        path('M168 260Q179 248 200 253L217 260Z','paper')+
+        trees([30,274,4],[59,274,5],[130,276,4],[218,274,5],[280,276,4])
     },
     {
       rank:'2', zh:'深圳湾体育中心', en:'Shenzhen Bay Sports Center', area:'南山', district:'Nanshan',
-      note:'从高处俯看「春茧」，屋顶的菱形网格绕着椭圆形开口逐渐收紧。',
-      detail:'Seen from above, the diamond lattice of the Spring Cocoon tightens around an oval opening.',
+      note:'从海湾看春茧，菱形网壳在临海看台前留出一道弧形开口。',
+      detail:'Seen from the bay, the diamond lattice opens in a wide arch in front of the stands.',
       art:
-        path('M0 302L300 256V340H0Z','mist') +
-        path('M0 318Q177 296 300 270Q185 312 0 332Z','light') +
-        path('M20 295C231 325 295 257 294 218Q256 289 20 279Z','shadow') +
-        path('M14 285C54 246 208 186 290 199C284 270 181 293 14 285Z','shade') +
-        ribs(17,[65,262],[268,209],[65,282],[268,244],'side',2.4) +
-        path('M8 287C60 246 85 155 207 132C255 123 293 158 291 211C241 257 178 229 8 287Z') +
-        path('M8 287Q95 251 154 201Q211 176 269 171Q289 184 291 211C241 257 178 229 8 287Z','side') +
-        path('M8 287Q133 233 192 221Q254 212 284 175L291 211C238 264 155 234 8 287Z','glass') +
-        line('M26 274Q115 211 163 145M57 269Q143 210 188 137M93 258Q175 193 214 132M125 251Q196 200 238 134M157 245Q227 192 260 144M187 240Q243 200 276 159M222 236Q259 209 286 179M251 232Q277 216 291 199','light',1.8) +
-        line('M53 239Q69 260 81 262M73 214Q85 249 109 254M90 194Q107 236 137 249M106 179Q131 226 167 243M124 165Q142 207 195 239M141 155Q157 201 225 236M169 142Q193 196 253 230M194 136Q222 193 273 223M219 131Q251 183 290 210M248 137Q265 164 288 183','light',1.5) +
-        path('M117 207C142 160 224 131 261 157C226 187 179 200 117 207Z','light') +
-        path('M127 201C155 164 218 142 254 158Q216 196 127 201Z','shade') +
-        path('M134 198Q204 178 249 160Q214 193 134 198Z','side') +
-        line('M8 287C178 229 241 257 291 211','light',3.5) +
-        path('M64 340Q226 318 300 274V287Q227 329 119 340Z')
+        block(22,231,18)+block(39,211,12)+block(54,227,19)+block(247,209,18)+block(267,222,15)+
+        inside('bay',cocoon,
+          path(cocoon,'glass')+
+          path('M5 176H291V248Q277 204 150 203Q23 204 5 248Z','mist')+
+          path('M150 187Q261 193 261 285H295V187Z','side')+
+          repeat(24,i=>{
+            const x=-76+i*19;
+            return line(`M${x} 282q17 -47 82 -101M${300-x} 282q-17 -47 -82 -101`,'light',2.05);
+          })+
+          path('M6 253Q40 280 71 248Q102 219 150 219Q198 219 229 248Q260 280 294 253V290H6Z','shade')+
+          line('M6 248Q40 275 71 243Q102 214 150 214Q198 214 229 243Q260 275 294 248','paper',3)
+        )+
+        line('M16 256C17 207 72 188 150 188S283 207 284 256','side',1.3)+
+        path('M32 265Q58 265 86 243Q113 224 150 224Q189 224 214 243Q242 265 268 265V281H32Z','mist')+
+        path('M78 254Q114 226 150 226Q186 226 222 254Z','shade')+
+        path('M78 254Q101 236 113 236Q150 250 187 236Q199 236 222 254Z','side')+
+        repeat(3,i=>line(`M${89+i*7} 251l17 -10 14 9M${211-i*7} 251l-17 -10 -14 9`,'light',1.3))+
+        rect(46,252,208,3,'paper')+
+        band(35,258,230,23,22,'shade','paper',2.4)+
+        line('M30 268H270','paper',2.5)+
+        trees([19,270,8],[27,274,5],[280,272,6])
     },
     {
       rank:'3', zh:'深圳大运中心', en:'Shenzhen Universiade Center', area:'龙岗', district:'Longgang',
-      note:'隔着湖看大运中心，水晶般的尖角在水里又拼出一排倒影。',
-      detail:'Look across the lake for a second row of crystal peaks reflected in the water.',
+      note:'沿湖看大运体育场，折起的三角玻璃将山峰的轮廓留在屋顶上。',
+      detail:'By the lake, folds of triangular glazing echo the hills above the stadium.',
       art:
-        path('M0 250Q56 190 94 208L171 179Q259 132 300 192V280H0Z','mist') +
-        path('M0 257L300 242V340H0Z','glass') +
-        path('M2 256L24 224L42 229L77 189L89 222L109 214L123 255Z') +
-        path('M2 256L42 229L28 255M42 229L77 189L70 254M70 254L109 214L89 254Z','side') +
-        path('M89 256L102 170L128 179L176 84L198 145L251 112L244 168L291 160L272 253Z') +
-        path('M89 256L128 179L111 247L176 84L174 251L198 145L244 168L251 112L216 248L291 160L272 253Z','side') +
-        path('M89 256L111 247L102 170M174 251L176 84L198 145M216 248L244 168L291 160Z','shade') +
-        path('M111 247L154 199L176 84M174 251L216 248L244 168M244 168L256 236L291 160Z','glass') +
-        line('M102 170L111 247L176 84L174 251L198 145L244 168L216 248L291 160M128 179L154 199L174 251L208 192L244 168M154 199L198 145L216 248','light',2.3) +
-        path('M0 257L228 244L300 248V252L0 264Z') +
-        path('M46 263L77 288L90 265L108 279L112 258L131 284L175 332L190 301L197 309L220 267L252 289L247 265L292 279L270 254Z','side','opacity=".55"') +
-        line('M16 272H113M218 270H286M113 282H183M155 301H212M48 314H193M120 322H260','light',2.5)
+        path('M6 281V235L42 204L65 211L120 183L208 220L253 186L294 217V281Z','mist')+
+        band(42,252,216,29,24,'shade','paper',2.3)+
+        path(crystal,'paper')+
+        repeat(2,i=>group(i?'translate(300 0) scale(-1 1)':'',
+          path('M16 235L37 206L48 214L33 267ZM48 214L79 180L73 253ZM98 192L123 168L136 252Z',i?'side':'glass')+
+          path('M33 267L48 214L73 253ZM73 253L98 192L136 252ZM123 168L150 187V228L136 252Z',i?'shade':'side')+
+          path('M79 180L98 192L73 253ZM48 214L79 180L60 208ZM107 213L123 168L98 192Z',i?'glass':'mist')+
+          path('M33 267L73 253L98 267L136 252L150 267Z','shade')+
+          line('M16 235L48 214L33 267L73 253L48 214L79 180L73 253L98 192L136 252L123 168M73 253L98 267L136 252L150 267M136 252L150 226','light',2.15)+
+          line('M28 256L40 236L61 235L63 199M76 215L95 201L92 241L120 227L112 180M130 203L150 185','light',1.2)
+        ))+
+        line(crystal,'side',1.3)+
+        rect(32,267,236,4,'paper')+rect(40,271,220,2,'edge')+
+        trees([12,269,9],[29,272,6],[267,274,5],[284,269,9])
     },
     {
       rank:'4', zh:'何香凝美术馆', en:'He Xiangning Art Museum', area:'南山', district:'Nanshan',
-      note:'沿着水池边的白色栏杆走向入口，看看树影怎样落在白墙上。',
-      detail:'Follow the white railings beside the pool and watch the shadows of the trees cross the gallery walls.',
+      note:'镜池上方，一块方形玻璃窗嵌在浅色石墙里，窗下立着一枚金属卵石。',
+      detail:'A square bay window and a polished metal stone interrupt the pale grid above the pool.',
       art:
-        path('M0 256V159Q13 127 50 148Q69 126 92 164Q138 137 150 205Q172 181 188 207V256Z','mist') +
-        path('M206 254Q223 201 220 159Q191 175 177 152Q160 117 184 105Q171 73 222 67Q244 36 270 67Q293 59 300 73V233Z','mist') +
-        path('M21 256L39 218L35 194L12 168L38 189L43 146L47 194L75 168L45 207L44 254ZM258 225L274 133L250 97L277 123L288 87L283 145L300 131V142L282 162L280 226Z','side') +
-        path('M0 260L300 232V340H0Z','glass') +
-        path('M25 254V208L93 183L210 191L269 185V245Z','side') +
-        path('M45 245V201L172 189V238Z','shade') +
-        ribs(11,[45,201],[172,189],[45,245],[172,238],'light',1.9) +
-        path('M32 207V188L154 171V191Z') +
-        path('M140 244V143L202 129L261 143V244Z') +
-        path('M202 129L261 143V244L202 242Z','side') +
-        path('M152 242V159L191 152V242Z','glass') +
-        path('M152 242V159L191 152V157L157 164V242Z','shade') +
-        line('M168 161V242M180 158V241M156 184L191 179M156 205L191 201','light',1.7) +
-        path('M117 245V203L183 195L219 199V205L129 211V245Z') +
-        path('M129 211L183 204V242L129 245Z','shade') +
-        path('M138 216L176 213V242L138 245Z','side') +
-        path('M0 340L128 242L201 238L270 340Z') +
-        path('M0 340L128 242L150 242L71 340ZM201 238L270 340H238Z','side') +
-        ribs(10,[128,242],[5,340],[201,238],[258,340],'mist',1.6) +
-        line('M0 302L128 231H143M264 340L203 225H190','shade',4) +
-        line('M0 300L128 229H143M262 340L202 224H190','light',4) +
-        ribs(6,[0,301],[128,230],[0,340],[128,244],'light',3) +
-        ribs(5,[202,225],[262,340],[202,241],[234,340],'light',3)
+        trees([25,235,21],[12,251,12],[58,221,21],[224,204,22],[270,220,21],[285,246,11])+
+        rect(72,167,75,40,'mist')+rect(190,182,48,21,'glass')+
+        rect(44,186,214,87,'paper')+
+        line('M44 272V186H258V272','side',1.3)+
+        group('',courses(44,198,214,12,6,'side',1.25)+
+          repeat(13,i=>line('M'+(59+15*i)+' 186v86','side',1.2)),'opacity=".63"')+
+        rect(56,198,68,61,'side')+rect(55,195,64,58,'paper')+
+        band(58,198,58,52,4,'glass','light',1.8)+
+        courses(58,212,58,13,3,'paper',1.6)+
+        path('M58 250V222L88 206L107 210L116 224V250Z','side','opacity=".6"')+
+        rect(169,229,74,44,'side')+band(175,234,62,39,7,'shade')+
+        rect(165,229,80,5,'paper')+rect(176,246,61,2,'light')+
+        treads(163,272,87,3)+
+        rect(41,272,117,9,'side')+rect(38,271,123,3,'light')+
+        path('M76 271Q59 269 66 260Q72 252 88 253Q100 253 107 264Q109 270 99 271Z','glass')+
+        path('M66 265Q84 270 104 261Q114 272 94 272Q67 274 66 265Z','shade')+
+        line('M67 263Q75 254 88 255','light',1.6)+
+        line('M160 260H253M160 261V276M253 261V276','edge',2)+
+        trees([20,268,10],[35,271,7],[269,266,10],[285,272,6])
     },
     {
       rank:'5', zh:'深圳市当代艺术与城市规划馆', en:'Museum of Contemporary Art and Urban Planning', area:'福田', district:'Futian',
-      note:'站在「两馆」的玻璃幕墙前，顺着金属折面的棱线找入口。',
-      detail:'Stand by the glass facade and follow the folds of the metal skin to the entrance.',
-      art: group('translate(0 34) scale(1 0.9)',
-        path('M0 279L300 252V340H0Z','mist') +
-        path('M18 287L119 238L300 255V287L130 321Z','shadow') +
-        path('M24 272V176L180 105L275 146V258L152 290Z','glass') +
-        path('M24 272V176L152 210V290Z','shade') +
-        ribs(10,[24,176],[152,210],[24,272],[152,290],'side',1.5) +
-        ribs(11,[152,210],[275,146],[152,290],[275,258],'light',1.6) +
-        ribs(5,[152,210],[152,290],[275,146],[275,258],'light',1.25) +
-        path('M24 272L66 202L117 185L187 229L151 290L131 255L80 249Z','side') +
-        path('M24 272L66 202L80 249Z') +
-        path('M131 255L117 185L187 229L151 290Z') +
-        path('M151 290L187 229L233 199L192 258Z','shade') +
-        path('M15 162L175 96L284 132L235 209L151 241L78 197L31 203Z') +
-        path('M15 162L175 96L150 151Z','mist') +
-        path('M31 203L15 162L78 197L152 187L151 241L235 209L284 132L210 156L175 96L152 187L78 197Z','side') +
-        path('M151 241L210 156L284 132L235 209Z','glass') +
-        path('M151 241L78 197L152 187ZM235 209L284 132L271 202L218 235Z','shade') +
-        line('M15 162L150 151L175 96M78 197L150 151L152 187L151 241L210 156L284 132M150 151L210 156','light',1.75) +
-        path('M0 286L152 307L300 273V277L152 314L0 292Z') +
-        line('M12 340L103 307M184 306L262 340','side',1))
+      note:'沿着斜切的金属外墙看，两个展馆在通透的入口上方连成一体。',
+      detail:'Sloping metal folds join the two museums above the glazed entrance.',
+      art:
+        block(54,193,14)+block(248,207,31)+
+        band(59,225,190,56,21,'shade','paper',1.4)+
+        inside('mocape',shell,
+          path(shell,'glass')+
+          path('M22 210L112 159L76 207L121 267H61Z','paper')+
+          path('M22 210L76 207L121 267H61Z','side')+
+          path('M112 159L189 176Q130 218 121 267L76 207Z','mist')+
+          path('M76 207Q147 198 189 176Q126 230 121 267Z','glass')+
+          path('M122 269Q138 215 246 167L201 224L246 269Z','shade')+
+          path('M201 224L246 167L286 210Z','paper')+
+          path('M201 224L286 210L252 267L231 259Z','side')+
+          path('M148 269L201 224L224 269Z','glass')+
+          group('',repeat(15,i=>line(`M${i*25-51} 167l87 107M${i*25} 160l-62 118`,'light',1.3)),'opacity=".56"')+
+          line('M61 267L22 210L76 207L112 159Q151 171 189 176L246 167L201 224L286 210M76 207L121 267Q141 207 246 167','light',2.2))+
+        line(shell,'side',1.3)+
+        path('M94 272Q144 232 181 225L212 272Z','shade')+
+        inside('foldedEntry','M112 272Q144 240 178 232L202 272Z',
+          band(112,231,90,41,9,'glass','paper',1.4)+courses(116,246,78,10,3))+
+        treads(99,271,122,3)+
+        trees([24,261,14],[43,268,8],[258,269,8],[281,261,14])
     },
     {
       rank:'6', zh:'深圳音乐厅', en:'Shenzhen Concert Hall', area:'福田', district:'Futian',
-      note:'走进音乐厅的大厅，仰头看一簇簇钢柱怎样分枝，托起整片屋顶。',
-      detail:'Look up in the foyer to see the steel columns branch out beneath the roof.',
+      note:'隔着琴弦般的玻璃幕墙，五根树状钢柱向上分叉，托住金树大厅的屋顶。',
+      detail:'Through the harp-like glass curtain, five branching columns support the Golden Tree Hall.',
       art:
-        path('M0 169L136 134L300 52V340H0Z','glass') +
-        ribs(15,[0,192],[300,109],[0,306],[300,290],'light',2) +
-        ribs(8,[0,169],[0,323],[300,52],[300,290],'light',1.5) +
-        path('M0 302L300 277V340H0Z') +
-        path('M0 169L136 134L300 52V106L141 194L0 189Z','side') +
-        ribs(10,[142,135],[300,52],[142,194],[300,106],'light',1.25) +
-        path('M0 170L136 137L152 143L0 181Z') +
-        path('M0 271Q47 253 60 219Q85 168 126 205Q141 216 146 258L111 295L0 309Z','side') +
-        path('M0 271Q82 258 146 221V258Q73 290 0 296Z') +
-        line('M0 294Q83 282 145 256M0 282Q76 269 144 242','side',2) +
-        path('M105 340Q180 317 187 267Q192 219 177 191Q162 162 86 154L110 147Q161 150 181 171Q172 142 153 123L173 112L197 159L207 94L219 88L213 159L254 75L271 66Q252 119 226 157L300 88V104Q216 173 212 215Q205 286 260 328Z','shade') +
-        path('M114 340Q199 302 189 206Q183 169 84 156L98 151Q168 157 182 184Q177 150 150 125L160 119Q187 149 192 179L206 96L213 90L201 184Q214 164 231 130L252 75L261 70Q243 137 210 179L300 94V100Q211 176 207 211Q192 292 233 340Z') +
-        path('M140 340Q205 300 192 191Q214 294 191 340Z','glass') +
-        path('M300 181Q255 198 254 233Q248 265 300 279V290Q202 275 218 227Q233 186 300 171Z','light')
+        rect(27,184,81,96,'side')+rect(221,174,46,107,'mist')+
+        rect(46,176,21,104,'shade')+rect(215,171,28,110,'side')+
+        inside('hallGlass',strings,
+          path(strings,'glass')+
+          path('M40 189L76 170L78 265L119 266L108 182L144 160L162 266L209 266L211 157L252 198V271H40Z','side')+
+          path('M40 189L76 170L108 182L144 160L170 183L211 157L251 198L191 190L116 206Z','paper')+
+          repeat(5,i=>group('translate('+(66+41*i)+' 264) scale(.85 1)',
+            path('M-6 0V-37L-24 -81L-10 -59L-3 -39L0 -82L3 -39L10 -59L24 -81L6 -37V0Z','shade')+
+            line('M-2 0V-37L-21 -80M1 -37L20 -80M0 -37V-82','paper',2.3)))+
+          repeat(21,i=>line('M'+(47+10*i)+' 155V267','light',1.4))+
+          courses(42,202,210,17,4,'paper',1.3))+
+        line('M43 189L76 170L108 182L144 160L170 183L211 157L251 198','edge',1.8)+
+        rect(31,253,235,4,'paper')+rect(42,257,210,4,'shade')+
+        band(46,261,202,13,18,'side','light',2.4)+treads(41,273,216,3)+
+        trees([21,261,13],[275,260,14])
     },
     {
       rank:'7', zh:'深圳图书馆北馆', en:'Shenzhen Library North Branch', area:'龙华', district:'Longhua',
-      note:'顺着外墙的菱形石片望上去，留意每一排石片下缘的细小阴影。',
-      detail:'Look up the diamond-patterned facade for the fine shadow beneath each row of stone panels.',
-      art: group('translate(0 31) scale(1 0.909)',
-        path('M0 270L300 247V340H0Z','mist') +
-        path('M29 274L163 239L300 252V278L217 311Z','shadow') +
-        path('M34 266V167L197 103L268 135V270L194 295Z','glass') +
-        path('M194 295V190L268 165V270Z','shade') +
-        ribs(19,[34,217],[194,241],[34,266],[194,295],'light',1.4) +
-        ribs(9,[194,241],[268,216],[194,295],[268,270],'side',1.25) +
-        path('M23 165L193 100L278 130V229L193 261L23 227Z') +
-        path('M193 100L278 130V229L193 261Z','side') +
-        group('matrix(1 .087 0 1 23 164)',repeat(8, i => {
-          const h = 8 + i * 1.35;
-          const x = 10.5 + 21 * i;
-          return repeat(4, j => {
-            const y = +(64 + i * 2.25 - (j + .95) * 2 * h).toFixed(1);
-            return group('translate('+x+' '+y+') scale(1 '+(h/10).toFixed(2)+')',
-              path('M0 -10L10.5 0L0 10L-10.5 0Z','glass') +
-              path('M-10.5 0L0 -10L10.5 0L0 6Z') +
-              path('M-10.5 0L0 6L0 10Z','side'));
-          });
-        })) +
-        ribs(8,[193,100],[278,130],[193,261],[278,229],'paper',2.3) +
-        path('M23 163L193 98L278 129L193 104L23 168ZM23 222L193 254L278 224V230L193 263L23 228Z') +
-        path('M0 296L193 322L300 286V290L193 329L0 303Z','light'))
+      note:'北馆外墙用梭形石材交错编织，透过菱形空隙还能看见后面的玻璃。',
+      detail:'Spindle-shaped stone panels weave a screen of diamond openings over the library glazing.',
+      art:
+        block(12,212,27)+block(25,198,12)+block(249,186,23)+block(276,205,10)+
+        band(46,202,208,79,26,'shade','paper',1.5)+
+        path('M48 272L110 235H120L58 272ZM159 272L221 235H231L169 272Z','glass')+
+        rect(45,254,211,3,'paper')+
+        screen('library',35,155,230,85,4,9)+
+        rect(35,154,230,3,'paper')+rect(35,240,230,4,'side')+
+        rect(45,244,210,4,'shade')+rect(91,259,118,4,'light')+
+        band(95,263,110,18,7,'glass','light',2)+
+        trees([15,262,11],[34,267,8],[266,266,9],[287,261,11])
     },
     {
       rank:'8', zh:'深圳美术馆（新馆）', en:'Shenzhen Art Museum (New Building)', area:'龙华', district:'Longhua',
-      note:'站在雕塑广场中央，抬头看悬挑的展厅怎样把天空框成一幅画。',
-      detail:'From the sculpture plaza, look up at the patch of sky framed by the overhanging galleries.',
-      art: group('translate(0 15) scale(1 0.956)',
-        path('M0 291L300 257V340H0Z','mist') +
-        path('M26 278L165 249L300 267V288L148 304Z','shadow') +
-        path('M32 278V192L153 165L274 183V260L159 283Z','glass') +
-        ribs(17,[32,192],[274,183],[32,278],[274,260],'light',1.7) +
-        path('M20 278V154L185 117L287 141V207L243 218V278L174 293V215L68 201V285Z') +
-        path('M174 293V215L184 174L287 141V207L243 218V278Z','side') +
-        path('M68 201L174 215L243 218L287 207L159 191Z','shade') +
-        path('M69 201L113 197V269L68 285Z','side') +
-        path('M186 223L232 216V272L186 281Z','glass') +
-        ribs(5,[186,223],[232,216],[186,281],[232,272],'light',2) +
-        repeat(8,i => {
-          const x = 20 + 20 * i, y = 154 - 4.5 * i, h = 40 + i * 7.6;
-          return path('M'+x+' '+y+'l20 -4.5 -20 '+h+'Z','mist');
-        }) +
-        path('M20 154L185 117L287 141L174 215L185 125Z','paper') +
-        line('M20 154L185 117L287 141','mist',1.75) +
-        ribs(7,[184,119],[287,141],[174,211],[287,207],'mist',2.2) +
-        path('M0 287L154 304L300 266V277L154 320L0 296Z') +
-        path('M0 296L154 320L300 277V281L154 327L0 300Z','side') +
-        ellipse(116,281,33,4,'shadow') +
-        path('M117 281C74 261 123 243 102 219C158 243 103 263 123 281Z','shade') +
-        path('M115 281Q76 264 101 242Q90 267 115 264Q143 260 129 233Q171 266 115 281Z','glass'))
+      note:'大台阶尽头是悬挑的展厅，檐下的阴影一直延伸到入口。',
+      detail:'A broad stair leads into the shadow cast by the gallery cantilever.',
+      art:
+        block(17,193,24)+block(243,180,16)+block(264,194,18)+
+        band(42,205,216,76,18,'shade','paper',1.4)+
+        rect(44,205,48,76,'side')+rect(208,205,48,76,'side')+
+        rect(43,211,213,23,'shade')+
+        screen('museum',23,163,254,52,3,14,true)+
+        rect(22,161,256,4,'paper')+rect(22,214,256,3,'light')+rect(23,217,254,7,'side')+
+        rect(55,224,27,51,'paper')+rect(77,224,5,51,'side')+
+        rect(218,224,27,51,'paper')+rect(240,224,5,51,'side')+
+        rect(100,246,100,4,'light')+band(104,250,92,10,10,'side')+
+        treads(44,259,212,7)+
+        repeat(3,i=>rect(96+i*53,255,2,26,'light'))+
+        trees([25,266,11],[274,266,11])
     },
     {
       rank:'9', zh:'海上世界文化艺术中心', en:'Sea World Culture and Arts Center', area:'南山', district:'Nanshan',
-      note:'沿室外大阶梯走上屋顶，看看三个白色展亭各自朝向哪一片风景。',
-      detail:'Take the outdoor stairs to the roof and see which view each of the three white pavilions faces.',
+      note:'白色悬挑体量下，长阶把屋顶花园与蛇口的海滨步道连在一起。',
+      detail:'Beneath white cantilevers, long flights of steps connect the roof garden to the Shekou waterfront.',
       art:
-        path('M0 222Q68 176 119 191L169 151L224 180Q269 164 300 201V340H0Z','mist') +
-        path('M0 264L300 234V340H0Z','glass') +
-        path('M14 264V206L173 162L285 203V268L123 294Z') +
-        path('M123 294V235L285 203V268Z','shade') +
-        ribs(18,[123,235],[285,203],[123,294],[285,268],'paper',2.5) +
-        path('M14 206L173 162L285 203L123 235Z','mist') +
-        path('M94 194V149L163 131L213 144V187L137 204Z') +
-        path('M163 131L213 144V187L163 181Z','side') +
-        path('M30 207V173L91 158L169 177V207L110 226Z') +
-        path('M110 226V192L169 177V207Z','side') +
-        path('M36 178L104 195V220L36 204Z','glass') +
-        path('M180 217V171L244 155L282 169V205L220 222Z') +
-        line('M94 149L163 131L213 144M30 173L91 158L169 177M180 171L244 155L282 169','mist',1.75) +
-        path('M220 222V184L282 169V205Z','side') +
-        path('M225 188L277 175V201L225 216Z','glass') +
-        path('M0 303L103 228L146 235L64 316Z','side') +
-        path('M0 307L103 228L134 234L48 314Z') +
-        ribs(14,[0,307],[103,228],[48,314],[134,234],'edge',1.55) +
-        path('M0 302L105 223L105 230L0 312ZM50 311L135 229V237L51 319Z') +
-        path('M0 314L61 320L300 275V282L61 329L0 324Z') +
-        line('M170 323H258M92 333H189M233 306H300','light',2.4)
+        path('M8 281V233L51 199L67 205L122 176Q152 183 182 212L218 209L250 189L292 211V281Z','mist')+
+        rect(33,229,236,52,'paper')+
+        band(44,232,211,43,20,'shade','paper',2)+
+        rect(41,252,220,4,'light')+rect(38,229,224,6,'side')+
+        path('M32 228V222Q36 214 42 219Q46 210 52 218V228ZM101 228V214Q105 210 110 216V228ZM197 228V217Q201 206 208 215V228Z','side')+
+        rect(50,194,52,33,'paper')+rect(51,218,51,10,'glass')+
+        rect(112,170,84,49,'paper')+band(120,176,68,35,8,'glass','paper',1.45)+
+        rect(111,217,86,4,'light')+rect(116,221,75,9,'shade')+
+        rect(207,186,60,40,'paper')+rect(205,219,65,9,'side')+
+        line('M50 217V194H102V217M112 216V170H196V216M207 218V186H267V218','side',1.35)+
+        band(218,192,45,20,3,'glass','paper',1.35)+rect(29,227,242,4,'light')+
+        // The stair at the edge is seen in profile, the waterfront stair face-on.
+        path('M14 281L75 233H99V281Z','side')+
+        repeat(12,i=>rect(14+5*i,277-i*4,5,4,'paper'))+
+        line('M14 276L73 229H98','light',3)+
+        treads(114,231,72,17)+rect(111,229,5,52,'light')+rect(184,229,5,52,'light')+
+        path('M205 281L220 272Q228 255 241 260Q242 244 255 246Q260 234 269 238V281Z','side')+
+        path('M193 276H225V265H242V253H258V242H272V281H193Z','mist')+
+        line('M193 276H225V265H242V253H258V242H272','light',2.2)+
+        trees([94,265,7],[272,268,9],[285,272,6])
     },
     {
       rank:'10', zh:'坪山大剧院', en:'Pingshan Theater', area:'坪山', district:'Pingshan',
-      note:'沿着外墙上的斜线往上看，透过玻璃能望见通向空中花园的步道。',
-      detail:'Trace the diagonal across the facade to spot the walkway to the elevated garden behind the glass.',
-      art: group('translate(0 21) scale(1 0.938)',
-        path('M0 276L300 254V340H0Z','mist') +
-        path('M36 277L138 251L300 270V289L199 313Z','shadow') +
-        path('M33 271V159L192 116L270 139V272L192 297Z','glass') +
-        path('M192 116L270 139V272L192 297Z','shade') +
-        ribs(17,[33,183],[192,137],[33,271],[192,297],'light',1.6) +
-        ribs(8,[192,148],[270,162],[192,297],[270,272],'side',1.9) +
-        path('M23 154L192 110L280 134V162L192 144L170 146L23 243Z') +
-        path('M192 110L280 134V162L192 144Z','side') +
-        repeat(12,i => repeat(10-Math.floor(i*.75),j =>
-          circle(32+i*13,160-i*3.3+j*7.4,1.25,'edge'))) +
-        path('M25 246L170 151H191V155L172 157L25 252Z','shade') +
-        path('M24 255L169 166L191 164V177L172 178L24 263Z') +
-        path('M63 265L184 196L279 211V263L192 288Z') +
-        path('M192 198L279 211V263L192 288Z','side') +
-        path('M178 194Q176 175 194 180Q202 148 226 174Q251 166 251 190Q267 185 271 209Z','mist') +
-        line('M201 199L206 172M206 189L217 178M239 203L235 181M238 197L245 187','edge',1.5) +
-        ribs(6,[192,200],[279,212],[192,288],[279,263],'paper',1.3) +
-        path('M0 295Q166 338 300 288V307Q176 353 0 304Z'))
+      note:'在水平折板的下方，宽阔台阶通向玻璃门厅，侧面坡道沿绿地折返。',
+      detail:'Broad steps reach the glass lobby beneath folded horizontal screens. A switchback path climbs the garden beside it.',
+      art:
+        path('M5 281V249Q67 220 126 249H183Q249 213 295 228V281Z','mist')+
+        rect(54,155,80,67,'mist')+rect(137,143,57,39,'side')+
+        courses(137,146,57,4,7,'light',1.5)+
+        band(49,208,204,73,19,'glass','paper',2)+
+        rect(57,229,191,7,'shade')+
+        rect(28,171,143,67,'side')+rect(171,171,101,48,'mist')+
+        courses(28,171,244,6,8,'light',2.5)+courses(28,174,244,6,8,'edge',1.3)+
+        courses(28,219,143,6,4,'light',2.5)+rect(28,238,143,4,'shade')+
+        rect(171,219,101,4,'side')+
+        rect(213,203,40,9,'shade')+band(214,203,38,8,5,'side')+
+        band(71,242,83,15,8,'shade','paper',1.5)+
+        rect(45,241,10,33,'paper')+rect(161,242,9,26,'paper')+
+        treads(52,257,116,8)+
+        path('M164 281Q184 239 227 235T294 222V281Z','side')+
+        path('M182 281L260 255L209 246L278 224L291 224L226 245L277 254L196 281Z','paper')+
+        line('M181 278L248 256M205 245L270 224M237 244L276 251','edge',1.4)+
+        line('M195 280L277 254L227 245L290 224','light',1.5)+
+        trees([14,259,11],[34,266,9],[275,264,12],[289,270,8])
     },
     {
       rank:'J', zh:'深圳市天文台', en:'Shenzhen Observatory', area:'大鹏新区', district:'Dapeng',
-      note:'从西涌海边往山上望，白色观测圆顶就立在海岸线的转弯处。',
-      detail:'Look up from Xichong Beach for the white observatory dome above the bend in the coast.',
+      note:'两座白色圆顶并立在西涌海边的山脊上，栈道从观测台下方绕过山坡。',
+      detail:'Two white domes rise on the Xichong headland. The coastal walk winds around the slope below.',
       art:
-        circle(251,66,29,'mist') +
-        path('M0 240H300V340H0Z','glass') +
-        path('M0 241Q18 209 45 229Q71 207 116 240Z','mist') +
-        line('M0 247H116M22 255H70M0 269H65M33 291H96M4 319H48','light',2) +
-        path('M61 340L83 284L112 262L116 231L159 208L218 192L262 213L300 202V340Z','side') +
-        path('M61 340L83 284L112 262L104 301L124 277L161 233L145 278L92 340ZM142 340L231 221L202 284L177 302L175 340Z','mist') +
-        path('M145 212V143H243V212Q195 233 145 212Z') +
-        path('M201 222Q232 219 243 212V143H201Z','side') +
-        ellipse(194,147,49,13,'shade') +
-        path('M145 144A49 49 0 0 1 243 144Q194 164 145 144Z') +
-        path('M194 95Q237 103 243 144Q230 152 203 154Q224 103 194 95Z','side') +
-        path('M179 97Q146 111 149 146L165 150Q162 108 190 95Z','shade') +
-        line('M189 95Q159 109 165 150M176 98Q146 112 148 145','light',3) +
-        path('M145 168Q192 185 243 168V180Q194 199 145 179Z','shade') +
-        ribs(9,[145,166],[243,166],[145,190],[243,190],'paper',2.2) +
-        path('M129 206Q193 232 259 206V218Q192 245 129 217Z') +
-        path('M107 340L226 270L151 250L262 215L300 221V233L205 250L283 266L180 340Z','shade') +
-        path('M80 340L220 269L142 249L260 213L300 217V223L184 249L262 266L144 340Z') +
-        ribs(13,[80,340],[220,269],[144,340],[262,266],'side',2) +
-        line('M87 330L220 262L142 241L259 205M201 249L270 264L157 336','light',2.1)
+        path('M0 281V263Q16 253 33 258Q60 244 84 259L118 249L181 259L235 233L264 242L300 224V281Z','mist')+
+        path('M21 281Q43 241 81 231L108 211H206L246 228Q263 250 298 266V281Z','side')+
+        dome(109,204,21)+dome(182,178,33)+
+        rect(82,222,57,10,'paper')+rect(136,207,91,20,'paper')+
+        band(147,210,70,11,8,'shade')+rect(134,223,96,5,'light')+
+        path('M22 281L32 267L61 257L69 240L118 229L133 236L165 224L215 232L238 218L286 265L300 266V281Z','mist')+
+        path('M44 281L84 250L120 240L74 273L130 263L167 233L216 238L232 224L300 271V281Z','side')+
+        path('M75 281L150 259L167 244L205 255L239 237L280 276L298 281Z','shade')+
+        path('M64 277L85 268L102 246L155 233L210 249L253 257L289 276V280L251 261L209 253L155 237L105 250L88 272L64 281Z','paper')+
+        line('M65 271L85 262L102 240L155 227L210 243L253 251L289 270','edge',1.6)+
+        line('M65 271v6M85 262v6M102 240v6M119 236v6M137 231v6M155 227v6M173 232v6M191 237v6M210 243v6M231 247v6M253 251v6M271 260v6M289 270v6','edge',1.35)
     },
     {
       rank:'Q', zh:'深圳科学技术馆', en:'Shenzhen Science and Technology Museum', area:'光明', district:'Guangming',
-      note:'从公园一侧望去，银色外墙在中庭前卷起，露出一整面玻璃。',
-      detail:'From the park, look for the silver facade curling up to reveal the glass atrium.',
-      art: group('translate(0 10) scale(1 0.971)',
-        path('M0 271Q168 253 300 264V340H0Z','mist') +
-        ellipse(154,274,138,23,'shadow') +
-        path('M33 210C45 124 272 111 274 201L258 258Q151 295 55 264Z','glass') +
-        path('M46 244Q212 195 273 180L267 225Q174 246 107 276L54 265Z','shade') +
-        ribs(17,[51,196],[274,149],[68,266],[257,257],'light',1.6) +
-        path('M58 268C38 242 7 209 14 193C28 163 160 102 237 117Q299 130 286 188C276 218 262 254 244 265C173 294 144 266 189 240C228 217 261 182 236 170C201 155 22 230 58 268Z') +
-        path('M58 268Q30 230 15 202Q59 166 152 153C224 141 267 142 285 164C275 212 236 227 189 240C229 217 261 182 236 170C201 155 22 230 58 268Z','side') +
-        path('M189 240Q278 211 286 171Q275 248 244 265Q174 291 170 266Q240 252 255 225Z','glass') +
-        repeat(7,i => line('M'+(15+i*3.8)+' '+(195+i*6.5)+'C'+(77-i*6)+' '+(147+i*7)+' 236 '+(93+i*7)+' '+(285-i*5.5)+' '+(152+i*5),'light',1.75)) +
-        line('M58 268C22 230 201 155 236 170C261 182 228 217 189 240Q131 279 218 274M169 260Q253 234 280 198M173 268Q247 249 272 224','light',2.8) +
-        path('M0 289Q106 324 300 272V285Q97 326 0 303Z','light') +
-        path('M16 340Q195 317 300 294Q236 320 134 340Z'))
+      note:'面向城市的一侧浑圆光洁，朝湖的一侧逐层退开，露出长窗和露台。',
+      detail:'The rounded steel shell opens toward the lake in a series of terraces lined with long windows.',
+      art:
+        path('M2 281V241Q13 220 46 223Q72 224 112 212L204 225Q241 214 254 209Q272 202 298 197V281Z','mist')+
+        band(62,256,182,25,17,'shade','paper',2)+
+        inside('globe',sphere,
+          path(sphere,'paper')+
+          path('M126 170C264 164 297 259 196 265L231 280H292V158H126Z','side')+
+          path('M246 176Q311 225 234 273L271 275L292 194Z','shade')+
+          repeat(11,i=>{
+            const x=149+i*11;
+            return line(`M${x-26} 165Q${x+46} 210 ${x+7} 276`,'side',1.3,'opacity=".57"');
+          })+
+          path('M6 200Q38 166 151 180Q231 191 213 196C168 200 123 207 113 211C177 205 241 218 220 222Q133 231 106 238Q210 226 250 244Q248 247 219 250Q113 261 74 283H0Z','shade')+
+          repeat(19,i=>line('M'+(39+10*i)+' 171v112','paper',1.3,'opacity=".52"'))+
+          path('M55 200C88 174 198 173 230 198C186 176 107 183 80 200Q112 190 208 197Q122 198 63 222Z','paper')+
+          path('M28 239Q66 197 220 222Q101 214 34 256ZM32 259Q94 228 244 245Q118 245 77 274H45Z','mist')+
+          line('M51 222Q109 188 221 197M29 242Q65 201 225 222M33 260Q95 230 243 245','light',2.5)+
+          path('M60 278C148 248 245 277 277 230Q261 269 241 276Z','side')
+        )+
+        line('M84 194Q83 175 150 170C207 166 258 172 272 204','side',1.4)+
+        trees([11,258,9],[28,264,12],[45,272,7],[257,273,7],[272,264,12],[290,250,8])
     },
     {
       rank:'K', zh:'深圳市民中心', en:'Shenzhen Civic Center', area:'福田', district:'Futian',
-      note:'从莲花山顶向南看，方塔和圆塔从市民中心起伏的屋顶上探出头来。',
-      detail:'Look south from Lianhua Hill for the square and round towers rising above the undulating roof.',
+      note:'从南广场望去，大屋顶自中间向两翼舒展，一圆一方两座塔楼托住弧线。',
+      detail:'Above the south plaza, a cylindrical tower and a square tower support the sweeping roof.',
       art:
-        path('M0 255V202H17V181H34V203H56V189H84V231H123V193H154V146H170V212H223V171H246V195H259V159H275V204H300V272Z','mist') +
-        path('M0 264L300 256V340H0Z') +
-        path('M0 280L71 247L259 246L300 284L159 281Z','shadow') +
-        path('M13 242V195L151 221L289 188V247L151 272Z','glass') +
-        path('M13 206Q64 248 151 225Q213 204 289 201V227Q242 214 153 246Q52 264 13 222Z','shade') +
-        ribs(33,[13,207],[289,199],[13,244],[289,248],'light',1.85) +
-        path('M14 224L151 251L289 221V245L151 272L14 244Z') +
-        path('M90 259V149L125 142L148 147V263Z') +
-        path('M125 142L148 147V263L125 264Z','shade') +
-        ribs(10,[90,149],[90,259],[125,142],[125,264],'side',1.6) +
-        path('M164 149H219V258Q191 271 164 258Z','side') +
-        path('M164 149H193V264Q174 262 164 258Z','paper') +
-        ellipse(191.5,149,27.5,8,'light') +
-        ellipse(191.5,149,23,5,'mist') +
-        repeat(9,i=>line('M164 '+(155+i*11)+'q27 14 55 0','side',1.3)) +
-        path('M0 182C106 264 214 136 300 190L286 211C210 198 93 274 22 215Z','shade') +
-        path('M0 182C106 248 209 140 300 190Q286 195 273 204C171 183 105 272 19 206Z') +
-        path('M0 182C100 257 208 138 300 190C188 158 118 269 15 201Z','side') +
-        line('M0 182C106 248 209 140 300 190','light',3.1) +
-        path('M0 324L126 270L173 270L300 320V340L174 275H126L0 340Z','side') +
-        path('M40 340L130 270H168L260 340Z','mist') +
-        ribs(8,[130,270],[40,340],[168,270],[260,340],'light',2.5)
+        path('M0 281V230Q18 216 38 219Q67 218 95 201Q114 189 132 196Q148 191 166 192Q180 186 208 201T249 219Q267 218 300 238V281Z','mist')+
+        path('M0 281V247Q26 219 61 230Q80 218 109 219L177 222Q253 203 300 242V281Z','side','opacity=".46"')+
+        band(18,250,264,31,34,'glass','light',1.6)+
+        courses(18,251,264,6,5,'light',1.4)+
+        band(84,236,132,45,18,'shade','paper',1.4)+
+        courses(84,243,132,6,4,'side',1.3)+
+        rect(109,207,26,59,'glass')+rect(129,207,6,59,'side')+
+        rect(165,207,26,59,'shade')+
+        line('M109 207H135M165 207H191','light',2)+
+        path(wing+'L288 227C240 282 190 228 150 228S60 282 12 227Z','shade')+
+        line(wing,'paper',2.5)+line(wing,'edge',1.4)+
+        repeat(2,i=>{
+          const x=i?215:17;
+          return rect(x,249,68,4,'paper')+rect(x,271,68,3,'paper')+
+            repeat(6,j=>rect(x+4+11*j,253,3,28,'light'));
+        })+
+        rect(99,262,102,6,'paper')+band(100,264,100,7,12,'shade')+
+        treads(96,271,108,4)+
+        trees([9,271,7],[23,270,9],[39,273,5],[57,273,6],[74,270,8],[88,274,5],
+          [212,274,5],[226,270,8],[243,273,6],[261,273,5],[277,270,9],[291,271,7])
     }
   ];
 };

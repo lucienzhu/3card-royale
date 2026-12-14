@@ -35,6 +35,47 @@ async function audit(p,language){
     }
   }
 }
+// Use the same browser rasterizer as the deck. A visible pixel in the index
+// area competes with the suit on a small card, even if it is clear at print size.
+async function checkReliefs(p,deck){
+  const plates=deck.map(({key})=>[key,fs.readFileSync(path.join(dir,'landmarks',key+'.svg'),'utf8')]);
+  await p.evaluate(async plates=>{
+    const canvas=document.createElement('canvas');
+    canvas.width=300;canvas.height=340;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    for(const [key,svg] of plates){
+      const img=new Image();
+      img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      await img.decode();
+      ctx.clearRect(0,0,300,340);
+      ctx.drawImage(img,0,0,300,340);
+      const alpha=ctx.getImageData(0,0,300,281).data;
+      let ink=false;
+      for(let y=0;y<281;y++)for(let x=0;x<300;x++){
+        if(!alpha[4*(300*y+x)+3])continue;
+        if(x<138&&y<130)throw Error(key+' overlaps index');
+        if(y<280)ink=true;
+      }
+      if(!ink)throw Error(key+' empty skyline');
+    }
+    const fixture=document.createElement('div');
+    fixture.style.cssText='position:fixed;top:0;left:0;visibility:hidden';
+    fixture.innerHTML=V3.card(8)+V3.card(13,{level:2});
+    document.body.append(fixture);
+    for(const width of [32,48,62,78,110,111,115,180,300]){
+      fixture.style.setProperty('--cw',width+'px');
+      for(const face of fixture.querySelectorAll('.pc')){
+        const plate=face.querySelector('.engraving,.imprint').getBoundingClientRect();
+        const idx=face.querySelector('.idx').getBoundingClientRect();
+        if(Math.abs(plate.height-plate.width*340/300)>.1)throw Error('Distorted relief at '+width);
+        if(idx.bottom>plate.top+plate.width*130/300||idx.right>plate.left+plate.width*138/300)
+          throw Error('Index outside safe area at '+width);
+      }
+    }
+    fixture.remove();
+  },plates);
+}
+
 async function journey(p){
   await p.setViewportSize({width:390,height:844});
   await p.goto(url('index.html?lang=zh-CN'));
@@ -81,6 +122,7 @@ async function journey(p){
     assert.equal(c.caption,c.place);
     assert.ok(c.plate.includes('/landmarks/'+c.key+'.svg'),c.key);
   }
+  await checkReliefs(p,deck);
   await nav('design-system.html');
   assert.deepEqual(await face('#ds-wild .wild'),gold);
   assert.equal(await p.inputValue('#ds-theme'),'dark');

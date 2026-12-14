@@ -8,7 +8,7 @@
   box-shadow:inset 0 0 0 max(.003em,.7px) var(--edge-color),var(--depth,var(--card-shadow));
 }
 .pc .idx{
-  --index:clamp(.274em,calc(.207em + 11px),.37em);
+  --index:clamp(.274em,calc(.207em + 11px),.355em);
   font:800 var(--index)/1 Rank,Arial,sans-serif;font-variant-numeric:tabular-nums;
   display:flex;align-items:center;flex-direction:column;
   position:absolute;left:.15em;top:.23em;z-index:1;
@@ -79,13 +79,14 @@
   .pc.declared:not(.setting) .watermark{right:48%;bottom:52%;width:43%}
 }
 @container card (max-width:110px){
-  .pc .engraving,.pc .imprint{top:27%}
+  /* Keep the full elevation at every size. The index clears its skyline. */
+  .pc .idx{top:.16em}
   .pc .engraving{opacity:.68}
   .pc .imprint.original{opacity:.32}
   .pc.declared:not(.setting) .imprint.cast{opacity:.46}
 }
 @container card (max-width:48px){
-  .pc .idx{left:.08em;top:.16em}
+  .pc .idx{left:.08em}
 }
 .spread{display:flex;align-items:center;justify-content:center;min-height:calc(var(--cw)*1.4);gap:var(--gap,5px)}
 .spread.long{gap:0}

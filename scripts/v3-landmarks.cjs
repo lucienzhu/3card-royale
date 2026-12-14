@@ -4,9 +4,9 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const GK=require('../gamecore.js');
 const dir=path.join(__dirname,'..','v3');
 const inks={
-  light:'#ffffff',edge:'#b8b6af',paper:['#ffffff','#edebe5'],
-  side:['#c3c1bb','#e6e5df'],shade:['#a4a39e','#d1cfc8'],
-  mist:['#f0efeb','#e5e3dd'],glass:['#d3d4d0','#ffffff','#c4c5c0'],shadow:['#77736c','#77736c']
+  light:'#ffffff',edge:'#aaa8a0',paper:['#fffefa','#e9e7e0'],
+  side:['#bdbbb4','#d8d6cf'],shade:['#918f88','#b6b3ab'],
+  mist:['#f3f2ef','#e4e2dc'],glass:['#c0c0ba','#f4f3ee','#a5a49e'],shadow:['#77736c','#77736c']
 };
 const clean=s=>String(s).replace(/-?\d+\.\d{3,}/g,v=>String(+Number(v).toFixed(2)));
 const ink=k=>Array.isArray(inks[k])?'url(#'+k+')':inks[k]||k;
@@ -19,7 +19,7 @@ function defs(art){
   }).join('\n');
 }
 // Zero-width or zero-height strokes cannot use objectBoundingBox gradients.
-const pen={paper:'#f6f5f2',side:'#cdccc6',shade:'#aeada7',mist:'#e9e8e3',glass:'#dddeda'};
+const pen={paper:'#f8f7f4',side:'#c3c1ba',shade:'#9f9e97',mist:'#e8e7e2',glass:'#cecec8'};
 const attr=s=>s?' '+s:'';
 const shape=(name,geometry,color='paper',extra)=>`<${name} ${geometry} fill="${ink(color)}"${attr(extra)}/>`;
 const tools={
@@ -31,6 +31,44 @@ const tools={
   repeat:(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),
   line:(d,c='edge',w=1,a)=>shape('path',`d="${d}"`,'none',`stroke="${pen[c]||ink(c)}" stroke-width="${w}"${attr(a)}`)
 };
+// All horizons use the same elevation. Reflections are clipped copies of the
+// actual profile. Only the water is broken up into horizontal ripples.
+const shore={
+  spade:{2:'sea',3:'sea',6:'sea'},
+  heart:{A:'sea',9:'lake',Q:'lake',K:'lake'},
+  club:{A:'sea',2:'sea',3:'lake',4:'lake',9:'sea',J:'sea',Q:'lake'},
+  diamond:{A:'sea',3:'lake',4:'lake',5:'lake',6:'lake',8:'marsh',10:'beach',J:'sea',Q:'sea'}
+};
+function elevation(art,suit,rank){
+  const kind=shore[suit][rank]||'land';
+  const water=kind!=='land';
+  const {path,line,rect,repeat}=tools;
+  const pool=kind==='lake';
+  const waves=water?repeat(10,i=>{
+    const y=284+i*5;
+    const start=((i*67)%80)-47;
+    return repeat(3,j=>{
+      const x=start+j*127+(i*j%7)*5;
+      const length=(pool?74:49)+(i*23+j*17)%44;
+      return path(`M${x} ${y+j%2}l${length} -.65 -12 ${pool?1.6:2.1}Z`,i%4===2?'side':'light');
+    });
+  }):'';
+  let ground=rect(0,281,300,59,'url(#ground)');
+  if(water){
+    ground+='<g mask="url(#ripple)"><use href="#profile" transform="translate(0 561) scale(1 -1)"/></g>'+waves;
+    if(kind==='marsh')ground+=path('M0 305C40 298 112 309 167 302Q195 301 210 304Q82 313 0 311ZM67 325Q190 315 300 311V340H0Z','paper');
+    if(kind==='beach')ground+=path('M0 302C68 307 166 340 300 315V340H0Z','paper')+line('M0 305C63 310 187 342 300 319','light',2);
+  }else{
+    // A soft edge under a horizontal cut. Long lines stay parallel on the paper.
+    ground+=path('M0 282H300L199 286H49Z','side','opacity=".45"')+
+      line('M0 287H300M23 292H156','light',1.2);
+  }
+  return '<defs>'+
+    '<linearGradient id="ground" x2="0" y2="1"><stop stop-color="'+(water?'#e8e7e2':'#efeee9')+'"/><stop offset="1" stop-color="#faf9f6"/></linearGradient>'+
+    (water?'<linearGradient id="fade" x2="0" y2="1"><stop stop-color="white" stop-opacity=".58"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient><mask maskUnits="userSpaceOnUse" x="0" y="281" width="300" height="59" id="ripple"><rect y="281" width="300" height="59" fill="url(#fade)"/></mask>':'')+
+    '</defs><g id="profile" stroke-linejoin="round" stroke-linecap="round">'+art+'</g>'+ground+
+    line('M0 281H300','edge',1.25,'opacity=".68"');
+}
 function write(file,data){
   const target=path.join(dir,file);
   if(process.argv.includes('--check')){
@@ -53,8 +91,9 @@ for(const [suit,key] of suits.entries()){
     const file='landmarks/'+key+'-'+rank+'.svg';
     assert.ok(!records[id]&&!artworks.has(art)&&!names.has(zh),'Duplicate '+file+' '+zh);
     assert.doesNotMatch(art,/undefined|NaN|Infinity|<image|<script|\[object /,file);
-    const drawing=clean(art).replaceAll('><','>\n<');
-    write(file,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="none">
+    assert.doesNotMatch(art,/\b(?:width|height|r|rx|ry)="-/,file+' has negative dimensions');
+    const drawing=clean(elevation(art,key,rank)).replaceAll('><','>\n<');
+    write(file,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="xMidYMax meet">
 <title>${zh.replaceAll('&','&amp;')}</title>
 <defs>
 ${defs(drawing)}

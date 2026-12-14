@@ -57,7 +57,7 @@
     const control=e.target.closest('button');
     if(control)showStage(control.hasAttribute('data-stage')?+control.dataset.stage:stage===1?2:1);
   };
-  byId('paper').innerHTML=t('52 张牌各有一幅深圳浮雕。四张 A 依次是平安金融中心、湾区之光、华润大厦和深圳湾公园。','Each card carries its own relief. The aces show Ping An Finance Center, Bay Glory, China Resources Tower and Shenzhen Bay Park.')+` <a href="${V3.query.get('from')==='table'?V3.tableLink('deck.html'):'deck.html'}">${t('牌面图鉴','Deck')} ${icon('next')}</a>　<a href="atlas.pdf" target="_blank" rel="noopener">${t('五十二景 PDF','Atlas PDF')} ${icon('upRight')}</a>`;
+  byId('paper').innerHTML=t('52 幅深圳浮雕共用一条地平线。建筑取正面或侧面，山脊由近到远逐层变浅，水中的倒影从岸边延伸开来。','All 52 views share a horizon. Buildings face us head-on or in profile. Distant hills fade into the paper and reflections start at the waterline.')+` <a href="${V3.query.get('from')==='table'?V3.tableLink('deck.html'):'deck.html'}">${t('牌面图鉴','Deck')} ${icon('next')}</a>　<a href="atlas.pdf" target="_blank" rel="noopener">${t('五十二景 PDF','Atlas PDF')} ${icon('upRight')}</a>`;
   byId('lesson').innerHTML=t('试打这手','Try this hand')+icon('next');
   byId('corners').textContent=t('手牌显示原牌，桌面显示这手用到的点数和花色。金底和三角梅始终保留。五炸只补点数。','In your hand, the gold card shows its original rank and suit. On the table, it shows the card it stands for. Five of a kind adds a rank without a suit.');
   byId('index').setAttribute('aria-label',t('本页目录','On this page'));
