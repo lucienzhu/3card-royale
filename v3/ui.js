@@ -38,20 +38,70 @@
   };
   const icon=name=>`<svg class="i" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="${name==='play'?'currentColor':'none'}"><path d="${paths[name]||paths.diamond}"/></svg>`;
   const pip=i=>SZSuit.svg(i).replace('suit-shape','pip');
-  function card(id,{level,back=false,move}={}){
+  const plates=['spade','heart','club','diamond'];
+  function relief(id,layer){
+    const url=plates[GK.suit(id)]+'-'+GK.rankLabel(GK.rank(id));
+    return `<span class="${layer}" style="--plate:url('landmarks/${url}.svg')"></span>`;
+  }
+  function card(id,{level,back=false,move,convertible=false}={}){
     if(back)return '<span class="pc back" aria-hidden="true"></span>';
     const s=GK.suit(id),wild=GK.wild(id,level),rank=GK.rankLabel(GK.rank(id));
-    // The original index stays in place. Only a declared wild gets a second, upright index.
     const as=wild&&move?.wild?.physical===id?move.wild.as:null;
     const declared=as!=null&&(as!==id||move.kind===7);
-    const fifth=move?.kind===7;
+    // In a five of a kind the engine supplies a rank placeholder, never a fifth suit.
+    const fifth=declared&&move.kind===7;
     const target=declared?GK.rankLabel(GK.rank(as)):'';
     const label=GK.label(id)+(wild?t(' 花牌',' wild'):'')+(declared?t(' 当 ',' as ')+(fifth?t('第 5 张 ','a fifth ')+target:GK.label(as)):'');
-    const alias=declared?`<span class="idx alias${fifth||GK.suit(as)%2?'':' black'}"><span class="${SZSuit.rankClass(target)}">${target}</span>${fifth?'':pip(GK.suit(as))}</span>`:'';
-    const plate=wild?'wild':['spade','heart','club','diamond'][s];
-    return `<span class="pc ${plate}-print${s%2?' red':''}${wild?' wild':''}${declared?' declared':''}" data-face="${id}" role="img" aria-label="${label}">
+    const alias=declared?`<span class="idx alias${fifth?' fifth':GK.suit(as)%2?'':' black'}"><span class="${SZSuit.rankClass(target)}">${target}</span>${fifth?'':pip(GK.suit(as))}</span>`:'';
+    const canTurn=convertible&&s===1;
+    const gold=wild||canTurn;
+    const art=gold?`<span class="gilt">${relief(id,'imprint original')}${declared&&!fifth?relief(as,'imprint cast'):''}</span><span class="watermark"></span>`:'';
+    return `<span class="pc ${wild?'wild':plates[s]}-print${s%2?' red':''}${wild?' wild':''}${declared?' declared':''}${canTurn?' convertible':''}" data-face="${id}"${declared?' data-as="'+(fifth?'fifth-'+target:as)+'"':''} role="img" aria-label="${label}">
       <span class="idx"><span class="${SZSuit.rankClass(rank)}">${rank}</span>${pip(s)}</span>
-      ${wild?'<span class="watermark"></span>':`<span class="engraving" style="--plate:url('landmarks/${plate}-${rank}.svg')"></span>`}${alias}</span>`;
+      ${!wild||canTurn?relief(id,'engraving'):''}${art}${alias}</span>`;
+  }
+  // The gallery keeps the original engraving, paper and corner in the same leaf.
+  function setGold(el,on){
+    if(!el?.classList.contains('convertible'))return;
+    el.classList.toggle('wild',on);
+    el.classList.toggle('wild-print',on);
+    el.classList.toggle('heart-print',!on);
+    el.setAttribute('aria-label',GK.label(+el.dataset.face)+(on?t(' 花牌',' wild'):''));
+  }
+  // The cover is one reversible card. Its corner never turns over or moves.
+  function setDeclaration(el,on){
+    el.dataset.resolvedLabel??=el.getAttribute('aria-label');
+    if(on&&!el.classList.contains('wild'))setGold(el,true);
+    el.classList.toggle('declared',on);
+    el.setAttribute('aria-label',on?el.dataset.resolvedLabel:GK.label(+el.dataset.face)+t(' 花牌',' wild'));
+  }
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function revealWild(el,from,delay=0){
+    if(!el?.classList.contains('declared')||reduced.matches||document.hidden)return;
+    const mark=el.querySelector('.watermark');
+    if(from){
+      mark.style.right=from.right;
+      mark.style.bottom=from.bottom;
+      mark.style.width=from.width;
+    }
+    el.style.setProperty('--wait',delay+'ms');
+    el.classList.add('setting');
+    // Commit only the starting pose. CSS owns the motion and reduced-motion
+    // overrides. No game action ever waits on animation callbacks.
+    void el.offsetWidth;
+    mark.removeAttribute('style');
+    el.classList.remove('setting');
+  }
+  function previewWild(root,render){
+    if(reduced.matches||document.hidden)return render();
+    const old=root.querySelector('.wild[data-as]');
+    render();
+    const next=root.querySelector('.wild[data-as]');
+    if(!next)return;
+    if(old&&old.dataset.face===next.dataset.face&&old.dataset.as===next.dataset.as){
+      old.classList.toggle('decisive',next.classList.contains('decisive'));
+      next.replaceWith(old);
+    }else revealWild(next);
   }
   // Preserve the same channel meanings across pages and changing themes.
   // Brand, suit and player colours are shared with the classic game. Surfaces
@@ -254,5 +304,5 @@
     });
     return `<div class="spread${cards.length>3?' long':''}">${cards.join('')}${'<span class="empty"></span>'.repeat(Math.max(0,3-cards.length))}</div>`;
   }
-  window.V3={t,en,lang,coverHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,face,wildAs,store,sound,themePref,themes,sorted,tableControls,refresh,brand,brandName,tableLink,playLabel,languages,versions,daily,reference};
+  window.V3={t,en,lang,coverHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,setGold,setDeclaration,revealWild,previewWild,face,wildAs,store,sound,themePref,themes,sorted,tableControls,refresh,brand,brandName,tableLink,playLabel,languages,versions,daily,reference};
 })();

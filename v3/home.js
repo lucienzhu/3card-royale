@@ -25,8 +25,10 @@
   const aces=GK.evaluate(V3.coverHand,2),fan=$('.fan'),label=$('#flip-label');
   const ask=t('花牌怎么玩','How it works');
   const [spade,club,wild]=V3.coverHand;
-  fan.innerHTML=card(spade)+card(club)+`<span class="leaf">${card(wild,{level:2})}${card(wild,{level:2,move:aces})}</span>`;
+  fan.innerHTML=card(spade)+card(club)+`<span class="leaf">${card(wild,{level:2,move:aces})}</span>`;
+  const flower=fan.querySelector('.leaf .pc');
   function showFlower(open){
+    V3.setDeclaration(flower,open);
     fan.setAttribute('aria-pressed',String(open));
     fan.setAttribute('aria-label',open?t('三炸，上滑打出或点按收起','Three aces. Swipe up to play or tap to close'):t('两张 A 和一张红桃 2，点开花牌','Two aces and a two of hearts. Reveal the wild.'));
     label.innerHTML=open?`<span>${face(13)}${t(' 当 ',' as ')}${face(aces.wild.as)}</span><b>${t('三炸','Three aces')} · ${aces.score} ${t('分','pts')}</b>`:'';
@@ -46,7 +48,7 @@
     // Only a deliberate gesture can commit a practice play. A tap previews.
     if(played)return;
     played=true;
-    const cards=[...fan.querySelectorAll(':scope>.pc,.leaf>.pc:not(.declared)')].map(el=>{
+    const cards=[...fan.querySelectorAll(':scope>.pc,.leaf>.pc')].map(el=>{
       const r=el.getBoundingClientRect();
       const matrix=new DOMMatrix(getComputedStyle(el.closest('.leaf')||el).transform);
       return {id:Number(el.dataset.face),x:r.left+r.width/2,y:r.top+r.height/2,w:el.offsetWidth,angle:Math.atan2(matrix.b,matrix.a)*180/Math.PI};
@@ -137,7 +139,8 @@
       const label=move?.kind!=null?kind(move.kind)+' · '+move.score:t('选牌中','Selecting');
       return `<div class="side${comparison?.winner===i?' winner':''}"><span>${title}</span>${V3.spread(move,2,comparison?.keys?.[i])}<b>${label}</b></div>`;
     }
-    $('.op').innerHTML=side(a,0)+V3.comparator(comparison)+side(d,1);
+    const field=$('.op');
+    V3.previewWild(field,()=>{field.innerHTML=side(a,0)+V3.comparator(comparison)+side(d,1)});
   }
   function preview(){
     document.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-pressed',selected.has(+b.dataset.id)));

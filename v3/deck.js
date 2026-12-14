@@ -77,7 +77,7 @@
   // The two faces share an axis. Tilt belongs to a separate parent so a flip
   // never changes the point under the pointer.
   function sheet(s,r){
-    return '<span class="dk-tilt"><span class="dk-leaf">'+card(idFor(s,r),{level})+card(null,{back:true})+'</span></span>';
+    return '<span class="dk-tilt"><span class="dk-leaf">'+card(idFor(s,r),{level,convertible:s===1})+card(null,{back:true})+'</span></span>';
   }
   function exhibit(s,r){
     return '<button class="exhibit" data-suit="'+s+'" data-value="'+r+'" aria-haspopup="dialog">'+
@@ -129,7 +129,9 @@
   $('heart').onclick=()=>{
     level=level===rank?null:rank;
     reverse=false;
-    renderGallery();
+    $('collection').classList.remove('reverse');
+    V3.setGold(gallery.querySelector('.convertible'),level!==null);
+    labelGallery();
     sound('play');
   };
 
@@ -203,7 +205,9 @@
   $('wild-one').onclick=()=>{
     level=level===largeRank?null:largeRank;
     largeBack=false;
-    display();
+    setZoom(false);
+    V3.setGold(detail.querySelector('.convertible'),level!==null);
+    detailText();
     sound('play');
   };
   viewer.addEventListener('close',()=>{

@@ -14,7 +14,15 @@
   // Measure centres so a wound and a full-size card can be the same moving object.
   function box(el){
     const r=el.getBoundingClientRect();
-    return {el,x:r.left+r.width/2,y:r.top+r.height/2,w:parseFloat(getComputedStyle(el).width)};
+    // A stacked phone hand exposes a different part of the flower.
+    const flower=el.querySelector('.watermark');
+    const percent=(size,whole)=>100*size/whole+'%';
+    const stamp=flower&&el.offsetWidth?{
+      right:percent(el.offsetWidth-flower.offsetLeft-flower.offsetWidth,el.offsetWidth),
+      bottom:percent(el.offsetHeight-flower.offsetTop-flower.offsetHeight,el.offsetHeight),
+      width:percent(flower.offsetWidth,el.offsetWidth)
+    }:null;
+    return {el,stamp,x:r.left+r.width/2,y:r.top+r.height/2,w:parseFloat(getComputedStyle(el).width)};
   }
   function capture(){
     stop();
@@ -95,6 +103,7 @@
         const from=prev.seats.get(id);
         if(from)move(from,to,playDelay);
         else if(prev.backs[backIndex])reveal(prev.backs[backIndex++],to,playDelay);
+        V3.revealWild(to.el,from?.stamp,playDelay+(from?0:75));
         playDelay+=7;
       }
     }

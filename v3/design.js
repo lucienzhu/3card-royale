@@ -29,11 +29,37 @@
     ['apple-touch-icon.png','180 × 180 PNG'],
     ['app-icon.png','1024 × 1024 PNG']
   ].map(([file,name])=>`<a class="text-link" ${local?'target="_blank" rel="noopener"':'download'} href="${file}">${name} ${icon(local?'upRight':'download')}</a>`).join('');
-  byId('print-note').textContent=t('从左到右依次是牌背、手里的花牌和打出的花牌。首页的两张黑 A 加上红桃 2，正好补成三炸。','From left to right, the back, a wild in hand and the played wild. The two black aces from the home page become a triple with the wild 2 of hearts.');
+  // A single physical card across the three states. The sample comes from
+  // the rules engine, exactly like the first playable hand.
+  const demo=byId('wild');
+  const aces=GK.evaluate(V3.coverHand,2);
+  const stages=[
+    [t('原牌','Original'),face(13),t('红桃 2 的压纹是东门老街。','The two of hearts carries Dongmen Old Street.')],
+    [t('花牌','Wild'),face(13),t('打 2 时，红桃 2 变成金色。左上角和东门老街都还在。','At level 2, the heart turns gold. Its original corner and street scene stay in place.')],
+    [t('当作','Plays as'),face(aces.wild.as),t('配上两张黑 A，右下角出现红桃 A。牌上也换成了湾区之光。','With the two black aces, the ace of hearts appears at the lower right. Bay Glory takes the place of Dongmen.')]
+  ];
+  demo.innerHTML='<button class="demo-card">'+card(13,{level:2,move:aces,convertible:true})+'</button><div role="group" aria-label="'+t('花牌变化','Wild card states')+'">'+stages.map(([name,index],i)=>
+    '<button data-stage="'+i+'">'+name+index+'</button>').join('')+'</div>';
+  const sample=demo.querySelector('.pc');
+  const stageNote=byId('print-note');
+  stageNote.setAttribute('role','status');
+  let stage=1;
+  function showStage(i){
+    stage=i;
+    V3.setDeclaration(sample,i===2);
+    if(i!==2)V3.setGold(sample,i!==0);
+    demo.querySelectorAll('[data-stage]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.stage===i)));
+    demo.querySelector('.demo-card').setAttribute('aria-label',sample.getAttribute('aria-label')+t('，点按切换',' · Tap to cycle'));
+    stageNote.textContent=stages[i][2];
+  }
+  showStage(1);
+  demo.onclick=e=>{
+    const control=e.target.closest('button');
+    if(control)showStage(control.hasAttribute('data-stage')?+control.dataset.stage:(stage+1)%3);
+  };
   byId('paper').innerHTML=t('52 张牌各有一幅深圳浮雕。四张 A 依次是平安金融中心、湾区之光、华润大厦和深圳湾公园。','Each card carries its own relief. The aces show Ping An Finance Center, Bay Glory, China Resources Tower and Shenzhen Bay Park.')+` <a href="${V3.query.get('from')==='table'?V3.tableLink('deck.html'):'deck.html'}">${t('牌面图鉴','Deck')} ${icon('next')}</a>　<a href="atlas.pdf" target="_blank" rel="noopener">${t('五十二景 PDF','Atlas PDF')} ${icon('upRight')}</a>`;
   byId('lesson').innerHTML=t('试打这手','Try this hand')+icon('next');
-  byId('wild').innerHTML=card(null,{back:true})+card(13,{level:2})+card(13,{level:2,move:GK.evaluate(V3.coverHand,2)});
-  byId('corners').textContent=t('看花牌的两个角。左上是你拿到的牌，右下是它在这一手里代替的牌。只有在牌桌上确定用法后，才会出现第二个角标。','Read the flower card from top left to bottom right. The first index shows the card you hold. The second appears at the table to show what it stands for in that play.');
+  byId('corners').textContent=t('左上角是原牌。选出一手有效的牌后，右下角会预览花牌代替的牌。五炸只显示补成的点数。','The top left shows the original card. A valid selection previews its new value at the bottom right. For five of a kind, only the rank appears.');
   byId('index').setAttribute('aria-label',t('本页目录','On this page'));
   sections.forEach(([id,label,heading])=>{
     byId('index').insertAdjacentHTML('beforeend',`<a class="text-link" href="#${id}">${label}</a>`);

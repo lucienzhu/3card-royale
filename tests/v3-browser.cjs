@@ -46,7 +46,7 @@ async function run() {
     assert.equal(await p.getAttribute('link[rel=apple-touch-icon]','href'),'apple-touch-icon.png');
     const hero = p.locator('.fan');
     assert.deepEqual(await hero.locator(':scope > .pc .rank').allTextContents(),['A','A']);
-    assert.equal(await hero.locator('.leaf .pc:not(.declared) .rank').innerText(),'2');
+    assert.equal(await hero.locator('.leaf .pc:not(.declared) .idx:first-child .rank').innerText(),'2');
     assert.equal(await hero.getAttribute('aria-pressed'),'false');
     const daily = await p.locator('.deal .face').allInnerTexts();
     await p.tap('.hero-foot a');
@@ -57,7 +57,8 @@ async function run() {
     assert.equal(await hero.getAttribute('aria-pressed'),'true');
     assert.equal(await hero.locator('.declared .alias .rank').innerText(),'A');
     assert.match(await p.innerText('#flip-label'),/三炸/);
-    const gold = () => p.locator('.turn .wild:not(.declared)').evaluate(el => getComputedStyle(el).backgroundColor);
+    assert.equal(await hero.locator('.leaf .pc').count(),1);
+    const gold = () => p.locator('.turn .wild .gilt').evaluate(el => getComputedStyle(el).backgroundImage);
     const before = await gold();
     await p.tap('[data-theme-btn]');
     assert.equal(await gold(),before);

@@ -94,7 +94,8 @@
       const m = values[i];
       player.classList.toggle('winner', result.winner === i);
       player.querySelector('.rb-info').innerHTML = labels[i] + ' · ' + m.score + t(' 分', m.score === 1 ? ' pt' : ' pts');
-      player.querySelector('.rb-cards').innerHTML = spread(m, level, result.keys?.[i]);
+      const row = player.querySelector('.rb-cards');
+      V3.previewWild(row, () => { row.innerHTML = spread(m, level, result.keys?.[i]); });
       selects[i].value = m.score;
       selects[i].querySelector('[value="7"]').disabled = values[1 - i].score === 7;
     });

@@ -201,7 +201,10 @@
     const moves=(g.lastCombat?.moves||g.active).slice();
     if(picking()&&sel.size)moves[0]={cards:[...sel],...valid()};
     const result=comparison(moves[attack],moves[defense]);
-    $('#battle').innerHTML=duel(attack,moves[attack],result,0)+comparator(result)+duel(defense,moves[defense],result,1);
+    const field=$('#battle');
+    const render=()=>{field.innerHTML=duel(attack,moves[attack],result,0)+comparator(result)+duel(defense,moves[defense],result,1)};
+    if(picking())V3.previewWild(field,render);
+    else render();
   }
   function prompt(){
     let title,sub,controls='';

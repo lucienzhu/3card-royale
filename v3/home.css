@@ -28,17 +28,17 @@
 .fan>.pc:first-child{transform:translate(-102%,-46%) rotate(-16deg)}
 .fan>.pc:nth-child(2){transform:translate(-54%,-52%) rotate(-3deg)}
 .fan .leaf{display:block;transform:translate(-7%,-50%) rotate(12deg);isolation:isolate}
-.leaf .pc{position:absolute;inset:0;transition:opacity .29s}
+.leaf .pc{position:absolute;inset:0;--beat:580ms}
 .fan .pc:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:url(plates/texture.svg);opacity:.105;mix-blend-mode:multiply}
 .leaf:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:calc(.071 * var(--cw));background:linear-gradient(120deg,transparent 35%,#fffdf429 55%,transparent 69%) var(--gleam,75%) 0/200% 100%;transition:background-position .5s var(--ease)}
-.leaf .declared,.fan[aria-pressed=true] .leaf>.pc:first-child{opacity:0}
-.fan[aria-pressed=true] .declared{opacity:1}
 .fan[aria-pressed=true]>.pc:first-child{transform:translate(-127%,-48%) rotate(-9deg)}
 .fan[aria-pressed=true]>.pc:nth-child(2){transform:translate(-56%,-50%) rotate(-.5deg)}
 .fan[aria-pressed=true] .leaf{transform:translate(16%,-52%) rotate(8deg)}
 #art.pull .fan{transition:none}
 #art.ready .leaf{transform:translate(-10%,-59%) rotate(8deg)}
 #flip-label{position:absolute;top:calc(100% + 2.4svh);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1em;white-space:nowrap;font-weight:500;font-size:16px;color:var(--muted)}
+#flip-label:not(:empty){animation:reveal-score .28s .23s var(--ease) backwards}
+@keyframes reveal-score{from{opacity:0;translate:0 4px}}
 #flip-label .face.hot{color:var(--accent)}
 #flip-label b:not(.face){color:var(--ink)}
 .hero-actions{position:relative}

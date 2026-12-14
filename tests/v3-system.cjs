@@ -41,11 +41,14 @@ async function journey(p){
   await p.evaluate(()=>{V3.store.set('theme','light');V3.refresh()});
   await p.click('[data-theme-btn]');
   const face=sel=>p.locator(sel).first().evaluate(el=>{
-    const layer=el.querySelector('.engraving,.watermark');
-    return [getComputedStyle(el).backgroundImage,getComputedStyle(el).color,
-      getComputedStyle(layer).backgroundImage,el.querySelector('.idx').textContent.trim()];
+    const wild=el.classList.contains('wild'),ink=el.querySelector(wild?'.watermark':'.engraving');
+    const die=el.querySelector(el.classList.contains('declared')?'.cast':'.original');
+    return [getComputedStyle(wild?el.querySelector('.gilt'):el).backgroundImage,getComputedStyle(el).color,
+      getComputedStyle(ink).backgroundImage,el.querySelector('.idx').textContent.trim(),
+      die?getComputedStyle(die).backgroundImage:null];
   });
   const gold=await face('.fan .wild'),ace=await face('.fan .spade-print');
+  assert.match(gold[4],/heart-2\.svg/);
   assert.match(gold[2],/petal.svg/);assert.match(ace[2],/landmarks\/spade-A\.svg/);
   const nav=async id=>{
     await p.click('.mobile-nav summary');
@@ -92,6 +95,7 @@ async function journey(p){
   await nav('rules.html');
   assert.deepEqual(await face('#compare .spade-print'),ace);
   const alias=await face('#compare .declared');
+  assert.match(alias[4],/heart-A\.svg/);
   assert.equal(await p.innerText('#compare .alias .rank'),'A');
   assert.equal(await p.locator('#rb-chapters details').count(),8);
   await p.click('#rb-practice');
@@ -120,6 +124,64 @@ async function journey(p){
   })),Array(13).fill('76543210'));
 }
 
+// Cover all 13 heart levels against all four target suits, using genuine
+// four-of-a-kind moves so the missing card is unambiguous.
+async function flowerStates(p){
+  const counts=await p.evaluate(()=>{
+    const fixture=document.createElement('div');
+    let aliases=0,originals=0,fifths=0;
+    for(let level=2;level<=14;level++){
+      const id=level+11;
+      for(let rank=2;rank<=14;rank++){
+        const set=[0,13,26,39].map(start=>start+rank-2);
+        if(rank!==level){
+          const move=GK.evaluate([...set,id],level);
+          fixture.innerHTML=V3.card(id,{level,move});
+          if(!fixture.querySelector('.alias.fifth')||fixture.querySelector('.alias .pip,.cast'))throw Error('Fifth suit');
+          fifths++;
+        }
+        for(const missing of set){
+          if(rank===level&&missing!==id)continue;
+          const move=GK.evaluate([...set.filter(c=>c!==missing),id],level);
+          fixture.innerHTML=V3.card(id,{level,move});
+          const face=fixture.firstElementChild;
+          if(face.dataset.face!==String(id)||face.firstElementChild.textContent!==GK.rankLabel(level))throw Error('Physical card changed');
+          if(rank===level){
+            if(face.querySelector('.alias,.cast'))throw Error('Natural heart acquired an alias');
+            originals++;
+          }else{
+            fixture.innerHTML=V3.card(missing);
+            if(face.dataset.as!==String(missing)||face.querySelector('.cast').style.cssText!==fixture.querySelector('.engraving').style.cssText)throw Error('Incorrect impression');
+            aliases++;
+          }
+        }
+      }
+    }
+    return [originals,aliases,fifths];
+  });
+  assert.deepEqual(counts,[13,624,156]);
+  await p.goto(url('design-system.html?lang=zh-CN#ds-wild'));
+  for(const motion of ['no-preference','reduce']){
+    await p.emulateMedia({reducedMotion:motion});
+    const states=await p.evaluate(async()=>{
+      const demo=document.querySelector('#ds-wild'),card=demo.querySelector('.pc'),index=card.firstElementChild;
+      const results=[];
+      for(const stage of [0,1,2,1,0,2]){
+        demo.querySelector('[data-stage="'+stage+'"]').click();
+        const transitions=card.getAnimations({subtree:true});
+        const elapsed=transitions.some(a=>a.effect.getComputedTiming().endTime>10);
+        transitions.forEach(a=>a.finish());
+        const visible=selector=>+getComputedStyle(card.querySelector(selector)).opacity>.9;
+        results.push([card===demo.querySelector('.pc'),index===card.firstElementChild,visible('.watermark'),visible('.alias .rank'),elapsed]);
+      }
+      return results;
+    });
+    for(const [i,stage] of [0,1,2,1,0,2].entries()){
+      assert.deepEqual(states[i],[true,true,stage===1,stage===2,motion==='no-preference']);
+    }
+  }
+}
+
 (async()=>{
   const browser=await chromium.launch({channel:'chrome',headless:true});
   const errors=[];
@@ -129,6 +191,8 @@ async function journey(p){
     page.on('requestfailed',req=>{if(req.failure()?.errorText!=='net::ERR_ABORTED')errors.push(req.url())});
     page.setDefaultTimeout(4500);
     await journey(page);
+    await flowerStates(page);
+    console.log('Wild states passed for 624 substitutions, 13 unchanged hearts, 156 fifths and both motion preferences.');
     console.log('V3 identity, deck, rules, practice, saved picks and all 13 levels passed.');
     for(const language of ['zh-CN','en'])await audit(page,language);
     assert.deepEqual(errors,[]);

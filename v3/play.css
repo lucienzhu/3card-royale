@@ -186,7 +186,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  .rack>*{min-width:0;flex-shrink:1;display:flex;width:var(--cw)}
  .rack>:last-child{flex:none}
  .rack .pick[aria-pressed=true]{z-index:auto;transform:translateY(calc(-.22 * var(--cw)))}
- .rack .pc.wild:not(.declared) .watermark{width:34%;left:7%;bottom:12%}
+ .rack .pc.wild:not(.declared) .watermark{width:34%;right:76%;bottom:24%}
  .rack .pick[aria-pressed=true] .pc:after{inset:0 51% auto 22%;height:4px}
  #battle .compare :is(.lhs,.rhs,small){display:none}
  #battle .score.compare{font-size:clamp(16px,5.1cqw,24px)}

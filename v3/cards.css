@@ -18,38 +18,101 @@
 .pip{display:block;width:1em;height:1em}
 .idx .pip{width:.69em;height:.69em;margin-top:.08em}
 .pc.red{color:var(--heart)}
-.pc:not(.wild) .engraving{
+.pc .engraving,.pc .imprint{
   position:absolute;inset:19.0476% 0 0;pointer-events:none;
   border-bottom-left-radius:inherit;border-bottom-right-radius:inherit;
   background:var(--plate) center bottom/100% 100% no-repeat;
   opacity:.87;
 }
-.pc.wild,.pc.back{
-  --edge-color:#98702b47;--stock:linear-gradient(122deg,#fef6df 5%,var(--wild-paper) 58%,var(--gold-base) 112%);
-  background:var(--stock);color:var(--heart);
+.pc.wild,.pc.back,.pc.convertible{
+  --stock:linear-gradient(128deg,#fff4d9 2%,#f1d597 54%,#f9e6b9 81%,#edcf89 103%);
+  color:var(--heart);
 }
+.pc.back,.pc.wild{--edge-color:#98702b47}
 .pc.back{background:url(petal.svg) center/46% auto no-repeat,var(--stock)}
-.pc.wild .watermark{
-  position:absolute;width:55%;aspect-ratio:1;bottom:16%;right:14%;
-  background:url(petal.svg) center/100% no-repeat;
+/* A single sheet of gold. Both engravings use the same die as the white faces. */
+.pc .gilt{
+  position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;
+  background:var(--stock);isolation:isolate;box-shadow:inset 0 0 0 max(.003em,.7px) #98702b38;
 }
-.pc.wild.declared .watermark{width:30%;right:35%;bottom:39.5%;opacity:.85}
-.pc .idx.alias{top:auto;left:auto;right:.15em;bottom:.23em;font-size:clamp(.274em,calc(.222em + 9px),.319em)}
+.pc .imprint{
+  mix-blend-mode:multiply;opacity:.54;filter:sepia(.23) saturate(1.32) contrast(1.25);
+  mask-image:linear-gradient(to top,#000 6%,transparent 85%);
+}
+.pc .imprint.cast{
+  mask-image:linear-gradient(112deg,#000 39%,transparent 83%);
+  opacity:0;
+}
+/* The gold originates at the printed heart, never over the corner itself. */
+@property --gold-radius{syntax:"<percentage>";inherits:false;initial-value:0%}
+.pc.convertible .gilt{
+  --gold-radius:128%;
+  mask-image:radial-gradient(circle farthest-corner at 19% 33%,
+    #000 calc(var(--gold-radius) - 28%),transparent var(--gold-radius));
+  transition:--gold-radius .51s cubic-bezier(.28,.1,.29,1);
+}
+.pc.convertible:not(.wild) .gilt{--gold-radius:0%}
+.pc.convertible:not(.wild) .watermark{opacity:0;scale:.72}
+.pc.convertible:not([data-as]) .watermark{transition:opacity .25s,scale .35s var(--ease)}
+.pc.convertible.wild:not([data-as]) .watermark{transition-delay:.1s}
+.pc .idx.alias,.pc .watermark{font-size:clamp(.274em,calc(.222em + 9px),.319em)}
+.pc .watermark{
+  position:absolute;pointer-events:none;right:43%;bottom:43%;width:52%;aspect-ratio:1;
+  translate:50% 50%;background:url(petal.svg) center/100% no-repeat;
+}
+.pc .idx.alias{top:auto;left:auto;right:.15em;bottom:.23em}
 .pc .alias.black{color:var(--spade)}
+/* The stamp lands on the precise centre of the incoming pip.
+   At hand size the suit sits .15 + .5 em from the edge, .23 + .345 em up. */
+.pc[data-as]{
+  --beat:210ms;--wait:0ms;--arrive:calc(var(--wait) + .47 * var(--beat));
+  --glide:cubic-bezier(.35,.03,.16,1);
+}
+.pc[data-as] .watermark{
+  transition:width calc(var(--beat)*.78) var(--glide) var(--wait),
+    right calc(var(--beat)*.78) var(--glide) var(--wait),
+    bottom calc(var(--beat)*.78) var(--glide) var(--wait),
+    opacity calc(var(--beat)*.23) ease var(--arrive);
+}
+.pc.declared:not(.setting) .watermark{right:.65em;bottom:.575em;width:.62em;opacity:0}
+.pc[data-as] .imprint{transition:opacity calc(var(--beat)*.72) ease var(--wait)}
+.pc.declared:not(.setting) .imprint.original:has(+.cast){opacity:0}
+.pc.declared:not(.setting) .imprint.cast{opacity:1}
+.pc[data-as] .alias .pip,.pc[data-as] .alias .rank{
+  transition:opacity calc(var(--beat)*.32) ease var(--arrive),
+    translate calc(var(--beat)*.48) var(--ease) var(--arrive);
+}
+.pc[data-as]:not(.declared) .alias .rank,.pc.setting .alias .rank{opacity:0;translate:0 .35em}
+.pc[data-as]:not(.declared) .alias .pip,.pc.setting .alias .pip{opacity:0}
+.pc[data-as]:not(.declared){--arrive:0ms}
+.pc[data-as]:not(.declared) .watermark{
+  transition:width calc(var(--beat)*.8) var(--glide),right calc(var(--beat)*.8) var(--glide),
+    bottom calc(var(--beat)*.8) var(--glide),opacity calc(var(--beat)*.27) ease,
+    scale calc(var(--beat)*.6) var(--ease);
+}
+.pc.convertible[data-as]:not(.wild) .watermark{
+  transition:opacity .19s,scale .3s var(--ease);
+}
+.pc .alias.fifth{bottom:.38em}
+.pc.setting *{transition:none!important}
 /* The face scales optically. A fanned, finger-sized card needs a larger corner. */
 .pc{container:card / inline-size}
 @container card (min-width:115px){
   .pc .idx{top:.34em;left:.22em}
   .pc .idx.alias{top:auto;left:auto;right:.22em;bottom:.34em;font-size:var(--index)}
-  .pc.wild .watermark{width:57%;top:31.5%;bottom:auto;right:19%}
-  .pc.wild.declared .watermark{width:45%;right:27.5%;top:34%;bottom:auto;opacity:1}
+  .pc .watermark{right:48%;bottom:49%;width:52%;font-size:clamp(.274em,calc(.207em + 11px),.37em)}
+  .pc.declared:not(.setting) .watermark{right:.72em;bottom:.685em}
 }
 @container card (max-width:110px){
-  .pc:not(.wild) .engraving{top:27%;opacity:.68}
+  .pc .engraving,.pc .imprint{top:27%}
+  .pc .engraving{opacity:.68}
+  .pc .imprint.original{opacity:.32}
+  .pc.declared:not(.setting) .imprint.cast{opacity:.78}
 }
 @container card (max-width:48px){
   .pc .idx{left:.08em;top:.16em}
   .pc .idx.alias{top:auto;left:auto;right:.08em;bottom:.16em}
+  .pc.declared:not(.setting) .watermark{right:.58em;bottom:.505em}
 }
 .spread{display:flex;align-items:center;justify-content:center;min-height:calc(var(--cw)*1.4);gap:var(--gap,5px)}
 .spread.long{gap:0}
