@@ -31,7 +31,8 @@
   const host=t('回到首页','Home'), help=t('牌型速查','Quick rules'), setting=t('设置','Settings');
   const coach=t('出牌建议','Suggestions'), logLabel=t('对局日志','Game log'),reviewLabel=t('逐手复盘','Review');
   document.title=`${names[match.slot]} · ${t('深圳花牌','3Card Royale')}`;
-  $('#home').innerHTML='<img src="petal.svg" alt=""><span><img class="wordmark" src="../assets/wordmark-en.svg" alt="3Card Royale"></span>';
+  $('#home').innerHTML=`<img src="petal.svg" alt=""><img class="wordmark" src="../assets/wordmark-${t('zh','en')}.svg" alt="${V3.brandName}">`;
+  $('#home').href=V3.tableLink('index.html');
   $('#home').setAttribute('aria-label',host);
   $('#tools').innerHTML=`<button class="ib large" data-sound></button><button class="ib large" data-theme-btn></button>${tool('log','log',logLabel,'compact')}${tool('rules','book',help)}${tool('settings','settings',setting)}`;
   $('#close').innerHTML=icon('close');$('#close').setAttribute('aria-label',t('关闭','Close'));
@@ -170,11 +171,17 @@
     }
     $('#prompt [data-action=reserve]')?.focus?.({preventScroll:true});
   }
+  const attacker=()=>g.lastCombat?.attacker??g.attacker;
+  function roleName(i){
+    const attacking=attacker()===i;
+    return t(who(i)+(attacking?aLabel:dLabel), i?(attacking?'Rival attacks':'Rival defends'):(attacking?'You attack':'You defend'));
+  }
   function seat(i){
     const p=g.players[i],n=p.table.length;
     const tag=i?(store.get('ai')==='easy'&&match.slot==='match'?t('休闲 AI','Easy AI'):t('标准 AI','Standard AI')):who(0);
-    const badge=`<div class="player ${i?'enemy':''}"><div><span class="emblem" aria-hidden="true"></span><b>${tag}</b><span>Lv. ${rank(p.level)}</span></div>
-        <div class="meter"><span>${t('伤势','Wounds')}</span><span class="marks">${[1,2,3,4,5].map(j=>`<svg class="${j<=n?'hit':''}" viewBox="22 11 20 26" aria-hidden="true">${SZBloomAssets.bract}<circle cx="32" cy="30.6" r="2.4"/></svg>`).join('')}</span>${n}/5</div></div>`;
+    const badge=`<div class="player ${i?'enemy':''}"><div class="identity"><span class="emblem" aria-hidden="true"></span><b>${tag}</b><span>Lv. ${rank(p.level)}</span></div>
+        <b class="seat-role">${roleName(i)}</b>
+        <div class="meter"><span>${t('伤势','Wounds')}</span><span class="marks" role="img" aria-label="${t('伤势','Wounds')} ${n}/5">${[1,2,3,4,5].map(j=>`<svg class="${j<=n?'hit':''}" viewBox="22 11 20 26" aria-hidden="true">${SZBloomAssets.bract}<circle cx="32" cy="30.6" r="2.4"/></svg>`).join('')}</span><span aria-hidden="true">${n}/5</span></div></div>`;
     const targets=destinations();
     const pick=(id,gap=false,off=null)=>{
       const label=GK.label(id)+(id===wild()?t(' 花牌',' wild'):'');
@@ -185,7 +192,7 @@
       const shown=hint&&suggestions()[0].cards.includes(id);
       return `<button class="pick${gap?' suit-start':''}${shown?' suggested':''}" data-card="${id}" ${off==null?'':'style="--off:'+off+'"'} ${target?'data-target="'+id+'"':''} aria-label="${target?t('换回 ','Trade for '):shown?t('建议 ','Suggested '):''}${label}" aria-pressed="${!hint&&sel.has(id)}">${front}</button>`;
     };
-    const wounds=`<div class="wounds ${n>4?'many':''}" style="--count:${n}">${n?`<small>${t('伤牌','Wounds')}</small>`:''}${p.table.map(x=>x.card===null?'<span class="empty"></span>':pick(x.card)).join('')}</div>`;
+    const wounds=`<div class="wounds ${n>4?'many':''}" role="group" aria-label="${t('伤牌','Wounds')}" style="--count:${n}">${n?`<small>${t('伤牌','Wounds')}</small>`:''}${p.table.map(x=>x.card===null?'<span class="empty"></span>':pick(x.card)).join('')}</div>`;
     const bySuit=V3.sortPref()==='suit';
     const rack=i?zone(targets,'opponent','backs',t('盲换一张对手手牌','Trade for a random rival card'),
       Array.from({length:p.hand.length},()=>card(0,{back:true})).join(''),'--count:'+p.hand.length):
@@ -218,12 +225,12 @@
     const preview=active&&owner===0&&picking()&&(hint||sel.size>0);
     const role=side?dLabel:aLabel;
     const laneLabel=preview?(hint?t('建议出牌','Suggestion'):t(role+'预览','Preview'))
-      :t(who(owner)+role,who(owner)+' '+role.toLowerCase()+(owner?'s':''));
+      :roleName(owner);
     const key=result?.keys?.[side];
     const rankText=key==null?'':`<span class="key-rank">${rank(key)}${t(' 点','')}</span>`;
     const info=m?.kind!=null?`${kind(m.kind)} · <span class="hand-score">${m.score}${t(' 分','')}</span>${rankText}`
       :active&&owner?t('思考中…','Thinking…'):owner===0&&picking()?t('选牌中','Selecting'):t('等待出牌','Waiting');
-    return `<div class="lane${preview?' preview':''}${active?' active':''}${result?.winner===side?' winner':''}" data-kind="${m?.kind??''}"><div class="lane-label">${laneLabel}</div>${spread(m,g.flowerLevel,key)}<strong>${info}</strong></div>`;
+    return `<div class="lane${preview?' preview':''}${active?' active':''}${result?.winner===side?' winner':''}" data-owner="${owner}" data-kind="${m?.kind??''}"><div class="lane-label">${laneLabel}</div>${spread(m,g.flowerLevel,key)}<strong>${info}</strong></div>`;
   }
   // Show the consequence here. Replay keeps the full comparison for review.
   function verdict(result,attack,defense){
@@ -254,7 +261,7 @@
       <small>${winner?'':arrow}${caption}${winner?arrow:''}</small><b>${impact}</b></div>`;
   }
   function arena(){
-    const attack=g.lastCombat?.attacker??g.attacker,defense=1-attack;
+    const attack=attacker(),defense=1-attack;
     const moves=(g.lastCombat?.moves||g.active).slice();
     // Keep the draft untouched behind the suggestion until the player accepts it.
     if(picking()&&hint){
@@ -386,10 +393,10 @@
   function status(){
     const actor=g.currentActor(),state=phaseName();
     const label=roundLabel(g)+' · '+t('第 '+(g.battleIndex+1)+' 手','Play '+(g.battleIndex+1));
-    const shortcut=t(`${g.game} 局 · ${g.round} 轮`,`G${g.game} · R${g.round}`);
-    return `<button data-action="progress" title="${t('对局进度','Match progress')}" aria-label="${label} · ${t('查看进度','View progress')}">
-      <span class="full-round">${roundLabel(g)}</span><span class="short-round">${shortcut}</span>${icon('chevron')}</button>
-      <span class="wild-level"><span>${t('花牌','Wild')}</span>${face(wild())}</span>
+    const wildName=t('花牌','Wild');
+    return `<button data-action="progress" title="${t('对局进度','Match progress')}" aria-label="${wildName} ${GK.label(wild())} · ${label} · ${t('查看进度','View progress')}">
+      <span class="full-round">${roundLabel(g)}</span>${icon('chevron')}
+      <span class="wild-level"><span>${wildName}</span>${face(wild())}</span></button>
       <b class="turn-name ${actor===0?'mine':actor===1?'theirs':''}">${state}</b>`;
   }
   function levelLine(){
@@ -432,6 +439,7 @@
     }).join('');
     return `<section class="match-progress"><div class="progress-head"><b>${roundLabel(g)} · ${t('第 '+(g.battleIndex+1)+' 手','Play '+(g.battleIndex+1))}</b><span>${phaseName()}</span></div>${roundSteps()}
       <p>${t('本局花牌','Wild')} ${face(wild())} · ${t(who(g.levelOwner)+'打级','Level owner · '+who(g.levelOwner))}</p>
+      <p>${t('牌库','Deck')} ${g.stock.length} · ${t('弃牌','Discard')} ${g.discard.length}</p>
       ${levelLine()}
       <p>${t('每轮双方各攻一次，再补到 8 张。满 5 伤输掉小局，赢家按伤势差升级。赢下自己打级的 A 局即可获胜。','Attack once each, then refill to eight. Five wounds end a game. Advance by the wound gap and win your own Ace game to finish.')}</p>
       ${resultRows?`<div class="progress-head past-games"><h3>${t('已结束的牌局','Past games')}</h3>
@@ -654,7 +662,8 @@
     skipClick=null;
     const b=e.target.closest('.pick');
     if(!b||!picking()||hint||!e.isPrimary||e.button!==0)return;
-    const row=[...b.parentElement.querySelectorAll('.pick')];
+    // The phone wound area wraps after two. A horizontal swipe stays on its row.
+    const row=[...b.parentElement.querySelectorAll('.pick')].filter(el=>el.offsetTop===b.offsetTop);
     drag={pid:e.pointerId,game:g,button:b,x:e.clientX,y:e.clientY,before:new Set(sel),
       slots:row.map(el=>({id:Number(el.dataset.card),left:el.getBoundingClientRect().left})),
       previous:row.indexOf(b),seen:new Set(),moved:false};

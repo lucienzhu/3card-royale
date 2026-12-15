@@ -121,7 +121,9 @@ async function run() {
     assert.equal(await p.locator('.plan:visible').count(),0);
     assert.equal(await p.innerText('.turn-name'),'你防守');
     assert.match(await p.innerText('#prompt'),/同花顺 · 4 分/);
-    await p.tap('[data-action=progress]');
+    await p.tap('#info .wild-level');
+    assert.match(await p.innerText('.match-progress'),/第 1 局 · 第 1 轮/);
+    assert.match(await p.innerText('.match-progress'),/牌库 36 · 弃牌 0/);
     assert.equal(await p.locator('#body .track span').count(),13);
     assert.match(await p.innerText('#body [aria-current=step]'),/对手先攻/);
     await p.tap('#body [data-action=log]');
@@ -166,7 +168,10 @@ async function run() {
     assert.equal(await p.evaluate(()=>BayMatch.game.players[0].hand.includes(33)),true);
     for(const id of [1,14,40])await p.tap(`[data-card="${id}"]`);
     assert.match(await p.innerText('#prompt'),/三炸/);
-    assert.ok(!await p.isVisible('#home'));
+    assert.ok(await p.isVisible('#home .wordmark'));
+    assert.equal(await p.getAttribute('#home .wordmark','src'),'../assets/wordmark-zh.svg');
+    assert.ok(!await p.isVisible('#info .full-round'));
+    assert.ok(!await p.isVisible('.sort button'));
     await p.tap('[data-action=settings]');
     const home=new URL(await p.getAttribute('#body .table-home','href'),p.url());
     assert.equal(home.pathname,base.pathname);
@@ -226,25 +231,32 @@ async function run() {
         const stacks=document.querySelector('#battle .supplies').getBoundingClientRect();
         const verdict=document.querySelector('#battle .score').getBoundingClientRect();
         if(Math.abs(stacks.x+stacks.width/2-r.x-r.width/2)>1)errors.push('piles off center');
-        if(stacks.bottom>verdict.top)errors.push('piles cover verdict');
+        const portrait=innerWidth<=720 && innerHeight>innerWidth;
+        if(!portrait && stacks.bottom>verdict.top)errors.push('piles cover verdict');
         for(const art of document.querySelectorAll('#battle .pile-art')){
           if(parseFloat(getComputedStyle(art).rotate))errors.push('tilted stack');
         }
         const sort=document.querySelector('.sort button'),s=sort.getBoundingClientRect();
-        if(!sort.contains(document.elementFromPoint(s.x+s.width/2,s.y+s.height/2)))errors.push('sorting unavailable');
-        if(innerWidth<=720 && innerHeight>innerWidth){
-          if(document.querySelector('#home').offsetWidth)errors.push('home link still in mobile header');
-          for(const lane of document.querySelectorAll('#battle .lane')){
-            if(stacks.bottom>lane.getBoundingClientRect().top)errors.push('piles cover lane');
+        if(innerWidth<=720 || innerHeight<=540){
+          if(s.width || document.querySelector('#info .full-round').offsetWidth)errors.push('secondary controls on phone');
+        }else if(!sort.contains(document.elementFromPoint(s.x+s.width/2,s.y+s.height/2)))errors.push('sorting unavailable');
+        if(portrait){
+          const bounds=sel=>document.querySelector(sel).getBoundingClientRect();
+          const center=a=>a.y+a.height/2,mid=center(r);
+          if(Math.abs(center(stacks)-mid)>1)errors.push('piles off midline');
+          for(const [top,bottom] of [
+            ['#rival .backs','#you .rack'],
+            ['#rival .player','#you .player'],
+            ['#rival .wounds','#you .wounds'],
+            ['.lane[data-owner="1"] .spread','.lane[data-owner="0"] .spread']
+          ]){
+            const u=bounds(top),v=bounds(bottom);
+            if(u.bottom>stacks.top || v.top<stacks.bottom ||
+               Math.abs(center(u)+center(v)-2*mid)>1 ||
+               Math.abs(u.left+u.width/2-v.left-v.width/2)>1)errors.push('misaligned seats '+top);
           }
           for(const slot of document.querySelectorAll('#you .rack>*')){
             if(parseFloat(getComputedStyle(slot).rotate))errors.push('tilted phone hand');
-          }
-          const player=document.querySelector('#you .player').getBoundingClientRect();
-          if(s.height<44 || r.right-s.right>r.width*.06)errors.push('mobile sort target too small or misplaced');
-          for(const card of document.querySelectorAll('#you .wounds .pc')){
-            const wound=card.getBoundingClientRect();
-            if(wound.left<=player.right || wound.right>=s.left)errors.push('wound outside player and sort controls');
           }
         }
         for (const el of document.querySelectorAll('.felt .pc')) {
@@ -265,33 +277,40 @@ async function run() {
     const click = action => p.evaluate(name => document.querySelector(`[data-action="${name}"]`).click(),action);
     const bloom = p.locator('.felt .petal-flight');
     const five = await hand();
-    await p.tap('.sort button');
+    await p.tap('[data-action=settings]');
+    await p.selectOption('[data-pref=sort]','rank');
+    await p.tap('#close');
     assert.deepEqual(await hand(),five);
     await click('play');
     assert.equal(await bloom.locator('i').count(),1);
     assert.ok(await bloom.evaluate(el=>el.classList.contains('gilded') && getComputedStyle(el).pointerEvents==='none'));
     await p.goto(url('play.html?lesson=defense&start=1'));
+    await p.tap('[data-action=settings]');
     const moving = await p.evaluate(()=>{
-      document.querySelector('.sort button').click();
+      const sort=document.querySelector('[data-pref=sort]');
+      sort.value='suit';
+      sort.dispatchEvent(new Event('change',{bubbles:true}));
       return Array.from(document.querySelector('.rack').children)
         .some(el=>el.getAnimations().some(a=>a.effect.getKeyframes()[0].translate));
     });
     assert.ok(moving);
+    await p.tap('#close');
     assert.deepEqual(await rack(),bySuit);
     await click('hint');
     await click('adopt');
     assert.equal(await bloom.count(),0);
     const piles=()=>p.locator('#battle .supplies [data-count]').evaluateAll(els=>els.map(el=>+el.dataset.count));
     assert.deepEqual(await piles(),[36,0]);
-    assert.ok(await p.isVisible('.verdict.forecast.won'));
+    assert.ok(await p.isVisible('.lane[data-owner="0"].preview.winner strong'));
+    assert.match(await p.innerText('#prompt'),/2 swaps/);
     await click('play');
     assert.deepEqual(await piles(),[36,7]);
-    assert.ok(await p.isVisible('.verdict.settled.won'));
-    const result=await p.locator('#battle .verdict').boundingBox();
-    for(const hand of await p.locator('#battle .lane').all()){
-      const r=await hand.boundingBox();
-      assert.ok(r.y+r.height<result.y,'result belongs under both plays');
-    }
+    assert.ok(await p.isVisible('.lane[data-owner="0"].winner:not(.preview) strong'));
+    const foe=await p.locator('.lane[data-owner="1"]').boundingBox();
+    const mine=await p.locator('.lane[data-owner="0"]').boundingBox();
+    const middle=await p.locator('.supplies').boundingBox();
+    assert.ok(foe.y+foe.height<middle.y && mine.y>middle.y+middle.height);
+    assert.match(await p.innerText('#prompt'),/2 swaps left/);
     assert.equal(await bloom.locator('i').count(),1);
     assert.equal(await bloom.evaluate(el=>el.classList.contains('gilded')),false);
     await p.waitForFunction(()=>!document.querySelector('.petal-flight'));

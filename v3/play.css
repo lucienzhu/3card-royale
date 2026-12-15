@@ -1,12 +1,13 @@
 body{--bar:66px;--pad:clamp(12px,1.75vw,26px);--edge:var(--line);--dock:94px;background:var(--bg);height:100vh;height:100dvh;min-height:540px;display:flex;flex-direction:column;user-select:none}
 .bar,#home,#tools,#info,#info button,#info>span,.dock,#actions,.rack,.backs,.wounds,.player>div,.spread,.track,.sheet-head,.pair-actions,.field,.other,.picker{display:flex;align-items:center}
 .bar{height:var(--bar);flex:none;border-bottom:1px solid var(--line);padding:0 var(--pad);position:relative;justify-content:space-between}
-#home{gap:10px}
+#home{gap:9px;min-height:44px}
+#home:lang(zh) .wordmark{width:80px}
 #info{position:absolute;left:50%;transform:translateX(-50%);gap:18px;font-size:15px;white-space:nowrap}
 #info button{gap:6px;font-weight:550;min-height:38px}#info button .i{width:15px}
-#info .wild-level{gap:6px;padding:4px 11px;background:var(--gold-base);color:var(--spade);border-radius:8px;font-size:13px;font-weight:600}
+#info .wild-level{display:flex;align-items:center;margin-left:10px;gap:6px;padding:4px 11px;background:var(--gold-base);color:var(--spade);border-radius:8px;font-size:13px;font-weight:600}
 #info .face{color:var(--heart);font-size:16px}
-.short-round{display:none}
+.seat-role{display:none}
 .mine{--side:var(--accent);--dot:var(--primary)}
 .theirs{--side:var(--gold);--dot:var(--rival)}
 .turn-name,.level-key{display:inline-flex;align-items:center;gap:7px;color:var(--side,var(--muted))}
@@ -63,7 +64,7 @@ button.pile{color:var(--leaf)}
 .player{left:3.1%;top:9%;font-size:16px}
 .player>div{gap:10px}
 .player b{color:var(--accent)}.player.enemy b{color:var(--gold)}
-.player div:first-child span:last-child{font-weight:500;font-size:13px;color:var(--muted)}
+.player .identity span:last-child{font-weight:500;font-size:13px;color:var(--muted)}
 .player .meter{gap:8px;margin-top:7px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .marks{display:flex;gap:4px}
 .emblem{display:flex;align-items:center;width:24px;height:24px;margin-right:-7px}
@@ -87,7 +88,7 @@ button.pile{color:var(--leaf)}
  --depth:-1px 1px 3px #13271321,0 4px 8px -4px #1327134a;
  transform:translateY(calc(var(--offset)*var(--offset)*.012em)) rotate(calc(var(--offset)*2.8deg));
 }
-#rival:has(.wounds .pc) .backs .back{transform:rotate(calc(var(--offset)*1.1deg))}
+:where(#rival:has(.wounds .pc)) .backs .back{transform:rotate(calc(var(--offset)*1.1deg))}
 
 .wounds{--cw:min(6.4cqw,8.1cqh,72px);min-height:calc(var(--cw)*1.4);position:relative}
 .wounds small{position:absolute;right:calc(100% + 10px);font-size:12px;white-space:nowrap;color:var(--muted)}
@@ -289,138 +290,117 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  #info .turn-name{font-size:13px}
  #home .wordmark{width:92px}
 }
-@media(max-width:720px){
- body{--pad:6px;--bar:54px;--dock:calc(96px + env(safe-area-inset-bottom))}
- #home{display:none}
- .bar{padding-left:5.4vw;padding-right:2.4vw;border:0}
- #info{position:static;transform:none;gap:clamp(7px,2.5vw,16px);font-size:13px}
+@media(max-width:720px),(max-height:540px) and (min-aspect-ratio:6/5){
+ #home{gap:6px}
+ #home:lang(zh) .wordmark{width:clamp(64px,20.5vw,76px)}
+ #home:lang(en) .wordmark{width:clamp(79px,24vw,96px)}
+ #info button{min-height:44px;gap:3px}
+ #info button .i{width:13px;order:1;color:var(--muted)}
+ #info .full-round,#info .wild-level>span{display:none}
+ #info .turn-name{position:absolute;clip-path:inset(50%);pointer-events:none}
+ #info .wild-level{margin:0;padding:4px 7px}
+ #info .face{font-size:14px}
  #tools{gap:0}
  #tools .ib{color:var(--muted);width:clamp(33px,10.7vw,42px);height:44px}
  #tools .i{width:18px;height:18px}
- #info .wild-level{font-size:12px;padding:3px 6px;gap:4px}#info button{gap:2px}
- #info .face{font-size:14px}
- .turn-name{font-size:12px;gap:5px;min-width:0}
- .turn-name:before{display:none}
+ .sort,.swap-count,.pick-count{display:none}
+}
+@media(max-width:720px){
+ body{--pad:6px;--bar:54px;--dock:calc(96px + env(safe-area-inset-bottom))}
+ .bar{padding-left:4.7vw;padding-right:2.4vw;border:0}
  .rack .suit-start{margin-left:min(1.35cqw,6px)}
- .sort button{font-size:12px}
- .swap-count{display:none}.pick-count{display:none}
  .felt{border-radius:16px}
  .player>div{gap:7px}
  .player .meter{font-size:11px}.marks svg{width:9px;height:12px}.emblem{width:18px;height:18px;margin-right:-5px}
- .player div:first-child span:last-child{font-size:11px}
+ .player .identity span:last-child{font-size:11px}
  .rack .pc.wild:not(.declared) .watermark{width:34%;right:76%;bottom:24%}
  .rack .pc.wild:not(.declared) .imprint{--clear:28% 25% at 24% 70%}
  .rack .pick[aria-pressed=true] .pc:after{inset:0 51% auto 22%;height:4px}
  .lane:has(.key-rank) .hand-score{display:none}
  .lane strong .key-rank{display:inline}
 
- /* Put the two stacks and the outcome on their own lines. This keeps
-    the card rows on the same baseline during selection and resolution. */
+ /* Two equal halves, with a fixed stock / discard line between them.
+    Only the labels change sides when the right to attack passes. */
  @media (height>540px) or (aspect-ratio<6/5){
-   .felt{grid-template-rows:21% 41% 38%}
+   .felt{grid-template-rows:22.5% 22.5% 10% 22.5% 22.5%}
+   #rival,#you{
+     display:grid;grid-template-columns:28% 44% 28%;grid-template-rows:1fr 1fr;
+     padding:0;justify-items:center;--inner:2;--outer:1
+   }
+   #rival{grid-area:1/1/3/2}
+   #you{grid-area:4/1/6/2;--inner:1;--outer:2}
+   .seat .player{position:static;grid-area:var(--inner)/1;text-align:center;font-size:clamp(13px,3.5cqw,16px)}
+   .seat-role{display:block;font-weight:550}
+   .seat-role:lang(en){font-size:clamp(11px,3.2cqw,15px)}
+   .player .meter{margin-top:6px;justify-content:center}
+   .player .identity,.player .meter>span:not(.marks),.wounds small{display:none}
+
+   /* The side cards remain playable. Two columns keep every index exposed. */
+   .seat .wounds{
+     grid-area:var(--inner)/3;display:grid;grid-auto-flow:column;gap:3px;
+     --cw:min(10.1cqw,7.35cqh,48px)
+   }
+   .seat .wounds:has(>:nth-child(4)){grid-auto-flow:row;grid-template-columns:repeat(2,var(--cw))}
+   .seat .wounds.many{--cw:min(7.6cqw,4.65cqh,32px);grid-template-columns:repeat(3,var(--cw));gap:1px}
+   .wounds .pc .engraving,.wounds .imprint,.wounds .watermark{display:none}
+   .wounds .pc .idx{inset:0;justify-content:center;font-size:.47em}
+   #you .wounds .pick[aria-pressed=true]{transform:none}
+   .wounds .pick[aria-pressed=true] .pc:after{display:none}
+
+   /* The two hands have the same card size. Center each mark on the
+      exposed part of its back, including the narrower slots in a full hand. */
+   #rival .backs,#you .rack{
+     grid-row:var(--outer);grid-column:1/-1;max-width:92%;--cw:min(20.5cqw,11.45cqh,90px)
+   }
+   #rival .backs{--step:min(.77 * var(--cw),(92cqw - var(--cw)) / max(1,var(--count) - 1))}
+   #rival .backs .back{
+     transform:none;--depth:var(--card-shadow);
+     background:linear-gradient(#ffebc44d,#ffebc44d),url(petal.svg) center/30% auto no-repeat,var(--stock)
+   }
+   #rival .backs .back:not(:last-child){background-position:center,calc(.5 * var(--step) - .15 * var(--cw)) center,center}
+   #rival .backs .back+.back{margin-left:calc(var(--step) - var(--cw))}
+   button.backs:before{inset:-5px;outline-width:1.5px}
+   #you .rack>*{--arc:0px;rotate:none}
+   .rack .pick[aria-pressed=true]{transform:translateY(calc(-.17 * var(--cw)))}
+   .pick[data-target] .pc:before{border-width:1.5px}
+
+   /* The battle shares rows with the two seats. Keep the side targets live. */
    #battle{
-     height:100%;width:92%;grid-template-columns:44% 12% 44%;
-     grid-template-rows:max(44px,20%) minmax(0,1fr) 20%
+     grid-area:2/1/5/2;width:100%;height:100%;pointer-events:none;
+     grid-template-columns:100%;grid-template-rows:1fr 10cqh 1fr
    }
-   #battle:before,#battle:after{left:0;right:0;opacity:.75}
-   #battle:before{top:max(22px,10%)}
-   #battle:after{top:90%;bottom:auto}
-   .table-center{display:contents}
-   .supplies{
-     grid-area:1/1/2/-1;z-index:1;background:var(--mat);padding:0 4cqw;
-     --tile:clamp(14px,4.9cqw,22px);gap:clamp(20px,8cqw,36px);font-size:clamp(11px,3.25cqw,14px)
-   }
-   .stack{gap:6px;min-height:44px}
-   .pile-art{box-shadow:inset 0 0 0 1px #242c201c,0 1px #dfdfd7,0 2px #a5aa9e80,0 2px 4px #1e231c18}
-   .pile-meta{display:flex;align-items:center;gap:4px}
-   .pile-meta b{font:600 1.12em/1 var(--ui);font-variant-numeric:tabular-nums}
-   .pile-meta b[aria-hidden]{left:auto;right:0;bottom:auto}
-   button.pile:before{inset:4px -8px;outline-width:1.5px}
-   button.pile:after{content:"";position:absolute;inset:0 -8px}
+   #battle:before{inset:50% 6% auto;opacity:.8}
+   #battle:after,.lane-label{display:none}
+   .lane,.supplies{pointer-events:auto}
    .lane{
-     grid-area:2/1;--cw:min(12.6cqw,11.6cqh - 10px,76px);
-     gap:clamp(3px,3.4cqh - 10px,14px);font-size:clamp(11px,min(3.8cqw,2.82cqh),16px);line-height:1.3
+     grid-area:1/1;--cw:min(13cqw,10.5cqh,68px);
+     font-size:clamp(12px,3.8cqw,16px);line-height:1.25;gap:min(1.4cqh,9px)
    }
-   .lane:last-child{grid-area:2/3}
-   .lane-label{font-size:1em;font-weight:450}
-   #battle .lane strong{font-size:1em;font-weight:550}
+   .lane[data-owner="0"]{grid-row:3}
+   .lane[data-owner="0"] strong{order:-1}
+   .lane strong{font-weight:550}
+   .lane[data-kind=""] strong{visibility:hidden}
+   .lane:lang(en){font-size:clamp(11px,3.3cqw,15px)}
    #battle .spread{gap:clamp(2px,1cqw,6px)}
    #battle .spread.long{gap:0}
    #battle .spread.long .pc+.pc{margin-left:calc(-.48 * var(--cw))}
-   .table-center .score{grid-area:2/2;min-height:0;font:500 12px var(--ui)}
-   #battle .verdict{
-     grid-area:3/1/4/-1;z-index:1;display:flex;align-items:center;gap:9px;
-     padding:0 4cqw;background:var(--mat);font-size:clamp(14px,3.6cqw,18px)
+   .table-center{display:contents}
+   /* The prompt already announces the outcome. Keep its measured origin
+      at the table center for collecting the played cards. */
+   #battle .score{grid-area:2/1;min-height:0;clip-path:inset(50%)}
+   .supplies{
+     grid-area:2/1;z-index:1;background:var(--mat);padding:0 4cqw;
+     --tile:clamp(16px,5.5cqw,23px);gap:clamp(20px,6cqw,32px)
    }
-   .verdict small{font-size:.94em}
-   .verdict em{font-size:1.14em}
-   .verdict .i{display:none}
-   .verdict b{font-weight:550}
-
-   /* Both seats use the same side margins. Only the middle track can
-      compress when a player has several wounds. */
-   #rival,#you{
-     display:grid;grid-template-columns:minmax(max-content,30cqw) minmax(0,1fr) minmax(max-content,30cqw);
-     padding:0;justify-items:center
-   }
-   #you{grid-template-rows:47% 53%}
-   .seat .player{margin-left:4cqw;grid-area:1/1;position:static;justify-self:start;font-size:clamp(13px,3.5cqw,16px)}
-   .player .meter{margin-top:5px;gap:7px}
-   .player .meter>span:first-child{display:none}
-   .seat .wounds{
-     grid-area:1/2;justify-self:stretch;margin:0 8px;min-width:0;
-     display:grid;grid-auto-flow:column;justify-items:start;gap:2px;
-     --cw:min(10.8cqw,9cqh,48px)
-   }
-   .wounds small{position:static;margin-right:5px;font-size:11px}
-   .wounds:has(>:nth-child(3)){
-     grid-template-columns:max-content repeat(calc(var(--count) - 1),minmax(0,var(--cw))) var(--cw)
-   }
-   .seat .wounds.many{--cw:min(7.5cqw,8cqh,36px);gap:0}
-   @media(max-width:520px){
-     .wounds:has(>:nth-child(4)) small,.wounds:lang(en):has(>:nth-child(3)) small{
-       width:0;margin:0;overflow:hidden
-     }
-   }
-   #rival .backs{
-     grid-area:1/3;justify-self:end;margin-right:4cqw;--cw:min(7.6cqw,8.5cqh,43px)
-   }
-   #rival .backs .back,#rival:has(.wounds .pc) .backs .back{transform:none;--depth:-1px 1px 4px #36271613}
-   .backs .back:not(:last-child){background:var(--stock)}
-   .backs .back+.back{margin-left:calc(-.66 * var(--cw))}
-   button.backs:before{inset:-5px;outline-width:1.5px}
-   button.backs{min-height:36px}
-   #you .sort{position:static;grid-area:1/3;justify-self:end;margin-right:4cqw}
-   #you .sort button{
-     width:64px;min-height:44px;justify-content:flex-end;gap:5px;
-     padding:0 2px 0 0;white-space:nowrap
-   }
-   .sort button .i{width:14px;height:14px}
-   #you .rack{grid-area:2/1/3/-1;max-width:92%;--cw:min(21cqw,12cqh,90px);padding-bottom:2cqh}
-   #you .rack>*{--arc:0px;rotate:none}
-   .rack .pick[aria-pressed=true]{transform:translateY(calc(-.22 * var(--cw)))}
-   .pick[data-target] .pc:before{border-width:1.5px}
+   .stack{gap:6px;min-height:44px}
+   .pile-art{box-shadow:inset 0 0 0 1px #242c201c,0 1px #dfdfd7,0 2px #a5aa9e80,0 2px 4px #1e231c18}
+   .pile-meta>span{position:absolute;clip-path:inset(50%)}
+   .pile-meta b{font:600 clamp(13px,3.6cqw,16px)/1 var(--ui);font-variant-numeric:tabular-nums;color:var(--muted)}
+   button.pile:before{inset:4px -7px;outline-width:1.5px}
+   button.pile:after{content:"";position:absolute;inset:0 -6px}
    #actions .btn[data-action=skip]{border:0;background:none;color:var(--muted)}
    @media(max-height:680px){
      body{--bar:50px;--dock:calc(82px + env(safe-area-inset-bottom))}
-     .felt{grid-template-rows:18% 44% 38%}
-     .seat .wounds{--cw:min(10.8cqw,8.6cqh)}
-     #you .rack{padding-bottom:1cqh}
-     .rack .pick[aria-pressed=true]{transform:translateY(calc(-.17 * var(--cw)))}
-   }
-   @media(max-width:400px){
-     #rival:lang(en){grid-template-columns:max-content minmax(0,1fr) max-content}
-     #rival:lang(en) .player{font-size:12px}
-     #rival:lang(en) .player>div{gap:5px}
-     #rival:lang(en) .emblem{display:none}
-     #rival:lang(en) .backs .back+.back{margin-left:calc(-.71 * var(--cw))}
-   }
-   /* At four wounds, give each exposed corner room for a tap. The
-      opponent's backs are a single blind trade target. */
-   @media(max-width:374px){
-     :is(#rival,#you):has(.wounds>:nth-child(5)){grid-template-columns:max-content minmax(0,1fr) max-content}
-     #rival:has(.wounds>:nth-child(5)) .backs .back+.back{margin-left:calc(-.82 * var(--cw))}
-     .seat .wounds:has(>:nth-child(5)){gap:0}
    }
  }
  .dock{padding:4px 2vw calc(4px + env(safe-area-inset-bottom)) 4vw;gap:4px}
@@ -433,23 +413,13 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  #body{padding:16px}
  :lang(en) #prompt strong{font-size:13px}:lang(en) #actions .btn{font-size:13px;padding-inline:10px}
 }
-@media(max-width:540px){
- #info{font-size:12px;gap:9px}
- #info .full-round,#info .wild-level>span{display:none}
- #info .short-round{display:inline}
- #info button .i{width:12px}
- #info .wild-level{padding-inline:7px}
- #info:lang(en) .turn-name{font-size:11px}
-}
 @media(max-width:400px){
  #prompt strong{font-size:14px}#actions{gap:2px}
  #actions .btn,#actions .btn.primary{min-width:0;font-size:14px;padding-inline:13px}
  #actions .btn.primary{min-width:74px}
 }
 @media(max-width:359px){
- #info{gap:7px}#info .wild-level{padding-inline:5px}
  #actions .btn,#actions .btn.primary{padding-inline:9px;font-size:13px}#actions .ib{width:34px}
- .turn-name{font-size:11px;gap:4px}
  #prompt{line-height:1.27}
  .replay-pair{font-size:12px}
  #body{padding-inline:12px}
@@ -457,7 +427,8 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
 @media(max-height:540px) and (min-aspect-ratio: 6/5){
  body{min-height:320px;--bar:40px;--dock:58px;--pad:4px}
  .bar{padding-inline:12px}.bar .ib,#tools .ib{height:36px}
- #home,.rail{display:none}
+ .rail{display:none}
+ #home,#info button{min-height:36px}
  .table-center{gap:min(4cqh,11px)}
  .table-center .score{min-height:32px}
  .supplies{--tile:min(3.1cqw,9cqh);gap:clamp(8px,1.45cqw,15px)}
@@ -470,24 +441,16 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  #battle .verdict{font-size:clamp(12px,2cqw,16px);gap:2px}
  .verdict small,.verdict:lang(en) small{font-size:10px}
  .verdict .i{display:none}
- #you .sort{top:50%;right:calc(74cqw + 16px);transform:translateY(-50%)}
- @media(width<840px){
-   #you .sort button{font-size:0;gap:0;justify-content:center;width:36px;padding:0}
- }
  @media(width<640px){
-   #you .player .emblem{display:none}
+   .player .emblem{display:none}
    .marks{gap:2px}
    .marks svg{width:8px}
  }
- @media(width<540px){
-   #you .sort{display:none}
- }
- #info{position:static;transform:none;font-size:12px}
+ #info{font-size:12px}
  .rack .suit-start{margin-left:4px}
- .pick-count{display:none}
- .felt{grid-template-rows:31% 34% 35%;border-radius:8px}
+ .felt{grid-template-rows:33% 34% 33%;border-radius:8px}
  #rival,#you{display:flex;justify-content:center;padding:0}
- #rival .backs .back,#rival:has(.wounds .pc) .backs .back{transform:none}
+ #rival .backs .back{transform:none}
  #rival .backs{margin-left:0}
  .backs .back:not(:last-child){background:var(--stock)}
  #battle .spread.long .pc+.pc{margin-left:calc(-.46 * var(--cw))}
@@ -495,8 +458,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  .lane:has(.key-rank) .hand-score{display:none}
  .lane strong .key-rank{display:inline}
 
- #rival .player,#you .player{left:3.5%;top:50%;transform:translateY(-50%);font-size:12px}
- #you .player{left:2%}
+ #rival .player,#you .player{left:3%;top:50%;transform:translateY(-50%);font-size:12px}
  .player .meter{gap:5px;margin-top:3px}
  .player .meter>span:first-child{display:none}
  .backs,.rack{--cw:min(5.9cqw,18cqh);gap:2px;padding:0;margin:0}
