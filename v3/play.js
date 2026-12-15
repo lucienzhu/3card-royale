@@ -186,11 +186,8 @@
       return `<button class="pick${gap?' suit-start':''}${shown?' suggested':''}" data-card="${id}" ${off==null?'':'style="--off:'+off+'"'} ${target?'data-target="'+id+'"':''} aria-label="${target?t('换回 ','Trade for '):shown?t('建议 ','Suggested '):''}${label}" aria-pressed="${!hint&&sel.has(id)}">${front}</button>`;
     };
     const wounds=`<div class="wounds ${n>4?'many':''}">${n?`<small>${t('伤牌','Wounds')}</small>`:''}${p.table.map(x=>x.card===null?'<span class="empty"></span>':pick(x.card)).join('')}</div>`;
-    const zone=(key,cls,label,content,style='')=>targets.has(key)?
-      `<button class="${cls}" data-target="${key}" aria-label="${label}" title="${label}" style="${style}">${content}</button>`:
-      `<div class="${cls}" style="${style}">${content}</div>`;
     const bySuit=V3.sortPref()==='suit';
-    const rack=i?zone('opponent','backs',t('盲换一张对手手牌','Trade for a random rival card'),
+    const rack=i?zone(targets,'opponent','backs',t('盲换一张对手手牌','Trade for a random rival card'),
       Array.from({length:p.hand.length},()=>card(0,{back:true})).join(''),'--count:'+p.hand.length):
       `<div class="rack">${sorted(p.hand).map((id,j,ids)=>{
         const gap=bySuit&&j>0&&(ids[j-1]===wild()||GK.suit(id)!==GK.suit(ids[j-1]));
@@ -199,13 +196,22 @@
       }).join('')}</div>`;
     const order=bySuit?t('花色','Suit'):t('点数','Rank');
     const switchOrder=bySuit?t('按花色排列，切换为按点数','By suit. Switch to rank'):t('按点数排列，切换为按花色','By rank. Switch to suit');
-    const stack=(type,label,count)=>`<span class="stack ${type}" data-count="${count}" title="${label} ${count}">
-      <span class="pile-art" aria-hidden="true"></span><span class="pile-meta"><span>${label}</span><b>${count}</b></span></span>`;
-    const detail=i?`<div class="supplies">
-      ${zone('deck','pile',t('弃掉所选的牌，摸一张新牌','Discard and draw'),stack('stock',t('牌库','Deck'),g.stock.length))}
-      ${stack('discard',t('弃牌','Discard'),g.discard.length)}</div>`:
+    const detail=i?'':
       `<div class="sort"><button data-action="sort" aria-label="${switchOrder}" title="${switchOrder} (S)">${icon('sort')}${order}</button></div>`;
     return `${badge}${detail}${i?rack+wounds:wounds+rack}`;
+  }
+  function zone(targets,key,cls,label,content,style=''){
+    return targets.has(key)?
+      `<button class="${cls}" data-target="${key}" aria-label="${label}" title="${label}" style="${style}">${content}</button>`:
+      `<div class="${cls}" style="${style}">${content}</div>`;
+  }
+  function supplies(){
+    const stack=(type,label,count)=>`<span class="stack ${type}" data-count="${count}" title="${label} ${count}">
+      <span class="pile-art" aria-hidden="true"></span><span class="pile-meta"><span>${label}</span><b>${count}</b></span></span>`;
+    const stock=stack('stock',t('牌库','Deck'),g.stock.length);
+    return `<div class="supplies">
+      ${zone(destinations(),'deck','pile',t('弃掉所选的牌，摸一张新牌','Discard and draw'),stock)}
+      ${stack('discard',t('弃牌','Discard'),g.discard.length)}</div>`;
   }
   function duel(owner,m,result,side){
     const active=g.currentActor()===owner&&!g.lastCombat;
@@ -255,7 +261,10 @@
     }else if(picking()&&sel.size)moves[0]={cards:[...sel],...valid()};
     const result=comparison(moves[attack],moves[defense]);
     const field=$('#battle');
-    const render=()=>{field.innerHTML=duel(attack,moves[attack],result,0)+verdict(result,attack,moves[defense])+duel(defense,moves[defense],result,1)};
+    const render=()=>{
+      const center=`<div class="table-center">${supplies()}${verdict(result,attack,moves[defense])}</div>`;
+      field.innerHTML=duel(attack,moves[attack],result,0)+center+duel(defense,moves[defense],result,1);
+    };
     if(picking())V3.previewWild(field,render);
     else render();
   }

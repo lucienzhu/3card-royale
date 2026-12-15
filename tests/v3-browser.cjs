@@ -217,6 +217,10 @@ async function run() {
 
       const issues = await p.evaluate(()=>{
         const r = document.querySelector('.felt').getBoundingClientRect(),errors=[];
+        const stacks=document.querySelector('#battle .supplies').getBoundingClientRect();
+        const verdict=document.querySelector('#battle .score').getBoundingClientRect();
+        if(Math.abs(stacks.x+stacks.width/2-r.x-r.width/2)>1)errors.push('piles off center');
+        if(stacks.bottom>verdict.top)errors.push('piles cover verdict');
         const sort=document.querySelector('.sort button'),s=sort.getBoundingClientRect();
         if(!sort.contains(document.elementFromPoint(s.x+s.width/2,s.y+s.height/2)))errors.push('sorting unavailable');
         for (const el of document.querySelectorAll('.felt .pc')) {
@@ -253,7 +257,7 @@ async function run() {
     await click('hint');
     await click('adopt');
     assert.equal(await bloom.count(),0);
-    const piles=()=>p.locator('.supplies [data-count]').evaluateAll(els=>els.map(el=>+el.dataset.count));
+    const piles=()=>p.locator('#battle .supplies [data-count]').evaluateAll(els=>els.map(el=>+el.dataset.count));
     assert.deepEqual(await piles(),[36,0]);
     assert.ok(await p.isVisible('.verdict.forecast.won'));
     await click('play');

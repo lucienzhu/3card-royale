@@ -143,14 +143,15 @@
 
   function capture(){
     stop();
-    if(!canMove()||!document.querySelector('#rival .supplies'))return null;
+    const supplies=document.querySelector('#battle .supplies');
+    if(!canMove()||!supplies)return null;
     const faces=selector=>new Map(Array.from(document.querySelectorAll(selector),el=>[el.dataset.face,box(el)]));
     const pile=type=>{
-      const stack=document.querySelector('#rival .'+type);
+      const stack=supplies.querySelector('.'+type);
       return {...box(stack.querySelector('.pile-art')),type,count:Number(stack.dataset.count)};
     };
     return {
-      deck:pile('stock'),discard:pile('discard'),center:box(document.getElementById('battle')),
+      deck:pile('stock'),discard:pile('discard'),center:box(document.querySelector('#battle .score')),
       seats:faces('.seat .pc[data-face]'),
       battle:faces('#battle .lane:not(.preview) .spread .pc[data-face]'),
       backs:Array.from(document.querySelectorAll('#rival .backs > .back'),box)
@@ -250,7 +251,7 @@
     // public copies once, including when they have since been shuffled back in.
     const cards=[...prev.battle.values()];
     const dest=next.discard.count<cards.length?next.deck:next.discard;
-    const width=Math.min(82,cards[0].w*.94);
+    const width=Math.min(74,cards[0].w*.76);
     const stack={x:prev.center.x,y:prev.center.y+width*.08};
     const hinge={x:stack.x+(dest.x-stack.x)*.36,y:stack.y+(dest.y-stack.y)*.55};
     // Close the fan first. Once squared up, all cards turn together instead
@@ -275,7 +276,9 @@
       {translate:'0 0',scale:'1',rotate:tilt,opacity:0}
     ],186,350,true,'cubic-bezier(.18,.6,.34,1)');
     settlePile(dest,502);
-    animate(document.getElementById('battle'),[{opacity:0},{opacity:1}],195,200);
+    // Keep the two piles visible as the new lanes arrive.
+    for(const lane of document.querySelectorAll('#battle .lane'))animate(lane,[{opacity:0},{opacity:1}],190,200);
+    animate(next.center.el,[{opacity:0},{opacity:1}],140,390);
     return 536;
   }
   // The before/after table contains all necessary information. In particular,
