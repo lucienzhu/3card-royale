@@ -124,11 +124,21 @@ async function run() {
     const levels=p.locator('#progress .level-line');
     const shared=levels.locator('.tick.mine.theirs');
     assert.equal(await shared.locator('b').innerText(),'2');
-    assert.deepEqual(await shared.locator('.level-key').allTextContents(),['你','对手']);
-    assert.doesNotMatch(await levels.innerText(),/Lv\./);
+    // At the table each occupied rank is marked once, even when shared.
+    const shownRanks=()=>levels.locator('.tick > b').allInnerTexts();
+    assert.deepEqual(await shownRanks(),['2','A']);
+    assert.deepEqual(await shared.locator('.level-key .emblem').evaluateAll(marks=>
+      marks.map(el=>getComputedStyle(el).backgroundImage.match(/petal(?:-gold)?\.svg/)[0])
+    ),['petal.svg','petal-gold.svg']);
+    assert.doesNotMatch(await levels.innerText(),/Lv\.|你|对手/);
+    assert.match(await levels.locator('.track').getAttribute('aria-label'),/你 2 级.*对手 2 级/);
     assert.equal(await levels.locator('.tick:last-child > .ace-lights i').count(),3);
-    await levels.tap();
+    await shared.locator('.theirs .emblem').tap();
     assert.equal(await p.locator('.match-progress .tick.mine.theirs > b').innerText(),'2');
+    assert.deepEqual(await p.locator('.match-progress .tick > b').allInnerTexts(),
+      ['2','3','4','5','6','7','8','9','10','J','Q','K','A']);
+    assert.deepEqual(await p.locator('.wound-total > span').allInnerTexts(),['你 0/5','对手 0/5']);
+    assert.equal(await p.locator('.wound-total .emblem').count(),2);
     await p.tap('#close');
     await p.tap('#info .wild-level');
     assert.match(await p.innerText('.match-progress'),/第 1 局 · 第 1 轮/);
@@ -406,7 +416,7 @@ async function run() {
     assert.equal(await wounds.locator('.empty').count(),0);
     assert.match(await wounds.getAttribute('aria-label'),/3\/5/);
     // Play real deals up to the required state, then use the normal saved-game loader.
-    async function aceDeal(seed,game,phase){
+    async function loadDeal(seed,game,phase){
       await p.evaluate(({seed,game,phase})=>{
         const g=new GK.Game(seed,{first:0,record:false});
         while(g.game!==game||g.phase!==phase){
@@ -417,9 +427,14 @@ async function run() {
       await p.goto(url('play.html?seed='+seed+'&first=0&lang=zh-CN'));
     }
     await p.setViewportSize({width:320,height:568});
-    await aceDeal(1,16,'attack');
+    await loadDeal(1,3,'attack');
+    assert.deepEqual(await shownRanks(),['3','4','A']);
+    assert.equal(await levels.locator('.tick.mine > b').innerText(),'4');
+    assert.equal(await levels.locator('.tick.theirs > b').innerText(),'3');
+    await loadDeal(1,16,'attack');
     const ace=levels.locator('.tick:last-child');
-    assert.equal(await shared.locator('b').innerText(),'A');
+    assert.deepEqual(await shownRanks(),['A']);
+    assert.equal(await shared.locator('.emblem').count(),2);
     assert.equal(await ace.locator('.mine .miss').count(),1);
     assert.equal(await ace.locator('.mine .current:nth-child(2)').count(),1);
     assert.equal(await ace.locator('.theirs .miss').count(),2);
@@ -430,18 +445,19 @@ async function run() {
     assert.equal(await p.locator('.match-progress .level-key i').count(),6);
     await p.tap('#close');
     assert.equal(await selected(),1);
-    await aceDeal(1,17,'game_over');
+    await loadDeal(1,17,'game_over');
     assert.equal(await p.locator('.result .ace-event .miss').count(),3);
     assert.match(await p.innerText('.result'),/对手.*A → 2/);
     assert.doesNotMatch(await p.innerText('body'),/A → A/);
     await p.tap('.result [data-action=nextGame]');
+    assert.deepEqual(await shownRanks(),['2','A']);
     assert.equal(await levels.locator('.tick.theirs > b').innerText(),'2');
     assert.equal(await ace.locator('.mine .current:nth-child(3)').count(),1);
     assert.equal(await ace.locator('.theirs').count(),0);
     await levels.tap();
     assert.equal(await p.locator('.match-progress li:first-child .miss').count(),3);
     await p.tap('#close');
-    await aceDeal(22,18,'match_over');
+    await loadDeal(22,18,'match_over');
     assert.equal(await p.locator('.result .ace-event .won:nth-child(3)').count(),1);
     assert.equal(await ace.locator('.mine .won').count(),1);
     assert.equal(await ace.locator('.current').count(),0);
@@ -456,7 +472,7 @@ async function run() {
     }));
     assert.ok(Math.max(...centers)-Math.min(...centers)<1,'Wound scores must share a column');
     assert.deepEqual(errors,[]);
-    console.log('V3 Chrome passed. Shared ranks, Ace attempts, reset, win, flower, defense, wounds, swaps, auto/manual advance, hint, reload, review, touch, five of a kind, sorting, blooms, reduced motion and nine sizes.');
+    console.log('V3 Chrome passed. Flower markers, shared ranks, Ace attempts, reset, win, flower, defense, wounds, swaps, auto/manual advance, hint, reload, review, touch, five of a kind, sorting, blooms, reduced motion and nine sizes.');
   } finally {
     await browser.close();
   }
