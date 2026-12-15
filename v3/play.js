@@ -185,7 +185,7 @@
       const shown=hint&&suggestions()[0].cards.includes(id);
       return `<button class="pick${gap?' suit-start':''}${shown?' suggested':''}" data-card="${id}" ${off==null?'':'style="--off:'+off+'"'} ${target?'data-target="'+id+'"':''} aria-label="${target?t('换回 ','Trade for '):shown?t('建议 ','Suggested '):''}${label}" aria-pressed="${!hint&&sel.has(id)}">${front}</button>`;
     };
-    const wounds=`<div class="wounds ${n>4?'many':''}">${n?`<small>${t('伤牌','Wounds')}</small>`:''}${p.table.map(x=>x.card===null?'<span class="empty"></span>':pick(x.card)).join('')}</div>`;
+    const wounds=`<div class="wounds ${n>4?'many':''}" style="--count:${n}">${n?`<small>${t('伤牌','Wounds')}</small>`:''}${p.table.map(x=>x.card===null?'<span class="empty"></span>':pick(x.card)).join('')}</div>`;
     const bySuit=V3.sortPref()==='suit';
     const rack=i?zone(targets,'opponent','backs',t('盲换一张对手手牌','Trade for a random rival card'),
       Array.from({length:p.hand.length},()=>card(0,{back:true})).join(''),'--count:'+p.hand.length):

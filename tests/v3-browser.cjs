@@ -207,7 +207,7 @@ async function run() {
     assert.equal(await selected(),0);
     await p.keyboard.press('h');
     assert.equal(await selected(),5);
-    for (const [width,height] of [[320,568],[390,844],[568,320],[844,390],[768,1024],[1440,900]]) {
+    for (const [width,height] of [[320,568],[328,710],[390,844],[568,320],[844,390],[768,1024],[1440,900]]) {
       await p.setViewportSize({width,height});
       await p.waitForFunction(([w,h])=>window.innerWidth===w && window.innerHeight===h &&
         document.body.offsetHeight===h && document.documentElement.scrollWidth===w,[width,height]);
@@ -223,6 +223,14 @@ async function run() {
         if(stacks.bottom>verdict.top)errors.push('piles cover verdict');
         const sort=document.querySelector('.sort button'),s=sort.getBoundingClientRect();
         if(!sort.contains(document.elementFromPoint(s.x+s.width/2,s.y+s.height/2)))errors.push('sorting unavailable');
+        if(innerWidth<=720 && innerHeight>innerWidth){
+          const player=document.querySelector('#you .player').getBoundingClientRect();
+          if(s.height<44 || r.right-s.right>r.width*.06)errors.push('mobile sort target too small or misplaced');
+          for(const card of document.querySelectorAll('#you .wounds .pc')){
+            const wound=card.getBoundingClientRect();
+            if(wound.left<=player.right || wound.right>=s.left)errors.push('wound outside player and sort controls');
+          }
+        }
         for (const el of document.querySelectorAll('.felt .pc')) {
           const a=el.getBoundingClientRect(),index=el.querySelector('.idx');
           if(a.left<r.left-1 || a.right>r.right+1 || a.top<r.top-1 || a.bottom>r.bottom+1)errors.push(['clipped card',el.dataset.face,a.toJSON(),r.toJSON()]);
@@ -305,7 +313,7 @@ async function run() {
     await click('advance');
     assert.equal(await p.locator('[data-flight]').count(),0);
     assert.deepEqual(errors,[]);
-    console.log('V3 Chrome passed. Flower, defense, swaps, auto/manual advance, hint, reload, review, touch, five of a kind, sorting, blooms, reduced motion and six sizes.');
+    console.log('V3 Chrome passed. Flower, defense, swaps, auto/manual advance, hint, reload, review, touch, five of a kind, sorting, blooms, reduced motion and seven sizes.');
   } finally {
     await browser.close();
   }

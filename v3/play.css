@@ -334,9 +334,6 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  .spread.long .pc+.pc{margin-left:calc(var(--cw)*-.39)}
  .score{font-size:clamp(14px,4.4cqw,20px)}
  #you{display:grid;grid-template-columns:100%;grid-template-rows:47% 53%;padding:0;justify-items:center}
- #you .player{top:10%}
- #you .wounds{justify-self:end;margin-right:5%;--cw:min(11cqw,9.4cqh)}
- #you .wounds.many{--cw:7cqw}
  .rack{--cw:min(21cqw,12cqh,90px);padding-bottom:2cqh}
  .rack .pick[aria-pressed=true]{transform:translateY(calc(-.22 * var(--cw)))}
  .rack .pc.wild:not(.declared) .watermark{width:34%;right:76%;bottom:24%}
@@ -347,15 +344,39 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
 
  #rival:not(:has(.wounds .pc,.wounds .empty)) .backs{grid-column:1 / -1;margin:0;--cw:min(12cqw,11cqh)}
  .sort{top:6%;right:2%}
- /* Keep sorting within thumb reach when the wound row fills up. */
+ /* Keep the damage meter and playable wounds together. The sort control
+    stays over the right edge of the rack, even with a full row of wounds. */
  @media (height>540px) or (aspect-ratio<6/5){
-   #you:has(.wounds .pc){grid-template-columns:max-content minmax(0,1fr) max-content}
-   #you:has(.wounds .pc) .player{position:static;margin-left:5cqw}
-   #you:has(.wounds .pc) .wounds{margin-right:5cqw}
-   #you .rack{grid-column:1 / -1}
-   #you:has(.wounds .pc) .sort{position:static;container-type:inline-size;justify-self:stretch;text-align:center}
-   @container (width<78px){
-     #you .sort button{font-size:0;gap:0;justify-content:center;width:40px;padding:0}
+   #you{grid-template-columns:max-content minmax(0,1fr) max-content}
+   #you .player{position:static;grid-area:1/1;margin-left:4cqw}
+   #you .meter>span:first-child{display:none}
+   #you .wounds{
+     grid-area:1/2;justify-self:stretch;min-width:0;margin:0 clamp(6px,2.5cqw,16px) 0 clamp(16px,5.8cqw,28px);
+     display:grid;grid-auto-flow:column;justify-content:start;justify-items:start;gap:3px;
+     --cw:min(10.8cqw,9.2cqh,48px)
+   }
+   #you .wounds:not(:empty):before{
+     content:"";position:absolute;left:clamp(-14px,-2.9cqw,-8px);width:1px;
+     height:min(34px,75%);background:color-mix(in srgb,var(--muted) 23%,transparent)
+   }
+   #you .wounds small{position:static;margin-right:3px;font-size:11px}
+   /* Compress the exposed edges first and leave the final card whole. */
+   #you .wounds:has(>:nth-child(3)){
+     grid-template-columns:max-content repeat(calc(var(--count) - 1),minmax(0,var(--cw))) var(--cw)
+   }
+   #you .wounds.many{--cw:min(7.5cqw,8cqh,36px);gap:0}
+   #you .wounds.many .pc+.pc{margin:0}
+   #you .sort{position:static;grid-area:1/3;justify-self:end;margin-right:3.4cqw}
+   #you .sort button{
+     width:64px;min-height:44px;justify-content:center;position:relative;
+     padding:0 6px;gap:4px;font-weight:500;white-space:nowrap
+   }
+   #you .sort button:before{content:"";position:absolute;inset:5px 0;border:1px solid var(--slot-edge);border-radius:18px}
+   #you .rack{grid-area:2/1/3/-1}
+   @media(max-width:460px){
+     #you .wounds:has(>:nth-child(4)) small,#you .wounds:lang(en):has(>:nth-child(3)) small{
+       width:0;margin:0;overflow:hidden
+     }
    }
  }
  .dock{padding:4px 7px calc(4px + env(safe-area-inset-bottom));gap:4px}
@@ -402,9 +423,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  #body{padding-inline:12px}
 }
 @media(max-height:680px) and (max-width:540px){
- #you .player{top:6%}
- #you .wounds{--cw:min(10.8cqw,8.6cqh);transform:translateY(-.9cqh)}
- #you .wounds small{display:none}
+ #you .wounds{--cw:min(10.8cqw,8.6cqh)}
  .rack{padding-bottom:1cqh}
  .rack .pick[aria-pressed=true]{transform:translateY(calc(-.17 * var(--cw)))}
 }
