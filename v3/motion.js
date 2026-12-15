@@ -104,8 +104,9 @@
     if(combat?.action==='damage'){
       const enemy=combat.attacker===0;
       const wounds=host.querySelector(enemy?'#rival .wounds':'#you .wounds');
-      // The row can stretch beyond the cards. Follow the last wound dealt.
-      scatter(host,wounds.lastElementChild||wounds,{gold:enemy,count:Math.min(12,4+combat.amount*2),
+      // Unfilled slots follow the cards. Only the newest face takes the hit.
+      const dealt=wounds.querySelectorAll('.pc');
+      scatter(host,dealt[dealt.length-1]||wounds,{gold:enemy,count:Math.min(12,4+combat.amount*2),
         reach:Math.min(118,host.clientHeight*.15),delay:delay+170});
     }
   }

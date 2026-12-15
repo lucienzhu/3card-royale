@@ -176,12 +176,27 @@
     const attacking=attacker()===i;
     return t(who(i)+(attacking?aLabel:dLabel), i?(attacking?'Rival attacks':'Rival defends'):(attacking?'You attack':'You defend'));
   }
+  // A wound occupies its slot even between playing the card and refilling it.
+  function woundRow(i,pick){
+    const table=g.players[i].table,limit=GK.deathThreshold(g.version);
+    const label=t('伤牌','Wounds'),count=table.length;
+    const rule=t('每张算一伤，满 5 伤输掉本局。打出后原位补牌，伤势不减。',
+      'Each card counts as one wound. Five wounds lose the game. Played cards refill without healing.');
+    const pending=t('已打出，待补牌，仍算一伤','Played, waiting for refill. Still counts as one wound.');
+    const slots=table.map(({card})=>card===null
+      ?`<span class="empty" role="img" aria-label="${pending}" title="${pending}">${t('待补','Out')}</span>`
+      :pick(card));
+    while(slots.length<limit){
+      slots.push(`<span class="unhurt" aria-hidden="true"><svg viewBox="21 10 22 28">${SZBloomAssets.bract}</svg></span>`);
+    }
+    return `<div class="wounds${count>limit?' many':''}" role="group" aria-label="${who(i)} · ${label} ${count}/${limit}" aria-description="${rule}" style="--count:${count}">
+      <small aria-hidden="true" title="${rule}">${label}</small>${slots.join('')}</div>`;
+  }
   function seat(i){
-    const p=g.players[i],n=p.table.length;
+    const p=g.players[i];
     const tag=i?(store.get('ai')==='easy'&&match.slot==='match'?t('休闲 AI','Easy AI'):t('标准 AI','Standard AI')):who(0);
     const badge=`<div class="player ${i?'enemy':''}"><div class="identity"><span class="emblem" aria-hidden="true"></span><b>${tag}</b><span>Lv. ${rank(p.level)}</span></div>
-        <b class="seat-role">${roleName(i)}</b>
-        <div class="meter"><span>${t('伤势','Wounds')}</span><span class="marks" role="img" aria-label="${t('伤势','Wounds')} ${n}/5">${[1,2,3,4,5].map(j=>`<svg class="${j<=n?'hit':''}" viewBox="22 11 20 26" aria-hidden="true">${SZBloomAssets.bract}<circle cx="32" cy="30.6" r="2.4"/></svg>`).join('')}</span><span aria-hidden="true">${n}/5</span></div></div>`;
+        <b class="seat-role">${roleName(i)}</b></div>`;
     const targets=destinations();
     const pick=(id,gap=false,off=null)=>{
       const label=GK.label(id)+(id===wild()?t(' 花牌',' wild'):'');
@@ -192,7 +207,7 @@
       const shown=hint&&suggestions()[0].cards.includes(id);
       return `<button class="pick${gap?' suit-start':''}${shown?' suggested':''}" data-card="${id}" ${off==null?'':'style="--off:'+off+'"'} ${target?'data-target="'+id+'"':''} aria-label="${target?t('换回 ','Trade for '):shown?t('建议 ','Suggested '):''}${label}" aria-pressed="${!hint&&sel.has(id)}">${front}</button>`;
     };
-    const wounds=`<div class="wounds ${n>4?'many':''}" role="group" aria-label="${t('伤牌','Wounds')}" style="--count:${n}">${n?`<small>${t('伤牌','Wounds')}</small>`:''}${p.table.map(x=>x.card===null?'<span class="empty"></span>':pick(x.card)).join('')}</div>`;
+    const wounds=woundRow(i,pick);
     const bySuit=V3.sortPref()==='suit';
     const rack=i?zone(targets,'opponent','backs',t('盲换一张对手手牌','Trade for a random rival card'),
       Array.from({length:p.hand.length},()=>card(0,{back:true})).join(''),'--count:'+p.hand.length):
@@ -288,7 +303,7 @@
       const selectText=def?t('选 3 张牌防守','Pick 3 to defend'):t('选 3 张牌进攻','Pick 3 to attack');
       if(sel.size)sub=t(`再选 ${need} 张牌`,`Select ${need} more`);
       else if(!showTips())sub=selectText;
-      else if(g.players[0].table.length)sub=t('伤牌也能出，补回不减伤。','Play wounds too. Refilling won’t heal them.');
+      else if(g.players[0].table.length)sub=t('打出伤牌，伤势不减。','Play wound cards. Damage stays.');
       else if(def)sub=t('选 3 张防守，赢几分换几次牌。','Pick 3 to defend. Each point earns a swap.');
       else if(g.battleIndex)sub=t('用余牌进攻，打完补到 8 张。','Attack with the cards left, then refill to 8.');
       else sub=t('选 3 张牌，赢几分对手受几伤。','Pick 3 to attack. Each point deals a wound.');
@@ -773,7 +788,7 @@
   function rules(){
     const level=rank(g.flowerLevel);
     open(help,`<div class="rule-wild">${card(wild(),{level:g.flowerLevel})}<div><h3>${t('本局花牌','Wild card')} ${face(wild())}</h3><p>${t('可以代替任意一张牌。手中显示原牌，桌面显示代替后的点数和花色。','It can stand for any card. The table shows its new rank and suit. Your hand keeps the original.')}</p></div></div><p>${t('进攻赢，分差变成伤牌。防守赢，分差变成换牌次数。同型比点，赢 1 分。完全相同则平手。','Win by points to deal wounds on attack or earn swaps on defense. A tiebreak is worth one. Exact ties have no effect.')}</p>
-      ${reference(g.flowerLevel)}<p>${t('伤牌可以打，补回不减伤。双方各进攻一次后，手牌补到 8 张。','Played wounds refill without healing. Each player attacks once, then hands refill to 8.')}</p>
+      ${reference(g.flowerLevel)}<p>${t('每张伤牌算一伤，可以和手牌一起打。打出后原位显示「待补」，结算时补上新牌，伤势不减。双方各进攻一次后，手牌补到 8 张。','Each wound card counts as one wound and can be played alongside your hand. Slots marked “Out” refill after defense without healing. Hands refill to eight after both attacks.')}</p>
       <p>${t('满 5 伤输掉小局，赢家按总伤差升级。赢下自己打级的 A 局才算赢整场。','Five wounds lose the game. The winner advances by the full gap. Win your own Ace game to take the match.')}</p>
       <div class="pair-actions"><a class="btn" href="${V3.tableLink('deck.html')}&amp;rank=${level}&amp;wild=${level}">${t('牌面图鉴','Deck')}</a><a class="btn primary" href="${V3.tableLink('rules.html')}">${t('完整规则','Full rules')}${icon('arrow')}</a></div>`);
   }

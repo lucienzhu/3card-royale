@@ -40,7 +40,6 @@ button.backs:before,button.pile:before{content:"";position:absolute;inset:-6px -
 button.pile{color:var(--leaf)}
 @media(hover:hover){button.backs:hover:before,button.pile:hover:before{outline-width:3px}.pick[data-target]:hover .pc:before{border-width:3px}}
 
-#rival:not(:has(.wounds .pc,.wounds .empty)) .wounds{display:none}
 .seat{position:relative;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;min-height:0}
 .player,.sort{position:absolute;z-index:3}
 .sort{right:3.1%;top:9%;font-size:13px;color:var(--muted);line-height:1.65}
@@ -65,17 +64,10 @@ button.pile{color:var(--leaf)}
 .player>div{gap:10px}
 .player b{color:var(--accent)}.player.enemy b{color:var(--gold)}
 .player .identity span:last-child{font-weight:500;font-size:13px;color:var(--muted)}
-.player .meter{gap:8px;margin-top:7px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
-.marks{display:flex;gap:4px}
 .emblem{display:flex;align-items:center;width:24px;height:24px;margin-right:-7px}
 .emblem,.banner:before{background:url(petal.svg) center/80% no-repeat}
 .enemy .emblem,.banner.enemy:before{background-image:url(petal-gold.svg)}
 .enemy{--sz-logo-petal:var(--rival);--sz-logo-center:var(--primary)}
-.marks svg{width:11px;height:14px}
-.marks path{fill:color-mix(in srgb,var(--ink) 21%,transparent)}
-.marks circle{display:none}
-.marks .hit path{fill:var(--sz-logo-petal)}
-.marks .hit circle{display:inline;fill:var(--sz-logo-center)}
 #rival{padding-top:1.2cqh}
 #you{padding-bottom:2.4cqh;justify-content:space-between;padding-top:.6cqh}
 #you .player{top:7%}
@@ -86,13 +78,24 @@ button.pile{color:var(--leaf)}
 .backs .back{
  --offset:calc(var(--n) - (var(--count) - 1) / 2);
  --depth:-1px 1px 3px #13271321,0 4px 8px -4px #1327134a;
- transform:translateY(calc(var(--offset)*var(--offset)*.012em)) rotate(calc(var(--offset)*2.8deg));
+ transform:rotate(calc(var(--offset)*1.1deg));
 }
-:where(#rival:has(.wounds .pc)) .backs .back{transform:rotate(calc(var(--offset)*1.1deg))}
 
 .wounds{--cw:min(6.4cqw,8.1cqh,72px);min-height:calc(var(--cw)*1.4);position:relative}
 .wounds small{position:absolute;right:calc(100% + 10px);font-size:12px;white-space:nowrap;color:var(--muted)}
-.wounds.many{--cw:min(4cqw,8cqh)}
+.wounds.many{--cw:min(55cqw / var(--count),8.1cqh,72px)}
+.wounds .unhurt,.wounds .empty{
+  display:grid;place-items:center;width:var(--cw);aspect-ratio:5/7;flex:none;
+  background:color-mix(in srgb,var(--ink) 3.6%,transparent);border-radius:clamp(3px,.071 * var(--cw),6px)
+}
+.wounds .unhurt svg{width:clamp(7px,.24 * var(--cw),13px)}
+.wounds .unhurt path{fill:var(--slot-edge)}
+.wounds .empty{
+  color:var(--accent);background:color-mix(in srgb,currentColor 9%,transparent);
+  border:1px solid color-mix(in srgb,currentColor 32%,transparent);
+  font-size:clamp(10px,.33 * var(--cw),14px);font-weight:600;line-height:1.2
+}
+#rival .wounds .empty{color:var(--gold)}
 .pick{display:flex;touch-action:pan-y;flex-shrink:0;position:relative;transition:transform .17s var(--ease);border-radius:8px;line-height:1}
 /* Only the exposed part of each card occupies a slot. Leave the last card
    whole and keep the corners in the same order when a choice rises. */
@@ -311,7 +314,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  .rack .suit-start{margin-left:min(1.35cqw,6px)}
  .felt{border-radius:16px}
  .player>div{gap:7px}
- .player .meter{font-size:11px}.marks svg{width:9px;height:12px}.emblem{width:18px;height:18px;margin-right:-5px}
+ .emblem{width:18px;height:18px;margin-right:-5px}
  .player .identity span:last-child{font-size:11px}
  .rack .pc.wild:not(.declared) .watermark{width:34%;right:76%;bottom:24%}
  .rack .pc.wild:not(.declared) .imprint{--clear:28% 25% at 24% 70%}
@@ -319,29 +322,29 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  .lane:has(.key-rank) .hand-score{display:none}
  .lane strong .key-rank{display:inline}
 
- /* Two equal halves, with a fixed stock / discard line between them.
-    Only the labels change sides when the right to attack passes. */
+ /* Each half reads from the outside in: hand, wound slots, play.
+    Wounds have a permanent home between the hand and the played cards. */
  @media (height>540px) or (aspect-ratio<6/5){
-   .felt{grid-template-rows:22.5% 22.5% 10% 22.5% 22.5%}
+   .felt{grid-template-rows:21% 10% 14% 10% 14% 10% 21%}
    #rival,#you{
-     display:grid;grid-template-columns:28% 44% 28%;grid-template-rows:1fr 1fr;
-     padding:0;justify-items:center;--inner:2;--outer:1
+     display:grid;grid-template-columns:24% 52% 24%;grid-template-rows:subgrid;
+     padding:0;justify-items:center;--play:3;--outer:1
    }
-   #rival{grid-area:1/1/3/2}
-   #you{grid-area:4/1/6/2;--inner:1;--outer:2}
-   .seat .player{position:static;grid-area:var(--inner)/1;text-align:center;font-size:clamp(13px,3.5cqw,16px)}
+   #rival{grid-area:1/1/4/2}
+   #you{grid-area:5/1/8/2;--play:1;--outer:3}
+   .seat .player{position:static;grid-area:var(--play)/1;text-align:center;font-size:clamp(13px,3.5cqw,16px)}
    .seat-role{display:block;font-weight:550}
-   .seat-role:lang(en){font-size:clamp(11px,3.2cqw,15px)}
-   .player .meter{margin-top:6px;justify-content:center}
-   .player .identity,.player .meter>span:not(.marks),.wounds small{display:none}
+   .seat-role:lang(en){font-size:clamp(11px,3.2cqw,15px);padding-left:1cqw;text-wrap:balance}
+   .player .identity{display:none}
 
-   /* The side cards remain playable. Two columns keep every index exposed. */
    .seat .wounds{
-     grid-area:var(--inner)/3;display:grid;grid-auto-flow:column;gap:3px;
-     --cw:min(10.1cqw,7.35cqh,48px)
+     grid-area:2/1/3/-1;width:100%;--gap:clamp(3px,1.25cqw,6px);
+     --cw:min(10.5cqw,5.7cqh,48px)
    }
-   .seat .wounds:has(>:nth-child(4)){grid-auto-flow:row;grid-template-columns:repeat(2,var(--cw))}
-   .seat .wounds.many{--cw:min(7.6cqw,4.65cqh,32px);grid-template-columns:repeat(3,var(--cw));gap:1px}
+   .seat .wounds small{left:3%;right:auto;width:17%;text-align:center;font-size:clamp(12px,3.25cqw,14px)}
+   .seat .wounds.many{--cw:min(54cqw / var(--count),5.7cqh,48px);--gap:1px}
+   .wounds .pick{isolation:isolate}
+   .wounds .pick:before{content:"";position:absolute;z-index:-1;inset:-2px calc(-.5 * var(--gap))}
    .wounds .pc .engraving,.wounds .imprint,.wounds .watermark{display:none}
    .wounds .pc .idx{inset:0;justify-content:center;font-size:.47em}
    #you .wounds .pick[aria-pressed=true]{transform:none}
@@ -364,24 +367,25 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
    .rack .pick[aria-pressed=true]{transform:translateY(calc(-.17 * var(--cw)))}
    .pick[data-target] .pc:before{border-width:1.5px}
 
-   /* The battle shares rows with the two seats. Keep the side targets live. */
+   /* The two role labels sit beside their own plays, even on a counterattack. */
    #battle{
-     grid-area:2/1/5/2;width:100%;height:100%;pointer-events:none;
+     grid-area:3/1/6/2;width:100%;height:100%;pointer-events:none;
      grid-template-columns:100%;grid-template-rows:1fr 10cqh 1fr
    }
    #battle:before{inset:50% 6% auto;opacity:.8}
    #battle:after,.lane-label{display:none}
-   .lane,.supplies{pointer-events:auto}
+   .lane .spread,.supplies{pointer-events:auto}
    .lane{
-     grid-area:1/1;--cw:min(13cqw,10.5cqh,68px);
-     font-size:clamp(12px,3.8cqw,16px);line-height:1.25;gap:min(1.4cqh,9px)
+     grid-area:1/1;width:100%;grid-template-columns:24% 52% 24%;align-items:center;
+     --cw:min(15cqw,9cqh,78px);gap:0;text-align:center;
+     font-size:clamp(12px,3.8cqw,16px);line-height:1.3
    }
    .lane[data-owner="0"]{grid-row:3}
-   .lane[data-owner="0"] strong{order:-1}
-   .lane strong{font-weight:550}
+   .lane strong{grid-area:1/3;font-weight:550;max-width:96%;text-wrap:balance}
    .lane[data-kind=""] strong{visibility:hidden}
    .lane:lang(en){font-size:clamp(11px,3.3cqw,15px)}
-   #battle .spread{gap:clamp(2px,1cqw,6px)}
+   #battle .spread{grid-area:1/2;gap:clamp(4px,1.3cqw,7px)}
+   #battle .spread .empty{border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
    #battle .spread.long{gap:0}
    #battle .spread.long .pc+.pc{margin-left:calc(-.48 * var(--cw))}
    .table-center{display:contents}
@@ -443,8 +447,6 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  .verdict .i{display:none}
  @media(width<640px){
    .player .emblem{display:none}
-   .marks{gap:2px}
-   .marks svg{width:8px}
  }
  #info{font-size:12px}
  .rack .suit-start{margin-left:4px}
@@ -459,14 +461,13 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  .lane strong .key-rank{display:inline}
 
  #rival .player,#you .player{left:3%;top:50%;transform:translateY(-50%);font-size:12px}
- .player .meter{gap:5px;margin-top:3px}
- .player .meter>span:first-child{display:none}
  .backs,.rack{--cw:min(5.9cqw,18cqh);gap:2px;padding:0;margin:0}
+ .rack{max-width:48cqw}
  .rack>*{width:var(--cw);rotate:none;transform:none}
- .backs,#rival:not(:has(.wounds .pc)) .backs{--cw:min(5.7cqw,16cqh)}
- #rival .wounds,#you .wounds{--cw:min(4.8cqw,13cqh);position:absolute;right:3%;top:50%;transform:translateY(-50%);margin:0;gap:1px}
+ .backs{--cw:min(5.7cqw,16cqh)}
+ #rival .wounds,#you .wounds{--cw:min(4.1cqw,13cqh);position:absolute;right:3%;top:50%;transform:translateY(-50%);margin:0;gap:1px}
  .wounds small{display:none}
- #rival .wounds.many,#you .wounds.many{--cw:2cqw}
+ #rival .wounds.many,#you .wounds.many{--cw:calc(19cqw / var(--count))}
  .lane{--cw:min(6.7cqw,18cqh);display:flex;align-items:center;gap:1.2cqw;font-size:12px}
  .lane-label{font-size:11px}#battle{width:99%;grid-template-columns:1fr 15cqw 1fr}
  .score{font-size:14px}.spread{gap:2px}.spread.long .pc+.pc{margin-left:calc(-.43 * var(--cw))}

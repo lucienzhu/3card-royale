@@ -240,6 +240,14 @@ async function run() {
         if(innerWidth<=720 || innerHeight<=540){
           if(s.width || document.querySelector('#info .full-round').offsetWidth)errors.push('secondary controls on phone');
         }else if(!sort.contains(document.elementFromPoint(s.x+s.width/2,s.y+s.height/2)))errors.push('sorting unavailable');
+        for(const seat of document.querySelectorAll('.seat')){
+          const slots=seat.querySelectorAll('.wounds > :is(.pick,.pc,.unhurt)');
+          if(slots.length!==5||!slots[4].matches('.unhurt'))errors.push('wrong wound slots');
+          const row=Array.from(slots,slot=>slot.getBoundingClientRect());
+          if(row.some((a,j)=>j && (a.left<row[j-1].right || Math.abs(a.y-row[0].y)>1)))errors.push('wounds not in one row');
+          const hand=seat.querySelector('.rack,.backs').getBoundingClientRect();
+          if(row.some(a=>a.right>hand.left && a.left<hand.right && a.top<hand.bottom && a.bottom>hand.top))errors.push('wounds cover hand');
+        }
         if(portrait){
           const bounds=sel=>document.querySelector(sel).getBoundingClientRect();
           const center=a=>a.y+a.height/2,mid=center(r);
@@ -356,8 +364,33 @@ async function run() {
     await click('skip');
     await click('advance');
     assert.equal(await p.locator('[data-flight]').count(),0);
+    // The second of three wounds leaves the row for one play. Its slot must
+    // continue to count, without turning into a button or shifting later cards.
+    await p.goto(url('play.html?lesson=defense&start=1&lang=zh-CN'));
+    const wounds=p.locator('#you .wounds');
+    assert.equal(await wounds.locator('.unhurt').count(),5);
+    assert.equal(await p.locator('.seat .meter').count(),0);
+    for(const id of [1,19,40])await p.tap(`.rack [data-card="${id}"]`);
+    await click('play');
+    await click('advance');
+    const faces=()=>wounds.locator('.pc').evaluateAll(cards=>cards.map(c=>+c.dataset.face));
+    assert.deepEqual(await faces(),[33,11,3]);
+    for(const id of [11,49,14])await p.tap(`#you [data-card="${id}"]`);
+    assert.equal(await wounds.locator('[aria-pressed=true]').count(),1);
+    const played=await p.evaluate(()=>{
+      document.querySelector('[data-action=play]').click();
+      const row=document.querySelector('#you .wounds');
+      return Array.from(row.children).slice(1).map(el=>el.matches('.empty')?el.textContent:
+        el.matches('.unhurt')?null:+el.dataset.face);
+    });
+    assert.deepEqual(played,[33,'待补',3,null,null]);
+    await p.waitForSelector('#you .wounds [data-face="6"]');
+    assert.deepEqual(await faces(),[33,6,3]);
+    assert.equal(await wounds.locator('.unhurt').count(),2);
+    assert.equal(await wounds.locator('.empty').count(),0);
+    assert.match(await wounds.getAttribute('aria-label'),/3\/5/);
     assert.deepEqual(errors,[]);
-    console.log('V3 Chrome passed. Flower, defense, swaps, auto/manual advance, hint, reload, review, touch, five of a kind, sorting, blooms, reduced motion and nine sizes.');
+    console.log('V3 Chrome passed. Flower, defense, wounds, swaps, auto/manual advance, hint, reload, review, touch, five of a kind, sorting, blooms, reduced motion and nine sizes.');
   } finally {
     await browser.close();
   }
