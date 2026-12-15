@@ -383,7 +383,7 @@
         ${lc.moves.map((m,i)=>wildAs(m)?`<p>${who(i)} · ${wildAs(m)}</p>`:'').join('')}
         ${swapping()?`<p>${t('可以换对手的随机手牌、公开伤牌、自己的另一个牌区，或从牌库摸新牌。换牌不减伤。','Trade for a blind hand card, a public wound, your other zone or a deck draw. Wounds stay.')}</p>`:''}
         ${action('last',reviewLabel)}</div>`;
-      return `<div class="note"><h3>${t('本局花牌','Wild card')} ${face(wild())}</h3><p>${t('手牌和伤牌里的花牌都能百搭。系统自动选最强牌型。','The wild card works in your hand or wounds and takes its best legal value.')}</p>${reference()}</div>`;
+      return `<div class="note"><h3>${t('本局花牌','Wild card')} ${face(wild())}</h3><p>${t('手牌和伤牌里的花牌都能百搭。系统自动选最强牌型。','The wild card works in your hand or wounds and takes its best legal value.')}</p>${reference(g.flowerLevel)}</div>`;
     }
     return `<div class="advice">${suggestions().map((p,i)=>{
       const chosen=hint?i===0:sameSelection(p.cards);
@@ -418,14 +418,12 @@
     const [me,rival]=g.players.map(p=>p.level);
     const legend=(player,level)=>`<span class="level-key ${player?'theirs':'mine'}">${who(player)} <b>Lv. ${rank(level)}</b>
       <span class="wound-total">${t('伤势','Wounds')} ${g.players[player].table.length}/5</span></span>`;
-    return `<div class="level-line">
-      <div class="level-legend">${legend(0,me)}${legend(1,rival)}</div>
-      <div class="track" aria-hidden="true">${Array.from({length:13},(_,j)=>{
+    return `<span class="level-legend">${legend(0,me)}${legend(1,rival)}</span>
+      <span class="track" aria-hidden="true">${Array.from({length:13},(_,j)=>{
         const level=j+2;
         return `<span class="${level===me?'mine ':''}${level===rival?'theirs':''}">${rank(level)}</span>`;
-      }).join('')}</div>
-      ${[0,1].map(i=>g.players[i].level===14?`<small>${who(i)} · ${t('冲 A 失手','Ace losses')} ${g.aLosses[i]}/3</small>`:'').join('')}
-    </div>`;
+      }).join('')}</span>
+      ${[0,1].map(i=>g.players[i].level===14?`<small>${who(i)} · ${t('冲 A 失手','Ace losses')} ${g.aLosses[i]}/3</small>`:'').join('')}`;
   }
   function roundSteps(){
     if(done()){
@@ -439,7 +437,7 @@
   }
   function progress(){
     return `<div class="p-title">${names[match.slot]}<span>${t(who(g.levelOwner)+'打级','Level owner · '+who(g.levelOwner))}</span></div>`+
-      levelLine()+roundSteps();
+      `<button class="level-line" data-action="progress" aria-haspopup="dialog" title="${t('对局进度','Match progress')}">${levelLine()}</button>`+roundSteps();
   }
   function progressSheet(){
     const wins=g.results.filter(r=>r.winner===0).length;
@@ -455,7 +453,7 @@
     return `<section class="match-progress"><div class="progress-head"><b>${roundLabel(g)} · ${t('第 '+(g.battleIndex+1)+' 手','Play '+(g.battleIndex+1))}</b><span>${phaseName()}</span></div>${roundSteps()}
       <p>${t('本局花牌','Wild')} ${face(wild())} · ${t(who(g.levelOwner)+'打级','Level owner · '+who(g.levelOwner))}</p>
       <p>${t('牌库','Deck')} ${g.stock.length} · ${t('弃牌','Discard')} ${g.discard.length}</p>
-      ${levelLine()}
+      <div class="level-line">${levelLine()}</div>
       <p>${t('每轮双方各攻一次，再补到 8 张。满 5 伤输掉小局，赢家按伤势差升级。赢下自己打级的 A 局即可获胜。','Attack once each, then refill to eight. Five wounds end a game. Advance by the wound gap and win your own Ace game to finish.')}</p>
       ${resultRows?`<div class="progress-head past-games"><h3>${t('已结束的牌局','Past games')}</h3>
         <span>${t(`你 ${wins} 胜 · 对手 ${g.results.length-wins} 胜`,`Wins · You ${wins} · Rival ${g.results.length-wins}`)}</span></div>
@@ -787,7 +785,7 @@
   }
   function rules(){
     const level=rank(g.flowerLevel);
-    open(help,`<div class="rule-wild">${card(wild(),{level:g.flowerLevel})}<div><h3>${t('本局花牌','Wild card')} ${face(wild())}</h3><p>${t('可以代替任意一张牌。手中显示原牌，桌面显示代替后的点数和花色。','It can stand for any card. The table shows its new rank and suit. Your hand keeps the original.')}</p></div></div><p>${t('进攻赢，分差变成伤牌。防守赢，分差变成换牌次数。同型比点，赢 1 分。完全相同则平手。','Win by points to deal wounds on attack or earn swaps on defense. A tiebreak is worth one. Exact ties have no effect.')}</p>
+    open(help,`<div class="rule-wild">${card(wild(),{level:g.flowerLevel})}<div><h3>${t('本局花牌','Wild card')} ${face(wild())}</h3><p>${t('可代替任意一张牌。出牌后，桌面显示替代的点数和花色。','It can be any card. Its rank and suit change only on the table.')}</p></div></div><p>${t('进攻赢，分差变成伤牌。防守赢，分差变成换牌次数。同型比点，赢 1 分。完全相同则平手。','Win by points to deal wounds on attack or earn swaps on defense. A tiebreak is worth one. Exact ties have no effect.')}</p>
       ${reference(g.flowerLevel)}<p>${t('每张伤牌算一伤，可以和手牌一起打。打出后原位显示「待补」，结算时补上新牌，伤势不减。双方各进攻一次后，手牌补到 8 张。','Each wound card counts as one wound and can be played alongside your hand. Slots marked “Out” refill after defense without healing. Hands refill to eight after both attacks.')}</p>
       <p>${t('满 5 伤输掉小局，赢家按总伤差升级。赢下自己打级的 A 局才算赢整场。','Five wounds lose the game. The winner advances by the full gap. Win your own Ace game to take the match.')}</p>
       <div class="pair-actions"><a class="btn" href="${V3.tableLink('deck.html')}&amp;rank=${level}&amp;wild=${level}">${t('牌面图鉴','Deck')}</a><a class="btn primary" href="${V3.tableLink('rules.html')}">${t('完整规则','Full rules')}${icon('arrow')}</a></div>`);

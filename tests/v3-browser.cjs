@@ -121,6 +121,11 @@ async function run() {
     assert.equal(await p.locator('.plan:visible').count(),0);
     assert.equal(await p.innerText('.turn-name'),'你防守');
     assert.match(await p.innerText('#prompt'),/同花顺 · 4 分/);
+    const levels=p.locator('#progress .level-line');
+    assert.equal(await levels.locator('.track .mine.theirs').innerText(),'2');
+    await levels.tap();
+    assert.equal(await p.locator('.match-progress .track .mine.theirs').innerText(),'2');
+    await p.tap('#close');
     await p.tap('#info .wild-level');
     assert.match(await p.innerText('.match-progress'),/第 1 局 · 第 1 轮/);
     assert.match(await p.innerText('.match-progress'),/牌库 36 · 弃牌 0/);
@@ -155,6 +160,8 @@ async function run() {
     assert.equal(await p.locator('.rack .alias').count(),0);
     await p.tap('[data-action=rules]');
     assert.deepEqual(await p.locator('dialog .reference li>b').allTextContents(),['7','6','5','4','3','2','1','0']);
+    assert.deepEqual(await p.locator('dialog .reference li').evaluateAll(rows=>rows.map(row=>row.querySelectorAll('.pc').length)),[5,4,3,3,3,3,3,3]);
+    assert.equal(await p.getAttribute('dialog .reference .pc.wild','data-face'),'13');
     await p.tap('#close');
     assert.equal(await selected(),3);
 
@@ -231,6 +238,11 @@ async function run() {
         const stacks=document.querySelector('#battle .supplies').getBoundingClientRect();
         const verdict=document.querySelector('#battle .score').getBoundingClientRect();
         if(Math.abs(stacks.x+stacks.width/2-r.x-r.width/2)>1)errors.push('piles off center');
+        const levels=document.querySelector('#progress .level-line'),line=levels.getBoundingClientRect();
+        const ranks=levels.querySelectorAll('.track > span');
+        if(ranks.length!==13 || !line.width || !levels.contains(document.elementFromPoint(line.x+line.width/2,line.y+line.height/2)))errors.push('level line unavailable');
+        if([...ranks].some(rank=>{const box=rank.getBoundingClientRect();return !box.width || box.left<line.left || box.right>line.right}))errors.push('level clipped');
+        if(line.bottom>r.top+1 && line.left<r.right)errors.push('level line covers table');
         const portrait=innerWidth<=720 && innerHeight>innerWidth;
         if(!portrait && stacks.bottom>verdict.top)errors.push('piles cover verdict');
         for(const art of document.querySelectorAll('#battle .pile-art')){

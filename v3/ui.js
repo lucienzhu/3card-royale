@@ -325,7 +325,7 @@
     // Four of a kind is shown with a natural rank distinct from the wild.
     if(level===7)hands[6]=[6,19,32,45];
     return `<ol class="reference">${hands.map(ids=>({ids,v:GK.evaluate(ids,level)})).sort((a,b)=>b.v.score-a.v.score).map(({ids,v})=>
-      `<li><b>${v.score}</b><span>${kind(v.kind)}</span><div>${ids.map(x=>face(x)).join(' ')}</div></li>`).join('')}</ol>`;
+      `<li><b>${v.score}</b><span>${kind(v.kind)}</span><div class="example-cards">${ids.map(id=>card(id,{level})).join('')}</div></li>`).join('')}</ol>`;
   }
   // Show the deciding rank even when the second or third card breaks the tie.
   function decidingRanks(a,b){

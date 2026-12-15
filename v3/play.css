@@ -93,7 +93,7 @@ button.pile{color:var(--leaf)}
 .wounds .empty{
   color:var(--accent);background:color-mix(in srgb,currentColor 9%,transparent);
   border:1px solid color-mix(in srgb,currentColor 32%,transparent);
-  font-size:clamp(10px,.33 * var(--cw),14px);font-weight:600;line-height:1.2
+  font-size:clamp(10px,.33 * var(--cw),14px);font-weight:600;line-height:1.2;white-space:nowrap
 }
 #rival .wounds .empty{color:var(--gold)}
 .pick{display:flex;touch-action:pan-y;flex-shrink:0;position:relative;transition:transform .17s var(--ease);border-radius:8px;line-height:1}
@@ -159,7 +159,7 @@ button.pile{color:var(--leaf)}
 #progress{padding:4px 0 21px;flex:none}
 .p-title,.plan-label,.level-legend,.progress-head{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600}
 .p-title>span,.level-line small,.progress-head>span{font-weight:450;font-size:13px;color:var(--muted)}
-.level-line{margin-block:18px;font-variant-numeric:tabular-nums}
+.level-line{display:block;width:100%;margin-block:18px;font-variant-numeric:tabular-nums;text-align:start}
 .level-legend{font-size:13px;font-weight:500}
 .level-key b{font-weight:600}
 .wound-total{display:none}
@@ -285,7 +285,26 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
 #body .banner h3{font:650 26px/1.5 var(--ui)}
 @media(hover:hover){.plan:hover .plan-label{color:var(--accent)}.logs [data-review]:hover{background:var(--tint)}.logs [data-review]:hover .log-result{color:var(--accent)}.pick[aria-pressed=false]:hover{transform:translateY(-5px)}.sort button:hover{color:var(--gold)}}
 @media(max-width:990px),(max-height:570px){
- .rail,.large{display:none}.compact{display:inline-flex}.game{grid-template-columns:100%}
+ .large{display:none}.compact{display:inline-flex}
+ /* When the rail folds away, its level line stays above the hands. */
+ .game{grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr);padding-top:0;row-gap:2px}
+ .rail{display:contents}
+ #tabs,#panel,#progress :is(.p-title,.round-steps,small){display:none}
+ #progress{grid-row:1;padding:0}
+ #progress .level-line{
+   display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;
+   width:min(94vw,540px);gap:5px;min-height:44px;margin:0 auto;padding-bottom:4px
+ }
+ #progress .level-legend{display:contents}
+ #progress .level-key{flex-direction:column;gap:1px;font-size:12px;line-height:1.25;font-weight:600}
+ #progress .level-key:before{display:none}
+ #progress .level-key b{font-size:11px;font-weight:500}
+ #progress .level-key.theirs{grid-area:1/3}
+ #progress .track{grid-area:1/2;margin:0;font-size:clamp(11px,3.2vw,13px)}
+ #progress .track>span{padding-top:12px}
+ #progress .track:before{top:3.5px}
+ #progress .track>span:before{top:4px;width:3px;height:3px}
+ #progress .track :is(.mine,.theirs):before{width:10px;height:10px}
  body{--bar:56px;--pad:12px;--dock:84px}
 }
 @media(min-width:721px) and (max-width:850px){
@@ -309,7 +328,10 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  .sort,.swap-count,.pick-count{display:none}
 }
 @media(max-width:720px){
- body{--pad:6px;--bar:54px;--dock:calc(96px + env(safe-area-inset-bottom))}
+ body{--pad:6px;--bar:48px;--dock:calc(80px + env(safe-area-inset-bottom))}
+ #body:has(.rule-wild){gap:12px}
+ .rule-wild{--cw:60px;gap:14px;padding:14px}
+ #body .rule-wild p,#body .rule-wild+p{font-size:13px;line-height:1.45}
  .bar{padding-left:4.7vw;padding-right:2.4vw;border:0}
  .rack .suit-start{margin-left:min(1.35cqw,6px)}
  .felt{border-radius:16px}
@@ -325,7 +347,8 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  /* Each half reads from the outside in: hand, wound slots, play.
     Wounds have a permanent home between the hand and the played cards. */
  @media (height>540px) or (aspect-ratio<6/5){
-   .felt{grid-template-rows:21% 10% 14% 10% 14% 10% 21%}
+   /* Reserve the draw button's entire tap area even on a 540px screen. */
+   .felt{grid-template-rows:21% 10% minmax(0,1fr) max(44px,10%) minmax(0,1fr) 10% 21%}
    #rival,#you{
      display:grid;grid-template-columns:24% 52% 24%;grid-template-rows:subgrid;
      padding:0;justify-items:center;--play:3;--outer:1
@@ -370,7 +393,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
    /* The two role labels sit beside their own plays, even on a counterattack. */
    #battle{
      grid-area:3/1/6/2;width:100%;height:100%;pointer-events:none;
-     grid-template-columns:100%;grid-template-rows:1fr 10cqh 1fr
+     grid-template-columns:100%;grid-template-rows:1fr max(44px,10cqh) 1fr
    }
    #battle:before{inset:50% 6% auto;opacity:.8}
    #battle:after,.lane-label{display:none}
@@ -404,7 +427,8 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
    button.pile:after{content:"";position:absolute;inset:0 -6px}
    #actions .btn[data-action=skip]{border:0;background:none;color:var(--muted)}
    @media(max-height:680px){
-     body{--bar:50px;--dock:calc(82px + env(safe-area-inset-bottom))}
+     body{--bar:44px;--dock:calc(78px + env(safe-area-inset-bottom))}
+     #progress .level-line{min-height:38px}
    }
  }
  .dock{padding:4px 2vw calc(4px + env(safe-area-inset-bottom)) 4vw;gap:4px}
@@ -431,7 +455,11 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
 @media(max-height:540px) and (min-aspect-ratio: 6/5){
  body{min-height:320px;--bar:40px;--dock:58px;--pad:4px}
  .bar{padding-inline:12px}.bar .ib,#tools .ib{height:36px}
- .rail{display:none}
+ #progress .level-line{min-height:28px;width:min(80vw,440px);padding-bottom:1px}
+ #progress .level-key{flex-direction:row;gap:4px;white-space:nowrap}
+ #progress .level-key b{position:absolute;clip-path:inset(50%)}
+ #progress .track{font-size:11px}
+ #progress .track>span{padding-top:10px}
  #home,#info button{min-height:36px}
  .table-center{gap:min(4cqh,11px)}
  .table-center .score{min-height:32px}

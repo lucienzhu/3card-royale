@@ -184,7 +184,16 @@ async function journey(p){
   assert.deepEqual(await p.evaluate(()=>[BayMatch.game.seed,BayMatch.slot,BayMatch.history.length]),[103,'lesson',0]);
   assert.deepEqual(await p.evaluate(()=>Array.from({length:13},(_,i)=>{
     const el=document.createElement('div');el.innerHTML=V3.reference(i+2);
-    return [...el.querySelectorAll('li>b')].map(x=>x.textContent).join('');
+    const wild=el.querySelectorAll('.pc.wild');
+    if(wild.length!==1 || +wild[0].dataset.face!==i+13 || wild[0].hasAttribute('data-as'))
+      throw Error('Wrong physical wild in reference at level '+(i+2));
+    return [...el.querySelectorAll('li')].map(row=>{
+      const cards=[...row.querySelectorAll('.example-cards .pc')].map(c=>+c.dataset.face);
+      const hand=GK.evaluate(cards,i+2);
+      if(V3.kind(hand.kind)!==row.querySelector('span').textContent || hand.score!==+row.querySelector('b').textContent)
+        throw Error('Wrong reference example at level '+(i+2));
+      return hand.score;
+    }).join('');
   })),Array(13).fill('76543210'));
 }
 
