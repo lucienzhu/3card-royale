@@ -166,7 +166,13 @@ async function run() {
     assert.equal(await p.evaluate(()=>BayMatch.game.players[0].hand.includes(33)),true);
     for(const id of [1,14,40])await p.tap(`[data-card="${id}"]`);
     assert.match(await p.innerText('#prompt'),/三炸/);
+    assert.ok(!await p.isVisible('#home'));
     await p.tap('[data-action=settings]');
+    const home=new URL(await p.getAttribute('#body .table-home','href'),p.url());
+    assert.equal(home.pathname,base.pathname);
+    assert.equal(home.searchParams.get('from'),'table');
+    assert.equal(home.searchParams.get('seed'),'2');
+    assert.equal(home.searchParams.get('first'),'1');
     assert.ok(await p.isChecked('#auto'));
     await p.uncheck('#auto');
     assert.ok(await p.isChecked('#tips'));
@@ -207,7 +213,7 @@ async function run() {
     assert.equal(await selected(),0);
     await p.keyboard.press('h');
     assert.equal(await selected(),5);
-    for (const [width,height] of [[320,568],[328,710],[390,844],[568,320],[844,390],[768,1024],[1440,900]]) {
+    for (const [width,height] of [[320,540],[320,568],[328,710],[390,844],[540,720],[568,320],[844,390],[768,1024],[1440,900]]) {
       await p.setViewportSize({width,height});
       await p.waitForFunction(([w,h])=>window.innerWidth===w && window.innerHeight===h &&
         document.body.offsetHeight===h && document.documentElement.scrollWidth===w,[width,height]);
@@ -221,9 +227,19 @@ async function run() {
         const verdict=document.querySelector('#battle .score').getBoundingClientRect();
         if(Math.abs(stacks.x+stacks.width/2-r.x-r.width/2)>1)errors.push('piles off center');
         if(stacks.bottom>verdict.top)errors.push('piles cover verdict');
+        for(const art of document.querySelectorAll('#battle .pile-art')){
+          if(parseFloat(getComputedStyle(art).rotate))errors.push('tilted stack');
+        }
         const sort=document.querySelector('.sort button'),s=sort.getBoundingClientRect();
         if(!sort.contains(document.elementFromPoint(s.x+s.width/2,s.y+s.height/2)))errors.push('sorting unavailable');
         if(innerWidth<=720 && innerHeight>innerWidth){
+          if(document.querySelector('#home').offsetWidth)errors.push('home link still in mobile header');
+          for(const lane of document.querySelectorAll('#battle .lane')){
+            if(stacks.bottom>lane.getBoundingClientRect().top)errors.push('piles cover lane');
+          }
+          for(const slot of document.querySelectorAll('#you .rack>*')){
+            if(parseFloat(getComputedStyle(slot).rotate))errors.push('tilted phone hand');
+          }
           const player=document.querySelector('#you .player').getBoundingClientRect();
           if(s.height<44 || r.right-s.right>r.width*.06)errors.push('mobile sort target too small or misplaced');
           for(const card of document.querySelectorAll('#you .wounds .pc')){
@@ -271,15 +287,24 @@ async function run() {
     await click('play');
     assert.deepEqual(await piles(),[36,7]);
     assert.ok(await p.isVisible('.verdict.settled.won'));
+    const result=await p.locator('#battle .verdict').boundingBox();
+    for(const hand of await p.locator('#battle .lane').all()){
+      const r=await hand.boundingBox();
+      assert.ok(r.y+r.height<result.y,'result belongs under both plays');
+    }
     assert.equal(await bloom.locator('i').count(),1);
     assert.equal(await bloom.evaluate(el=>el.classList.contains('gilded')),false);
     await p.waitForFunction(()=>!document.querySelector('.petal-flight'));
     await p.tap('[data-card="19"]');
+    const target=await p.locator('.pile[data-target=deck]').boundingBox();
+    assert.ok(target.width>=44&&target.height>=44);
     const paths=await p.evaluate(()=>{
       document.querySelector('.pile[data-target=deck]').click();
       return [...document.querySelectorAll('[data-flight]')].map(el=>el.dataset.flight);
     });
     assert.deepEqual(paths,['discard','turn']);
+    assert.equal(await p.locator('#prompt>div .face').count(),2);
+    assert.ok(!await p.isVisible('#toast'));
     assert.deepEqual(await piles(),[35,8]);
     assert.equal(await bloom.count(),0);
     await p.reload();
@@ -313,7 +338,7 @@ async function run() {
     await click('advance');
     assert.equal(await p.locator('[data-flight]').count(),0);
     assert.deepEqual(errors,[]);
-    console.log('V3 Chrome passed. Flower, defense, swaps, auto/manual advance, hint, reload, review, touch, five of a kind, sorting, blooms, reduced motion and seven sizes.');
+    console.log('V3 Chrome passed. Flower, defense, swaps, auto/manual advance, hint, reload, review, touch, five of a kind, sorting, blooms, reduced motion and nine sizes.');
   } finally {
     await browser.close();
   }

@@ -228,7 +228,7 @@
     animate(copy(from,to.type||'trade'),[
       {translate:'0 0',scale:'1',rotate:'0deg'},
       {translate:shift(peak,from),scale:String((from.w+to.w)*.54/from.w),rotate:'-8deg',offset:.45},
-      {translate:shift(to,from),scale:String(to.w/from.w),rotate:'6deg',opacity:1,offset:.93},
+      {translate:shift(to,from),scale:String(to.w/from.w),rotate:'0deg',opacity:1,offset:.93},
       {translate:shift(to,from),scale:String(to.w/from.w),opacity:0}
     ],285,0,true,'cubic-bezier(.39,.08,.26,1)');
   }
@@ -253,7 +253,8 @@
     const cards=[...prev.battle.values()];
     const dest=next.discard.count<cards.length?next.deck:next.discard;
     const width=Math.min(74,cards[0].w*.76);
-    const stack={x:prev.center.x,y:prev.center.y+width*.08};
+    // The verdict sits below both hands on phones. Gather on the line of play.
+    const stack={x:prev.center.x,y:cards.reduce((sum,c)=>sum+c.y,0)/cards.length};
     const hinge={x:stack.x+(dest.x-stack.x)*.36,y:stack.y+(dest.y-stack.y)*.55};
     // Close the fan first. Once squared up, all cards turn together instead
     // of chasing one another across the other player's hand.
@@ -269,12 +270,11 @@
         {translate:shift(hinge,card),rotate:'-6deg',scale:`.015 ${width*.74/card.w}`,opacity:0}
       ],356,0,true,'linear');
     }
-    const tilt=dest.type==='stock'?'0deg':'6deg';
     animate(copy(dest,'packet'),[
       {translate:shift(hinge,dest),scale:`.02 ${width*.74/dest.w}`,rotate:'-6deg',opacity:0},
       {opacity:1,offset:.04},
-      {translate:'0 0',scale:'1',rotate:tilt,opacity:1,offset:.93},
-      {translate:'0 0',scale:'1',rotate:tilt,opacity:0}
+      {translate:'0 0',scale:'1',rotate:'0deg',opacity:1,offset:.93},
+      {translate:'0 0',scale:'1',rotate:'0deg',opacity:0}
     ],186,350,true,'cubic-bezier(.18,.6,.34,1)');
     settlePile(dest,502);
     // Keep the two piles visible as the new lanes arrive.

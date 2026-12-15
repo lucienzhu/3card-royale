@@ -31,7 +31,7 @@
   const host=t('回到首页','Home'), help=t('牌型速查','Quick rules'), setting=t('设置','Settings');
   const coach=t('出牌建议','Suggestions'), logLabel=t('对局日志','Game log'),reviewLabel=t('逐手复盘','Review');
   document.title=`${names[match.slot]} · ${t('深圳花牌','3Card Royale')}`;
-  $('#home').innerHTML=icon('back')+'<img src="petal.svg" alt=""><span><img class="wordmark" src="../assets/wordmark-en.svg" alt="3Card Royale"></span>';
+  $('#home').innerHTML='<img src="petal.svg" alt=""><span><img class="wordmark" src="../assets/wordmark-en.svg" alt="3Card Royale"></span>';
   $('#home').setAttribute('aria-label',host);
   $('#tools').innerHTML=`<button class="ib large" data-sound></button><button class="ib large" data-theme-btn></button>${tool('log','log',logLabel,'compact')}${tool('rules','book',help)}${tool('settings','settings',setting)}`;
   $('#close').innerHTML=icon('close');$('#close').setAttribute('aria-label',t('关闭','Close'));
@@ -216,7 +216,9 @@
   function duel(owner,m,result,side){
     const active=g.currentActor()===owner&&!g.lastCombat;
     const preview=active&&owner===0&&picking()&&(hint||sel.size>0);
-    const laneLabel=preview?(hint?t('建议出牌','Suggestion'):t((side?dLabel:aLabel)+'预览','Preview')):`${side?dLabel:aLabel} · ${who(owner)}`;
+    const role=side?dLabel:aLabel;
+    const laneLabel=preview?(hint?t('建议出牌','Suggestion'):t(role+'预览','Preview'))
+      :t(who(owner)+role,who(owner)+' '+role.toLowerCase()+(owner?'s':''));
     const key=result?.keys?.[side];
     const rankText=key==null?'':`<span class="key-rank">${rank(key)}${t(' 点','')}</span>`;
     const info=m?.kind!=null?`${kind(m.kind)} · <span class="hand-score">${m.score}${t(' 分','')}</span>${rankText}`
@@ -712,8 +714,13 @@
     if(!o)return;
     const from=idsOf(o.source);
     g.refresh(o);
-    toast(GK.label(from)+' → '+GK.label(idsOf(o.source)));
+    const receipt=face(from)+' → '+face(idsOf(o.source));
     sound('swap');step();
+    // The next selection renders a fresh prompt, so its instructions always
+    // take precedence over this brief confirmation.
+    const detail=$('#prompt>div'),previous=detail.innerHTML;
+    detail.innerHTML=receipt;
+    setTimeout(()=>{detail.innerHTML=previous},1800);
   }
   function replay(i){
     const m=match.history[i];if(!m)return;
@@ -765,6 +772,7 @@
     const keys=['sort','speed','tips','auto','theme'];
     if(match.slot==='match')keys.unshift('ai');
     open(setting,`<div class="prefs">
+      <a class="field table-home" href="${V3.tableLink('index.html')}">${host}${icon('next')}</a>
       ${V3.tableControls(keys)}
       <div class="field">${t('音效','Sounds')}<button class="ib" data-sound></button></div>
       <label class="field">${t('语言','Language')}<span class="select-field"><select data-lang><option value="zh-CN" ${V3.en?'':'selected'}>简体中文</option><option value="en" ${V3.en?'selected':''}>English</option></select>${icon('chevron')}</span></label>
