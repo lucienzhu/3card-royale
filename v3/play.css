@@ -10,9 +10,8 @@ body{--bar:66px;--pad:clamp(12px,1.75vw,26px);--edge:var(--line);--dock:94px;bac
 .seat-role{display:none}
 .mine{--side:var(--accent);--dot:var(--primary)}
 .theirs{--side:var(--gold);--dot:var(--rival)}
-.turn-name,.level-key{display:inline-flex;align-items:center;gap:7px;color:var(--side,var(--muted))}
-.turn-name{font-weight:600;font-size:14px;min-width:5em}
-.turn-name:before,.level-key:before,.log-move:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--dot,currentColor)}
+.turn-name{display:inline-flex;align-items:center;gap:7px;color:var(--side,var(--muted));font-weight:600;font-size:14px;min-width:5em}
+.turn-name:before,.log-move:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--dot,currentColor)}
 #tools{gap:4px}
 .compact{display:none}
 .game{width:min(1620px,100%);min-height:0;flex:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(296px,23vw,350px);gap:var(--pad);padding:var(--pad) var(--pad) 0;margin:0 auto}
@@ -63,7 +62,6 @@ button.pile{color:var(--leaf)}
 .player{left:3.1%;top:9%;font-size:16px}
 .player>div{gap:10px}
 .player b{color:var(--accent)}.player.enemy b{color:var(--gold)}
-.player .identity span:last-child{font-weight:500;font-size:13px;color:var(--muted)}
 .emblem{display:flex;align-items:center;width:24px;height:24px;margin-right:-7px}
 .emblem,.banner:before{background:url(petal.svg) center/80% no-repeat}
 .enemy .emblem,.banner.enemy:before{background-image:url(petal-gold.svg)}
@@ -157,22 +155,46 @@ button.pile{color:var(--leaf)}
 #actions .ib{border:1px solid var(--line);width:44px;height:44px}
 .rail{display:flex;flex-direction:column;min-height:0;overflow:hidden;margin-bottom:var(--pad);border-left:1px solid var(--line);padding-left:clamp(13px,1.6vw,24px)}
 #progress{padding:4px 0 21px;flex:none}
-.p-title,.plan-label,.level-legend,.progress-head{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600}
-.p-title>span,.level-line small,.progress-head>span{font-weight:450;font-size:13px;color:var(--muted)}
-.level-line{display:block;width:100%;margin-block:18px;font-variant-numeric:tabular-nums;text-align:start}
-.level-legend{font-size:13px;font-weight:500}
-.level-key b{font-weight:600}
-.wound-total{display:none}
-.match-progress .level-key{display:grid;grid-template-columns:auto auto auto;gap:2px 6px;align-items:center}
-.match-progress .wound-total{display:block;grid-column:2/-1;font-size:12px;color:var(--muted)}
-.level-line small{display:block;margin-top:7px}
-.track{position:relative;margin-top:9px;color:var(--muted);font:500 12px/1.4 Rank,Arial,sans-serif}
-.track:before{content:"";position:absolute;left:3.85%;right:3.85%;top:6px;height:1px;background:var(--line)}
-.track>span{flex:1;position:relative;text-align:center;padding-top:17px}
-.track>span:before{content:"";position:absolute;top:6.5px;left:50%;transform:translate(-50%,-50%);border-radius:50%;width:5px;height:5px;background:color-mix(in srgb,var(--muted) 40%,var(--bg))}
-.track .mine,.track .theirs{color:var(--side)}
-.track .mine.theirs{--dot:linear-gradient(90deg,var(--primary) 50%,var(--rival) 50%);--side:var(--ink)}
-.track :is(.mine,.theirs):before{width:12px;height:12px;background:var(--dot);box-shadow:0 0 0 2px var(--bg)}
+.p-title,.plan-label,.progress-head{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600}
+.p-title>span,.progress-head>span{font-weight:450;font-size:13px;color:var(--muted)}
+.level-line{display:block;width:100%;margin-block:14px;font-variant-numeric:tabular-nums;text-align:start;container-type:inline-size}
+/* Each rank owns its marker. Shared ranks get one numeral and two names.
+   Let the occupied columns borrow space from the other ticks. */
+.track{--marker:18px;--number:18px;color:var(--muted);font:500 clamp(11px,3.7cqi,13px)/1 Rank,sans-serif}
+.tick{
+  display:grid;flex:1 0 0;min-width:max-content;position:relative;justify-content:center;align-items:center;
+  grid-template-columns:auto auto;grid-template-rows:var(--marker) var(--number)
+}
+.tick>b{grid-area:2/1/3/-1;font-weight:inherit;text-align:center}
+.tick:is(.mine,.theirs)>b{font-size:1.18em;color:var(--side)}
+.tick.mine.theirs>b{color:var(--ink)}
+.tick:not(.mine,.theirs,:last-child):before,.tick:not(.mine,.theirs,:last-child):after{
+  content:"";position:absolute;top:calc(.5 * var(--marker));transform:translateY(-50%)
+}
+.tick:not(.mine,.theirs,:last-child):before{left:0;right:0;height:1px;background:var(--line)}
+.tick:not(.mine,.theirs):first-child:before{left:50%}
+.tick:not(.mine,.theirs,:last-child):after{width:4px;height:4px;left:calc(50% - 2px);border-radius:50%;background:var(--slot-edge)}
+.level-key{display:inline-flex;align-items:center;color:var(--side);padding:0 4px;gap:5px;font:600 clamp(11px,3.85cqi,13px)/1 var(--ui);white-space:nowrap}
+.level-key+.level-key{border-left:1px solid var(--line)}
+.ace-lights{display:inline-flex;align-items:center;gap:3px;flex:none}
+:is(.ace-lights,.ace-legend) i{width:6px;height:6px;border-radius:50%;background:var(--slot-edge)}
+.tick>.ace-lights{grid-area:1/1/2/-1;padding-inline:4px}
+.tick>.ace-lights i{width:4px;height:4px}
+:is(.ace-lights,.ace-legend) .miss{background:var(--primary)}
+:is(.ace-lights,.ace-legend) .current{background:none;box-shadow:0 0 0 1.5px var(--side,currentColor)}
+:is(.ace-lights,.ace-legend) .won{background:var(--green)}
+.ace-event{display:flex;gap:10px;align-items:center}
+.ace-event .ace-lights{gap:5px}
+.ace-event .ace-lights i{width:8px;height:8px}
+.match-progress .ace-event{font-size:12px;color:var(--muted);padding-bottom:10px}
+.result .ace-event{justify-content:center;font-size:14px}
+.match-progress .ace-rule{margin-top:8px}
+.ace-legend{display:flex;flex-wrap:wrap;gap:5px min(4vw,20px);margin-top:8px;font-size:12px;color:var(--muted)}
+.ace-legend span{display:flex;align-items:center;gap:6px}
+@container (width < 310px){
+  .level-key{padding-inline:3px;gap:4px}
+  .level-key .ace-lights i{width:5px;height:5px}
+}
 .round-steps{font-size:13px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:4px}
 .round-steps .i{opacity:.55;width:14px}
 .round-steps [aria-current]{font-weight:650;color:var(--ink)}
@@ -190,7 +212,6 @@ button.pile{color:var(--leaf)}
 .result-row b{color:var(--side)}
 .result-row .i{width:14px;color:var(--muted)}
 .result-row.result-columns{min-height:33px;font-size:12px;color:var(--muted)}
-.match-progress li small{display:block;color:var(--muted);padding-bottom:10px}
 @media(hover:hover){button.result-row:hover{color:var(--accent)}}
 @media(max-width:380px){
  .result-row{font-size:12px}
@@ -289,22 +310,9 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  /* When the rail folds away, its level line stays above the hands. */
  .game{grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr);padding-top:0;row-gap:2px}
  .rail{display:contents}
- #tabs,#panel,#progress :is(.p-title,.round-steps,small){display:none}
+ #tabs,#panel,#progress :is(.p-title,.round-steps){display:none}
  #progress{grid-row:1;padding:0}
- #progress .level-line{
-   display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;
-   width:min(94vw,540px);gap:5px;min-height:44px;margin:0 auto;padding-bottom:4px
- }
- #progress .level-legend{display:contents}
- #progress .level-key{flex-direction:column;gap:1px;font-size:12px;line-height:1.25;font-weight:600}
- #progress .level-key:before{display:none}
- #progress .level-key b{font-size:11px;font-weight:500}
- #progress .level-key.theirs{grid-area:1/3}
- #progress .track{grid-area:1/2;margin:0;font-size:clamp(11px,3.2vw,13px)}
- #progress .track>span{padding-top:12px}
- #progress .track:before{top:3.5px}
- #progress .track>span:before{top:4px;width:3px;height:3px}
- #progress .track :is(.mine,.theirs):before{width:10px;height:10px}
+ #progress .level-line{width:min(90vw,540px);min-height:44px;margin:0 auto;padding-bottom:4px}
  body{--bar:56px;--pad:12px;--dock:84px}
 }
 @media(min-width:721px) and (max-width:850px){
@@ -337,7 +345,6 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  .felt{border-radius:16px}
  .player>div{gap:7px}
  .emblem{width:18px;height:18px;margin-right:-5px}
- .player .identity span:last-child{font-size:11px}
  .rack .pc.wild:not(.declared) .watermark{width:34%;right:76%;bottom:24%}
  .rack .pc.wild:not(.declared) .imprint{--clear:28% 25% at 24% 70%}
  .rack .pick[aria-pressed=true] .pc:after{inset:0 51% auto 22%;height:4px}
@@ -428,7 +435,8 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
    #actions .btn[data-action=skip]{border:0;background:none;color:var(--muted)}
    @media(max-height:680px){
      body{--bar:44px;--dock:calc(78px + env(safe-area-inset-bottom))}
-     #progress .level-line{min-height:38px}
+     #progress .level-line{min-height:38px;padding-bottom:2px}
+     #progress .track{--marker:16px;--number:16px}
    }
  }
  .dock{padding:4px 2vw calc(4px + env(safe-area-inset-bottom)) 4vw;gap:4px}
@@ -456,10 +464,8 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  body{min-height:320px;--bar:40px;--dock:58px;--pad:4px}
  .bar{padding-inline:12px}.bar .ib,#tools .ib{height:36px}
  #progress .level-line{min-height:28px;width:min(80vw,440px);padding-bottom:1px}
- #progress .level-key{flex-direction:row;gap:4px;white-space:nowrap}
- #progress .level-key b{position:absolute;clip-path:inset(50%)}
- #progress .track{font-size:11px}
- #progress .track>span{padding-top:10px}
+ #progress .track{--marker:13px;--number:14px;font-size:11px}
+ #progress .level-key{font-size:11px}
  #home,#info button{min-height:36px}
  .table-center{gap:min(4cqh,11px)}
  .table-center .score{min-height:32px}

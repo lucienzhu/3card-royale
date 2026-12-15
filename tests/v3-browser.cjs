@@ -122,14 +122,18 @@ async function run() {
     assert.equal(await p.innerText('.turn-name'),'你防守');
     assert.match(await p.innerText('#prompt'),/同花顺 · 4 分/);
     const levels=p.locator('#progress .level-line');
-    assert.equal(await levels.locator('.track .mine.theirs').innerText(),'2');
+    const shared=levels.locator('.tick.mine.theirs');
+    assert.equal(await shared.locator('b').innerText(),'2');
+    assert.deepEqual(await shared.locator('.level-key').allTextContents(),['你','对手']);
+    assert.doesNotMatch(await levels.innerText(),/Lv\./);
+    assert.equal(await levels.locator('.tick:last-child > .ace-lights i').count(),3);
     await levels.tap();
-    assert.equal(await p.locator('.match-progress .track .mine.theirs').innerText(),'2');
+    assert.equal(await p.locator('.match-progress .tick.mine.theirs > b').innerText(),'2');
     await p.tap('#close');
     await p.tap('#info .wild-level');
     assert.match(await p.innerText('.match-progress'),/第 1 局 · 第 1 轮/);
     assert.match(await p.innerText('.match-progress'),/牌库 36 · 弃牌 0/);
-    assert.equal(await p.locator('#body .track span').count(),13);
+    assert.equal(await p.locator('#body .track > .tick').count(),13);
     assert.match(await p.innerText('#body [aria-current=step]'),/对手先攻/);
     await p.tap('#body [data-action=log]');
     assert.equal(await p.locator('#body .log-live .pc').count(),3);
@@ -239,7 +243,7 @@ async function run() {
         const verdict=document.querySelector('#battle .score').getBoundingClientRect();
         if(Math.abs(stacks.x+stacks.width/2-r.x-r.width/2)>1)errors.push('piles off center');
         const levels=document.querySelector('#progress .level-line'),line=levels.getBoundingClientRect();
-        const ranks=levels.querySelectorAll('.track > span');
+        const ranks=levels.querySelectorAll('.track > .tick');
         if(ranks.length!==13 || !line.width || !levels.contains(document.elementFromPoint(line.x+line.width/2,line.y+line.height/2)))errors.push('level line unavailable');
         if([...ranks].some(rank=>{const box=rank.getBoundingClientRect();return !box.width || box.left<line.left || box.right>line.right}))errors.push('level clipped');
         if(line.bottom>r.top+1 && line.left<r.right)errors.push('level line covers table');
@@ -401,8 +405,58 @@ async function run() {
     assert.equal(await wounds.locator('.unhurt').count(),2);
     assert.equal(await wounds.locator('.empty').count(),0);
     assert.match(await wounds.getAttribute('aria-label'),/3\/5/);
+    // Play real deals up to the required state, then use the normal saved-game loader.
+    async function aceDeal(seed,game,phase){
+      await p.evaluate(({seed,game,phase})=>{
+        const g=new GK.Game(seed,{first:0,record:false});
+        while(g.game!==game||g.phase!==phase){
+          if(g.game>game||!g.aiStep())throw Error('Missed Ace scenario');
+        }
+        V3.store.set('seed',{v:1,game:g.save(),first:0,firstOption:0,history:[]});
+      },{seed,game,phase});
+      await p.goto(url('play.html?seed='+seed+'&first=0&lang=zh-CN'));
+    }
+    await p.setViewportSize({width:320,height:568});
+    await aceDeal(1,16,'attack');
+    const ace=levels.locator('.tick:last-child');
+    assert.equal(await shared.locator('b').innerText(),'A');
+    assert.equal(await ace.locator('.mine .miss').count(),1);
+    assert.equal(await ace.locator('.mine .current:nth-child(2)').count(),1);
+    assert.equal(await ace.locator('.theirs .miss').count(),2);
+    assert.equal(await ace.locator('.theirs .current').count(),0);
+    await p.locator('.rack .pick').first().tap();
+    await levels.tap();
+    assert.match(await p.innerText('.match-progress'),/你第 2 次冲 A/);
+    assert.equal(await p.locator('.match-progress .level-key i').count(),6);
+    await p.tap('#close');
+    assert.equal(await selected(),1);
+    await aceDeal(1,17,'game_over');
+    assert.equal(await p.locator('.result .ace-event .miss').count(),3);
+    assert.match(await p.innerText('.result'),/对手.*A → 2/);
+    assert.doesNotMatch(await p.innerText('body'),/A → A/);
+    await p.tap('.result [data-action=nextGame]');
+    assert.equal(await levels.locator('.tick.theirs > b').innerText(),'2');
+    assert.equal(await ace.locator('.mine .current:nth-child(3)').count(),1);
+    assert.equal(await ace.locator('.theirs').count(),0);
+    await levels.tap();
+    assert.equal(await p.locator('.match-progress li:first-child .miss').count(),3);
+    await p.tap('#close');
+    await aceDeal(22,18,'match_over');
+    assert.equal(await p.locator('.result .ace-event .won:nth-child(3)').count(),1);
+    assert.equal(await ace.locator('.mine .won').count(),1);
+    assert.equal(await ace.locator('.current').count(),0);
+    await p.goto(url('play.html?seed=22&first=0&lang=en'));
+    await p.tap('#close');
+    await levels.tap();
+    const past=p.locator('.match-progress li .result-row');
+    assert.equal(await past.first().locator('strong').innerText(),'Won');
+    const centers=await past.evaluateAll(rows=>rows.map(row=>{
+      const rect=row.children[2].getBoundingClientRect();
+      return rect.x+rect.width/2;
+    }));
+    assert.ok(Math.max(...centers)-Math.min(...centers)<1,'Wound scores must share a column');
     assert.deepEqual(errors,[]);
-    console.log('V3 Chrome passed. Flower, defense, wounds, swaps, auto/manual advance, hint, reload, review, touch, five of a kind, sorting, blooms, reduced motion and nine sizes.');
+    console.log('V3 Chrome passed. Shared ranks, Ace attempts, reset, win, flower, defense, wounds, swaps, auto/manual advance, hint, reload, review, touch, five of a kind, sorting, blooms, reduced motion and nine sizes.');
   } finally {
     await browser.close();
   }

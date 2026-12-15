@@ -195,7 +195,7 @@
   function seat(i){
     const p=g.players[i];
     const tag=i?(store.get('ai')==='easy'&&match.slot==='match'?t('休闲 AI','Easy AI'):t('标准 AI','Standard AI')):who(0);
-    const badge=`<div class="player ${i?'enemy':''}"><div class="identity"><span class="emblem" aria-hidden="true"></span><b>${tag}</b><span>Lv. ${rank(p.level)}</span></div>
+    const badge=`<div class="player ${i?'enemy':''}"><div class="identity"><span class="emblem" aria-hidden="true"></span><b>${tag}</b></div>
         <b class="seat-role">${roleName(i)}</b></div>`;
     const targets=destinations();
     const pick=(id,gap=false,off=null)=>{
@@ -360,7 +360,7 @@
       controls=tool('last','log',reviewLabel)+action('advance',g.battleIndex?t('补牌继续','Refill'):t('交换攻守','Switch sides'),'primary');
     }else if(done()){
       const r=g.results.at(-1);title=r.winner?t('对手赢了','Rival wins'):t('你赢了','You win');
-      sub=t(`终局伤势差 ${r.gain} · `,`Final gap ${r.gain} · `)+rank(r.from)+' → '+rank(r.to);
+      sub=t(`终局伤势差 ${r.gain} · `,`Final gap ${r.gain} · `)+levelChange(r);
       controls=action('result',t('查看结果','Results'),'primary');
     }else{
       if(g.phase==='refresh'){
@@ -414,21 +414,59 @@
       <span class="wild-level"><span>${wildName}</span>${face(wild())}</span></button>
       <b class="turn-name ${actor===0?'mine':actor===1?'theirs':''}">${state}</b>`;
   }
+  const aceRule=t('双方各有三次冲 A 机会。只有打自己的 A 才计数。赢一次通关，累计失手三次回到 2。',
+    'Each player gets three tries at Ace. Only your own Ace games count. Win once to finish. Three losses send you back to 2.');
+  function levelChange(r,compact=false){
+    if(r.match_won)return t('通关',compact?'Won':'Match won');
+    if(r.from===r.to)return compact?rank(r.to):t('下局冲 A','Ace next');
+    return rank(r.from)+' → '+rank(r.to);
+  }
+  function winSummary(r){
+    const winner=who(r.winner);
+    if(r.match_won)return t(winner+'闯关成功',winner+' won the match');
+    return t(winner+'获胜',winner+' won')+' · '+levelChange(r);
+  }
+  function aceLights(losses,state=''){
+    return `<span class="ace-lights" aria-hidden="true">${[0,1,2].map(i=>
+      `<i class="${i<losses?'miss':i===losses?state:''}"></i>`).join('')}</span>`;
+  }
+  // The third loss resets the live counter. Read the result to keep all
+  // three marks visible in the settlement and when reviewing that game.
+  function aceResult(r){
+    const player=r.ace_challenger;
+    if(player==null)return '';
+    const losses=r.a_reset?.failures??r.aLosses?.[player]??0;
+    const message=r.match_won?t(`第 ${losses+1} 次冲 A 成功`,`Won on Ace attempt ${losses+1}`)
+      :r.a_reset?t('第三次失手，A → 2','Third Ace loss, A → 2')
+      :t(`冲 A 失手，还剩 ${3-losses} 次`,`Ace loss, ${3-losses} ${losses===2?'try':'tries'} left`);
+    return `<span class="ace-event">${aceLights(losses,r.match_won?'won':'')}${who(player)} · ${message}</span>`;
+  }
   function levelLine(){
     const [me,rival]=g.players.map(p=>p.level);
-    const legend=(player,level)=>`<span class="level-key ${player?'theirs':'mine'}">${who(player)} <b>Lv. ${rank(level)}</b>
-      <span class="wound-total">${t('伤势','Wounds')} ${g.players[player].table.length}/5</span></span>`;
-    return `<span class="level-legend">${legend(0,me)}${legend(1,rival)}</span>
-      <span class="track" aria-hidden="true">${Array.from({length:13},(_,j)=>{
-        const level=j+2;
-        return `<span class="${level===me?'mine ':''}${level===rival?'theirs':''}">${rank(level)}</span>`;
-      }).join('')}</span>
-      ${[0,1].map(i=>g.players[i].level===14?`<small>${who(i)} · ${t('冲 A 失手','Ace losses')} ${g.aLosses[i]}/3</small>`:'').join('')}`;
+    const passed=g.phase==='match_over'?g.results.at(-1).winner:null;
+    const playing=!done()&&g.flowerLevel===14?g.levelOwner:null;
+    const summary=g.players.map(({level},i)=>{
+      const name=who(i)+' '+rank(level)+t(' 级','');
+      if(level!==14)return name;
+      if(passed===i)return name+t('，已通关',', won');
+      const left=3-g.aLosses[i];
+      return name+t(`，剩 ${left} 次`,`, ${left} ${left===1?'try':'tries'} left`)+
+        (playing===i?t('，本局冲 A',', playing Ace'):'');
+    }).join(' · ');
+    const marker=(i,level)=>{
+      const state=passed===i?'won':playing===i?'current':'';
+      return `<span class="level-key ${i?'theirs':'mine'}">${who(i)}${level===14?aceLights(g.aLosses[i],state):''}</span>`;
+    };
+    return `<span class="track" role="img" aria-label="${summary}">${Array.from({length:13},(_,j)=>{
+      const level=j+2;
+      const players=(level===me?marker(0,level):'')+(level===rival?marker(1,level):'');
+      return `<span class="tick${level===me?' mine':''}${level===rival?' theirs':''}">${players||(level===14?aceLights(0):'')}<b>${rank(level)}</b></span>`;
+    }).join('')}</span>`;
   }
   function roundSteps(){
     if(done()){
       const r=g.results.at(-1);
-      return `<div class="round-steps">${who(r.winner)}${t('获胜',' won')} · ${rank(r.from)} → ${rank(r.to)}</div>`;
+      return `<div class="round-steps">${winSummary(r)}</div>`;
     }
     const step=g.phase==='resolved'?g.battleIndex+1:g.battleIndex;
     const stages=[t(who(g.first)+'先攻',g.first?'Rival leads':'You lead'),
@@ -440,21 +478,31 @@
       `<button class="level-line" data-action="progress" aria-haspopup="dialog" title="${t('对局进度','Match progress')}">${levelLine()}</button>`+roundSteps();
   }
   function progressSheet(){
+    const owner=who(g.levelOwner);
+    const turn=g.flowerLevel===14&&!done()
+      ?t(`${owner}第 ${g.aLosses[g.levelOwner]+1} 次冲 A`,`${owner} · Ace attempt ${g.aLosses[g.levelOwner]+1} of 3`)
+      :t(owner+'打级','Level owner · '+owner);
     const wins=g.results.filter(r=>r.winner===0).length;
     const resultRows=g.results.slice().reverse().map(r=>{
       const last=match.history.findLastIndex(m=>m.game===r.game);
       const score=t(`第 ${r.game} 局`,`Game ${r.game}`);
       const fields=`<span>${score}</span><b class="${r.winner?'theirs':'mine'}">${who(r.winner)}</b>
-        <span>${r.damage.join(' ∶ ')}</span><strong>${r.match_won?t('通关','Won'):rank(r.from)+' → '+rank(r.to)}</strong>`;
+        <span>${r.damage.join(' ∶ ')}</span><strong>${levelChange(r,true)}</strong>`;
       const row=last<0?`<div class="result-row">${fields}</div>`:
         `<button class="result-row" data-review="${last}" title="${t('复盘最后一手','Review final play')}">${fields}${icon('next')}</button>`;
-      return `<li>${row}${r.a_reset?`<small>${who(r.a_reset.who)} · ${t('冲 A 三次失手，回到 2 级','Three Ace losses. Back to 2.')}</small>`:''}</li>`;
+      return `<li>${row}${aceResult(r)}</li>`;
     }).join('');
     return `<section class="match-progress"><div class="progress-head"><b>${roundLabel(g)} · ${t('第 '+(g.battleIndex+1)+' 手','Play '+(g.battleIndex+1))}</b><span>${phaseName()}</span></div>${roundSteps()}
-      <p>${t('本局花牌','Wild')} ${face(wild())} · ${t(who(g.levelOwner)+'打级','Level owner · '+who(g.levelOwner))}</p>
+      <p>${t('本局花牌','Wild')} ${face(wild())} · ${turn}</p>
       <p>${t('牌库','Deck')} ${g.stock.length} · ${t('弃牌','Discard')} ${g.discard.length}</p>
+      <p class="wound-total">${t('伤势','Wounds')} · ${who(0)} ${g.players[0].table.length}/5 · ${who(1)} ${g.players[1].table.length}/5</p>
       <div class="level-line">${levelLine()}</div>
-      <p>${t('每轮双方各攻一次，再补到 8 张。满 5 伤输掉小局，赢家按伤势差升级。赢下自己打级的 A 局即可获胜。','Attack once each, then refill to eight. Five wounds end a game. Advance by the wound gap and win your own Ace game to finish.')}</p>
+      <p>${t('每轮双方各攻一次，再补到 8 张。满 5 伤输掉小局，赢家按伤势差升级。','Attack once each, then refill to eight. Five wounds end a game. Advance by the wound gap.')}</p>
+      <p class="ace-rule">${aceRule}</p>
+      <div class="ace-legend" aria-hidden="true">
+        <span><i></i>${t('未用','Unused')}</span><span><i class="current"></i>${t('本局','In play')}</span>
+        <span><i class="miss"></i>${t('失手','Lost')}</span><span><i class="won"></i>${t('通关','Won')}</span>
+      </div>
       ${resultRows?`<div class="progress-head past-games"><h3>${t('已结束的牌局','Past games')}</h3>
         <span>${t(`你 ${wins} 胜 · 对手 ${g.results.length-wins} 胜`,`Wins · You ${wins} · Rival ${g.results.length-wins}`)}</span></div>
         <div class="result-row result-columns"><span>${t('局次','Game')}</span><span>${t('赢家','Winner')}</span>
@@ -518,7 +566,7 @@
       gameId=m.game;round=m.round;
       html+=`<div class="log-round"><b>${roundLabel(m)}</b><span>${t('花牌','Wild')} ${face(m.level+11)}</span></div>`;
       const end=gameChanged&&g.results[gameId-1];
-      if(end)html+=eventLine(t(`${who(end.winner)}赢下本局`,`${who(end.winner)} won`)+` · ${end.match_won?t('整场结束','Match over'):rank(end.from)+' → '+rank(end.to)}`);
+      if(end)html+=eventLine(winSummary(end));
     }
     group({game:g.game,round:g.round,level:g.flowerLevel});
     if(g.phase==='defend')html+=`<div class="log-live">${logMove(g.active[g.attacker],g.attacker,true,g.flowerLevel)}</div>`;
@@ -778,16 +826,16 @@
     const headline=over?(won?t('闯关成功','You won the match'):t('对手闯关成功','Rival won the match')):(won?t('你赢下了这一局','You won this game'):t('对手赢下了这一局','Rival won this game'));
     open(t('对局结果','Results'),`<div class="result"><div class="banner ${won?'':'enemy'}"><h3>${headline}</h3></div>
       <p>${t('伤势','Wounds')} · ${who(0)} ${r.damage[0]} / ${who(1)} ${r.damage[1]}</p>
-      <h3>${who(r.winner)} · ${rank(r.from)} → ${rank(r.to)}</h3>
-      ${r.a_reset?`<p>${who(r.a_reset.who)} · ${t('冲 A 三次失手，回到 2 级。','Three failed Ace attempts. Back to 2.')}</p>`:''}
-      <p>${over?t('赢下自己的 A 局，整场结束。','The level owner won at Ace.'):t('下一局花牌 ','Next wild ')+face(r.to+11)}</p>
+      ${r.from!==r.to?`<h3>${who(r.winner)} · ${levelChange(r)}</h3>`:''}
+      ${aceResult(r)}
+      ${over?'':`<p>${r.to===14?t('下局由'+who(r.winner)+'冲 ','Next attempt · '+who(r.winner)+' '):t('下一局花牌 ','Next wild ')}${face(r.to+11)}</p>`}
       <div class="pair-actions">${action('last',reviewLabel)}${action('nextGame',over?t('再来一场','Play again'):t('下一局','Next game'),'primary')}</div></div>`,'result');
   }
   function rules(){
     const level=rank(g.flowerLevel);
     open(help,`<div class="rule-wild">${card(wild(),{level:g.flowerLevel})}<div><h3>${t('本局花牌','Wild card')} ${face(wild())}</h3><p>${t('可代替任意一张牌。出牌后，桌面显示替代的点数和花色。','It can be any card. Its rank and suit change only on the table.')}</p></div></div><p>${t('进攻赢，分差变成伤牌。防守赢，分差变成换牌次数。同型比点，赢 1 分。完全相同则平手。','Win by points to deal wounds on attack or earn swaps on defense. A tiebreak is worth one. Exact ties have no effect.')}</p>
       ${reference(g.flowerLevel)}<p>${t('每张伤牌算一伤，可以和手牌一起打。打出后原位显示「待补」，结算时补上新牌，伤势不减。双方各进攻一次后，手牌补到 8 张。','Each wound card counts as one wound and can be played alongside your hand. Slots marked “Out” refill after defense without healing. Hands refill to eight after both attacks.')}</p>
-      <p>${t('满 5 伤输掉小局，赢家按总伤差升级。赢下自己打级的 A 局才算赢整场。','Five wounds lose the game. The winner advances by the full gap. Win your own Ace game to take the match.')}</p>
+      <p>${t('满 5 伤输掉小局。赢家按总伤差升级，最高到 A。','Five wounds lose the game. The winner advances by the wound gap, up to Ace.')} ${aceRule}</p>
       <div class="pair-actions"><a class="btn" href="${V3.tableLink('deck.html')}&amp;rank=${level}&amp;wild=${level}">${t('牌面图鉴','Deck')}</a><a class="btn primary" href="${V3.tableLink('rules.html')}">${t('完整规则','Full rules')}${icon('arrow')}</a></div>`);
   }
   function settings(){

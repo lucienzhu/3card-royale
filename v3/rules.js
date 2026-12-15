@@ -7,8 +7,8 @@
   const level = 2;
   document.title = t('玩法规则 · 深圳花牌', 'How to play · 3Card Royale');
   $('#rb-title').textContent = t('玩法规则', 'How to play');
-  $('#rb-intro').textContent = t('每人 8 张，每轮一攻一守。满 5 伤输掉小局，赢下自己的 A 局就赢得整场。',
-    'Eight cards each. Attack and defend once per round. Five wounds lose a game. Win your own Ace game to take the match.');
+  $('#rb-intro').textContent = t('每人 8 张，每轮一攻一守。满 5 伤输掉小局。打自己的 A 时，赢一次通关，累计输三次回到 2。',
+    'Eight cards each. Attack and defend once per round. Five wounds lose a game. In your own Ace games, one win takes the match. Three losses send you back to 2.');
   $('#rb-ranks').innerHTML = icon('cards') + t('牌型与分数', 'Hand ranks');
   $('#rb-pdf').href = 'rules-print.' + lang + '.pdf';
   $('#rb-pdf').innerHTML = icon('download') + t('规则卡 PDF', 'Rules PDF');
