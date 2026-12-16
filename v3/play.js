@@ -6,7 +6,7 @@
 
   const automatic=()=>store.get('auto',true);
   const showTips=()=>g.game===1&&store.get('tips',true);
-  const emblem='<span class="emblem" aria-hidden="true"></span>';
+  const levelDot='<span class="level-dot" aria-hidden="true"></span>';
   const who=i=>i?t('对手','Rival'):t('你','You');
   const labels={power:t('本手最强','Most power'),reserve:t('保留后手','Save strength'),efficient:t('节省手牌','Use fewer cards')};
   const names={match:t('自由对局','Free play'),lesson:t('新手试牌','Practice'),daily:t('每日同局','Daily deal'),seed:t('同局挑战','Shared deal')};
@@ -196,7 +196,7 @@
   function seat(i){
     const p=g.players[i];
     const tag=i?(store.get('ai')==='easy'&&match.slot==='match'?t('休闲 AI','Easy AI'):t('标准 AI','Standard AI')):who(0);
-    const badge=`<div class="player ${i?'enemy':''}"><div class="identity">${emblem}<b>${tag}</b></div>
+    const badge=`<div class="player ${i?'enemy':''}"><div class="identity"><span class="emblem" aria-hidden="true"></span><b>${tag}</b></div>
         <b class="seat-role">${roleName(i)}</b></div>`;
     const targets=destinations();
     const pick=(id,gap=false,off=null)=>{
@@ -456,7 +456,10 @@
     });
     const marker=(i,level)=>{
       const state=passed===i?'won':playing===i?'current':'';
-      return `<span class="level-key ${i?'theirs':'mine'}" title="${profiles[i]}">${emblem}${level===14?aceLights(g.aLosses[i],state):''}</span>`;
+      // A short trail ends before the other marker, even one rank apart.
+      const other=i?me:rival;
+      const trail=Math.min(3,level-(level>=other?other:2));
+      return `<span class="level-key ${i?'theirs':'mine'}" title="${profiles[i]}" style="--trail:${trail}">${levelDot}${level===14?aceLights(g.aLosses[i],state):''}</span>`;
     };
     return `<span class="track" role="img" aria-label="${profiles.join(' · ')}">${Array.from({length:13},(_,j)=>{
       const level=j+2;
@@ -498,7 +501,7 @@
       <p>${t('本局花牌','Wild')} ${face(wild())} · ${turn}</p>
       <p>${t('牌库','Deck')} ${g.stock.length} · ${t('弃牌','Discard')} ${g.discard.length}</p>
       <p class="wound-total">${t('伤势','Wounds')}${g.players.map((player,i)=>
-        `<span class="${i?'theirs':'mine'}">${emblem}${who(i)} ${player.table.length}/5</span>`).join('')}</p>
+        `<span class="${i?'theirs':'mine'}">${levelDot}${who(i)} ${player.table.length}/5</span>`).join('')}</p>
       <div class="level-line">${levelLine({full:true})}</div>
       <p>${t('每轮双方各攻一次，再补到 8 张。满 5 伤输掉小局，赢家按伤势差升级。','Attack once each, then refill to eight. Five wounds end a game. Advance by the wound gap.')}</p>
       <p class="ace-rule">${aceRule}</p>
@@ -658,7 +661,7 @@
     if(!match.history.length)logLimit=pageSize;
     redraw();
     if(tab==='log')$('#panel').scrollTop=0;
-    const motionTime=window.TableMotion?.run(before,g.lastCombat,g.attacker);
+    const motionTime=window.TableMotion?.run(before,g.lastCombat,g.attacker,done()?g.results.at(-1):null);
     schedule(motionTime);
     if(done()){
       if(!g.results.at(-1).winner)sound('win');

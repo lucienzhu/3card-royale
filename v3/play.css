@@ -1,5 +1,5 @@
 body{--bar:66px;--pad:clamp(12px,1.75vw,26px);--edge:var(--line);--dock:94px;background:var(--bg);height:100vh;height:100dvh;min-height:540px;display:flex;flex-direction:column;user-select:none}
-.bar,#home,#tools,#info,#info button,#info>span,.dock,#actions,.rack,.backs,.wounds,.player>div,.spread,.track,.sheet-head,.pair-actions,.field,.other,.picker{display:flex;align-items:center}
+.bar,#home,#tools,#info,#info button,#info>span,.dock,#actions,.rack,.backs,.wounds,.player>div,.spread,.sheet-head,.pair-actions,.field,.other,.picker{display:flex;align-items:center}
 .bar{height:var(--bar);flex:none;border-bottom:1px solid var(--line);padding:0 var(--pad);position:relative;justify-content:space-between}
 #home{gap:9px;min-height:44px}
 #home:lang(zh) .wordmark{width:80px}
@@ -62,10 +62,9 @@ button.pile{color:var(--leaf)}
 .player{left:3.1%;top:9%;font-size:16px}
 .player>div{gap:10px}
 .player b{color:var(--accent)}.player.enemy b{color:var(--gold)}
-.emblem{display:block;flex:none;width:var(--emblem-size,17px);aspect-ratio:1}
-.player .emblem{width:24px;margin-right:-7px}
+.player .emblem{display:block;flex:none;width:24px;aspect-ratio:1;margin-right:-7px}
 .emblem,.banner:before{background:url(petal.svg) center/80% no-repeat}
-.enemy .emblem,.theirs>.emblem,.banner.enemy:before{background-image:url(petal-gold.svg)}
+.enemy .emblem,.banner.enemy:before{background-image:url(petal-gold.svg)}
 .enemy{--sz-logo-petal:var(--rival);--sz-logo-center:var(--primary)}
 #rival{padding-top:1.2cqh}
 #you{padding-bottom:2.4cqh;justify-content:space-between;padding-top:.6cqh}
@@ -160,42 +159,46 @@ button.pile{color:var(--leaf)}
 .p-title>span,.progress-head>span{font-weight:450;font-size:13px;color:var(--muted)}
 .level-line{display:block;width:100%;margin-block:14px;font-variant-numeric:tabular-nums;text-align:start;container-type:inline-size}
 button.level-line{min-height:44px;margin-block:3px}
-/* Keep all 13 stops. Only the open progress sheet labels every rank. */
-.track{--tick-height:22px;--emblem-size:clamp(16px,5.6cqi,19px);color:var(--muted);font:500 clamp(13px,4.5cqi,15px)/1 Rank,sans-serif}
-.tick{
-  display:flex;flex:1 0 0;min-width:max-content;height:var(--tick-height);position:relative;
-  align-items:center;justify-content:center;column-gap:4px
+/* One shared axis. Keep room for the Ace attempts even before either
+   player reaches Ace, so a step always covers 1/12 of the same line. */
+.track{
+  --diameter:12px;--axis:8px;--label:19px;
+  display:grid;grid-template-columns:repeat(13,minmax(0,1fr));position:relative;
+  margin-right:30px;height:34px;isolation:isolate;clip-path:inset(-3px -30px -3px calc(50% / 13 - 7px));
+  color:var(--muted);font:500 clamp(13px,4.3cqi,15px)/1 Rank,sans-serif
 }
-.tick:is(.mine,.theirs,:last-child){padding-inline:6px}
-.tick:first-child{padding-left:0}
-.tick:last-child{padding-right:0}
-.tick>b{font-weight:inherit;text-align:center}
-.tick:last-child>b{order:-1}
-.tick:is(.mine,.theirs)>b{color:var(--side)}
+.track:before,.level-key:before{content:"";position:absolute;height:2px;top:calc(var(--axis) - 1px);pointer-events:none}
+.track:before{inset-inline:calc(50% / 13);background:var(--line);z-index:-2}
+.tick{position:relative;text-align:center}
+.tick:not(.mine,.theirs):before{
+  content:"";position:absolute;left:50%;top:var(--axis);translate:-50% -50%;
+  width:4px;height:4px;border-radius:50%;background:var(--slot-edge)
+}
+.tick>b{display:block;margin-top:var(--label);color:var(--side,var(--muted));font-weight:inherit}
 .tick.mine.theirs>b{color:var(--ink)}
-.tick:not(.mine,.theirs,:last-child):before,.tick:not(.mine,.theirs,:last-child):after{
-  content:"";position:absolute;top:calc(.5 * var(--tick-height));transform:translateY(-50%)
+.level-key{position:absolute;inset:0;pointer-events:none}
+.level-key:before{right:50%;width:calc(var(--trail) * 100%);background:linear-gradient(to left,var(--dot),transparent);z-index:-1}
+.level-dot{display:block;flex:none;width:8px;aspect-ratio:1;border-radius:50%;background:var(--dot)}
+.level-key .level-dot{
+  position:absolute;top:var(--axis);left:50%;translate:-50% -50%;width:var(--diameter);
+  box-shadow:0 0 0 2px var(--bg);pointer-events:auto;z-index:1
 }
-.tick:not(.mine,.theirs,:last-child):before{left:0;right:0;height:1px;background:var(--line)}
-.tick:not(.mine,.theirs):first-child:before{left:50%}
-.tick:not(.mine,.theirs,:last-child):after{width:3px;height:3px;left:calc(50% - 1.5px);border-radius:50%;background:var(--slot-edge)}
-.level-key,.wound-total,.wound-total>span{display:flex;align-items:center;gap:4px}
-.level-key .emblem,.wound-total .emblem{background-size:100%}
-.tick:last-child .level-key+.level-key{margin-left:2px;padding-left:6px;border-left:1px solid var(--line)}
+/* Ties form a single dot, matching the two seats on the table. */
+.tick.mine.theirs{--diameter:14px}
+.level-key.theirs{--half:inset(0 0 50% 0)}
+.level-key.mine{--half:inset(50% 0 0 0)}
+.tick.mine.theirs .level-dot{clip-path:var(--half)}
+.wound-total,.wound-total>span{display:flex;align-items:center;gap:6px}
 .wound-total{flex-wrap:wrap;column-gap:14px}
 .wound-total>span{white-space:nowrap;color:var(--side)}
-.match-progress .track{--emblem-size:16px;font-size:clamp(11px,3.7cqi,13px)}
-.match-progress .tick{
-  display:grid;height:auto;padding-inline:0;grid-template-columns:auto;grid-template-rows:var(--tick-height) 18px
-}
-.match-progress .tick.mine.theirs{grid-template-columns:auto auto}
-.match-progress .tick:is(.mine,.theirs,:last-child){padding-inline:4px}
-.match-progress .tick>b{grid-area:2/1/3/-1}
-.match-progress .tick:is(.mine,.theirs)>b{font-size:1.18em}
+.match-progress .track{font-size:clamp(11px,3.7cqi,13px)}
+.match-progress .tick:is(.mine,.theirs)>b{font-size:1.15em}
 .ace-lights{display:inline-flex;align-items:center;gap:3px;flex:none}
 :is(.ace-lights,.ace-legend) i{width:6px;height:6px;border-radius:50%;background:var(--slot-edge)}
-.tick>.ace-lights{grid-area:1/1/2/-1}
-.tick>.ace-lights i{width:5px;height:5px}
+.tick .ace-lights{position:absolute;top:var(--axis);left:calc(50% + 13px);translate:0 -50%;gap:4px}
+.tick .ace-lights i{width:5px;height:5px}
+.tick.mine.theirs .theirs .ace-lights{margin-top:-5px}
+.tick.mine.theirs .mine .ace-lights{margin-top:5px}
 :is(.ace-lights,.ace-legend) .miss{background:var(--primary)}
 :is(.ace-lights,.ace-legend) .current{background:none;box-shadow:0 0 0 1.5px var(--side,currentColor)}
 :is(.ace-lights,.ace-legend) .won{background:var(--green)}
@@ -207,9 +210,6 @@ button.level-line{min-height:44px;margin-block:3px}
 .match-progress .ace-rule{margin-top:8px}
 .ace-legend{display:flex;flex-wrap:wrap;gap:5px min(4vw,20px);margin-top:8px;font-size:12px;color:var(--muted)}
 .ace-legend span{display:flex;align-items:center;gap:6px}
-@container (width < 310px){
-  .level-key .ace-lights i{width:5px;height:5px}
-}
 .round-steps{font-size:13px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:4px}
 .round-steps .i{opacity:.55;width:14px}
 .round-steps [aria-current]{font-weight:650;color:var(--ink)}
@@ -478,7 +478,8 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  body{min-height:320px;--bar:40px;--dock:58px;--pad:4px}
  .bar{padding-inline:12px}.bar .ib,#tools .ib{height:36px}
  #progress .level-line{min-height:28px;width:min(80vw,440px);padding-bottom:1px}
- #progress .track{--emblem-size:16px;font-size:13px}
+ #progress .track{--axis:6px;--diameter:10px;--label:14px;height:26px;font-size:11px}
+ #progress .tick.mine.theirs{--diameter:12px}
  #home,#info button{min-height:36px}
  .table-center{gap:min(4cqh,11px)}
  .table-center .score{min-height:32px}

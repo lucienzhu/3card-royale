@@ -153,6 +153,7 @@
       return {...box(stack.querySelector('.pile-art')),type,count:Number(stack.dataset.count)};
     };
     return {
+      tied:!!document.querySelector('#progress .tick.mine.theirs'),
       deck:pile('stock'),discard:pile('discard'),center:box(document.querySelector('#battle .score')),
       seats:faces('.seat .pc[data-face]'),
       battle:faces('#battle .lane:not(.preview) .spread .pc[data-face]'),
@@ -233,6 +234,34 @@
       {translate:shift(to,from),scale:String(to.w/from.w),opacity:0}
     ],285,0,true,'cubic-bezier(.39,.08,.26,1)');
   }
+  // A marker is exactly one grid cell wide. Use that width for every
+  // step, even when a player passes the other or falls back from Ace.
+  function moveLevels(result,wasTied,tied){
+    const track=document.querySelector('#progress .track');
+    const delay=170,duration=380;
+    function slide(player,from,to){
+      if(from===to)return;
+      const key=track.querySelector(player?'.level-key.theirs':'.level-key.mine');
+      animate(key,[{translate:`${(from-to)*100}% 0`},{translate:'0 0'}],duration,delay);
+      const lights=key.querySelector('.ace-lights');
+      if(lights)animate(lights,[{opacity:0},{opacity:1}],110,delay+duration-60);
+      const label=key.parentElement.querySelector('b');
+      if(to!==14&&!key.parentElement.matches('.mine.theirs')){
+        animate(label,[{opacity:0},{opacity:1}],140,delay+duration-130);
+      }
+    }
+    slide(result.winner,result.from,result.to);
+    const reset=result.a_reset;
+    if(reset)slide(reset.who,reset.from,reset.to);
+    // Split on departure and merge on arrival. Neither half travels alone.
+    if(wasTied!==tied){
+      for(const dot of track.querySelectorAll('.level-dot')){
+        const half={clipPath:getComputedStyle(dot).getPropertyValue('--half')};
+        const whole={clipPath:'inset(0)'};
+        animate(dot,tied?[whole,half]:[half,whole],90,tied?delay+duration-95:delay);
+      }
+    }
+  }
   function settlePile(pile,delay){
     animate(pile.el,[{scale:'1'},{scale:'.91',offset:.32},{scale:'1'}],180,delay);
   }
@@ -285,10 +314,11 @@
   }
   // The before/after table contains all necessary information. In particular,
   // never look up a rival's hand, a blind index or the next card in the deck.
-  function run(prev,combat,attacker){
+  function run(prev,combat,attacker,result){
     if(!prev)return;
     const next=capture();
     if(!next)return;
+    if(result)moveLevels(result,prev.tied,next.tied);
     const clearing=prev.battle.size&&!next.battle.size;
     let busy=0;
     if(!next.battle.size)clearBlooms();

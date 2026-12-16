@@ -127,18 +127,32 @@ async function run() {
     // At the table each occupied rank is marked once, even when shared.
     const shownRanks=()=>levels.locator('.tick > b').allInnerTexts();
     assert.deepEqual(await shownRanks(),['2','A']);
-    assert.deepEqual(await shared.locator('.level-key .emblem').evaluateAll(marks=>
-      marks.map(el=>getComputedStyle(el).backgroundImage.match(/petal(?:-gold)?\.svg/)[0])
-    ),['petal.svg','petal-gold.svg']);
+    const axis=()=>levels.evaluate(el=>{
+      const center=element=>{
+        const r=element.getBoundingClientRect();
+        return [r.x+r.width/2,r.y+r.height/2];
+      };
+      const ticks=Array.from(el.querySelectorAll('.tick'),tick=>center(tick)[0]);
+      const dot=side=>center(el.querySelector('.level-key.'+side+' .level-dot'));
+      return {ticks,mine:dot('mine'),theirs:dot('theirs')};
+    });
+    const opening=await axis();
+    assert.deepEqual(opening.mine,opening.theirs);
+    assert.ok(opening.ticks.every((x,i)=>Math.abs(x-opening.ticks[0]-(opening.ticks[12]-opening.ticks[0])*i/12)<.1));
+    const halves=await shared.locator('.level-dot').evaluateAll(nodes=>
+      nodes.map(dot=>[getComputedStyle(dot).backgroundColor,getComputedStyle(dot).clipPath]));
+    assert.equal(halves.length,2);
+    assert.notEqual(halves[0][0],halves[1][0]);
+    assert.notEqual(halves[0][1],halves[1][1]);
     assert.doesNotMatch(await levels.innerText(),/Lv\.|你|对手/);
     assert.match(await levels.locator('.track').getAttribute('aria-label'),/你 2 级.*对手 2 级/);
     assert.equal(await levels.locator('.tick:last-child > .ace-lights i').count(),3);
-    await shared.locator('.theirs .emblem').tap();
+    await shared.locator('.theirs .level-dot').tap({position:{x:6,y:3}});
     assert.equal(await p.locator('.match-progress .tick.mine.theirs > b').innerText(),'2');
     assert.deepEqual(await p.locator('.match-progress .tick > b').allInnerTexts(),
       ['2','3','4','5','6','7','8','9','10','J','Q','K','A']);
     assert.deepEqual(await p.locator('.wound-total > span').allInnerTexts(),['你 0/5','对手 0/5']);
-    assert.equal(await p.locator('.wound-total .emblem').count(),2);
+    assert.equal(await p.locator('.wound-total .level-dot').count(),2);
     await p.tap('#close');
     await p.tap('#info .wild-level');
     assert.match(await p.innerText('.match-progress'),/第 1 局 · 第 1 轮/);
@@ -416,14 +430,16 @@ async function run() {
     assert.equal(await wounds.locator('.empty').count(),0);
     assert.match(await wounds.getAttribute('aria-label'),/3\/5/);
     // Play real deals up to the required state, then use the normal saved-game loader.
-    async function loadDeal(seed,game,phase){
-      await p.evaluate(({seed,game,phase})=>{
+    async function loadDeal(seed,game,phase,beforeLast=false){
+      await p.evaluate(({seed,game,phase,beforeLast})=>{
         const g=new GK.Game(seed,{first:0,record:false});
+        let last;
         while(g.game!==game||g.phase!==phase){
+          if(beforeLast&&g.game===game&&g.phase==='defend')last=g.save();
           if(g.game>game||!g.aiStep())throw Error('Missed Ace scenario');
         }
-        V3.store.set('seed',{v:1,game:g.save(),first:0,firstOption:0,history:[]});
-      },{seed,game,phase});
+        V3.store.set('seed',{v:1,game:beforeLast?last:g.save(),first:0,firstOption:0,history:[]});
+      },{seed,game,phase,beforeLast});
       await p.goto(url('play.html?seed='+seed+'&first=0&lang=zh-CN'));
     }
     await p.setViewportSize({width:320,height:568});
@@ -431,10 +447,42 @@ async function run() {
     assert.deepEqual(await shownRanks(),['3','4','A']);
     assert.equal(await levels.locator('.tick.mine > b').innerText(),'4');
     assert.equal(await levels.locator('.tick.theirs > b').innerText(),'3');
+    const adjacent=await axis();
+    assert.equal(adjacent.mine[1],adjacent.theirs[1]);
+    assert.ok(Math.abs(adjacent.mine[0]-adjacent.ticks[2])<.1);
+    assert.ok(Math.abs(adjacent.theirs[0]-adjacent.ticks[1])<.1);
+    // The rival moves from 3 to 6, passing us at 4. The scale stays put.
+    for(const motion of ['no-preference','reduce']){
+      await p.emulateMedia({reducedMotion:motion});
+      await loadDeal(1,3,'game_over',true);
+      const travel=await p.evaluate(()=>{
+        const g=BayMatch.game;
+        for(const id of GK.choosePlay(g.view(0)))document.querySelector('#you [data-card="'+id+'"]').click();
+        document.querySelector('[data-action=play]').click();
+        const marker=document.querySelector('#progress .level-key.theirs');
+        const [move]=marker.getAnimations();
+        if(!move)return [];
+        move.pause();
+        const {delay,duration}=move.effect.getTiming();
+        return [0,.4,1].map(f=>{
+          move.currentTime=delay+duration*f;
+          const r=marker.getBoundingClientRect();
+          return r.x+r.width/2;
+        });
+      });
+      if(motion==='reduce')assert.deepEqual(travel,[]);
+      else{
+        assert.ok(Math.abs(travel[0]-adjacent.ticks[1])<.1);
+        assert.ok(travel[0]<travel[1]&&travel[1]<travel[2]);
+        assert.ok(Math.abs(travel[2]-adjacent.ticks[4])<.1);
+      }
+      assert.deepEqual((await axis()).ticks,adjacent.ticks);
+    }
     await loadDeal(1,16,'attack');
+    assert.deepEqual((await axis()).ticks,adjacent.ticks);
     const ace=levels.locator('.tick:last-child');
     assert.deepEqual(await shownRanks(),['A']);
-    assert.equal(await shared.locator('.emblem').count(),2);
+    assert.equal(await shared.locator('.level-dot').count(),2);
     assert.equal(await ace.locator('.mine .miss').count(),1);
     assert.equal(await ace.locator('.mine .current:nth-child(2)').count(),1);
     assert.equal(await ace.locator('.theirs .miss').count(),2);
@@ -472,7 +520,7 @@ async function run() {
     }));
     assert.ok(Math.max(...centers)-Math.min(...centers)<1,'Wound scores must share a column');
     assert.deepEqual(errors,[]);
-    console.log('V3 Chrome passed. Flower markers, shared ranks, Ace attempts, reset, win, flower, defense, wounds, swaps, auto/manual advance, hint, reload, review, touch, five of a kind, sorting, blooms, reduced motion and nine sizes.');
+    console.log('V3 Chrome passed. Shared axis, overtaking, tied ranks, Ace attempts, reset, win, flower, defense, wounds, swaps, auto/manual advance, hint, reload, review, touch, five of a kind, sorting, blooms, reduced motion and nine sizes.');
   } finally {
     await browser.close();
   }
