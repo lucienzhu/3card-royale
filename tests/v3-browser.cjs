@@ -516,6 +516,7 @@ async function run() {
     await p.tap('#close');
     assert.equal(await selected(),1);
     await loadDeal(1,17,'game_over');
+    assert.equal(await p.locator('.result .finale-art').count(),0);
     assert.equal(await p.locator('.result .ace-event .miss').count(),3);
     assert.equal(await fill(p.locator('.result .ace-event .miss')),rivalColor);
     assert.match(await p.innerText('.result'),/对手.*A → 2/);
@@ -534,7 +535,44 @@ async function run() {
     assert.equal(await fill(p.locator('.result .ace-event .miss')),myColor);
     assert.equal(await ace.locator('.mine .won').count(),1);
     assert.equal(await ace.locator('.current').count(),0);
+    // The final bloom and the exported report must work on the smallest phone, even offline.
+    const flower=p.locator('.result .finale-art');
+    const report=p.locator('#sheet [data-action=report]');
+    assert.equal(await flower.locator('.bract').count(),3);
+    assert.equal(await p.textContent('.finale-copy h3'),'你，开花了。');
+    assert.equal(await p.isVisible('[data-action=bloom]'),false);
+    // Simulate dismissing a native share sheet. Never send the test file.
+    await p.evaluate(()=>{
+      window.shares=[];
+      Object.defineProperty(navigator,'canShare',{value:()=>true});
+      Object.defineProperty(navigator,'share',{value:async data=>{
+        window.shares.push([Object.keys(data),data.files.length,data.files[0].type]);
+        throw new DOMException('Cancelled','AbortError');
+      }});
+    });
+    await report.tap();
+    const poster=p.locator('#sheet img.report-image[src]');
+    await poster.waitFor({state:'visible'});
+    assert.deepEqual(await poster.evaluate(async img=>{
+      await img.decode();
+      return [img.naturalWidth,img.naturalHeight];
+    }),[1080,1350]);
+    assert.ok(await p.locator('#body').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Report overflows the phone');
+    assert.deepEqual(await p.evaluate(()=>window.shares),[]);
+    await p.tap('.report button.btn');
+    assert.deepEqual(await p.evaluate(()=>window.shares),[[['files'],1,'image/png']]);
+    assert.ok(await poster.isVisible());
+    const [download]=await Promise.all([p.waitForEvent('download'),p.tap('#sheet a[download]')]);
+    assert.match(download.suggestedFilename(),/\.png$/i);
+    await p.tap('#sheet [data-action=result]');
+    await flower.waitFor({state:'visible'});
+    assert.equal(await p.evaluate(()=>BayMatch.game.phase),'match_over');
     await p.goto(url('play.html?seed=22&first=0&lang=en'));
+    await report.waitFor({state:'visible'});
+    assert.equal(await p.textContent('.finale-copy h3'),'You, in bloom.');
+    await p.emulateMedia({reducedMotion:'no-preference'});
+    await p.tap('[data-action=bloom]');
+    assert.ok(await flower.evaluate(el=>el.getAnimations({subtree:true}).length>=3));
     await p.tap('#close');
     await levels.tap();
     const past=p.locator('.match-progress li .result-row');

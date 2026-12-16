@@ -76,16 +76,19 @@
     each(14,i=>{const x=i*96-30,y=451+12*Math.sin(x/267)-21*x/1200;return path(`M${x} ${y}h22l-7 13v14h-7v-14Z`,ink)});
   const sail=group(1059,488,path('M-41 0H42L28 8H-27Z',paper)+path('M-31 -6L8 -71V-6Z',red)+path('M13 -47L35 -6H13Z',paper)+line('M8 -73V-1',ink,2)+line('M-56 11H42M-16 16H17',paper,2.4));
   const gulls=[[525,182,.72],[564,150,.47],[532,129,.39]].map(([x,y,k])=>group(x,y,`<g transform="scale(${k})">`+path('M-29 -4Q-6 -5 0 4Q8 -9 27 -11Q9 -3 1 12Q-10 1 -29 -4Z',ink)+'</g>')).join('');
+  // The match print leaves the centre of the bay open for the flower.
+  const finale=document.body?.dataset.page==='play';
   const scene=[
     path('M0 362L100 326L143 330L252 247L380 306L496 249L541 256L688 218L894 317L1016 299L1076 305L1200 281V420H0Z',air),
     skyline,
     block(18,279,51,sea,sage),block(86,305,64,jade,sage,false),block(175,216,49,jade,sea),pingan,
     block(309,199,56,sea,sage,false),block(349,264,53,deep,jade),block(422,289,44,sea,sage,true),
-    block(514,254,84,sea,sage,false),bamboo,block(736,233,56,jade,sage),block(781,244,38,deep,sea,false),
+    block(514,254,84,sea,sage,false),finale?group(314,0,bamboo):bamboo,block(736,233,56,jade,sage),block(781,244,38,deep,sea,false),
     block(1098,271,68,jade,sage),block(1152,238,61,deep,sea,false),
     block(482,326,48,ink,deep),block(547,312,48,deep,jade),hall,stadium,
-    shore,water,bridge,sail,gulls
+    shore,water,bridge,sail,finale?group(-154,-20,gulls):gulls
   ].join('');
+  if(finale){window.V3Bay=scene;return}
   const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" preserveAspectRatio="none">'+scene+'</svg>';
   const url='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
   document.documentElement.style.setProperty('--bay',url);

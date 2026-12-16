@@ -433,14 +433,14 @@
   }
   // The third loss resets the live counter. Read the result to keep all
   // three marks visible in the settlement and when reviewing that game.
-  function aceResult(r){
+  function aceResult(r,showPlayer=true){
     const player=r.ace_challenger;
     if(player==null)return '';
     const losses=r.a_reset?.failures??r.aLosses?.[player]??0;
     const message=r.match_won?t(`第 ${losses+1} 次冲 A 成功`,`Won on Ace attempt ${losses+1}`)
       :r.a_reset?t('第三次失手，A → 2','Third Ace loss, A → 2')
       :t(`冲 A 失手，还剩 ${3-losses} 次`,`Ace loss, ${3-losses} ${losses===2?'try':'tries'} left`);
-    return `<span class="ace-event ${player?'theirs':'mine'}">${aceLights(losses,r.match_won?'won':'')}${who(player)} · ${message}</span>`;
+    return `<span class="ace-event ${player?'theirs':'mine'}">${aceLights(losses,r.match_won?'won':'')}${showPlayer?who(player)+' · ':''}${message}</span>`;
   }
   function levelLine({full=false}={}){
     const [me,rival]=g.players.map(p=>p.level);
@@ -646,6 +646,7 @@
       if(Array.isArray(ids)&&ids.length<=(swapping()?1:5)&&ids.every(id=>g.available(0).includes(id)))return ids;
     }catch{}
   }
+  let bloomPending=false;
   function step(initial,restart=false){
     g=match.game;
     if(restart)window.TableMotion?.reset();
@@ -665,7 +666,9 @@
     schedule(motionTime);
     if(done()){
       if(!g.results.at(-1).winner)sound('win');
-      if(before)timer=setTimeout(result,760);
+      // A tap on Results during the last impact should still play the bloom.
+      bloomPending=g.phase==='match_over'&&!!before;
+      if(before)timer=setTimeout(result,bloomPending?980:760);
       else result();
     }
   }
@@ -828,14 +831,20 @@
     $('#alternative').innerHTML=html;
   }
   function result(){
-    const r=g.results.at(-1),won=!r.winner,over=g.phase==='match_over';
-    const headline=over?(won?t('闯关成功','You won the match'):t('对手闯关成功','Rival won the match')):(won?t('你赢下了这一局','You won this game'):t('对手赢下了这一局','Rival won this game'));
+    const r=g.results.at(-1),won=!r.winner;
+    if(g.phase==='match_over'){
+      const view=V3Finale.summary(g);
+      open(t('整场结果','Match result'),V3Finale.markup(view,aceResult(r,false),match.history.length>0),'finale');
+      if(bloomPending){bloomPending=false;V3Finale.bloom()}
+      return;
+    }
+    const headline=won?t('你赢下了这一局','You won this game'):t('对手赢下了这一局','Rival won this game');
     open(t('对局结果','Results'),`<div class="result"><div class="banner ${won?'':'enemy'}"><h3>${headline}</h3></div>
       <p>${t('伤势','Wounds')} · ${who(0)} ${r.damage[0]} / ${who(1)} ${r.damage[1]}</p>
       ${r.from!==r.to?`<h3>${who(r.winner)} · ${levelChange(r)}</h3>`:''}
       ${aceResult(r)}
-      ${over?'':`<p>${r.to===14?t('下局由'+who(r.winner)+'冲 ','Next attempt · '+who(r.winner)+' '):t('下一局花牌 ','Next wild ')}${face(r.to+11)}</p>`}
-      <div class="pair-actions">${action('last',reviewLabel)}${action('nextGame',over?t('再来一场','Play again'):t('下一局','Next game'),'primary')}</div></div>`,'result');
+      <p>${r.to===14?t('下局由'+who(r.winner)+'冲 ','Next attempt · '+who(r.winner)+' '):t('下一局花牌 ','Next wild ')}${face(r.to+11)}</p>
+      <div class="pair-actions">${action('last',reviewLabel)}${action('nextGame',t('下一局','Next game'),'primary')}</div></div>`,'result');
   }
   function rules(){
     const level=rank(g.flowerLevel);
@@ -862,6 +871,8 @@
     V3.refresh();
   }
   const actions={
+    bloom:()=>V3Finale.bloom(),
+    report:()=>V3Finale.report(V3Finale.summary(g),open),
     close:()=>sheet.close(),rules,settings,result,reserve:toggleReserve,draw:()=>exchange('deck'),advance,
     advice:()=>open(coach,advice(),'tips'),
     hint(){

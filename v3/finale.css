@@ -1,0 +1,48 @@
+/* The result and the report use the same wide view of Shenzhen Bay. */
+#sheet:is([data-mode=finale],[data-mode=report]){width:min(410px,95vw)}
+[data-mode=finale] .sheet-head{position:absolute;z-index:1;right:8px;top:8px;border:none;padding:0}
+[data-mode=finale] #heading{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+[data-mode=finale] #body{padding:0}
+.finale{gap:0;--inset:clamp(14px,5vw,24px);padding-bottom:var(--inset)}
+.finale-cover{position:relative}
+.finale-art{display:block;width:100%;height:auto}
+.finale-art :is(.bract,.inlay){transform-box:view-box;transform-origin:60px 69px}
+.finale-cover .ib{position:absolute;top:8px;left:8px}
+[data-mode=finale] .ib{color:var(--muted)}
+.finale-copy{padding:16px 10px}
+#body .finale-copy h3{font-size:clamp(22px,6vw,27px);line-height:1.32;letter-spacing:-.02em}
+.finale-copy h3 span{display:inline-block}
+.finale-copy h3:lang(zh){padding-left:.65em}
+.finale-copy .ace-event{font-weight:600;margin:6px 0;color:var(--side)}
+#body .finale-copy p{font-size:13px}
+.last-play{margin:0 var(--inset);padding:13px 0;border-block:1px solid var(--line);display:grid;justify-content:space-between;align-items:center;text-align:left;grid-template-columns:auto auto;gap:4px}
+.last-play b{font-size:14px;display:block}
+.last-play small{display:block;font-size:12px;line-height:1.4;color:var(--muted)}
+.last-play .spread{--cw:clamp(28px,8.6vw,37px);--gap:4px;grid-area:1/2/3/3}
+.review-link{display:flex;align-items:center;font-size:13px;color:var(--accent);gap:4px;font-weight:550}
+.review-link .i{width:13px}
+.finale .pair-actions{padding:18px var(--inset) 0}
+#sheet :is(.finale,.report) .btn{padding:0 6px;flex:1;font-size:14px;gap:5px}
+#sheet :is(.finale,.report) .btn.primary{flex:1.15}
+.report{display:grid;justify-items:center;gap:10px}
+.report-preview{width:min(100%,max(198px,calc((92dvh - 246px) * .8)));aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--tint);box-shadow:var(--lift)}
+.report-image{display:block;width:100%;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default}
+.report-preview:has(textarea){aspect-ratio:auto}
+.report .pair-actions{width:100%;margin-top:7px}
+.report small{color:var(--muted);font-size:12px;text-align:center}
+.report .text-link{font-size:14px;color:var(--muted);min-height:38px}
+@media(max-width:375px){
+ .last-play{gap:2px}
+ .last-play:lang(en) b{font-size:12px}
+ .last-play:lang(en) small{font-size:11px}
+ .last-play .spread.long{--cw:26px}
+ #sheet :is(.finale,.report) .btn{font-size:13px}
+}
+@media(max-height:610px){
+ .finale-copy{padding-block:10px}
+ .finale .pair-actions{padding-top:12px}
+ .last-play{padding-block:8px}
+ .report{gap:5px}
+ .report .pair-actions{margin-top:5px}
+}
+@media(prefers-reduced-motion:reduce){.finale-cover [data-action=bloom]{display:none}}
