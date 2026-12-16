@@ -440,7 +440,7 @@
     const message=r.match_won?t(`第 ${losses+1} 次冲 A 成功`,`Won on Ace attempt ${losses+1}`)
       :r.a_reset?t('第三次失手，A → 2','Third Ace loss, A → 2')
       :t(`冲 A 失手，还剩 ${3-losses} 次`,`Ace loss, ${3-losses} ${losses===2?'try':'tries'} left`);
-    return `<span class="ace-event">${aceLights(losses,r.match_won?'won':'')}${who(player)} · ${message}</span>`;
+    return `<span class="ace-event ${player?'theirs':'mine'}">${aceLights(losses,r.match_won?'won':'')}${who(player)} · ${message}</span>`;
   }
   function levelLine({full=false}={}){
     const [me,rival]=g.players.map(p=>p.level);

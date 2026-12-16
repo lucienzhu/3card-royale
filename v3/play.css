@@ -199,8 +199,9 @@ button.level-line{min-height:44px;margin-block:3px}
 .tick .ace-lights i{width:5px;height:5px}
 .tick.mine.theirs .theirs .ace-lights{margin-top:-5px}
 .tick.mine.theirs .mine .ace-lights{margin-top:5px}
-:is(.ace-lights,.ace-legend) .miss{background:var(--primary)}
-:is(.ace-lights,.ace-legend) .current{background:none;box-shadow:0 0 0 1.5px var(--side,currentColor)}
+.ace-lights .miss{background:var(--dot)}
+.ace-legend .miss{background:linear-gradient(var(--rival) 50%,var(--primary) 50%)}
+:is(.ace-lights,.ace-legend) .current{background:none;box-shadow:0 0 0 1.5px var(--dot,currentColor)}
 :is(.ace-lights,.ace-legend) .won{background:var(--green)}
 .ace-event{display:flex;gap:10px;align-items:center}
 .ace-event .ace-lights{gap:5px}
