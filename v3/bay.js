@@ -78,7 +78,26 @@
   const gulls=[[525,182,.72],[564,150,.47],[532,129,.39]].map(([x,y,k])=>group(x,y,`<g transform="scale(${k})">`+path('M-29 -4Q-6 -5 0 4Q8 -9 27 -11Q9 -3 1 12Q-10 1 -29 -4Z',ink)+'</g>')).join('');
   // The match print leaves the centre of the bay open for the flower.
   const finale=document.body?.dataset.page==='play';
+  // Beyond the 1200-unit print, continue the shore and bridge into the wings
+  // of a wide screen. The cover and exported poster crop at the original edges.
+  const wings=finale?[
+    path('M-3600 362L-505 290L-303 320L-188 264L0 362V420H-3600Z M1200 281L1360 345L1480 296L1770 348L4800 314V420H1200Z',air),
+    each(30,i=>{
+      const x=i<15?-32*(i+1):1200+32*(i-15),y=Math.round(314+rand()*65);
+      return box(x,y,24+rand()*17,415-y,mist);
+    }),
+    block(-238,316,71,sea,sage,false),block(-139,251,54,jade,sea),block(-86,308,42,sea,sage),
+    block(1228,303,40,sea,sage),block(1295,283,58,jade,sea,false),block(1377,332,82,sea,sage),
+    path('M-3600 383H-298Q-142 374 0 396V420H-3600Z M1200 386Q1398 368 1620 390H4800V420H1200Z',ink),
+    box(-3600,412,8400,148,deep),box(-3600,412,8400,16,paper),
+    path('M-3600 442L0 432V536L-3600 491Z M1200 421L4800 432V520L1200 498Z',sea),
+    each(7,i=>box(-3600,421+i*14,8400,.85,mist)),
+    path('M-3600 500Q-322 484 0 544V560H-3600Z M1200 493Q1360 461 1650 494L4800 473V560H1200Z',ink),
+    path('M-3600 411L0 448V457L-3600 420Z M1200 416L1490 393L4800 391V399L1490 401L1200 425Z',ink),
+    path('M-3600 407L0 444V448L-3600 411Z M1200 410L1490 388L4800 386V391L1490 393L1200 416Z',paper)
+  ].join(''):'';
   const scene=[
+    wings,
     path('M0 362L100 326L143 330L252 247L380 306L496 249L541 256L688 218L894 317L1016 299L1076 305L1200 281V420H0Z',air),
     skyline,
     block(18,279,51,sea,sage),block(86,305,64,jade,sage,false),block(175,216,49,jade,sea),pingan,

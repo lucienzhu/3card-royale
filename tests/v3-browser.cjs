@@ -573,6 +573,19 @@ async function run() {
     await p.emulateMedia({reducedMotion:'no-preference'});
     await p.tap('[data-action=bloom]');
     assert.ok(await flower.evaluate(el=>el.getAnimations({subtree:true}).length>=3));
+    const stage=p.locator('.bloom-stage');
+    assert.deepEqual(await stage.locator(':scope > .pc').evaluateAll(cards=>cards.map(c=>c.dataset.face)),
+      await p.locator('.last-play .pc').evaluateAll(cards=>cards.map(c=>c.dataset.face)));
+    assert.equal(await stage.evaluate(el=>el.offsetWidth===innerWidth&&el.offsetHeight===innerHeight),true);
+    assert.ok(await stage.locator('.cascade use').count()>10);
+    await p.tap('.skip-bloom span');
+    await p.locator('.skip-bloom').waitFor({state:'hidden'});
+    assert.equal(await stage.locator('.cascade > *').count(),0);
+    await p.tap('[data-action=bloom]');
+    await p.emulateMedia({reducedMotion:'reduce'});
+    await p.locator('.bloom-stage.playing').waitFor({state:'hidden'});
+    assert.equal(await stage.evaluate(el=>el.getAnimations({subtree:true}).length),0);
+    await p.emulateMedia({reducedMotion:'no-preference'});
     await p.tap('#close');
     await levels.tap();
     const past=p.locator('.match-progress li .result-row');

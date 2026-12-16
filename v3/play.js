@@ -47,6 +47,7 @@
     $('#actions [data-action=advance]')?.classList.remove('countdown');
   }
   function open(title,body,mode=''){
+    if(sheet.dataset.mode==='finale')V3Finale.stop();
     cancelDrag();pause();sheet.dataset.mode=mode;
     $('#heading').textContent=title;$('#body').innerHTML=body;
     if(!sheet.open)sheet.showModal();

@@ -29,40 +29,68 @@
     return {rival,subject,phrase,caption,record,finish,wound,move,decision,hand};
   }
 
-  // The bract in petal.svg repeats every 120° about (60,69). Keep that
-  // point fixed as the three leaves unfold, then seat the playing-card heart.
+  // All three leaves hinge at the same point, including on the printed result.
+  // Local (0,0) is (60,69) in petal.svg. The two side leaves fold up into a bud.
+  const blade='M-24.25 -14C-40 -31 -16 -48 0 -66C16 -48 40 -31 24.25 -14L0 3Z';
+  const heart='M0 16.24C-1.62 15.03 -19.8 2.91 -19.8 -10.22C-19.8 -16.89 -14.95 -22.14 -8.89 -22.14C-5.05 -22.14 -2.02 -19.92 0 -16.89C2.02 -19.92 5.05 -22.14 8.89 -22.14C14.95 -22.14 19.8 -16.89 19.8 -10.22C19.8 2.91 1.62 15.03 0 16.24Z';
+  const angles=[0,-120,120];
+  const horizon=184, centre=74, size=.76;
   function flower(rival){
-    const petals=[0,120,240].map(a=>`<g transform="rotate(${a} 60 69)">
-      <path class="bract" d="M35.75 55C20 38 44 21 60 3C76 21 100 38 84.25 55L60 72Z"/></g>`).join('');
-    return `<g fill="${rival?light.gold:brand.red}">${petals}</g>
-      <g class="inlay"><g transform="translate(60 61) scale(2.02) translate(-12 -10)" fill="${rival?brand.red:'url(#foil)'}">
-      ${suit(1)}</g></g>`;
+    const petals=angles.map(angle=>`<g class="bract" transform="rotate(${angle})">
+      <path d="${blade}"/>
+      <path class="fold" opacity="0" fill="url(#silk)" d="M0 -66C16 -48 40 -31 24.25 -14L0 3Q-10 -24 0 -66Z"/>
+    </g>`).join('');
+    return `<g transform="translate(180 ${centre})"><g class="hero" transform="scale(${size})">
+      <g fill="${rival?light.gold:brand.red}">${petals}</g>
+      <path class="inlay" fill="${rival?brand.red:'url(#foil)'}" d="${heart}"/>
+    </g></g>`;
   }
   function suit(s){
     return SZSuit.svg(s).replace(/^<svg[^>]*>|<\/svg>$/g,'');
   }
-  // Self-contained vectors work in both a local file and an exported PNG.
+
+  // The airborne flowers and the two small sprays on the waterfront share a die.
+  const petals=rival=>rival?['#ba8418',light.gold,'#f1c766']:[light.redDeep,brand.red,'#de7393'];
+  const tips=[[6,148,15,-25],[17,155,9,13],[24,145,10,25],[37,153,8,-14],
+    [46,149,5,10],[57,153,4,-7],[297,153,4,18],[308,150,6,-22],
+    [318,154,7,24],[334,151,12,-8],[346,141,8,30],[355,150,16,-30]];
+  function garden(rival){
+    const tones=petals(rival);
+    return tips.map(([x,y,r,a],i)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${r/66})" fill="${tones[(i*5+1)%3]}">
+      <use href="#floret"/></g>`).join('');
+  }
+  // The hero, shoreline and city are also the static still for the report and reduced motion.
   function art(rival,dark=false){
-    const glow=dark?'#333c2b':'#fff1ce',edge=dark?'#19241f':'#f9f8f2';
+    const glow=dark?'#344333':'#fff0cc',edge=dark?'#19241f':'#f9f8f2';
     return `<defs>
       <linearGradient id="foil" x1=".08" y1=".09" x2=".89" y2=".95">
         <stop stop-color="#edb748"/><stop offset=".38" stop-color="#ffe49a"/>
         <stop offset=".64" stop-color="${brand.gold}"/><stop offset="1" stop-color="#da9e37"/>
       </linearGradient>
-      <radialGradient id="sky" r=".66" cy=".64"><stop stop-color="${glow}"/><stop offset="1" stop-color="${edge}"/></radialGradient>
+      <linearGradient id="silk" x1=".05" y1="1" x2=".85" y2=".15">
+        <stop stop-color="#46132a" stop-opacity=".42"/><stop offset=".66" stop-color="#fff3cf" stop-opacity=".15"/>
+        <stop offset="1" stop-color="#fff" stop-opacity=".45"/>
+      </linearGradient>
+      <radialGradient id="sky" r=".54" cy=".53"><stop stop-color="${glow}"/><stop offset="1" stop-color="${edge}"/></radialGradient>
+      <g id="floret">${angles.map(a=>`<path transform="rotate(${a})" d="${blade}"/>`).join('')}
+        <path fill="url(#silk)" d="M0 -66C16 -48 40 -31 24.25 -14L0 3Q-10 -24 0 -66Z"/>
+        <path d="${heart}" fill="${rival?brand.red:brand.gold}"/></g>
     </defs>
-    <rect width="360" height="184" fill="url(#sky)"/>
-    <g class="coast" opacity="${dark ? .49 : .28}"><g transform="translate(0 44) scale(.3 .25)">${V3Bay}</g></g>
-    <g transform="translate(144 27) scale(.6)">${flower(rival)}</g>`;
+    <rect class="sky" width="360" height="${horizon}" fill="url(#sky)"/>
+    <g class="bay">
+      <g class="coast" opacity="${dark ? .53 : .34}"><g transform="translate(0 44) scale(.3 .25)">${V3Bay}</g></g>
+      <g class="garden">${garden(rival)}</g>
+    </g>
+    <g class="cascade"></g>
+    ${flower(rival)}`;
   }
-
   function markup(view,ace,review){
     const {rival,subject,phrase,record,move,hand,wound}=view;
     const dark=document.documentElement.dataset.theme==='dark';
     const play=review?'button':'div';
-    return `<div class="result finale">
+    return `<div class="result finale" data-side="${rival?1:0}">
       <div class="finale-cover">
-        <svg class="finale-art" viewBox="0 0 360 184" aria-hidden="true">${art(rival,dark)}</svg>
+        <div class="bloom-stage"><svg class="finale-art" viewBox="0 0 360 184" aria-hidden="true">${art(rival,dark)}</svg></div>
         <button class="ib" data-action="bloom" title="${replayLabel}" aria-label="${replayLabel}">${icon('log')}</button>
       </div>
       <div class="finale-copy"><h3>${subject}<span>${phrase}</span></h3>${ace}<p>${record}</p></div>
@@ -76,25 +104,228 @@
     </div>`;
   }
 
-  function bloom(){
-    const art=document.querySelector('.finale-art');
-    if(!art||reduced.matches||document.hidden||!art.animate)return;
-    const phrase=document.querySelector('.finale-copy h3 span');
-    for(const a of [...art.getAnimations({subtree:true}),...phrase.getAnimations()])a.cancel();
-    const motion=(el,frames,duration,delay=0)=>el.animate(frames,{
-      duration,delay,fill:'backwards',easing:'cubic-bezier(.23,.68,.22,1)'
+  const pull=3320,duration=850;
+  const settle='cubic-bezier(.65,0,.23,1)';
+  const out='cubic-bezier(.18,.78,.23,1)';
+  const pose=(x,y,r=1,angle=0,thin=1)=>
+    `translate(${x}px,${y}px) rotate(${angle}deg) scale(${r*thin},${r})`;
+  let stop;
+
+  // Use the actual last spread, including the played rank of a wild card.
+  // A fourth or fifth card folds behind a side leaf, never a fourth petal.
+  function gather(stage,hand,source,{cx,cy,radius,w,h},move){
+    const n=hand.length,width=Math.min((w-36)/(n*1.1),radius*.76,h*.17);
+    const bottom=cy+width*.63;
+    for(const [i,face] of hand.entries()){
+      const card=face.cloneNode(true);
+      const side=i-(n-1)/2,branch=i===Math.floor(n/2)?0:Math.sign(side);
+      const x=cx+side*width*1.1;
+      card.style.setProperty('--cw',width+'px');
+      card.style.left=-width/2+'px';
+      card.setAttribute('aria-hidden','true');
+      stage.append(card);
+      const box=source[i]?.getBoundingClientRect();
+      const from=box?.width?pose(box.x+box.width/2,box.bottom,box.width/width):pose(x,bottom+75,.65);
+      const row=pose(x,bottom);
+      const bud=pose(cx,cy+radius*.27,radius*(branch ? .5 : .62)/width,branch*25,.68);
+      move(card,24*i,1040,[
+        {transform:from,opacity:0,easing:out},
+        {opacity:1,offset:.12},
+        {transform:row,offset:.38},
+        {transform:row,offset:.49,easing:settle},
+        {transform:bud,offset:1}
+      ]);
+      // Curl the corners in as the printed side rolls away.
+      const ink=document.createElement('span');
+      ink.className='petal-ink';
+      card.append(ink);
+      move(ink,622+15*i,225,[{opacity:0},{opacity:1}],'ease-in-out');
+      move(card,620+18*i,420,[
+        {borderRadius:'7%',opacity:1},
+        {borderRadius:'68% 5% 62% 20%',opacity:1,offset:.56},
+        {borderRadius:'85% 4% 75% 18%',opacity:0}
+      ],'linear','forwards');
+    }
+  }
+
+  function unfold(svg,{x,y,r},move){
+    const hero=svg.querySelector('.hero');
+    const bud=pose(x,y+r*.27,r/66);
+    const open=pose(x,y,r/66);
+    move(hero,740,1630,[
+      {transform:bud,opacity:0},
+      {transform:bud,opacity:1,offset:.14},
+      {transform:pose(x,y+r*.3,r/66*.91),offset:.25,easing:out},
+      {transform:pose(x,y,r/66*1.09),offset:.6,easing:'ease-in-out'},
+      {transform:open}
+    ]);
+    move(hero,pull,duration,[{transform:open},{transform:pose(0,0,size)}],settle,'forwards');
+    svg.querySelectorAll('.bract').forEach((leaf,i)=>{
+      const angle=angles[i],start=angle*.21;
+      move(leaf,1080+i*58,970,[
+        {transform:pose(0,0,i ? .7 : .87,start,i ? .58 : .67),easing:'cubic-bezier(.42,0,.16,1)'},
+        {transform:pose(0,0,1.05,angle*.64,.76),offset:.38,easing:out},
+        {transform:pose(0,0,1.025,angle*1.04),offset:.71,easing:'ease-in-out'},
+        {transform:pose(0,0,1,angle)}
+      ]);
+      move(leaf.querySelector('.fold'),1570,1350,[{opacity:1},{opacity:0}]);
     });
-    motion(art.querySelector('.coast'),[{translate:'0 12px',opacity:0},{translate:'0 0'}],890);
-    art.querySelectorAll('.bract').forEach((el,i)=>motion(el,[
-      {transform:'rotate(-34deg) scale(.05,.13)',opacity:0},
-      {transform:'rotate(-16deg) scale(.46,.85)',opacity:1,offset:.32},
-      {transform:'rotate(2deg) scale(1.04,1.025)',offset:.76},
-      {transform:'none'}
-    ],870,100+i*145));
-    motion(art.querySelector('.inlay'),[
-      {scale:'.38',opacity:0},{scale:'1.12',opacity:1,offset:.65},{scale:'1'}
-    ],540,730);
-    motion(phrase,[{opacity:0,translate:'0 5px'},{opacity:1,translate:'0 0'}],480,740);
+    move(svg.querySelector('.inlay'),1430,680,[
+      {transform:pose(0,0,.05,0,.12),opacity:0,easing:out},
+      {transform:pose(0,0,1.23),opacity:1,offset:.59,easing:'ease-in-out'},
+      {transform:pose(0,0,1)}
+    ]);
+  }
+
+  // Equal-area spiral. The second wave opens farther from the heart, leaving
+  // breathing room around the title. A single bract falls out of each flower.
+  function cascade(svg,{w,h,cx,cy,radius,unit,caption,bayScale},rival,move){
+    const tones=petals(rival);
+    const area=svg.querySelector('.cascade');
+    const count=Math.min(136,Math.max(54,Math.round(w*h/5400)));
+    const spacing=Math.sqrt(w*h/count);
+    const reach=Math.hypot(w/2,Math.max(h-cy,cy));
+    // Let four of the lower flowers seed the two banks. The same coordinates
+    // are used by the poster, in the bay's own 360 x 184 space.
+    const landings=[2,4,7,9].map(i=>({
+      x:(tips[i][0]-180)*bayScale,y:(h-cy)/unit+(tips[i][1]-horizon)*bayScale
+    }));
+    const make=(name,attrs)=>{
+      const node=document.createElementNS(svg.namespaceURI,name);
+      for(const key in attrs)node.setAttribute(key,attrs[key]);
+      area.append(node);
+      return node;
+    };
+    for(let i=0;i<Math.ceil(Math.PI*reach*reach/spacing**2);i++){
+      const theta=i*2.39996;
+      const d=spacing*Math.sqrt((i+.5)/Math.PI);
+      const dx=Math.cos(theta)*d,dy=Math.sin(theta)*d;
+      const x=cx+dx,y=cy+dy;
+      if(d<radius*1.25||x<0||x>w||y<0||y>h*.93)continue;
+      if(Math.abs(y-caption.y)<caption.h*.7+spacing*.32&&Math.abs(dx)<caption.w*.58+18)continue;
+      if(y<72&&x>w-95)continue;
+      const k=d/reach,spin=Math.round(theta*36)%120-60;
+      const grow=1470+Math.round(730*k)+i%3*23;
+      const landing=landings.findIndex(p=>Math.abs(p.x*unit-dx)<spacing*.66&&dy>h*.12&&dy<p.y*unit-25);
+      const fall=landing<0?2440+Math.round(360*k)+i%7*54:Math.max(2370,grow+470);
+      const color=tones[i%3],scale=spacing*(.145+.173*(i%7)/6)/(66*unit);
+      const px=(dx/unit),py=(dy/unit);
+      const bloom=make('use',{href:'#floret',fill:color});
+      const end=pose(px,py,scale,spin);
+      move(bloom,grow,fall-grow+230,[
+        {transform:pose(px*.21-py*.16,py*.21+px*.16,.008,spin-88),opacity:0,easing:out},
+        {opacity:1,offset:.17},
+        {transform:pose(px*.98,py*.98,scale*1.12,spin-5),offset:.46,easing:'ease-in-out'},
+        {transform:end,opacity:.95,offset:1-230/(fall-grow+230)},
+        {transform:pose(px,py,scale*.82,spin+12),opacity:0}
+      ]);
+      const leaf=make('path',{d:blade,fill:color});
+      const wind=(i%2?1:-1)*spacing/unit;
+      const angle=spin+angles[i%3];
+      if(landing>=0){
+        const [to]=landings.splice(landing,1);
+        move(leaf,fall,3260-fall,[
+          {transform:pose(px,py,scale,angle),opacity:0},
+          {transform:pose(px+.32*wind,py+5,scale,angle+48,.58),opacity:1,offset:.19},
+          {transform:pose((px+to.x)/2+.52*wind,(py+to.y)/2,scale*.9,angle+125,.88),offset:.58},
+          {transform:pose(to.x,to.y,scale*.45,angle+210),opacity:0}
+        ]);
+        continue;
+      }
+      move(leaf,fall,Math.min(1260,3960-fall),[
+        {transform:pose(px,py,scale,angle),opacity:0},
+        {transform:pose(px+.28*wind,py-6,scale,angle+43,.65),opacity:.92,offset:.17},
+        {transform:pose(px+.54*wind,py+spacing*.72/unit,scale*.95,angle+112,.24),opacity:.82,offset:.48},
+        {transform:pose(px-.25*wind,py+spacing*2.3/unit,scale*.78,angle+197),opacity:0}
+      ]);
+    }
+  }
+  function bloom(){
+    stop?.();
+    const stage=document.querySelector('.bloom-stage');
+    if(!stage||reduced.matches||document.hidden||!stage.animate)return;
+    const svg=stage.querySelector('svg');
+    const root=stage.closest('.finale');
+    const rival=root.dataset.side==='1';
+    const box=svg.getBoundingClientRect();
+    if(!box.width)return;
+    const controls=document.createElement('button');
+    controls.className='skip-bloom';
+    controls.innerHTML=`<span>${t('跳过','Skip')}${icon('next')}</span>`;
+    const title=root.querySelector('.finale-copy h3').cloneNode(true);
+    title.className='bloom-title';
+    title.setAttribute('aria-hidden','true');
+    stage.append(title,controls);
+    stage.classList.add('playing');
+    const {width:w,height:h}=stage.getBoundingClientRect();
+    const unit=box.width/360;
+    // Work backwards from the exact printed frame. No cut or swap of artwork.
+    const cx=w/2,cy=h*.455,radius=Math.min(w*.269,h*.21,167);
+    const x=(cx-box.left)/unit-180,y=(cy-box.top)/unit-centre;
+    const caption=title.getBoundingClientRect();
+    const bayScale=Math.min(w,h*1.24)/box.width;
+    const scene={w,h,unit,x,y,cx,cy,radius,r:radius/unit,bayScale,
+      caption:{y:caption.top+caption.height/2,h:caption.height,w:caption.width}};
+    const layer=svg.querySelector('.cascade');
+    layer.setAttribute('transform',`translate(${x+180} ${y+centre})`);
+    Object.assign(svg.style,{left:box.left+'px',top:box.top+'px',width:box.width+'px'});
+    const animations=[],events=new AbortController();
+    const move=(el,delay,ms,frames,easing='linear',fill='both')=>{
+      const animation=el.animate(frames,{duration:ms,delay,easing,fill});
+      animations.push(animation);
+      return animation;
+    };
+    function finish(){
+      events.abort();
+      for(const animation of animations)animation.cancel();
+      layer.replaceChildren();
+      layer.removeAttribute('transform');
+      stage.replaceChildren(svg);
+      svg.removeAttribute('style');
+      stage.classList.remove('playing');
+      stop=null;
+    }
+    stop=finish;
+    const opts={signal:events.signal};
+    controls.addEventListener('click',finish,opts);
+    const sheet=root.closest('dialog');
+    sheet.addEventListener('close',finish,opts);
+    sheet.addEventListener('cancel',e=>{e.preventDefault();finish()},opts);
+    // A keyboard user can reach all result actions immediately.
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Tab')finish();
+      else if(e.key==='Enter'||e.key===' '){e.preventDefault();finish()}
+    },opts);
+    window.addEventListener('resize',finish,opts);
+    window.addEventListener('pagehide',finish,opts);
+    document.addEventListener('visibilitychange',finish,opts);
+    reduced.addEventListener('change',finish,opts);
+
+    const from=(el,transform)=>move(el,pull,duration,[{transform},{transform:pose(0,0)}],settle);
+    const bay=svg.querySelector('.bay');
+    from(bay,pose(180+x-180*bayScale,(h-box.top)/unit-horizon*bayScale,bayScale));
+    from(svg.querySelector('.sky'),`translate(${-box.left/unit}px,${-box.top/unit}px) scale(${w/box.width},${h/box.height})`);
+    move(svg.querySelector('.coast'),0,1250,[{opacity:0},{opacity:svg.querySelector('.coast').getAttribute('opacity')}],out);
+    svg.querySelectorAll('.garden use').forEach((item,i)=>{
+      move(item,3030+Math.min(i,tips.length-i-1)*42,530,[{transform:'scale(.01)',opacity:0},
+        {transform:'scale(1.21)',opacity:1,offset:.65},{transform:'scale(1)'}],out);
+    });
+    gather(stage,[...root.querySelectorAll('.last-play .pc')],
+      document.querySelectorAll(`.lane[data-owner="${root.dataset.side}"] .pc`),scene,move);
+    unfold(svg,scene,move);
+    cascade(svg,scene,rival,move);
+    const phrase=title.querySelector('span');
+    const shift=(phrase.offsetWidth-parseFloat(getComputedStyle(title).paddingLeft))/2;
+    move(title,1110,960,[
+      {opacity:0,transform:`translate(${shift}px,9px)`,easing:out},
+      {opacity:1,transform:`translate(${shift}px,0)`,offset:.42,easing:settle},
+      {opacity:1,transform:'translate(0,0)'}
+    ]);
+    move(phrase,1730,570,[{opacity:0,translate:'0 15px'},{opacity:1,translate:'0 0'}],out);
+    move(title,pull-130,370,[{opacity:1},{opacity:0}],'ease-in','forwards');
+    move(controls,pull-130,240,[{opacity:1},{opacity:0}],'linear','forwards');
+    const crop=`inset(${box.top}px ${w-box.right}px ${h-box.bottom}px ${box.left}px round 15px 15px 0 0)`;
+    move(stage,pull,duration,[{clipPath:'inset(0 round 0)'},{clipPath:crop}],settle).onfinish=finish;
   }
 
   function printedCards(hand){
@@ -201,5 +432,5 @@
     }
     finally{preview.setAttribute('aria-busy','false')}
   }
-  window.V3Finale={summary,markup,bloom,report};
+  window.V3Finale={summary,markup,bloom,report,stop:()=>stop?.()};
 })();
