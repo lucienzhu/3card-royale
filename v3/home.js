@@ -6,7 +6,7 @@
   const name=t('深圳花牌','3Card Royale');
   $('#name').setAttribute('aria-label',name);
   $('#name').innerHTML=`<img class="wordmark" src="../assets/wordmark-${en?'en':'zh'}.svg" alt="${name}">`;
-  const slogan=t('一副牌，两个人，三张牌，打出花。','Two players. Three cards. One wild twist.');
+  const slogan=t('一副牌，两个人，三张牌，打出花。','Two players. Three cards. One wild twist.');
   function savedGame(key,seed){
     const saved=store.get(key);
     if(saved?.v!==1||saved.game?.version!==GK.VERSION||!Array.isArray(saved.history)||
@@ -20,7 +20,7 @@
     const deal=(progress||new GK.Game(seed,{record:false})).view(0);
     const hand=V3.sorted(deal.hand,deal.flowerLevel);
     const over=progress?.phase==='match_over';
-    const action=over?t('查看结果','View result'):progress?t('继续今日对局','Resume deal'):t('挑战今日手牌','Play today’s hand');
+    const action=over?t('查看结果','View result'):progress?t('继续今日对局','Resume'):t('挑战今日手牌','Play');
     const date=new Intl.DateTimeFormat(V3.lang,{month:'short',day:'numeric'}).format(new Date());
     const preview=over?t('今日同局已完成','Daily deal complete'):hand.length?hand.map(id=>
       GK.wild(id,deal.flowerLevel)?'<span class="daily-wild">'+face(id)+'</span>':face(id)).join(''):roundText(progress);
@@ -152,7 +152,7 @@
   $('#intro').innerHTML=`<h2 id="trial-title">${t('这手，你怎么守？','How would you defend?')}</h2>
     <p>${t('对手出了同花顺。选牌防守，赢几分就能换几次牌。','Beat the straight flush. Each point you win earns a swap.')}</p>
     <p>${face(13)}${t(' 是花牌。用它凑四炸能多换一次。也可以留着三张 3，下一手反攻。',' is wild. Play four of a kind for an extra swap, or save three 3s for your counterattack.')}</p>
-    <div class="segment" role="group" aria-label="${t('试选手牌','Example defenses')}" id="plans"><button data-plan="0">${icon('bolt')}${t('试试四炸','Four of a kind')}</button><button data-plan="1">${icon('stack')}${t('留住三炸','Save a triple')}</button></div>
+    <div class="segment" role="group" aria-label="${t('试选手牌','Example defenses')}" id="plans"><button data-plan="0">${icon('bolt')}${t('试试四炸','Four of a kind')}</button><button data-plan="1">${icon('stack')}${t('留住三炸','Keep three 3s')}</button></div>
     <a class="text-link" href="${returning?V3.tableLink('rules.html'):'rules.html'}">${t('看牌型和规则','Hand ranks and rules')} ${icon('arrow')}</a>`;
   const g=new GK.Game(2,{first:1,record:false});
   g.aiStep();
@@ -189,14 +189,14 @@
     document.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-pressed',selected.has(+b.dataset.id)));
     document.querySelectorAll('[data-plan]').forEach((b,i)=>b.setAttribute('aria-pressed',plans[i].cards.length===selected.size&&plans[i].cards.every(c=>selected.has(c))));
     let msg=selected.size?t(`再选 ${3-selected.size} 张牌`,`Pick ${3-selected.size} more`):t('选 3 张牌防守','Pick 3 cards');
-    let sub=t('四张同点牌也能出四炸。','Four matching cards also work.');
+    let sub=t('四张同点牌也能出四炸。','Four of a kind works too.');
     const ids=[...selected];valid=false;let value;
     if(ids.length>=3){
       try{
         const m=GK.evaluate(ids,2),r=GK.outcome(v.attackMove,m).effectiveDelta;
         value=m;
         const left=V3Tactics.remaining(v,ids);
-        const fx=r>0?t(`受 ${r} 伤`,`${r} wounds`):r<0?t(`换 ${-r} 次`,`${-r} swap${r===-1?'':'s'}`):t('平手','Tie');
+        const fx=r>0?t(`受 ${r} 伤`,`${r} wound${r===1?'':'s'}`):r<0?t(`换 ${-r} 次`,`${-r} swap${r===-1?'':'s'}`):t('平手','Tie');
         msg=`${kind(m.kind)} · ${m.score}${t(' 分','')} · ${fx}`;
         const keep=left&&t(`留${kind(left.eval.kind)}`,`Keep ${kind(left.eval.kind).toLowerCase()}`);
         sub=[wildAs(m),keep].filter(Boolean).join(' · ');

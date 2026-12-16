@@ -2,6 +2,7 @@
 .interior>section+section{margin-top:var(--space);border-top:1px solid var(--line);padding-top:clamp(32px,4vw,54px)}
 .spec-note{font-size:15px;line-height:1.75;color:var(--muted);text-wrap:pretty}
 #ds-story,#ds-corners{margin-bottom:22px;max-width:46em}
+:is(#ds-story,#ds-corners,.spec-note):lang(en){max-width:var(--reading-width);line-height:var(--reading-leading)}
 #ds-assets{display:grid;grid-template-columns:2fr 2fr 1fr 1fr;gap:clamp(12px,1.6vw,20px)}
 #ds-assets a{display:grid;grid-template-columns:1fr auto;gap:12px 4px;align-items:center;font-size:15px}
 #ds-assets span{grid-column:1/-1;height:clamp(134px,16vw,210px);display:grid;place-items:center;border-radius:var(--curve);border:1px solid var(--line)}
@@ -29,7 +30,8 @@
 #ds-hand button{display:flex;position:relative;flex:none;border-radius:8px}
 #ds-eval{display:flex;align-items:center;justify-content:center;gap:8px 20px;flex-wrap:wrap;font-size:15px;padding:0 0 26px;min-height:62px;text-align:center}
 #ds-eval strong{color:var(--leaf);font-size:17px}
-#ds-eval>span{color:var(--muted);font-size:14px}
+#ds-eval>.remainder{color:var(--muted);font-size:14px;text-wrap:balance}
+#ds-eval :is(.wild-change,.remainder span){white-space:nowrap}
 #ds-controls,#ds-samples{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 #ds-controls{margin-top:18px}
 #ds-controls [data-example=deal]{margin-left:auto}
@@ -61,6 +63,9 @@
 #ds-type .sample-title{width:min(55%,184px)}
 #ds-type .sample-rank{font:800 24px/1.4 Rank,sans-serif}
 #ds-type small{font-size:13px;color:var(--muted)}
+#ds-type:lang(en){display:grid;gap:18px}
+#ds-type:lang(en)>div{display:grid;justify-content:start;gap:4px;margin:0}
+#ds-type:lang(en) .sample-title{width:min(100%,212px);margin-bottom:3px}
 #ds-sound .section-heading{margin-bottom:8px}
 #ds-sound .ib{background:var(--tint)}
 #ds-samples{margin-top:18px}
@@ -101,7 +106,7 @@
   :lang(en) #ds-index{column-gap:8px}
   #ds-eval{font-size:13px;gap:6px 14px;min-height:68px;padding-bottom:16px}
   #ds-eval strong{font-size:15px}
-  #ds-eval>span{width:100%;font-size:13px}
+  #ds-eval>.remainder{width:100%;font-size:13px}
   #ds-size button{min-width:36px;padding-inline:9px;min-height:36px}
   .spec-story{grid-template-columns:1fr;gap:28px;margin-top:40px}
   .spec-story>section{grid-row:auto;grid-template-rows:auto;row-gap:9px}

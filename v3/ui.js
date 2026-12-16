@@ -192,7 +192,7 @@
   function setTheme(v){
     const theme=window.V3Appearance?.resolve(v)??'light';
     applyPalette(theme);document.documentElement.dataset.theme=theme;
-    document.querySelectorAll('.signature').forEach(el=>el.src='signature-'+theme+'.svg');
+    document.querySelectorAll('.signature').forEach(el=>el.src=signature(theme)+'.svg');
     document.querySelectorAll('[data-theme-select],[data-pref="theme"]').forEach(el=>el.value=v);
     document.querySelectorAll('[data-theme-btn]').forEach(b=>{
       b.innerHTML=icon(theme==='dark'?'sun':'moon');
@@ -223,6 +223,7 @@
     });
   }
   const brandName=t('深圳花牌','3Card Royale');
+  const signature=mode=>(en?'signature-en-':'signature-')+mode;
   const languages=`<label class="lang"><select data-lang aria-label="${t('语言','Language')}"><option lang="zh-CN" value="zh-CN" ${en?'':'selected'}>简体中文</option><option lang="en" value="en" ${en?'selected':''}>English</option></select>${icon('chevron')}</label>`;
   const coverHand=Object.freeze([12,38,13]);
   const flushHand=Object.freeze([13,49,48]);
@@ -264,7 +265,7 @@
     <a class="skip-link" href="#${main?.id}">${t('跳到正文','Skip to content')}</a>${brand}<nav class="navlinks" aria-label="${t('主导航','Main')}">${links}</nav>
     <div class="tools row"><button class="ib" data-sound></button><button class="ib" data-theme-btn></button>${languages}
     <details class="mobile-nav"><summary class="ib" aria-label="${t('导航','Menu')}">${icon('menu')}</summary><nav class="popover" aria-label="${t('主导航','Main')}"><a href="${homeUrl}" ${page==='home'?'aria-current="page"':''}>${t('首页','Home')}</a>${links}${languages}</nav></details></div></div>`;
-  if($('#foot'))$('#foot').innerHTML=`<div class="wrap foot-in"><a class="brand" href="${homeUrl}"><img class="signature" src="signature-light.svg" alt="深圳花牌 · 3Card Royale"></a>
+  if($('#foot'))$('#foot').innerHTML=`<div class="wrap foot-in"><a class="brand" href="${homeUrl}"><img class="signature" src="${signature('light')}.svg" alt="${t('深圳花牌 · 3Card Royale',brandName)}"></a>
     <nav aria-label="${t('相关资源','Resources')}"><details class="versions"><summary>V3 ${icon('chevron')}</summary><div class="popover">${versions}</div></details><a href="${returning?tableLink('design-system.html'):'design-system.html'}#identity">${t('品牌资产','Brand assets')}</a><a href="../arena.html?lang=${lang}">${t('AI 竞技场','AI Arena')} ${icon('upRight')}</a><a href="../probability.html?lang=${lang}">${t('概率研究','Odds')} ${icon('upRight')}</a><a href="https://github.com/lucienzhu/3card-royale">GitHub ${icon('upRight')}</a></nav></div>`;
   document.addEventListener('change',e=>{
     if(e.target.matches('[data-lang]')){
@@ -369,5 +370,5 @@
     });
     return `<div class="spread${cards.length>3?' long':''}">${cards.join('')}${'<span class="empty"></span>'.repeat(Math.max(0,3-cards.length))}</div>`;
   }
-  window.V3={t,en,lang,coverHand,flushHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,setGold,setDeclaration,revealWild,previewWild,face,wildAs,store,sound,themePref,themes,sortPref,sorted,tableControls,refresh,brand,brandName,tableLink,playLabel,languages,versions,daily,reference};
+  window.V3={t,en,lang,coverHand,flushHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,setGold,setDeclaration,revealWild,previewWild,face,wildAs,store,sound,themePref,themes,sortPref,sorted,tableControls,refresh,brand,brandName,signature,tableLink,playLabel,languages,versions,daily,reference};
 })();

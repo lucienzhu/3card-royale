@@ -42,6 +42,53 @@ async function audit(p,language){
     }
   }
 }
+// Check the text itself. Containers can fit while a single label wraps
+// asymmetrically or a long place name breaks in the middle of a word.
+async function englishType(p){
+  await p.goto(url('play.html?lang=en&lesson=flush&start=1'));
+  for(const [width,height] of [[320,568],[328,710],[390,844],[430,932]]){
+    await p.setViewportSize({width,height});
+    await p.evaluate(()=>document.fonts.ready);
+    const row=await p.evaluate(()=>{
+      const rect=selector=>document.querySelector(selector).getBoundingClientRect();
+      const roles=[...document.querySelectorAll('.seat-role')];
+      const mark=rect('#home .wordmark'),flower=rect('#home img'),prompt=rect('#prompt');
+      return {
+        brand:mark.width>=4.3*flower.width && mark.right+8<=rect('#info .face').left,
+        paired:roles.length===2 && roles.every(el=>{
+          const role=el.querySelector('span');
+          return role && role.getBoundingClientRect().top>el.getBoundingClientRect().top+10;
+        }) && roles[0].offsetHeight===roles[1].offsetHeight,
+        dock:prompt.top>=rect('.dock').top && prompt.bottom<=innerHeight && prompt.right<=rect('#actions').left,
+        ranks:[...document.querySelectorAll('.lane .key-rank')].filter(el=>el.offsetWidth>0).length
+      };
+    });
+    assert.deepEqual(row,{brand:true,paired:true,dock:true,ranks:2},'English table at '+width);
+  }
+  await p.goto(url('deck.html?lang=en&view=all'));
+  assert.equal(await p.locator('.deck-suit .dk-caption').count(),52);
+  for(const width of [320,390,541,768,821,1024,1440]){
+    await p.setViewportSize({width,height:800});
+    const captions=await p.locator('.deck-suit .dk-caption').evaluateAll(nodes=>nodes.filter(el=>{
+      if(el.scrollWidth>el.clientWidth+1)return true;
+      const range=document.createRange();
+      return [...el.textContent.matchAll(/[a-z]+/gi)].some(match=>{
+        range.setStart(el.firstChild,match.index);
+        range.setEnd(el.firstChild,match.index+match[0].length);
+        return range.getClientRects().length>1;
+      });
+    }).map(el=>el.textContent));
+    assert.deepEqual(captions,[],'English deck at '+width);
+  }
+  await p.goto(url('design-system.html?lang=en'));
+  assert.match(await p.getAttribute('#ds-type .sample-title','src'),/wordmark-en\.svg$/);
+  for(const theme of ['light','dark']){
+    await p.selectOption('#ds-theme',theme);
+    const signature='signature-en-'+theme+'.svg';
+    assert.equal(await p.getAttribute('#foot .signature','src'),signature);
+    assert.ok(await p.isVisible('#ds-assets a[href="'+signature+'"]'));
+  }
+}
 // Use the same browser rasterizer as the deck. A visible pixel in the index
 // area competes with the suit on a small card, even if it is clear at print size.
 async function checkReliefs(p,deck){
@@ -389,6 +436,8 @@ async function flowerStates(p){
     console.log('Wild states passed for 624 substitutions, 13 unchanged hearts, 156 fifths and both motion preferences.');
     console.log('V3 identity, deck, rules, practice, saved picks and all 13 levels passed.');
     for(const language of ['zh-CN','en'])await audit(page,language);
+    await englishType(page);
+    console.log('English brand, seat labels, tiebreaks, place names and theme assets passed.');
     assert.deepEqual(errors,[]);
     console.log('V3 layouts passed across five pages, six viewports, two themes and both languages.');
   }finally{await browser.close()}

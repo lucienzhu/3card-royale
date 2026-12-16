@@ -15,12 +15,12 @@
     const rival=!!r.winner;
     const subject=rival?t('对手，','Your rival, '):t('你，','You, ');
     const phrase=t('开花了。','in bloom.');
-    const caption=(rival?subject:t('我，','Me, '))+phrase;
-    const record=t(`全场 ${games} 局 · ${rounds} 轮`,`${games} games · ${rounds} rounds`);
+    const caption=(rival?t('对手，','My rival, '):t('我，','Me, '))+phrase;
+    const record=t(`全场 ${games} 局 · ${rounds} 轮`,`${games} game${games===1?'':'s'} · ${rounds} round${rounds===1?'':'s'}`);
     const finish=t(`第 ${attempt} 次冲 A 成功`,`Ace cleared on attempt ${attempt}`);
     const wound=t(`末局伤势 · 你 ${r.damage[0]} / 对手 ${r.damage[1]}`,
-      `Final wounds · You ${r.damage[0]} / Rival ${r.damage[1]}`);
-    const move=t('决胜手','Winning hand')+' · '+kind(hand.kind);
+      `Wounds · You ${r.damage[0]} / Rival ${r.damage[1]}`);
+    const move=t('决胜手 · ','')+kind(hand.kind);
     const other=game.lastCombat.moves[1-r.winner];
     const [high,low]=V3.comparison(hand,other).values;
     const decision=hand.kind===other.kind
@@ -97,7 +97,7 @@
       <${play} class="last-play" ${review?'data-action="last"':''}>
         <span><b>${move}</b><small>${wound}</small></span>
         ${V3.spread(hand,14)}
-        ${review?`<span class="review-link">${t('逐手复盘','Review')}${icon('next')}</span>`:''}
+        ${review?`<span class="review-link">${t('逐手复盘','Review winning hand')}${icon('next')}</span>`:''}
       </${play}>
       <div class="pair-actions"><button class="btn" data-action="nextGame">${t('再来一场','Play again')}</button>
       <button class="btn primary" data-action="report">${icon('share')}${shareLabel}</button></div>

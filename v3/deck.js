@@ -373,7 +373,7 @@
   $('find-place').innerHTML=lens+findLabel;
   input.insertAdjacentHTML('beforebegin',lens);
   input.setAttribute('aria-label',findLabel);
-  input.placeholder=t('搜地名、区名或牌点','Search by place, district or card');
+  input.placeholder=t('搜地名、区名或牌点','Place, district or card');
   results.setAttribute('aria-label',findLabel);
   $('find-close').textContent=t('取消','Cancel');
   $('find-close').setAttribute('aria-label',t('关闭查找','Close search'));

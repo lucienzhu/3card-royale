@@ -185,6 +185,10 @@ html:has(#viewer[open]) {overflow:hidden}
 #suit-list button[aria-pressed=true]::before {background:var(--ink)}
 #suit-list button[aria-pressed=true] {color:var(--bg)}
 #detail-title {font:720 clamp(29px,3vw,45px)/1.22 var(--ui);letter-spacing:-.05em}
+#detail-title:lang(en) {font-weight:650;letter-spacing:var(--title-tracking);line-height:1.16}
+#detail-note:lang(en) {line-height:var(--reading-leading);text-wrap:pretty}
+#collection:lang(en) .dk-caption {overflow-wrap:normal}
+#collection:lang(en) .dk-caption-name strong {font-weight:600;line-height:1.28}
 #detail-title .face {font-size:.91em;vertical-align:baseline}
 #detail-note {font-size:clamp(16px,1.32vw,21px);line-height:1.5;color:var(--muted);margin-top:12px;min-height:3em}
 .detail-tools {gap:clamp(16px,2.4vw,35px);margin-block:15px 35px;flex-wrap:wrap}
@@ -253,6 +257,23 @@ html:has(#viewer[open]) {overflow:hidden}
   #rank-list {min-width:0}
   .detail-tools {gap:11px}
   :lang(en) .dk-caption-name>.i {display:none}
+}
+/* Each English place needs a whole word per line at minimum. Keep the suit
+   heading in the same grid, filling the spare slot(s) beside its 13 cards. */
+@container (width < 850px){
+  #collection.all:lang(en) #gallery {--cw:calc((100cqw - 4 * var(--step))/5)}
+  .deck-suit:lang(en) {grid-template-columns:repeat(5,minmax(0,1fr))}
+  .deck-suit:lang(en) h2 {grid-column:span 2;align-items:start}
+}
+@container (width < 580px){
+  #collection.all:lang(en) #gallery {--cw:calc((100cqw - 2 * var(--step))/3)}
+  .deck-suit:lang(en) {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container (width < 340px){
+  #collection.all:lang(en) #gallery {--cw:calc((100cqw - var(--step))/2)}
+  .deck-suit:lang(en) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .deck-suit:lang(en) h2 {grid-column:span 1;font-size:17px}
+  .all:lang(en) .dk-caption {font-size:13px}
 }
 @media (max-width:346px) {
   .detail-inner {width:calc(100vw - 8px)}
@@ -345,6 +366,7 @@ html:has(#finder[open]){overflow:hidden}
   font-size:15px;line-height:1.35;cursor:pointer;
 }
 #place-list [role=option][aria-selected=true]{background:var(--tint)}
+#place-list:lang(en) [role=option]{line-height:1.35;text-wrap:pretty}
 #place-list .face{justify-self:center;font-size:17px}
 @media(hover:hover){
   #place-list [role=option]:hover{color:var(--accent)}

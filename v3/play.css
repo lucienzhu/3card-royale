@@ -8,6 +8,7 @@ body{--bar:66px;--pad:clamp(12px,1.75vw,26px);--edge:var(--line);--dock:94px;bac
 #info .wild-level{display:flex;align-items:center;margin-left:10px;gap:6px;padding:4px 11px;background:var(--gold-base);color:var(--spade);border-radius:8px;font-size:13px;font-weight:600}
 #info .face{color:var(--heart);font-size:16px}
 .seat-role{display:none}
+.forecast-verb{display:none}
 .mine{--side:var(--accent);--dot:var(--primary)}
 .theirs{--side:var(--gold);--dot:var(--rival)}
 .turn-name{display:inline-flex;align-items:center;gap:7px;color:var(--side,var(--muted));font-weight:600;font-size:14px;min-width:5em}
@@ -143,6 +144,7 @@ button.pile{color:var(--leaf)}
 #prompt strong{font-size:clamp(17px,1.45vw,22px);font-variant-numeric:tabular-nums}
 #prompt>div,.advice p,.note p,.plan small,#body p,.other{color:var(--muted);font-size:14px}
 #prompt>div{margin-top:4px}
+#prompt>div:has(.point-tip){display:flex;flex-wrap:wrap;column-gap:.3em}
 .swap-count{display:inline-flex;align-items:center;gap:5px;margin-left:10px;vertical-align:middle}
 .swap-count i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .swap-count .used{background:var(--line)}
@@ -287,13 +289,20 @@ button.level-line{min-height:44px;margin-block:3px}
  .log-cards{gap:3px}
  .log-result{font-size:13px}
 }
-#toast{pointer-events:none;position:fixed;left:50%;top:calc(var(--bar) + 16px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:16px;font-size:14px;box-shadow:var(--shadow);white-space:nowrap;z-index:20}
+#toast{pointer-events:none;position:fixed;left:50%;top:calc(var(--bar) + 16px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:16px;font-size:14px;box-shadow:var(--shadow);width:max-content;max-width:calc(100vw - 24px);text-align:center;text-wrap:balance;z-index:20}
 dialog{color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:0;box-shadow:var(--shadow);border-radius:16px;width:min(480px,95vw);max-width:95vw;max-height:92dvh;overflow:hidden}
 dialog[open]{display:flex;flex-direction:column;animation:appear .19s var(--ease)}
 dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
 @keyframes appear{from{opacity:.5;transform:translateY(12px)}}
 .sheet-head{padding:10px 14px 10px 22px;justify-content:space-between;border-bottom:1px solid var(--line)}
 .sheet-head h2{font-size:18px}
+.sheet-head:lang(en) h2{letter-spacing:var(--heading-tracking);font-weight:650}
+#body:lang(en) p{line-height:1.5;text-wrap:pretty}
+.progress-head:lang(en){gap:6px 12px;flex-wrap:wrap}
+.progress-head:lang(en)>span,.round-steps:lang(en)>span{white-space:nowrap}
+.result-row:lang(en),.progress-head:lang(en),.log-round:lang(en){font-variant-numeric:tabular-nums}
+.result-row:lang(en){grid-template-columns:1.15fr 1fr 1.45fr .88fr 14px}
+.log-move:lang(en)>span:first-child{min-width:0;text-wrap:pretty}
 #body{padding:20px 22px 24px;overflow:auto;display:flex;flex-direction:column;gap:16px;overscroll-behavior:contain}
 #body>*{flex-shrink:0}
 #body h3{font-size:16px}
@@ -340,6 +349,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  #info{font-size:13px;gap:10px}
  #info .turn-name{font-size:13px}
  #home .wordmark{width:92px}
+ #home:lang(en) .wordmark{width:110px}
 }
 @media(max-width:720px),(max-height:540px) and (min-aspect-ratio:6/5){
  /* Give the wild the space between the localized wordmark and the tools.
@@ -347,10 +357,12 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  #home{gap:6px}
  #home img:first-child{width:24px;height:24px;margin-top:1px}
  #home:lang(zh) .wordmark{width:clamp(62px,18vw,68px)}
- #home:lang(en) .wordmark{width:clamp(80px,24vw,94px)}
+ #home:lang(en) img:first-child{width:clamp(22px,6.25vw,24px);height:auto;margin-top:0}
  /* Balance the padding before the first tool's visible glyph. */
  #info{position:relative;left:auto;transform:none;margin-left:12px}
  #info button{min-width:56px;min-height:44px;justify-content:center;gap:4px}
+ #info:lang(en){margin-left:6px}
+ #info:lang(en) button{min-width:48px}
  #info button .i{width:12px;height:12px;order:1;color:var(--muted)}
  #info .full-round,#info .wild-level>span{display:none}
  #info .turn-name{position:absolute;clip-path:inset(50%);pointer-events:none}
@@ -390,7 +402,9 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
    #you{grid-area:5/1/8/2;--play:1;--outer:3}
    .seat .player{position:static;grid-area:var(--play)/1;text-align:center;font-size:clamp(13px,3.5cqw,16px)}
    .seat-role{display:block;font-weight:550}
-   .seat-role:lang(en){font-size:clamp(11px,3.2cqw,15px);padding-left:1cqw;text-wrap:balance}
+   /* An English seat always has a name and a role, on the same axis as Wounds. */
+   .seat-role:lang(en){display:grid;gap:2px;line-height:1.21;font-size:clamp(13px,3.65cqw,16px);font-weight:650}
+   .seat-role:lang(en) span{font-size:clamp(12px,3.2cqw,14px);font-weight:450;color:var(--muted)}
    .player .identity{display:none}
 
    .seat .wounds{
@@ -398,6 +412,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
      --cw:min(10.5cqw,5.7cqh,48px)
    }
    .seat .wounds small{left:3%;right:auto;width:17%;text-align:center;font-size:clamp(12px,3.25cqw,14px)}
+   .seat .wounds:lang(en) small{left:0;width:24%}
    .seat .wounds.many{--cw:min(54cqw / var(--count),5.7cqh,48px);--gap:1px}
    .wounds .pick{isolation:isolate}
    .wounds .pick:before{content:"";position:absolute;z-index:-1;inset:-2px calc(-.5 * var(--gap))}
@@ -436,7 +451,11 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
    .lane[data-owner="0"]{grid-row:3}
    .lane strong{grid-area:1/3;font-weight:550;max-width:96%;text-wrap:balance}
    .lane[data-kind=""] strong{visibility:hidden}
-   .lane:lang(en){font-size:clamp(11px,3.3cqw,15px)}
+   .lane:lang(en){font-size:clamp(12px,3.3cqw,15px)}
+   .lane:lang(en) strong{max-width:92%;line-height:1.2;font-weight:600}
+   .lane:lang(en) .score-divider{display:none}
+   .lane:lang(en) :is(.hand-score,.key-rank){display:block;margin-top:3px;white-space:nowrap;font-weight:500;font-variant-numeric:tabular-nums}
+   .lane:lang(en):has(.key-rank) .hand-score{display:none}
    #battle .spread{grid-area:1/2;gap:clamp(4px,1.3cqw,7px)}
    #battle .spread .empty{border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
    #battle .spread.long{gap:0}
@@ -469,7 +488,13 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  .picker{column-gap:7px}
  .pair-actions{gap:6px}.pair-actions .btn{padding-inline:10px}
  #body{padding:16px}
- :lang(en) #prompt strong{font-size:13px}:lang(en) #actions .btn{font-size:13px;padding-inline:10px}
+ #prompt:lang(en) strong{font-size:clamp(14px,3.9vw,16px);font-weight:640;letter-spacing:-.01em;line-height:1.22}
+ #prompt:lang(en)>div{font-size:clamp(12px,3.4vw,14px);line-height:1.35;text-wrap:balance}
+ #actions:lang(en) .btn{font-size:14px;padding-inline:12px}
+ @media(max-width:450px) and (orientation:portrait){
+   .forecast-hand:lang(en){display:none}
+   .forecast-verb{display:inline}
+ }
 }
 @media(max-width:400px){
  #prompt strong{font-size:14px}#actions{gap:2px}
@@ -526,6 +551,11 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  #rival .wounds.many,#you .wounds.many{--cw:calc(19cqw / var(--count))}
  .lane{--cw:min(6.7cqw,18cqh);display:flex;align-items:center;gap:1.2cqw;font-size:12px}
  .lane-label{font-size:11px}#battle{width:99%;grid-template-columns:1fr 15cqw 1fr}
+ .lane:lang(en){justify-content:center;text-align:center;line-height:1.22}
+ .lane:lang(en) strong{font-size:11px;text-wrap:balance}
+ .lane:lang(en) .score-divider{display:none}
+ .lane:lang(en) :is(.hand-score,.key-rank){display:block;white-space:nowrap;margin-top:2px}
+ .lane:lang(en):has(.key-rank) .hand-score{display:none}
  .score{font-size:14px}.spread{gap:2px}.spread.long .pc+.pc{margin-left:calc(-.43 * var(--cw))}
  #actions .btn.primary,#actions .btn{font-size:14px;min-height:38px}
  #prompt strong{font-size:14px}#prompt>div{font-size:12px;margin:0}

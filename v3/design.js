@@ -24,13 +24,13 @@
   // documents, so keep the guide open and label the links as previews.
   const local=location.protocol==='file:';
   byId('assets').innerHTML=[
-    ['signature-light',t('浅底组合','On light')],
-    ['signature-dark',t('深底组合','On dark')],
+    [V3.signature('light'),t('浅底组合','On light')],
+    [V3.signature('dark'),t('深底组合','On dark')],
     ['petal',t('标志','Mark')],
     ['app-icon',t('应用图标','App icon')]
   ].map(([file,name])=>`<a ${local?'target="_blank" rel="noopener"':'download'} href="${file}.svg"><span><img src="${file}.svg" alt=""></span>${name} <small>SVG ${icon(local?'upRight':'download')}</small></a>`).join('');
   byId('usage').textContent=t('三片苞片代表一手三张牌，花心沿用牌上的红桃轮廓。牌桌顶栏用无底花标搭配当前语言的字标，浏览器标签页单用花标，手机主屏用金底方形图标。小图标用纯金色 #F2CD5D，放大后加一层浅金高光。',
-    'Three bracts represent a hand of three. The heart matches the cards. The table pairs the flower with the wordmark in the selected language. Browser tabs use the flower alone. The home screen icon places it on a gold tile. Small icons use solid gold #F2CD5D. Larger marks add a soft highlight.');
+    'Three petals stand for three cards. The center echoes the heart suit. Pair the flower with the wordmark in the header. Use the flower alone in browser tabs and on a gold tile for the app icon. Use solid gold (#F2CD5D) for the heart at small sizes and a soft highlight at larger sizes.');
   byId('formats').innerHTML=[
     ['mono.svg',t('单色 SVG','Monochrome SVG')],
     ['favicon.svg',t('标签页 SVG','Favicon SVG')],
@@ -68,7 +68,7 @@
   byId('paper').innerHTML=t('每张牌画一处深圳风景，52 幅浮雕共用一条地平线。点按上方任意一张 A，放大看细节。','The 52 reliefs share a single horizon. Tap any ace above to explore its landmark.')+` <a href="${deck}">${t('牌面图鉴','Deck')} ${icon('next')}</a>`;
   byId('atlas').innerHTML=t('图鉴 PDF','Atlas PDF')+icon('upRight');
   byId('lesson').innerHTML=t('试打这手','Try this hand')+icon('next');
-  byId('corners').textContent=t('手牌显示原牌，桌面显示这手用到的点数和花色。金底和三角梅始终保留。五炸只补点数。点下方的三炸、四炸或五炸，可以重看落牌效果。','In your hand, the gold card shows its original rank and suit. On the table, it shows the card it stands for. Five of a kind adds a rank without a suit. Tap a three, four or five of a kind below to replay the bloom.');
+  byId('corners').textContent=t('手牌显示原牌，桌面显示这手用到的点数和花色。金底和三角梅始终保留。五炸只补点数。点下方的三炸、四炸或五炸，可以重看落牌效果。','The wild card keeps its gold face and flower. Its rank and suit change when played. In five of a kind, it takes only a rank. Choose a hand below to replay the bloom.');
   byId('index').setAttribute('aria-label',t('本页目录','On this page'));
   sections.forEach(([id,label,heading])=>{
     if(id==='details')byId('index').insertAdjacentHTML('beforeend',`<a class="text-link" href="#ds-wild">${t('花牌','Wild')}</a>`);
@@ -183,8 +183,9 @@
       result.innerHTML=`<strong>${ids.length} / 3</strong> ${t('点选三张牌，或试试四炸和五炸。','Choose three cards, or try four or five of a kind.')}`;return;
     }
     const remaining=V3Tactics.remaining(view,ids);
-    result.innerHTML=`<strong>${kind(value.kind)} · ${value.score} ${t('分',value.score===1?'pt':'pts')}</strong>${wildAs(value)}
-      ${remaining?`<span>${t('余牌最强','Best left')} · ${remaining.cards.map(face).join(' ')} ${kind(remaining.eval.kind)}</span>`:''}`;
+    const alias=wildAs(value);
+    result.innerHTML=`<strong>${kind(value.kind)} · ${value.score} ${t('分',value.score===1?'pt':'pts')}</strong>${alias?'<span class="wild-change">'+alias+'</span>':''}
+      ${remaining?`<span class="remainder">${t('余牌最强','Best remaining hand')} · <span>${remaining.cards.map(face).join(' ')}</span> ${kind(remaining.eval.kind)}</span>`:''}`;
     return value;
   }
   hand.addEventListener('click',e=>{
@@ -216,9 +217,9 @@
   });
   evaluate();
 
-  byId('type').innerHTML=`<div><img class="wordmark sample-title" src="../assets/wordmark-zh.svg" alt="深圳花牌"><small>${t('思源黑体 Bold','Source Han Sans Bold')}</small></div>
-    <div><span class="sample-rank">2 3 4 5 6 7 8 9 10 J Q K A</span><small>Archivo</small></div>
-    <div><span>${t('一副牌，两个人。','One deck, two players.')}</span><small>System UI</small></div>`;
+  byId('type').innerHTML=`<div><img class="wordmark sample-title" src="../assets/wordmark-${t('zh','en')}.svg" alt="${V3.brandName}"><small>${t('思源黑体 Bold','Archivo · Wordmark')}</small></div>
+    <div><span class="sample-rank">2 3 4 5 6 7 8 9 10 J Q K A</span><small>${t('Archivo','Archivo · Card ranks')}</small></div>
+    <div><span>${t('一副牌，两个人。','One deck, two players.')}</span><small>${t('System UI','System UI · Body text')}</small></div>`;
   byId('sound-title').textContent=t('出牌音效','Table sounds');
   const tones=[['tap',t('选牌','Pick')],['swap',t('换牌','Swap')],['win',t('获胜','Win')]];
   byId('samples').innerHTML=tones.map(([key,name])=>`<button class="btn" data-tone="${key}">${icon('play')}${name}</button>`).join('');

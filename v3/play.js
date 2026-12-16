@@ -8,7 +8,7 @@
   const showTips=()=>g.game===1&&store.get('tips',true);
   const levelDot='<span class="level-dot" aria-hidden="true"></span>';
   const who=i=>i?t('对手','Rival'):t('你','You');
-  const labels={power:t('本手最强','Most power'),reserve:t('保留后手','Save strength'),efficient:t('节省手牌','Use fewer cards')};
+  const labels={power:t('本手最强','Strongest hand'),reserve:t('保留后手','Save a strong hand'),efficient:t('节省手牌','Use fewer cards')};
   const names={match:t('自由对局','Free play'),lesson:t('新手试牌','Practice'),daily:t('每日同局','Daily deal'),seed:t('同局挑战','Shared deal')};
   const speed=()=>({slow:1250,fast:220,normal:650}[store.get('speed')]||650);
   let g=match.game,tab='log',timer,toastTimer,plans=null,hint=false,reviewIndex=0,remembered=false;
@@ -29,6 +29,7 @@
   const action=(act,text,style='',off=false)=>`<button data-action="${act}" class="btn ${style}" ${off?'disabled':''}>${text}</button>`;
   const tool=(act,i,text,style='')=>`<button class="ib ${style}" data-action="${act}" title="${text}" aria-label="${text}">${icon(i)}</button>`;
   const aLabel=t('进攻','Attack'),dLabel=t('防守','Defend');
+  const roleLabel=attacking=>attacking?aLabel:t('防守','Defense');
   const host=t('回到首页','Home'), help=t('牌型速查','Quick rules'), setting=t('设置','Settings');
   const coach=t('出牌建议','Suggestions'), logLabel=t('对局日志','Game log'),reviewLabel=t('逐手复盘','Review');
   document.title=`${names[match.slot]} · ${t('深圳花牌','3Card Royale')}`;
@@ -74,10 +75,11 @@
   function effect(n){
     return n>0?t(`受 ${n} 伤`,`${n} wound${n===1?'':'s'}`):n<0?t(`换牌 ${-n} 次`,`${-n} swap${n===-1?'':'s'}`):t('平手','Tie');
   }
-  function previewEffect(n,count,pool=g.players[0]){
+  function previewEffect(n,count,pool=g.players[0],forecast=false){
     // Spent wounds refill before swapping. Only a completely empty player has no source.
-    return n<0&&!pool.table.length&&count===pool.hand.length
-      ?t('守住了，无牌可换','Defended, no cards to swap'):effect(n);
+    if(n<0&&!pool.table.length&&count===pool.hand.length)return t('守住了，无牌可换','No cards to swap');
+    const verb=forecast&&V3.en&&n?`<span class="forecast-verb">${n>0?'Take':'Earn'} </span>`:'';
+    return verb+effect(n);
   }
   function outcome(m){
     if(m.action==='none')return m.effectiveDelta===0?t('平手 · 无事发生','Tie · No effect'):t('没有牌可换','No cards to swap');
@@ -88,7 +90,7 @@
   function why(m){
     const a=m.moves[m.attacker],b=m.moves[1-m.attacker];
     if(m.reason==='exact_tie')return t('牌型和点数完全相同。','Hand and ranks match exactly.');
-    if(m.reason==='type')return t(`攻守相差 ${Math.abs(a.score-b.score)} 分。`,`Point difference: ${Math.abs(a.score-b.score)}.`);
+    if(m.reason==='type')return t(`攻守相差 ${Math.abs(a.score-b.score)} 分。`,`Point difference · ${Math.abs(a.score-b.score)}`);
     const [hi,lo]=decidingRanks(a,b).sort((a,b)=>b-a).map(rank);
     return t(`同型比点，${hi} 大于 ${lo}，按 1 分结算。`,`Same hand, ${hi} beats ${lo} for 1.`);
   }
@@ -198,7 +200,7 @@
     const p=g.players[i];
     const tag=i?(store.get('ai')==='easy'&&match.slot==='match'?t('休闲 AI','Easy AI'):t('标准 AI','Standard AI')):who(0);
     const badge=`<div class="player ${i?'enemy':''}"><div class="identity"><span class="emblem" aria-hidden="true"></span><b>${tag}</b></div>
-        <b class="seat-role">${roleName(i)}</b></div>`;
+        <b class="seat-role">${V3.en?who(i)+' <span>'+roleLabel(attacker()===i)+'</span>':roleName(i)}</b></div>`;
     const targets=destinations();
     const pick=(id,gap=false,off=null)=>{
       const label=GK.label(id)+(id===wild()?t(' 花牌',' wild'):'');
@@ -244,8 +246,8 @@
     const laneLabel=preview?(hint?t('建议出牌','Suggestion'):t(role+'预览','Preview'))
       :roleName(owner);
     const key=result?.keys?.[side];
-    const rankText=key==null?'':`<span class="key-rank">${rank(key)}${t(' 点','')}</span>`;
-    const info=m?.kind!=null?`${kind(m.kind)} · <span class="hand-score">${m.score}${t(' 分','')}</span>${rankText}`
+    const rankText=key==null?'':`<span class="key-rank">${t('','Rank ')}${rank(key)}${t(' 点','')}</span>`;
+    const info=m?.kind!=null?`${kind(m.kind)}<span class="score-divider"> · </span><span class="hand-score">${m.score}${t(' 分',m.score===1?' pt':' pts')}</span>${rankText}`
       :active&&owner?t('思考中…','Thinking…'):owner===0&&picking()?t('选牌中','Selecting'):t('等待出牌','Waiting');
     return `<div class="lane${preview?' preview':''}${active?' active':''}${result?.winner===side?' winner':''}" data-owner="${owner}" data-kind="${m?.kind??''}"><div class="lane-label">${laneLabel}</div>${spread(m,g.flowerLevel,key)}<strong>${info}</strong></div>`;
   }
@@ -300,20 +302,26 @@
       const plan=hint?suggestions()[0]:null;
       const m=plan?.eval??valid(),def=g.phase==='defend';
       const need=3-sel.size;
-      title=def?t('对手出'+kind(g.active[1].kind)+' · '+g.active[1].score+' 分','Rival · '+points(g.active[1]))
+      title=def?t('对手出'+kind(g.active[1].kind)+' · '+g.active[1].score+' 分','Your defense')
         :g.battleIndex?t('轮到你反攻','Your counterattack'):t('轮到你进攻','Your attack');
-      const selectText=def?t('选 3 张牌防守','Pick 3 to defend'):t('选 3 张牌进攻','Pick 3 to attack');
+      const selectText=t(def?'选 3 张牌防守':'选 3 张牌进攻','Pick 3 cards.');
       if(sel.size)sub=t(`再选 ${need} 张牌`,`Select ${need} more`);
       else if(!showTips())sub=selectText;
-      else if(g.players[0].table.length)sub=t('打出伤牌，伤势不减。','Play wound cards. Damage stays.');
-      else if(def)sub=t('选 3 张防守，赢几分换几次牌。','Pick 3 to defend. Each point earns a swap.');
-      else if(g.battleIndex)sub=t('用余牌进攻，打完补到 8 张。','Attack with the cards left, then refill to 8.');
-      else sub=t('选 3 张牌，赢几分对手受几伤。','Pick 3 to attack. Each point deals a wound.');
+      else if(g.players[0].table.length)sub=t('打出伤牌，伤势不减。','Playing a wound card won’t heal it.');
+      else if(def)sub=t('选 3 张防守，赢几分换几次牌。','Pick 3 cards. <span class="point-tip">1 swap per point.</span>');
+      else if(g.battleIndex)sub=t('用余牌进攻，打完补到 8 张。','Play 3 cards, then refill to 8.');
+      else sub=t('选 3 张牌，赢几分对手受几伤。','Pick 3 cards. <span class="point-tip">1 wound per point.</span>');
       if(m){
         const result=def?GK.outcome(g.active[1],m):null;
         const survives=!def||g.players[0].table.length+result.effectiveDelta<5;
         const keep=!hint&&g.battleIndex===0&&survives?V3Tactics.remaining(g.view(0),[...sel]):null;
-        title=`${points(m)}${result?' · '+previewEffect(result.effectiveDelta,plan?.cards.length??sel.size):''}`;
+        title=points(m);
+        if(result){
+          // On narrow tables the hand and its score already sit beside the cards.
+          // Give the actual cost or reward the full line in the action area.
+          const impact=previewEffect(result.effectiveDelta,plan?.cards.length??sel.size,g.players[0],true);
+          title=V3.en?`<span class="forecast-hand">${title} · </span>${impact}`:title+' · '+impact;
+        }
         const alias=wildAs(m);
         if(!survives){
           sub=t('这手会让你受满 5 伤，输掉本局。','This would lose the game.');
@@ -370,7 +378,7 @@
         title=t(`对手换牌 · 还剩 ${remaining} 次`,`Rival swapping · ${remaining} left`);
         sub=t(`防守赢得 ${total} 次换牌机会。`,`Defense earned ${total} swap${total===1?'':'s'}.`);
       }else{
-        title=g.phase==='attack'?t('等待对手进攻','Waiting for rival attack'):t('等待对手防守','Waiting for rival defense');
+        title=g.phase==='attack'?t('等待对手进攻','Rival is attacking'):t('等待对手防守','Rival is defending');
         sub=g.phase==='attack'?t('可以先看看手里的牌。','Check your hand while you wait.'):t('你出了','You played ')+points(g.active[0]);
       }
       controls=action('rules',help);
@@ -533,7 +541,7 @@
     return groups.map(({key,count})=>labels[key]+(count>1?' × '+count:'')).join(m.swapOrderUnknown?' · ':' → ');
   }
   function logMove(move,owner,attack,level){
-    const name=t(who(owner)+(attack?'进攻':'防守'),who(owner)+' · '+(attack?aLabel:dLabel));
+    const name=who(owner)+t('',' · ')+roleLabel(attack);
     return `<span class="log-move ${owner?'theirs':'mine'}">
       <span><b>${name}</b><span>${points(move)}</span></span>
       <span class="log-cards">${V3.ordered(move).map(id=>card(id,{level,move})).join('')}</span>
@@ -593,7 +601,7 @@
     }
     if(first)html+=action('earlier',t('更早的记录','Earlier plays'),'earlier');
     if(!entries.length&&showTips())html+=`<p class="empty-log">${g.attacker===0
-      ?t('进攻赢几分，对手就受几伤。先受满 5 伤的一方输掉这一局。','Win on attack to deal the point difference in wounds. Five wounds end a game.')
+      ?t('进攻赢几分，对手就受几伤。先受满 5 伤的一方输掉这一局。','Win an attack by 2 points to deal 2 wounds. At 5 wounds, you lose the game.')
       :t('防守赢几分，就能换几次牌。同型比点数，胜方得 1 分。','Each point won on defense earns a swap. A rank tiebreak is worth one.')}</p>`;
     return `<div class="logs">${html}</div>`;
   }
@@ -806,8 +814,8 @@
     const m=match.history[i];if(!m)return;
     reviewIndex=i;const a=m.attacker,b=1-a;
     const result=comparison(m.moves[a],m.moves[b]);
-    open(reviewLabel,`<div class="review"><p>${roundLabel(m)} · ${t('第 '+(m.battle+1)+' 手','Exchange '+(m.battle+1))}</p>
-      <div class="replay-pair">${[a,b].map((j,side)=>`<div>${who(j)} · ${j===a?aLabel:dLabel}${spread(m.moves[j],m.level,result?.keys?.[side])}
+    open(reviewLabel,`<div class="review"><p>${roundLabel(m)} · ${t('第 '+(m.battle+1)+' 手','Play '+(m.battle+1))}</p>
+      <div class="replay-pair">${[a,b].map((j,side)=>`<div>${who(j)} · ${roleLabel(j===a)}${spread(m.moves[j],m.level,result?.keys?.[side])}
         <b>${points(m.moves[j])}</b><div>${wildAs(m.moves[j])}</div></div>`).join('')}</div>
       ${comparator(result)}
       <h3>${outcome(m)}</h3><p>${why(m)}</p>

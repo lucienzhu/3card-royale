@@ -58,6 +58,11 @@ write('app-icon',svg('0 0 160 160',label,`<defs>
 <g transform="translate(20 22)">${mark(red)}</g>`));
 for(const mode of ['light','dark']){
   const ink=ds[mode].ink;
+  // English navigation at its native size: 26px flower, 7px gap, 120px wordmark.
+  // Align the cap height with the heart, allowing for the descender on the y.
+  write('signature-en-'+mode,svg('0 0 153 26','3Card Royale',
+    `<g transform="scale(.216667)">${content(read('v3/petal.svg'))}</g>
+<g fill="${ink}" transform="translate(32.92 19.13) scale(.192092)">${word('en')}</g>`));
   write('signature-'+mode,svg('0 0 568 164','深圳花牌 · 3Card Royale',
     `<g transform="translate(5 14) scale(1.06)">${content(read('v3/petal.svg'))}</g>
 <g fill="${ink}" transform="translate(157 99)">${word('zh')}</g>

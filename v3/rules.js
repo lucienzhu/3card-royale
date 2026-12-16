@@ -8,7 +8,7 @@
   document.title = t('玩法规则 · 深圳花牌', 'How to play · 3Card Royale');
   $('#rb-title').textContent = t('玩法规则', 'How to play');
   $('#rb-intro').textContent = t('每人 8 张，每轮一攻一守。满 5 伤输掉小局。打自己的 A 时，赢一次通关，累计输三次回到 2。',
-    'Eight cards each. Attack and defend once per round. Five wounds lose a game. In your own Ace games, one win takes the match. Three losses send you back to 2.');
+    'Start with 8 cards. Attack and defend once each round. At 5 wounds, you lose the game. Win your own Ace game to take the match. Lose three of them and you return to 2.');
   $('#rb-ranks').innerHTML = icon('cards') + t('牌型与分数', 'Hand ranks');
   $('#rb-pdf').href = 'rules-print.' + lang + '.pdf';
   $('#rb-pdf').innerHTML = icon('download') + t('规则卡 PDF', 'Rules PDF');
@@ -65,8 +65,8 @@
   function explain(a, d, result) {
     const {effectiveDelta: delta} = GK.outcome(a, d, GK.VERSION);
     const n = Math.abs(delta);
-    const summary = delta > 0 ? t('进攻胜，防守方受 ' + n + ' 伤', 'Attack wins. Defender takes ' + n + (n === 1 ? ' wound' : ' wounds'))
-      : delta < 0 ? t('防守胜，可换牌 ' + n + ' 次', 'Defense wins ' + n + (n === 1 ? ' swap' : ' swaps'))
+    const summary = delta > 0 ? t('进攻胜，防守方受 ' + n + ' 伤', 'Defender takes ' + n + (n === 1 ? ' wound' : ' wounds'))
+      : delta < 0 ? t('防守胜，可换牌 ' + n + ' 次', 'Defender earns ' + n + (n === 1 ? ' swap' : ' swaps'))
       : t('平手，无伤也不换牌', 'Tie. No wounds or swaps');
     const details = [];
     const m = a.wild ? a : d.wild ? d : null;

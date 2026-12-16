@@ -67,6 +67,10 @@
 #rb-chapters summary:hover { color:var(--accent); }
 .rb-text { padding:0 44px 28px; line-height:1.9; max-width:920px; }
 .rb-text > * + * { margin-top:14px; }
+.rb-text:lang(en) { line-height:var(--reading-leading); }
+.rb-text:lang(en) > :is(p,ul,ol) { max-width:var(--reading-width); text-wrap:pretty; word-break:keep-all; }
+#rb-chapters:lang(en) summary span { text-wrap:balance; }
+#rb-hint:lang(en) { text-wrap:balance; }
 .rb-scroll { overflow:auto; border:1px solid var(--line); border-radius:12px; }
 .rb-text table { border-collapse:collapse; width:100%; font-size:14px; text-align:left; line-height:1.6; }
 .rb-text th, .rb-text td { padding:12px 14px; }
