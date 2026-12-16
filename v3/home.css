@@ -150,10 +150,8 @@ body{--today:clamp(80px,9svh,96px)}
 .op .compare b{gap:.17em}
 .dealer{margin:10px 0 18px}.dealer button{font-size:13px;min-height:42px;min-width:48px}
 .dealer button:not(:disabled){color:var(--accent)}
-.trial-hand button:focus-visible{z-index:2;border-radius:6px;outline-offset:2px}
 .trial-hand{--cw:min(13cqw,84px)}
 .trial-hand button{display:flex;transition:transform .2s var(--ease);width:0;flex:1}.trial-hand button:last-child{flex:0 0 var(--cw)}
-.trial-hand button[aria-pressed=true]{transform:translateY(-13px)}
 .demo-actions{margin-top:25px;gap:10px}.demo-actions .btn{flex:none}#feedback{text-wrap:balance}
 #feedback>div{font-size:14px;color:var(--muted);margin-top:3px}
 #explore{border-top:1px solid var(--line);padding-block:clamp(38px,5vw,76px) clamp(46px,6vw,90px)}

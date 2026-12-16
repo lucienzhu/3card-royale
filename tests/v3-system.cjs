@@ -141,6 +141,12 @@ async function journey(p){
   for(const [key,count] of [['power',5],['reserve',4],['aces',3]]){
     await p.click('[data-example="'+key+'"]');
     assert.equal(await p.locator('#ds-hand [aria-pressed=true]').count(),count);
+    assert.ok(await p.locator('#ds-hand').evaluate(row=>{
+      const rest=row.querySelector('[aria-pressed=false] .pc').getBoundingClientRect().top;
+      return [...row.querySelectorAll('[aria-pressed=true] .pc')].every(card=>
+        card.getBoundingClientRect().top<rest-4 &&
+        ['::before','::after'].every(part=>getComputedStyle(card,part).content==='none'));
+    }),'Selected cards must rise without a border or tab');
     assert.match(await p.innerText('#ds-eval'),/炸/);
   }
   const order=()=>p.locator('#ds-hand button').evaluateAll(nodes=>nodes.map(b=>+b.dataset.card));

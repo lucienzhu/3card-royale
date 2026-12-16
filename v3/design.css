@@ -27,8 +27,6 @@
 .spec-board{position:relative;isolation:isolate;overflow:clip;background:var(--mat);border-radius:var(--curve);padding:0 4%;container-type:inline-size}
 #ds-hand{--depth:var(--lift);--cw:min(var(--sample-width),var(--desktop-width));display:flex;justify-content:center;align-items:center;padding:32px 0 12px;gap:clamp(4px,.65vw,8px);min-height:clamp(150px,22vw,225px)}
 #ds-hand button{display:flex;position:relative;flex:none;border-radius:8px}
-#ds-hand button .pc{transition:transform .2s var(--ease)}
-#ds-hand button[aria-pressed=true] .pc{transform:translateY(-13%)}
 #ds-eval{display:flex;align-items:center;justify-content:center;gap:8px 20px;flex-wrap:wrap;font-size:15px;padding:0 0 26px;min-height:62px;text-align:center}
 #ds-eval strong{color:var(--leaf);font-size:17px}
 #ds-eval>span{color:var(--muted);font-size:14px}
@@ -84,7 +82,6 @@
   /* Match the exposed corner of a fanned phone hand at the table. */
   #ds-hand .pc.wild .watermark{width:34%;right:76%;bottom:24%}
   #ds-hand .pc.wild .imprint{--clear:28% 25% at 24% 70%}
-  #ds-hand button[aria-pressed=true] .pc:after{inset:0 51% auto 22%}
   #ds-controls [data-example=deal]{margin-left:0}
   #ds-controls .btn{font-size:14px;padding-inline:16px}
 }

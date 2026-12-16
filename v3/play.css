@@ -21,8 +21,6 @@ body{--bar:66px;--pad:clamp(12px,1.75vw,26px);--edge:var(--line);--dock:94px;bac
 .lane.preview .pc{opacity:.94}
 #battle .empty{opacity:.68}
 #actions .hint.active{background:var(--green-tint);color:var(--leaf);border-color:transparent}
-#you .pick:focus-visible{outline:none}
-#you .pick:focus-visible .idx{outline:2px solid var(--accent);outline-offset:1px;border-radius:4px}
 .vacant{visibility:hidden}
 /* Draw above the gold sheet as well as the white relief. */
 .pick.suggested .pc:before,.pick[data-target] .pc:before{content:"";position:absolute;inset:0;z-index:2;border:2px solid var(--green);border-radius:inherit;pointer-events:none}
@@ -69,7 +67,8 @@ button.pile{color:var(--leaf)}
 #rival{padding-top:1.2cqh}
 #you{padding-bottom:2.4cqh;justify-content:space-between;padding-top:.6cqh}
 #you .player{top:7%}
-#you .wounds .pick[aria-pressed=true]{transform:translateY(-.6cqh)}
+/* Keep the wound slots and their touch targets fixed. */
+#you .wounds .pick[aria-pressed=true] .pc{transform:translateY(-11%)}
 .rack,.backs,.wounds,.spread{justify-content:center;max-width:100%;--cw:min(10cqw,13.5cqh,112px);--gap:min(.56cqw,6px);gap:var(--gap)}
 .backs{--cw:min(8cqw,11.6cqh,93px);--gap:0px}
 .backs .back+.back{margin-left:calc(var(--cw)*-.44)}
@@ -109,7 +108,6 @@ button.pile{color:var(--leaf)}
 .rack>:last-child{width:var(--cw);flex:none}
 .rack .suit-start{margin-left:calc(.14 * var(--cw))}
 .rack .pick:is([aria-pressed=true],.suggested){rotate:0deg}
-.rack .pick[aria-pressed=true]{transform:translateY(calc(-.16 * var(--cw)))}
 @media(hover:hover) and (min-height:541px){
  .rack .pick[aria-pressed=false]:not(.suggested):hover{rotate:calc(var(--off) * .85deg);transform:translateY(calc(var(--arc) - .055 * var(--cw)))}
 }
@@ -300,8 +298,9 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
 #body>*{flex-shrink:0}
 #body h3{font-size:16px}
 .pair-actions{justify-content:center;gap:10px;flex-wrap:wrap}
-.picker{flex-wrap:wrap;gap:8px;--cw:clamp(38px,11vw,52px);padding:6px 0}
+.picker{flex-wrap:wrap;gap:12px 8px;--cw:clamp(38px,11vw,52px);padding:8px 0}
 .picker button{display:flex}
+.picker button[aria-pressed=true] .pc{transform:translateY(-11%)}
 .prefs,.result,.review,.what{display:grid;gap:16px}
 .table-home{border-bottom:1px solid var(--line);padding-bottom:8px}
 .copy{user-select:all;-webkit-user-select:all;cursor:text;width:100%;font-family:var(--ui);border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--bg);font-size:14px}
@@ -326,7 +325,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
 .banner{padding:0}
 .banner:before{content:"";display:block;width:62px;height:62px;margin:auto}
 #body .banner h3{font:650 26px/1.5 var(--ui)}
-@media(hover:hover){.plan:hover .plan-label{color:var(--accent)}.logs [data-review]:hover{background:var(--tint)}.logs [data-review]:hover .log-result{color:var(--accent)}.pick[aria-pressed=false]:hover{transform:translateY(-5px)}.sort button:hover{color:var(--gold)}}
+@media(hover:hover){.plan:hover .plan-label{color:var(--accent)}.logs [data-review]:hover{background:var(--tint)}.logs [data-review]:hover .log-result{color:var(--accent)}.wounds .pick[aria-pressed=false]:hover .pc{transform:translateY(-3%)}.sort button:hover{color:var(--gold)}}
 @media(max-width:990px),(max-height:570px){
  .large{display:none}.compact{display:inline-flex}
  /* When the rail folds away, its level line stays above the hands. */
@@ -369,7 +368,6 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  .player .emblem{width:18px;margin-right:-5px}
  .rack .pc.wild:not(.declared) .watermark{width:34%;right:76%;bottom:24%}
  .rack .pc.wild:not(.declared) .imprint{--clear:28% 25% at 24% 70%}
- .rack .pick[aria-pressed=true] .pc:after{inset:0 51% auto 22%;height:4px}
  .lane:has(.key-rank) .hand-score{display:none}
  .lane strong .key-rank{display:inline}
 
@@ -399,8 +397,6 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
    .wounds .pick:before{content:"";position:absolute;z-index:-1;inset:-2px calc(-.5 * var(--gap))}
    .wounds .pc .engraving,.wounds .imprint,.wounds .watermark{display:none}
    .wounds .pc .idx{inset:0;justify-content:center;font-size:.47em}
-   #you .wounds .pick[aria-pressed=true]{transform:none}
-   .wounds .pick[aria-pressed=true] .pc:after{display:none}
 
    /* The two hands have the same card size. Center each mark on the
       exposed part of its back, including the narrower slots in a full hand. */
@@ -416,7 +412,6 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
    #rival .backs .back+.back{margin-left:calc(var(--step) - var(--cw))}
    button.backs:before{inset:-5px;outline-width:1.5px}
    #you .rack>*{--arc:0px;rotate:none}
-   .rack .pick[aria-pressed=true]{transform:translateY(calc(-.17 * var(--cw)))}
    .pick[data-target] .pc:before{border-width:1.5px}
 
    /* The two role labels sit beside their own plays, even on a counterattack. */
@@ -465,7 +460,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  #actions{gap:5px}#actions .ib{width:40px;height:40px;border:none}
  #actions .btn,#actions .btn.primary{min-width:0;min-height:45px;padding-inline:14px;font-size:15px}
  #actions .btn.primary{min-width:78px}
- .picker{gap:7px}
+ .picker{column-gap:7px}
  .pair-actions{gap:6px}.pair-actions .btn{padding-inline:10px}
  #body{padding:16px}
  :lang(en) #prompt strong{font-size:13px}:lang(en) #actions .btn{font-size:13px;padding-inline:10px}
@@ -537,7 +532,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
 #battle:before,#battle:after{background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent)}
 #you .pick[aria-pressed=true]{touch-action:none}
 #you.raise .pick[aria-pressed=true]{translate:0 var(--throw);z-index:2}
-#you.release .pick[aria-pressed=true] .pc{--selection:var(--leaf)}
+#you.release .pick[aria-pressed=true] .pc{outline:2px solid var(--leaf);outline-offset:-2px}
 #actions{position:relative}
 #release-note{position:absolute;inset:0 0 0 auto;display:grid;place-items:center;border-radius:32px;min-width:100%;background:var(--ink);color:var(--bg);pointer-events:none}
 @media(prefers-reduced-motion:reduce){#you.raise .pick[aria-pressed=true]{translate:none}}

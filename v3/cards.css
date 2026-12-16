@@ -103,15 +103,18 @@
 .compare b{display:flex;justify-content:center;align-items:center;gap:.28em}
 .compare .sign{color:var(--muted);font:450 .95em/1.2 var(--ui)}
 .score.compare small{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);color:var(--muted);font:450 12px/1.25 var(--ui)}
-:is(.pick,.trial-hand button,#ds-hand button,.picker button)[aria-pressed=true] .pc{
-  --depth:var(--raised)
+/* Lift the paper without changing its print or raising it over the next index. */
+:is(.pick,.trial-hand button,#ds-hand button,.picker button) .pc{
+  transition:box-shadow .17s var(--ease),transform .17s var(--ease)
 }
-:is(.pick,.trial-hand button,#ds-hand button,.picker button)[aria-pressed=true] .pc:before{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border:2px solid var(--selection,var(--primary));border-radius:inherit;
+:is(.pick,.trial-hand button,#ds-hand button,.picker button)[aria-pressed=true] .pc{--depth:var(--raised)}
+.rack .pick[aria-pressed=true],.trial-hand button[aria-pressed=true],#ds-hand button[aria-pressed=true] .pc{
+  transform:translateY(-14%)
 }
-:is(.pick,.trial-hand button,#ds-hand button)[aria-pressed=true] .pc:after{
-  content:"";position:absolute;inset:0 32% auto;height:clamp(2px,.055em,4px);
-  background:var(--primary);border-radius:0 0 4px 4px;
+/* Keyboard focus follows the exposed index even in a tightly stacked hand. */
+:is(.pick,.trial-hand button,#ds-hand button,.picker button):focus-visible{outline:none}
+:is(.pick,.trial-hand button,#ds-hand button,.picker button):focus-visible .idx{
+  outline:2px solid var(--spade);outline-offset:1px;border-radius:4px
 }
 
 /* A bloom stays on the felt, behind the cards, score and hit targets. */
