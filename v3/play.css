@@ -342,17 +342,23 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  #home .wordmark{width:92px}
 }
 @media(max-width:720px),(max-height:540px) and (min-aspect-ratio:6/5){
+ /* Give the wild the space between the localized wordmark and the tools.
+    The rank and suit stay legible without the gold backing used on cards. */
  #home{gap:6px}
- #home:lang(zh) .wordmark{width:clamp(64px,20.5vw,76px)}
- #home:lang(en) .wordmark{width:clamp(79px,24vw,96px)}
- #info button{min-height:44px;gap:3px}
- #info button .i{width:13px;order:1;color:var(--muted)}
+ #home img:first-child{width:24px;height:24px;margin-top:1px}
+ #home:lang(zh) .wordmark{width:clamp(62px,18vw,68px)}
+ #home:lang(en) .wordmark{width:clamp(80px,24vw,94px)}
+ /* Balance the padding before the first tool's visible glyph. */
+ #info{position:relative;left:auto;transform:none;margin-left:12px}
+ #info button{min-width:56px;min-height:44px;justify-content:center;gap:4px}
+ #info button .i{width:12px;height:12px;order:1;color:var(--muted)}
  #info .full-round,#info .wild-level>span{display:none}
  #info .turn-name{position:absolute;clip-path:inset(50%);pointer-events:none}
- #info .wild-level{margin:0;padding:4px 7px}
- #info .face{font-size:14px}
+ #info .wild-level{margin:0;padding:0;background:none}
+ #info .face{gap:2px;color:var(--muted);font:600 14px/1 var(--ui);font-variant-numeric:tabular-nums}
+ #info .pip{width:11px;height:11px;color:var(--accent)}
  #tools{gap:0}
- #tools .ib{color:var(--muted);width:clamp(33px,10.7vw,42px);height:44px}
+ #tools .ib{color:var(--muted);width:clamp(36px,11.25vw,44px);height:44px}
  #tools .i{width:18px;height:18px}
  .sort,.swap-count,.pick-count{display:none}
 }
@@ -482,7 +488,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  #progress .level-line{min-height:28px;width:min(80vw,440px);padding-bottom:1px}
  #progress .track{--axis:6px;--diameter:10px;--label:14px;height:26px;font-size:11px}
  #progress .tick.mine.theirs{--diameter:12px}
- #home,#info button{min-height:36px}
+ #home,#info button{min-height:var(--bar)}
  .table-center{gap:min(4cqh,11px)}
  .table-center .score{min-height:32px}
  .supplies{--tile:min(3.1cqw,9cqh);gap:clamp(8px,1.45cqw,15px)}

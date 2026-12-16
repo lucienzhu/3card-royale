@@ -24,10 +24,17 @@ async function audit(p,language){
           V3.store.set('theme',theme);V3.refresh();
           await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
           const style=getComputedStyle(document.body);
-          const clipped=[...document.querySelectorAll('.section-heading,.page-actions,.nav-in,.bar,.dock,.segment,.deck-suit,.page-heading,.field,.btn,.trial-hand,.hero-foot a,.coast,.foot-in nav')]
+          const issues=[...document.querySelectorAll('.section-heading,.page-actions,.nav-in,.bar,.dock,.segment,.deck-suit,.page-heading,.field,.btn,.trial-hand,.hero-foot a,.coast,.foot-in nav')]
             .filter(el=>el.clientWidth&&el.scrollWidth>el.clientWidth+2).map(el=>el.className);
+          if(document.body.dataset.page==='play'&&!document.querySelector('#info .full-round').offsetWidth){
+            const rect=selector=>document.querySelector(selector).getBoundingClientRect();
+            const home=rect('#home'),wild=rect('#info button'),tools=rect('#tools');
+            if(!rect('#home .wordmark').width||home.right>wild.left||wild.right>tools.left)issues.push('table header');
+            if(wild.width<44||wild.height<Math.min(44,rect('.bar').height))issues.push('wild tap area');
+            if(getComputedStyle(document.querySelector('#info .wild-level')).backgroundColor!=='rgba(0, 0, 0, 0)')issues.push('wild background');
+          }
           return [document.documentElement.lang,document.documentElement.dataset.theme,
-            document.documentElement.scrollWidth,style.backgroundColor,clipped];
+            document.documentElement.scrollWidth,style.backgroundColor,issues];
         },theme);
         assert.deepEqual(result,[language,theme,width,theme==='dark'?'rgb(17, 21, 20)':'rgb(247, 247, 246)',[]],
           JSON.stringify({page,width,theme,result}));

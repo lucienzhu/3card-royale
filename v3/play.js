@@ -34,7 +34,7 @@
   document.title=`${names[match.slot]} · ${t('深圳花牌','3Card Royale')}`;
   $('#home').innerHTML=`<img src="petal.svg" alt=""><img class="wordmark" src="../assets/wordmark-${t('zh','en')}.svg" alt="${V3.brandName}">`;
   $('#home').href=V3.tableLink('index.html');
-  $('#home').setAttribute('aria-label',host);
+  $('#home').setAttribute('aria-label',V3.brandName+' · '+host);
   $('#tools').innerHTML=`<button class="ib large" data-sound></button><button class="ib large" data-theme-btn></button>${tool('log','log',logLabel,'compact')}${tool('rules','book',help)}${tool('settings','settings',setting)}`;
   $('#close').innerHTML=icon('close');$('#close').setAttribute('aria-label',t('关闭','Close'));
   V3.refresh();
@@ -410,7 +410,7 @@
     const actor=g.currentActor(),state=phaseName();
     const label=roundLabel(g)+' · '+t('第 '+(g.battleIndex+1)+' 手','Play '+(g.battleIndex+1));
     const wildName=t('花牌','Wild');
-    return `<button data-action="progress" title="${t('对局进度','Match progress')}" aria-label="${wildName} ${GK.label(wild())} · ${label} · ${t('查看进度','View progress')}">
+    return `<button data-action="progress" aria-haspopup="dialog" title="${t('对局进度','Match progress')}" aria-label="${wildName} ${GK.label(wild())} · ${label} · ${t('查看进度','View progress')}">
       <span class="full-round">${roundLabel(g)}</span>${icon('chevron')}
       <span class="wild-level"><span>${wildName}</span>${face(wild())}</span></button>
       <b class="turn-name ${actor===0?'mine':actor===1?'theirs':''}">${state}</b>`;

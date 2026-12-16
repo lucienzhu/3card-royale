@@ -29,7 +29,8 @@
     ['petal',t('标志','Mark')],
     ['app-icon',t('应用图标','App icon')]
   ].map(([file,name])=>`<a ${local?'target="_blank" rel="noopener"':'download'} href="${file}.svg"><span><img src="${file}.svg" alt=""></span>${name} <small>SVG ${icon(local?'upRight':'download')}</small></a>`).join('');
-  byId('usage').textContent=t('三角梅的三片苞片，代表一手三张牌。花心沿用牌上的红桃轮廓。小图标用纯金色 #F2CD5D，放大后加一层浅金高光。','Three bracts for a hand of three. The heart matches the one on the cards. Small icons use solid gold #F2CD5D. Larger marks add a soft highlight.');
+  byId('usage').textContent=t('三片苞片代表一手三张牌，花心沿用牌上的红桃轮廓。牌桌顶栏用无底花标搭配当前语言的字标，浏览器标签页单用花标，手机主屏用金底方形图标。小图标用纯金色 #F2CD5D，放大后加一层浅金高光。',
+    'Three bracts represent a hand of three. The heart matches the cards. The table pairs the flower with the wordmark in the selected language. Browser tabs use the flower alone. The home screen icon places it on a gold tile. Small icons use solid gold #F2CD5D. Larger marks add a soft highlight.');
   byId('formats').innerHTML=[
     ['mono.svg',t('单色 SVG','Monochrome SVG')],
     ['favicon.svg',t('标签页 SVG','Favicon SVG')],
