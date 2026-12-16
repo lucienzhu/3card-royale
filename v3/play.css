@@ -199,6 +199,12 @@ button.level-line{min-height:44px;margin-block:3px}
 .tick .ace-lights i{width:5px;height:5px}
 .tick.mine.theirs .theirs .ace-lights{margin-top:-5px}
 .tick.mine.theirs .mine .ace-lights{margin-top:5px}
+/* Keep each attempt centered in its slot, even on the two-row Ace marker. */
+:is(.ace-lights,.ace-legend) .miss{
+  border-radius:0;scale:1.2;
+  clip-path:polygon(0 18%,18% 0,50% 32%,82% 0,100% 18%,68% 50%,100% 82%,82% 100%,50% 68%,18% 100%,0 82%,32% 50%)
+}
+.tick .ace-lights .miss{scale:1.4}
 .ace-lights .miss{background:var(--dot)}
 .ace-legend .miss{background:linear-gradient(var(--rival) 50%,var(--primary) 50%)}
 :is(.ace-lights,.ace-legend) .current{background:none;box-shadow:0 0 0 1.5px var(--dot,currentColor)}

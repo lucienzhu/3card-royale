@@ -493,6 +493,15 @@ async function run() {
     assert.notEqual(myColor,rivalColor);
     assert.equal(await fill(ace.locator('.mine .miss')),myColor);
     assert.equal(await fill(ace.locator('.theirs .miss')),rivalColor);
+    // The cross must remain distinct from a dot without touching the next attempt.
+    const marks=await ace.locator('.mine .ace-lights i').evaluateAll(nodes=>nodes.map(el=>{
+      const {width,right,left}=el.getBoundingClientRect();
+      return {width,right,left,shape:getComputedStyle(el).clipPath};
+    }));
+    assert.match(marks[0].shape,/^polygon\(/);
+    assert.equal(marks[1].shape,'none');
+    assert.equal(marks[2].shape,'none');
+    assert.ok(marks[0].width>marks[2].width && marks[0].right<marks[1].left);
     const ring=await ace.locator('.mine .current').evaluate(el=>getComputedStyle(el).boxShadow);
     assert.ok(ring.includes(myColor));
     const unused=await fill(ace.locator('.theirs .ace-lights i:last-child'));
