@@ -54,15 +54,29 @@
     return SZSuit.svg(s).replace(/^<svg[^>]*>|<\/svg>$/g,'');
   }
 
-  // Only the shore carries the small copies of the mark.
-  const petals=rival=>rival?['#ba8418',light.gold,'#f1c766']:[light.redDeep,brand.red,'#de7393'];
-  const tips=[[6,148,15,-25],[17,155,9,13],[24,145,10,25],[37,153,8,-14],
-    [46,149,5,10],[57,153,4,-7],[297,153,4,18],[308,150,6,-22],
-    [318,154,7,24],[334,151,12,-8],[346,141,8,30],[355,150,16,-30]];
-  function garden(rival){
-    const tones=petals(rival);
-    return tips.map(([x,y,r,a],i)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${r/66})" fill="${tones[(i*5+1)%3]}">
-      <use href="#floret"/></g>`).join('');
+  // Frame the water from the near bank. Keep the bridge and the sail clear.
+  // Each spray is cropped by the print, with the larger one on the left.
+  const sprays=[[[4,177,23,-13],[24,176,14,21],[39,182,10,40]],[[355,177,18,-29],[341,184,9,9]]];
+  // Launch offsets in flower radii, landing poses in print coordinates.
+  const drift=[
+    {dx:-1.10,dy:-.53,x:55,y:168,length:8,angle:58,tone:1,lag:0},
+    {dx:-.84,dy:-.22,x:75,y:179,length:6,angle:-66,tone:2,lag:80},
+    {dx:-.57,dy:-.16,x:113,y:166,length:5,angle:71,tone:2,lag:155},
+    {dx:.61,dy:-.42,x:287,y:176,length:6,angle:-55,tone:1,lag:60},
+    {dx:.95,dy:-.88,x:331,y:175,length:7,angle:38,tone:2,lag:120}
+  ];
+  function foreground(rival){
+    const tones=rival?['#ba8418',light.gold,'#f1c766']:[light.redDeep,brand.red,'#e68098'];
+    const flower=([x,y,r,a],i)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${r/66})">
+      <path fill="${tones[0]}" transform="rotate(-113)" d="${mature}"/>
+      <path fill="${tones[i%2?1:2]}" transform="rotate(9) scale(.87 1)" d="${mature}"/>
+      <path fill="${tones[i%2?2:1]}" transform="rotate(91) scale(1 .86)" d="${mature}"/>
+      <circle fill="#fff3cc" r="7"/></g>`;
+    const banks=sprays.map(group=>`<g clip-path="url(#shore)">${group.map(flower).join('')}</g>`).join('');
+    const pieces=drift.map(({x,y,length,angle,tone})=>`<path fill="${tones[tone]}" d="${mature}"
+      transform="translate(${x} ${y}) rotate(${angle}) scale(${length/66*.72} ${length/66})"/>`).join('');
+    return `<g class="garden">${banks}</g>
+      <g class="cascade">${pieces}</g>`;
   }
   // The hero, shoreline and city are also the static still for the report and reduced motion.
   function art(rival,dark=false){
@@ -73,15 +87,13 @@
         <stop offset=".64" stop-color="${brand.gold}"/><stop offset="1" stop-color="#da9e37"/>
       </linearGradient>
       <radialGradient id="sky" r=".54" cy=".53"><stop stop-color="${glow}"/><stop offset="1" stop-color="${edge}"/></radialGradient>
-      <g id="floret">${angles.map(a=>`<path transform="rotate(${a})" d="${blade}"/>`).join('')}
-        <path d="${heart}" fill="${rival?brand.red:brand.gold}"/></g>
+      <clipPath id="shore"><rect width="360" height="${horizon}"/></clipPath>
     </defs>
     <rect class="sky" width="360" height="${horizon}" fill="url(#sky)"/>
     <g class="bay">
       <g class="coast" opacity="${dark ? .53 : .34}"><g transform="translate(0 44) scale(.3 .25)">${V3Bay}</g></g>
-      <g class="garden">${garden(rival)}</g>
     </g>
-    <g class="cascade"></g>
+    ${foreground(rival)}
     ${flower(rival)}`;
   }
   function markup(view,ace,review){
@@ -104,10 +116,11 @@
     </div>`;
   }
 
-  // The blooms start while the bracts are opening. Keep one short beat
-  // for the completed heart before the cover returns to the result.
-  const lift=200,spreadAt=440,markAt=850,heartAt=1100,pull=1370,duration=430;
-  const fullSize=1.21,settle='cubic-bezier(.46,0,.28,1)';
+  // The completed mark and the whole line of type rest together. Nothing
+  // else moves until the first loose bract leads the camera back to the bay.
+  const lift=240,spreadAt=520,markAt=1000,heartAt=1300;
+  const release=heartAt+460,pull=release+80,duration=560;
+  const fullSize=1.09,settle='cubic-bezier(.36,0,.24,1)';
   const out='cubic-bezier(.18,.78,.23,1)';
   const pose=(x,y,r=1,angle=0,thin=1)=>
     `translate(${x}px,${y}px) rotate(${angle}deg) scale(${r*thin},${r})`;
@@ -148,7 +161,7 @@
       // play each outside pair shares one, with the centre card on its own.
       const axis=side<=-1?-1:side>=1?1:0;
       move(card,0,land,[
-        {transform:from,easing:'cubic-bezier(.3,0,.22,1)'},
+        {transform:from,easing:'cubic-bezier(.32,0,.27,1)'},
         {transform:pose(x,cy),offset:lift/land,easing:settle},
         ...(n>3?[{transform:pose(cx+axis*width*1.1,cy),offset:start/land}]:[]),
         {transform:pose(cx+axis*width*1.1,cy+(axis ? .02 : -.06)*width)}
@@ -166,10 +179,12 @@
       const surface=bract.firstElementChild,delay=[0,25,45][i];
       const span=heartAt-45-start;
       const at=t=>(t-start)/span;
-      const unfurl=at(390+delay*.4),spread=at(600+delay);
+      const unfurl=at(455+delay*.4),spread=at(720+delay);
+      // Carry velocity across the narrow intermediate outline.
+      const open='cubic-bezier(.38,0,.58,.75)',widen='cubic-bezier(.27,.22,.24,1)';
       const pathFrames=[
-        {d:curve(paperOutline(i,width)),offset:0,easing:'ease-in-out'},
-        {d:curve(young),offset:unfurl,easing:'cubic-bezier(.32,0,.25,1)'},
+        {d:curve(paperOutline(i,width)),offset:0,easing:open},
+        {d:curve(young),offset:unfurl,easing:widen},
         {d:curve(mature),offset:spread},
         {d:curve(mature),offset:at(markAt),easing:settle},
         {d:curve(blade)}
@@ -179,10 +194,10 @@
         {fill:'#fff3db'},{fill:rival?'#efcd74':'#ea97a9',offset:unfurl},
         {fill:colour,offset:spread},{fill:colour}
       ]);
-      const angle=angles[i],bend=[-6,7,-5][i];
+      const angle=angles[i],bend=[-4,5,-3][i];
       move(bract,start,span,[
-        {transform:pose(0,0,pathMotion?1:.68,angle,pathMotion?1:.48),easing:settle},
-        {transform:pose(0,0,.97,angle+bend,pathMotion?1:.55),offset:unfurl,easing:'ease-in-out'},
+        {transform:pose(0,0,pathMotion?1:.68,angle,pathMotion?1:.48),easing:open},
+        {transform:pose(0,0,.97,angle+bend,pathMotion?1:.55),offset:unfurl,easing:widen},
         {transform:pose(0,0,[1.02,.98,1][i],angle+bend*.63,[.99,1.04,.96][i]),offset:spread},
         {transform:pose(0,0,1,angle+bend*.35),offset:at(markAt),easing:settle},
         {transform:pose(0,0,1,angle)}
@@ -213,8 +228,8 @@
     const frames=[];
     // Keep the three blooms on the bract axes. Start their outlines on
     // the edges nearest their eventual arcs so none has to flip over.
-    const positions=[[0,-9,-27,0],[-7.794,4.5,-100,70],[7.794,4.5,110,140]];
-    const opening=200,lastBud=positions.at(-1)[3];
+    const positions=[[0,-9,-27,0],[-7.794,4.5,-100,80],[7.794,4.5,110,160]];
+    const opening=240,lastBud=positions.at(-1)[3];
     for(let ms=begin;ms<=begin+lastBud+opening;ms+=20){
       const d=positions.map(([x,y,angle,lag])=>{
         const t=Math.min(1,Math.max(0,(ms-begin-lag)/opening));
@@ -229,7 +244,7 @@
     const touch=rim(6.3,-6.2,-50,7.2,8.2)+rim(-5.5,-5.4,-112,7.2,8.2)+
       'M9.8 -1.4C9.6 3.8 3.5 10.4 .45 10.4C-2.6 10.4 -9 4 -9 -1.4C-9 -6.5 -8 -8.5 -6.8 -9C-4 -10 -1 -10 3 -9.5C7 -9 9 -5.5 9.8 -1.4Z';
     frames.push([markAt,open,'cubic-bezier(.4,0,.46,.72)'],
-      [markAt+105,touch,'cubic-bezier(.26,.22,.3,1)'],[end,joined]);
+      [markAt+125,touch,'cubic-bezier(.26,.22,.3,1)'],[end,joined]);
     const span=end-begin;
     if(pathMotion){
       move(centre,begin,span,frames.map(([ms,d,easing='linear'])=>({offset:(ms-begin)/span,d:curve(d),easing})));
@@ -252,36 +267,27 @@
   }
 
   function bloomMark(svg,{x,y,r},paper,rival,move){
-    const hero=svg.querySelector('.hero'),open=pose(x,y,r/66);
+    const hero=svg.querySelector('.hero'),open=pose(x,y,r/66*fullSize);
     move(hero,paper.start,pathMotion?55:105,[{opacity:0},{opacity:1}],'ease-in-out');
-    move(hero,markAt,pull-markAt,[{transform:pose(x,y,r/66*fullSize)},{transform:open}],'ease-in-out');
-    move(hero,pull,duration,[{transform:open},{transform:pose(0,0,size)}],settle,'forwards');
+    move(hero,pull,duration,[{transform:open},{transform:pose(0,0,size)}],settle);
     growBracts(hero,paper,rival,move);
     florets(hero,rival,move);
   }
 
-  // Three single bracts on each side drift toward the bay. Keep the
-  // central flower and the title clear throughout the descent.
-  function cascade(layer,{r,w,h,cy,unit},rival,move){
-    const reach=Math.min(w*.44/unit,r*2.2),drop=(h-cy)/unit;
-    layer.setAttribute('fill',rival?light.gold:brand.red);
-    // Stagger the arcs so the six silhouettes never line up in two columns.
-    for(const [dx,dy,scale,lag] of [
-      [-.62,-.98,.14,0],[-.90,.02,.11,70],[-.50,.97,.16,35],
-      [ .76,-.75,.13,40],[ .91,.32,.16,10],[ .39,1.2,.10,90]
-    ]){
-      const petal=document.createElementNS(layer.namespaceURI,'path');
-      petal.setAttribute('d',blade);
-      layer.append(petal);
-      const x=dx*reach,y=dy*r,s=r*scale/66;
-      const angle=Math.atan2(x,-y)*180/Math.PI,turn=Math.sign(dx);
-      move(petal,heartAt-75+lag,510-65*dy,[
-        {transform:pose(x*.54,y*.49,s*.45,angle),opacity:0,easing:out},
-        {transform:pose(x,y,s,angle+turn*25,.77),opacity:.55,offset:.35,easing:'ease-in'},
-        {transform:pose(x*1.08,y*.86+drop*.23,s,angle+turn*92,.42),opacity:.36,offset:.69},
-        {transform:pose(x*.91,drop*.74+y*.27,s*.8,angle+turn*166,.8),opacity:0}
+  // Follow the camera sideways on wide screens, but fall in screen space.
+  // Otherwise the rising horizon would carry the bracts back up with it.
+  function cascade(layer,{x,y,r},move){
+    move(layer,pull,duration,[{transform:pose(x,0)},{transform:pose(0,0)}],settle);
+    drift.forEach(({dx,dy,x:tx,y:ty,length,angle,lag},i)=>{
+      const s=length/66,sx=180+dx*r,sy=Math.min(ty-42,centre+y+dy*r);
+      const start=release+lag;
+      move(layer.children[i],start,pull+duration-start,[
+        {transform:pose(sx,sy,s*1.55,angle-110),opacity:0,easing:'cubic-bezier(.25,0,.48,.72)'},
+        {transform:pose(sx+(tx-sx)*.65-10,sy+(ty-sy)*.38,s*1.45,angle-51,.5),
+          opacity:.76,offset:.42,easing:'cubic-bezier(.26,.2,.32,1)'},
+        {transform:pose(tx,ty,s,angle,.72),opacity:1}
       ]);
-    }
+    });
   }
   function bloom({fromTable=false}={}){
     stop?.();
@@ -318,8 +324,6 @@
     const x=(cx-box.left)/unit-180,y=(cy-box.top)/unit-centre;
     const bayScale=Math.min(w,h*1.24)/box.width;
     const scene={w,h,unit,x,y,cx,cy,radius,r:radius/unit};
-    const layer=svg.querySelector('.cascade');
-    layer.setAttribute('transform',`translate(${x+180} ${y+centre})`);
     Object.assign(svg.style,{left:box.left+'px',top:box.top+'px',width:box.width+'px'});
     const animations=[],events=new AbortController();
     const move=(el,delay,ms,frames,easing='linear',fill='both')=>{
@@ -331,9 +335,6 @@
       events.abort();
       for(const animation of animations)animation.cancel();
       svg.querySelector('.inlay animate')?.remove();
-      layer.removeAttribute('fill');
-      layer.replaceChildren();
-      layer.removeAttribute('transform');
       stage.replaceChildren(svg);
       still?.remove();
       svg.removeAttribute('style');
@@ -364,47 +365,35 @@
     move(svg,0,165,[{opacity:0},{opacity:1}],'ease-in-out');
     move(controls,70,110,[{opacity:0},{opacity:1}],'ease-out','backwards');
     const from=(el,transform)=>move(el,pull,duration,[{transform},{transform:pose(0,0)}],settle);
-    const bay=svg.querySelector('.bay');
-    from(bay,pose(180+x-180*bayScale,(h-box.top)/unit-horizon*bayScale,bayScale));
+    const waterline=(h-box.top)/unit-horizon*bayScale;
+    from(svg.querySelector('.bay'),pose(180+x-180*bayScale,waterline,bayScale));
     // Bleed the sky a pixel beyond the clip to cover fractional viewport edges.
     from(svg.querySelector('.sky'),`translate(${(-box.left-1)/unit}px,${(-box.top-1)/unit}px) scale(${(w+2)/box.width},${(h+2)/box.height})`);
     move(svg.querySelector('.coast'),0,spreadAt,[{opacity:0},{opacity:svg.querySelector('.coast').getAttribute('opacity')}],out);
-    svg.querySelectorAll('.garden use').forEach((item,i)=>{
-      move(item,pull-25+Math.min(i,tips.length-i-1)*18,235,[{transform:'scale(.01)',opacity:0},
-        {transform:'scale(1.21)',opacity:1,offset:.65},{transform:'scale(1)'}],out);
-    });
+    // Each bank stays flush with its own edge even in a panoramic crop.
+    const garden=svg.querySelector('.garden');
+    from(garden.firstElementChild,pose(-box.left/unit,waterline,bayScale));
+    from(garden.lastElementChild,pose((w-box.left)/unit-360*bayScale,waterline,bayScale));
+    move(garden,pull+100,380,[{transform:pose(0,12),opacity:0},{transform:pose(0,0),opacity:1}],settle);
     const paper=liftHand(stage,hand,source,scene,move);
     bloomMark(svg,scene,paper,rival,move);
-    cascade(layer,scene,rival,move);
-    const phrase=title.querySelector('span');
-    const shift=(phrase.offsetWidth-parseFloat(getComputedStyle(title).paddingLeft))/2;
-    move(title,310,340,[
-      {opacity:0,transform:`translate(${shift}px,9px)`,easing:out},
-      {opacity:1,transform:`translate(${shift}px,0)`,offset:.42,easing:settle},
-      {opacity:1,transform:'translate(0,0)'}
-    ]);
-    move(phrase,spreadAt+25,195,[{opacity:0,translate:'0 8px'},{opacity:1,translate:'0 0'}],out);
-    move(title,pull-55,150,[{opacity:1},{opacity:0}],'ease-in','forwards');
-    move(controls,pull-55,100,[{opacity:1},{opacity:0}],'linear','forwards');
-    // Carry the text with the closing edge so it never cuts through a line.
-    // On short landscape screens the controls sit to the right of the cover.
-    const beside=root.querySelector('.last-play').getBoundingClientRect().left>=box.right-1;
+    cascade(svg.querySelector('.cascade'),scene,move);
+    move(title,markAt-40,340,[{opacity:0,transform:pose(0,6)},
+      {opacity:1,transform:pose(0,0)}],'cubic-bezier(.25,.1,.25,1)');
+    move(title,release,145,[{opacity:1},{opacity:0}],'ease-in-out','forwards');
+    move(controls,release,100,[{opacity:1},{opacity:0}],'linear','forwards');
+    // The cover retreats to uncover the report, already in reading position.
     function reveal(selector,delay){
-      const fade=160,end=pull+delay+fade;
       for(const el of sheet.querySelectorAll(selector)){
-        if(!el.matches('.sheet-head,.ib')){
-          const start=beside&&!el.matches('.finale-copy')?pose(w-box.right,0):pose(0,h-box.bottom);
-          move(el,pull,duration,[{transform:start},{transform:pose(0,0)}],settle,'none');
-        }
-        move(el,0,end,[
-          {opacity:fromTable?0:1},{opacity:0,offset:140/end},
-          {opacity:0,offset:1-fade/end,easing:'ease-out'},{opacity:1}
-        ]);
+        if(!fromTable)move(el,0,140,[{opacity:1},{opacity:0}],'ease-in','forwards');
+        move(el,pull+delay,duration-delay,[{opacity:0},{opacity:1}],'ease-in-out',fromTable?'both':'forwards');
       }
     }
-    reveal('.finale-copy',170);
-    reveal('.last-play',220);
-    reveal('.pair-actions,.sheet-head,.finale-cover>.ib',270);
+    // In landscape the play sits to the right, behind the closing edge.
+    const beside=root.querySelector('.last-play').getBoundingClientRect().left>=box.right-1;
+    reveal('.pair-actions,.last-play',beside?405:280);
+    reveal('.sheet-head,.finale-cover>.ib',325);
+    reveal('.finale-copy',405);
     const crop=`inset(${box.top}px ${w-box.right}px ${h-box.bottom}px ${box.left}px round 15px 15px 0 0)`;
     move(stage,pull,duration,[{clipPath:'inset(0 round 0)'},{clipPath:crop}],settle).onfinish=finish;
   }

@@ -577,7 +577,7 @@ async function run() {
     assert.deepEqual(await stage.locator(':scope > .pc').evaluateAll(cards=>cards.map(c=>c.dataset.face)),
       await p.locator('.last-play .pc').evaluateAll(cards=>cards.map(c=>c.dataset.face)));
     assert.equal(await stage.evaluate(el=>el.offsetWidth===innerWidth&&el.offsetHeight===innerHeight),true);
-    assert.equal(await stage.locator('.cascade > path').count(),6);
+    assert.equal(await stage.locator('.cascade > path').count(),5);
     assert.equal(await stage.locator('.cascade use').count(),0,'Only single bracts should drift past the mark');
     assert.equal(await stage.locator('.hero path').count(),4,'Three bracts and one continuous centre');
     // Scrub the actual Web Animations clock, independent of the host frame rate.
@@ -609,9 +609,9 @@ async function run() {
         const [,l,r]=tips();
         minSpan=Math.min(minSpan,r.x-l.x);
       }
-      seek(410);
+      seek(470);
       const young=bracts.map(path=>path.getBBox().width);
-      const sequence=[480,605,675,800].map(t=>{
+      const sequence=[550,710,790,940].map(t=>{
         seek(t);
         // Probe just outside each bud, within the open flower.
         return [[3.2,-9],[-4.6,4.5],[11,4.5]].filter(([x,y])=>inside(x,y)).length;
@@ -626,20 +626,41 @@ async function run() {
       // The same opaque outline must bridge the gap, then match the
       // printed mark. Sampling the fill also catches holes between lobes.
       let continuous=true;
-      for(let t=850;t<=1100;t+=1000/120){
+      for(let t=1000;t<=1300;t+=1000/120){
         seek(t);
         const box=centre.getBBox();
         continuous &&= getComputedStyle(centre).opacity==='1' && box.width>20 && box.height>20;
-        if(t>=940)continuous &&= inside(0,0)&&inside(-4,-5)&&inside(4,-5)&&inside(0,5);
+        if(t>=1110)continuous &&= inside(0,0)&&inside(-4,-5)&&inside(4,-5)&&inside(0,5);
       }
-      seek(1100);
-      const logo=el.querySelector('#floret path:last-child');
+      seek(1300);
+      // A clone contains the printed geometry without the animated path.
+      const logo=centre.cloneNode(false);
+      hero.append(logo);
       let printed=new Set(colours()).size>1;
       for(let y=-22;y<17;y++)for(let x=-20;x<=20;x++)
         if(inside(x,y)!==logo.isPointInFill(new DOMPoint(x,y)))printed=false;
+      logo.remove();
+      const still=getComputedStyle(el.querySelector('.bloom-title')).opacity==='1' &&
+        animations.every(a=>{
+          const {delay,endTime}=a.effect.getComputedTiming();
+          return endTime<=1300 || delay>=1750;
+        });
       const curtain=el.getAnimations().find(a=>a.onfinish).effect.getComputedTiming();
       const lastEnd=Math.max(...animations.map(a=>a.effect.getComputedTiming().endTime));
-      return {aligned,spin,minSpan,openSpan,young,widths,sequence,separate,flat,continuous,printed,clearance,
+      // Track the base of each bract independently of its changing angle.
+      const loose=[...el.querySelectorAll('.cascade > path')];
+      const heights=()=>loose.map(p=>p.getScreenCTM().f);
+      const start=heights();
+      let prev=start,falling=true;
+      for(let t=1750;t<curtain.endTime;t+=1000/60){
+        seek(t);
+        const next=heights();
+        falling &&= next.every((y,i)=>y>=prev[i]-.01);
+        prev=next;
+      }
+      falling &&= prev.every((y,i)=>y>start[i]+20);
+      seek(1500);
+      return {aligned,spin,minSpan,openSpan,young,widths,sequence,separate,flat,continuous,printed,still,falling,clearance,
         pull:curtain.delay,end:curtain.endTime,lastEnd};
     });
     assert.ok(sweep.aligned,'Replay must lift the visible winning spread');
@@ -649,18 +670,23 @@ async function run() {
     assert.ok(sweep.flat,'Use solid fills without strokes or textures');
     assert.ok(sweep.separate && sweep.continuous,'The open flowers must join without fading or shrinking away');
     assert.ok(sweep.printed,'The merged outline must match the printed heart');
-    assert.ok(sweep.pull>=1300 && sweep.end<=1800,'Hold the completed heart briefly and return within 1.8 seconds');
+    assert.ok(sweep.still,'Hold the completed heart and caption still for at least 450 ms');
+    assert.ok(sweep.falling,'The rising skyline must not pull loose bracts upwards');
+    assert.ok(sweep.end-sweep.pull>=500 && sweep.end<=2500,'Leave a smooth pullback within a short finale');
     assert.ok(sweep.lastEnd<=sweep.end,'No effects should be cut short by the return to the report');
     assert.ok(sweep.clearance>8,'The title must clear the upper bract');
     await p.tap('.skip-bloom span');
     await p.locator('.skip-bloom').waitFor({state:'hidden'});
     assert.equal(await stage.locator('.inlay animate').count(),0);
-    assert.equal(await stage.locator('.cascade > *').count(),0);
+    assert.equal(await stage.locator('.cascade').evaluate(el=>el.getAnimations({subtree:true}).length),0);
     assert.equal(await p.locator('.replay-cover').count(),0);
     await p.tap('[data-action=bloom]');
     const drift=await stage.evaluate(async el=>{
-      const art=el.querySelector('.hero');
-      const rect=()=>{const {x,y,width,height}=art.getBoundingClientRect();return [x,y,width,height]};
+      const art=[...el.querySelectorAll('.hero,.garden > g,.cascade > path')];
+      const rect=()=>art.flatMap(node=>{
+        const {x,y,width,height}=node.getBoundingClientRect();
+        return [x,y,width,height];
+      });
       const curtain=el.getAnimations().find(a=>a.onfinish);
       const end=curtain.effect.getComputedTiming().endTime;
       for(const a of el.closest('dialog').getAnimations({subtree:true}))a.currentTime=end-1;
@@ -668,7 +694,7 @@ async function run() {
       await new Promise(resolve=>curtain.addEventListener('finish',resolve,{once:true}));
       return Math.max(...rect().map((v,i)=>Math.abs(v-before[i])));
     });
-    assert.ok(drift<1,'Flower must land on its printed position without a cut');
+    assert.ok(drift<1,'Flower, banks and loose bracts must land on their printed positions without a cut');
     assert.equal(await p.locator('.bloom-stage.playing,.replay-cover').count(),0);
     await p.tap('[data-action=bloom]');
     await p.emulateMedia({reducedMotion:'reduce'});
