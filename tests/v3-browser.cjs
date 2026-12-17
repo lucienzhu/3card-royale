@@ -585,25 +585,40 @@ async function run() {
       const seek=t=>{for(const a of animations)a.currentTime=t};
       seek(0);
       const hand=document.querySelectorAll('.last-play .pc');
-      const aligned=[...el.querySelectorAll(':scope > .pc')].every((card,i)=>{
+      const cards=[...el.querySelectorAll(':scope > .pc')];
+      const aligned=cards.every((card,i)=>{
         const a=card.getBoundingClientRect(),b=hand[i].getBoundingClientRect();
         return getComputedStyle(card).opacity==='1' && Math.abs(a.x-b.x)<1 && Math.abs(a.y-b.y)<1;
       });
-      const leaves=[...el.querySelectorAll('.bract')].slice(1);
-      const angles=leaves.map(()=>[]);
-      for(let t=1000;t<2200;t+=1000/60){
+      // The paper itself makes the full turn. Its tips must stay apart even
+      // before the three fixed petals of the printed mark become visible.
+      const wings=[cards[0],cards.at(-1)],angles=[[],[]];
+      const hero=el.querySelector('.hero');
+      // Compare tip to tip. The rotated SVG bounds include empty corners.
+      const [left,right]=[...hero.querySelectorAll('.bract')].slice(1).map(leaf=>
+        new DOMPoint(0,-66).matrixTransform(leaf.getScreenCTM()).x);
+      const span=right-left;
+      let minSpan=Infinity,firstVisible;
+      for(let t=360;t<1140;t+=1000/60){
         seek(t);
-        leaves.forEach((leaf,i)=>{
-          const m=leaf.getCTM();
-          angles[i].push(Math.abs(Math.atan2(m.b,m.a)*180/Math.PI));
+        const tips=wings.map((card,i)=>{
+          const m=new DOMMatrixReadOnly(getComputedStyle(card).transform);
+          angles[i].push((i?1:-1)*Math.atan2(m.b,m.a)*180/Math.PI);
+          return m.e-m.c*card.offsetHeight/2;
         });
+        minSpan=Math.min(minSpan,(tips[1]-tips[0])/span);
+        if(!firstVisible&&Number(getComputedStyle(hero).opacity)>0)
+          firstVisible=angles.map(row=>row.at(-1));
       }
-      return {aligned,angles};
+      return {aligned,angles,firstVisible,minSpan};
     });
     assert.ok(sweep.aligned,'Replay must lift the visible winning spread');
+    assert.ok(sweep.minSpan>.6,'The moving cards closed into a bud');
+    assert.ok(sweep.firstVisible?.every(angle=>angle>105),'The mark appeared before the cards opened');
     for(const angles of sweep.angles){
-      assert.ok(angles[0]<30 && Math.abs(angles.at(-1)-120)<.1);
+      assert.ok(Math.abs(angles[0])<.1 && Math.abs(angles.at(-1)-120)<.1);
       const steps=angles.slice(1).map((angle,i)=>angle-angles[i]);
+      assert.ok(steps.every(step=>step>=-.01),'A side card reversed direction');
       assert.ok(steps.slice(1).every((d,i)=>Math.abs(d-steps[i])<2),'A side petal stopped and restarted mid-sweep');
     }
     await p.tap('.skip-bloom span');
