@@ -265,15 +265,13 @@ async function run() {
       const issues = await p.evaluate(()=>{
         const r = document.querySelector('.felt').getBoundingClientRect(),errors=[];
         const stacks=document.querySelector('#battle .supplies').getBoundingClientRect();
-        const verdict=document.querySelector('#battle .score')?.getBoundingClientRect();
-        if(Math.abs(stacks.x+stacks.width/2-r.x-r.width/2)>1)errors.push('piles off center');
+        if(Math.abs(stacks.x+stacks.width/2-r.x-r.width/2)>1)errors.push('deck off center');
         const levels=document.querySelector('#progress .level-line'),line=levels.getBoundingClientRect();
         const ranks=levels.querySelectorAll('.track > .tick');
         if(ranks.length!==13 || !line.width || !levels.contains(document.elementFromPoint(line.x+line.width/2,line.y+line.height/2)))errors.push('level line unavailable');
         if([...ranks].some(rank=>{const box=rank.getBoundingClientRect();return !box.width || box.left<line.left || box.right>line.right}))errors.push('level clipped');
         if(line.bottom>r.top+1 && line.left<r.right)errors.push('level line covers table');
         const portrait=innerWidth<=720 && innerHeight>innerWidth;
-        if(verdict?.height && stacks.bottom>verdict.top)errors.push('deck covers verdict');
         const battle=document.querySelector('#battle').getBoundingClientRect();
         if(Math.abs(stacks.y+stacks.height/2-battle.y-battle.height/2)>1)errors.push('off-center deck');
         for(const art of document.querySelectorAll('#battle .pile-art')){
@@ -372,8 +370,26 @@ async function run() {
     assert.equal(await bloom.evaluate(el=>el.classList.contains('gilded')),false);
     await p.waitForFunction(()=>!document.querySelector('.petal-flight'));
     await p.tap('[data-card="19"]');
-    const target=await p.locator('.pile[data-target=deck]').boundingBox();
-    assert.ok(target.width>=44&&target.height>=44);
+    // Measure the active target with a real verdict, including a short desktop window.
+    for(const [width,height,minDeck] of [[1024,550,29],[1366,868,40],[568,320,25],[320,540,25],[375,667,28],[390,844,31]]){
+      await p.setViewportSize({width,height});
+      await p.waitForFunction(([w,h])=>innerWidth===w && innerHeight===h && document.body.offsetHeight===h,[width,height]);
+      const issues=await p.evaluate(minWidth=>{
+        const rect=selector=>document.querySelector(selector).getBoundingClientRect(),errors=[];
+        const deck=document.querySelector('.pile[data-target=deck]'),target=deck.getBoundingClientRect();
+        const field=rect('#battle'),x=target.x+target.width/2,y=target.y+target.height/2;
+        if(Math.abs(x-field.x-field.width/2)>1 || Math.abs(y-field.y-field.height/2)>1)errors.push('deck shifted');
+        if(rect('.pile-art').width<minWidth)errors.push('deck too small');
+        if(target.width<44 || target.height<44 || !deck.contains(document.elementFromPoint(x,y)))errors.push('deck unavailable');
+        const title=rect('.verdict small'),amount=rect('.verdict b');
+        if(title.height && (title.top<field.top || title.bottom>target.top-2 ||
+          amount.top<target.bottom+2 || amount.bottom>field.bottom))errors.push('verdict clipped or touching deck');
+        const top=rect('.lane[data-owner="1"] .spread'),bottom=rect('.lane[data-owner="0"] .spread');
+        if(top.bottom<bottom.top && (top.bottom>target.top-2 || bottom.top<target.bottom+2))errors.push('cards touching deck');
+        return errors;
+      },minDeck);
+      assert.deepEqual(issues,[],width+'×'+height);
+    }
     assert.match(await p.getAttribute('.pile[data-target=deck]','aria-label'),/Discard and draw.*36 cards/);
     const paths=await p.evaluate(()=>{
       document.querySelector('.pile[data-target=deck]').click();
