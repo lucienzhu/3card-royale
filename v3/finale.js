@@ -33,7 +33,12 @@
   // Split both curved edges of the logo at their midpoint. The six cubics
   // follow the paper from the tip to the base and back through every stage.
   const blade='M0 -66C8 -57 18 -48.25 24.03125 -39.625C30.0625 -31 32.125 -22.5 24.25 -14C16 -8.22 8 -2.61 0 3C-8 -2.61 -16 -8.22 -24.25 -14C-32.125 -22.5 -30.0625 -31 -24.03125 -39.625C-18 -48.25 -8 -57 0 -66Z';
-  const heart='M0 16.24C-1.62 15.03 -19.8 2.91 -19.8 -10.22C-19.8 -16.89 -14.95 -22.14 -8.89 -22.14C-5.05 -22.14 -2.02 -19.92 0 -16.89C2.02 -19.92 5.05 -22.14 8.89 -22.14C14.95 -22.14 19.8 -16.89 19.8 -10.22C19.8 2.91 1.62 15.03 0 16.24Z';
+  // Share the exact six outer curves between the logo and the three
+  // sectors that form it. The arcs run clockwise from the notch.
+  const rightArc='C2.02 -19.92 5.05 -22.14 8.89 -22.14C14.95 -22.14 19.8 -16.89 19.8 -10.22';
+  const pointArc='C19.8 2.91 1.62 15.03 0 16.24C-1.62 15.03 -19.8 2.91 -19.8 -10.22';
+  const leftArc='C-19.8 -16.89 -14.95 -22.14 -8.89 -22.14C-5.05 -22.14 -2.02 -19.92 0 -16.89';
+  const heart='M0 -16.89'+rightArc+pointArc+leftArc+'Z';
   const angles=[0,-120,120];
   const horizon=184, centre=74, size=.76;
   function flower(rival){
@@ -184,40 +189,64 @@
     });
   }
 
-  // One flat silhouette per flower. Opening the five lobes changes only
-  // the perimeter, so the stagger is readable even at phone size.
-  function rim(base,tip){
+  // One nonzero path throughout. Each flower has five cubics. Two become
+  // its share of the heart's outline and three overlap inside, without seams.
+  const joined='M0 -16.89'+rightArc+'C19.8 -5 13 1 9 2C4 4 -2 0 -2 -6C-2 -11 -2 -13 0 -16.89Z'+
+    'M-19.8 -10.22'+leftArc+'C2 -13 2 -11 2 -6C2 0 -4 4 -9 2C-13 1 -19.8 -5 -19.8 -10.22Z'+
+    'M19.8 -10.22'+pointArc+'C-18 -11 -12 -12 -8 -13C-5 -14 5 -14 8 -13C12 -12 18 -11 19.8 -10.22Z';
+  function rim(x,y,angle,base,tip){
     const point=(a,r)=>{
-      const rad=a*Math.PI/180;
-      return (Math.sin(rad)*r).toFixed(3)+' '+(-Math.cos(rad)*r).toFixed(3);
+      const rad=(angle+a)*Math.PI/180;
+      return (x+Math.sin(rad)*r).toFixed(3)+' '+(y-Math.cos(rad)*r).toFixed(3);
     };
-    let d='M'+point(-36,base);
+    let d='M'+point(0,base);
     for(let a=0;a<360;a+=72){
-      d+=`C${point(a-26,tip)} ${point(a+26,tip)} ${point(a+36,base)}`;
+      d+=`C${point(a+10,tip)} ${point(a+62,tip)} ${point(a+72,base)}`;
     }
     return d+'Z';
   }
-  const closed=rim(1.2,1.6),cupped=rim(2,4.8),openRim=rim(4,8);
-  function florets(hero,move){
-    const heart=hero.querySelector('.inlay');
-    heart.insertAdjacentHTML('beforebegin',`<g class="truss" fill="#fff9e6">
-      ${angles.map((angle,i)=>`<g transform="rotate(${angle}) translate(0 -9) rotate(${[9,-16,26][i]})">
-        <path class="rim" d="${openRim}"/></g>`).join('')}
-    </g>`);
-    const truss=heart.previousElementSibling;
-    truss.querySelectorAll('.rim').forEach((bud,i)=>{
-      const start=spreadAt+[0,220,500][i];
-      move(bud,start-210,210,[{opacity:0},{opacity:1}],'ease-in-out');
-      if(pathMotion)move(bud,start,430,[
-        {d:curve(closed)},{d:curve(cupped),offset:.43},{d:curve(openRim)}
-      ],'ease-in-out');
-      else move(bud,start,430,[{transform:'scale(.2)'},{transform:'scale(1)'}],'ease-in-out');
-    });
-    // Let all three open before the single heart takes their place.
-    move(truss,markAt,350,[{opacity:1,transform:pose(0,0)},{opacity:0,transform:pose(0,-2,.5)}],settle);
-    move(heart,markAt+25,495,[
-      {opacity:0,transform:'scale(.18)'},{opacity:1,offset:.52},{transform:'scale(1)'}
-    ],settle);
+
+  function florets(hero,rival,move){
+    const centre=hero.querySelector('.inlay'),cream='#fff9e6';
+    const begin=spreadAt-170,end=markAt+620;
+    const frames=[];
+    // Keep the three blooms on the bract axes. Start their outlines on
+    // the edges nearest their eventual arcs so none has to flip over.
+    const positions=[[0,-9,-27],[-7.794,4.5,-100],[7.794,4.5,110]];
+    for(let ms=begin;ms<=begin+1100;ms+=50){
+      const d=positions.map(([x,y,angle],i)=>{
+        const t=Math.min(1,Math.max(0,(ms-begin-[0,220,500][i])/600));
+        const u=t*t*(3-2*t);
+        return rim(x,y,angle,4*u,8*u);
+      }).join('');
+      frames.push([ms,d]);
+    }
+    const open=frames.at(-1)[1];
+    // Round off the small scallops as the flowers touch. The lower flower
+    // then stretches into the tip while the other two rise into the lobes.
+    const touch=rim(6.3,-6.2,-50,7.2,8.2)+rim(-5.5,-5.4,-112,7.2,8.2)+
+      'M9.8 -1.4C9.6 3.8 3.5 10.4 .45 10.4C-2.6 10.4 -9 4 -9 -1.4C-9 -6.5 -8 -8.5 -6.8 -9C-4 -10 -1 -10 3 -9.5C7 -9 9 -5.5 9.8 -1.4Z';
+    frames.push([markAt,open,'cubic-bezier(.4,0,.46,.72)'],
+      [markAt+260,touch,'cubic-bezier(.26,.22,.3,1)'],[end,joined]);
+    const span=end-begin;
+    if(pathMotion){
+      move(centre,begin,span,frames.map(([ms,d,easing='linear'])=>({offset:(ms-begin)/span,d:curve(d),easing})));
+    }else{
+      // Older WebKit can interpolate SVG geometry through SMIL.
+      const times=frames.map(([ms])=>ms/end).join(';');
+      const values=frames.map(([,d])=>d).join(';');
+      centre.insertAdjacentHTML('beforeend',`<animate attributeName="d" begin="indefinite" dur="${end}ms" fill="freeze"
+        keyTimes="0;${times}" values="${frames[0][1]};${values}"/>`);
+      centre.lastElementChild.beginElement();
+    }
+    // All three contours share the same wash of colour. The replay cover
+    // still uses the printed gold until it is hidden behind the sky.
+    const ink=(node,prop,to)=>move(node,begin,span,[
+      {[prop]:cream},{[prop]:cream,offset:(markAt-begin)/span,easing:'ease-in-out'},{[prop]:to}
+    ],'linear','forwards');
+    if(rival)ink(centre,'fill',brand.red);
+    else hero.ownerSVGElement.querySelectorAll('#foil stop').forEach(stop=>
+      ink(stop,'stopColor',stop.getAttribute('stop-color')));
   }
 
   function bloomMark(svg,{x,y,r},paper,rival,move){
@@ -226,7 +255,7 @@
     move(hero,markAt,pull-markAt,[{transform:pose(x,y,r/66*fullSize)},{transform:open}],'ease-in-out');
     move(hero,pull,duration,[{transform:open},{transform:pose(0,0,size)}],settle,'forwards');
     growBracts(hero,paper,rival,move);
-    florets(hero,move);
+    florets(hero,rival,move);
   }
 
   // Three single bracts on each side drift toward the bay. Keep the
@@ -244,7 +273,7 @@
       layer.append(petal);
       const x=dx*reach,y=dy*r,s=r*scale/66;
       const angle=Math.atan2(x,-y)*180/Math.PI,turn=Math.sign(dx);
-      move(petal,markAt+150+lag,1170-160*dy,[
+      move(petal,markAt+400+lag,1170-160*dy,[
         {transform:pose(x*.54,y*.49,s*.45,angle),opacity:0,easing:out},
         {transform:pose(x,y,s,angle+turn*25,.77),opacity:.55,offset:.35,easing:'ease-in'},
         {transform:pose(x*1.08,y*.86+drop*.23,s,angle+turn*92,.42),opacity:.36,offset:.69},
@@ -299,7 +328,7 @@
     function finish(){
       events.abort();
       for(const animation of animations)animation.cancel();
-      svg.querySelector('.truss')?.remove();
+      svg.querySelector('.inlay animate')?.remove();
       layer.removeAttribute('fill');
       layer.replaceChildren();
       layer.removeAttribute('transform');

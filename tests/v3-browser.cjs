@@ -579,7 +579,7 @@ async function run() {
     assert.equal(await stage.evaluate(el=>el.offsetWidth===innerWidth&&el.offsetHeight===innerHeight),true);
     assert.equal(await stage.locator('.cascade > path').count(),6);
     assert.equal(await stage.locator('.cascade use').count(),0,'Only single bracts should drift past the mark');
-    assert.equal(await stage.locator('.bract > *, .truss path').count(),6,'One silhouette per bract and flower');
+    assert.equal(await stage.locator('.hero path').count(),4,'Three bracts and one continuous centre');
     // Scrub the actual Web Animations clock, independent of the host frame rate.
     const sweep=await stage.evaluate(el=>{
       const animations=el.closest('dialog').getAnimations({subtree:true});
@@ -594,8 +594,8 @@ async function run() {
       });
       const hero=el.querySelector('.hero');
       const bracts=[...hero.querySelectorAll('.bract > path')];
-      const flowers=[...hero.querySelectorAll('.rim')];
-      const opacity=selector=>Number(getComputedStyle(hero.querySelector(selector)).opacity);
+      const centre=hero.querySelector('.inlay');
+      const inside=(x,y)=>centre.isPointInFill(new DOMPoint(x,y));
       const tips=()=>bracts.map(path=>path.getPointAtLength(0).matrixTransform(path.getScreenCTM()));
       // The card faces stay upright. The outside corners become the side
       // tips, remaining on opposite sides throughout the paper transition.
@@ -613,29 +613,43 @@ async function run() {
       const young=bracts.map(path=>path.getBBox().width);
       const sequence=[1200,1530,1760,2200].map(t=>{
         seek(t);
-        return flowers.filter(f=>f.getBBox().width>9).length;
+        // Probe just outside each bud, within the open flower.
+        return [[3.2,-9],[-4.6,4.5],[11,4.5]].filter(([x,y])=>inside(x,y)).length;
       });
       const widths=bracts.map(path=>path.getBBox().width);
       const openSpan=tips()[2].x-tips()[1].x;
-      const visible=opacity('.truss')===1&&opacity('.inlay')===0;
-      const solid=nodes=>new Set(nodes.map(node=>getComputedStyle(node).fill)).size===1 &&
-        nodes.every(node=>getComputedStyle(node).stroke==='none' && !getComputedStyle(node).fill.includes('url('));
-      const flat=solid(bracts)&&solid(flowers);
+      const separate=!inside(0,0);
+      const colours=()=>[...el.querySelectorAll('#foil stop')].map(s=>getComputedStyle(s).stopColor);
+      const flat=new Set(colours()).size===1 && new Set(bracts.map(node=>getComputedStyle(node).fill)).size===1 &&
+        bracts.every(node=>getComputedStyle(node).stroke==='none' && !getComputedStyle(node).fill.includes('url('));
       const clearance=tips()[0].y-el.querySelector('.bloom-title').getBoundingClientRect().bottom;
-      seek(3000);
-      const printed=opacity('.truss')===0&&opacity('.inlay')===1;
-      return {aligned,spin,minSpan,openSpan,young,widths,sequence,visible,flat,printed,clearance};
+      // The same opaque outline must bridge the gap, then match the
+      // printed mark. Sampling the fill also catches holes between lobes.
+      let continuous=true;
+      for(let t=2400;t<=3050;t+=1000/60){
+        seek(t);
+        const box=centre.getBBox();
+        continuous &&= getComputedStyle(centre).opacity==='1' && box.width>20 && box.height>20;
+        if(t>=2630)continuous &&= inside(0,0)&&inside(-4,-5)&&inside(4,-5)&&inside(0,5);
+      }
+      seek(3100);
+      const logo=el.querySelector('#floret path:last-child');
+      let printed=new Set(colours()).size>1;
+      for(let y=-22;y<17;y++)for(let x=-20;x<=20;x++)
+        if(inside(x,y)!==logo.isPointInFill(new DOMPoint(x,y)))printed=false;
+      return {aligned,spin,minSpan,openSpan,young,widths,sequence,separate,flat,continuous,printed,clearance};
     });
     assert.ok(sweep.aligned,'Replay must lift the visible winning spread');
     assert.ok(sweep.spin<.01 && sweep.minSpan>sweep.openSpan*.6,'Faces must open directly without spinning into a bud');
     assert.ok(sweep.widths.every((w,i)=>w>sweep.young[i]*1.5),'All three bracts must unfurl');
     assert.deepEqual(sweep.sequence,[0,1,2,3],'The flowers must open in succession');
     assert.ok(sweep.flat,'Use solid fills without strokes or textures');
-    assert.ok(sweep.visible && sweep.printed,'Show all three flowers before revealing the heart');
+    assert.ok(sweep.separate && sweep.continuous,'The open flowers must join without fading or shrinking away');
+    assert.ok(sweep.printed,'The merged outline must match the printed heart');
     assert.ok(sweep.clearance>8,'The title must clear the upper bract');
     await p.tap('.skip-bloom span');
     await p.locator('.skip-bloom').waitFor({state:'hidden'});
-    assert.equal(await stage.locator('.truss').count(),0);
+    assert.equal(await stage.locator('.inlay animate').count(),0);
     assert.equal(await stage.locator('.cascade > *').count(),0);
     assert.equal(await p.locator('.replay-cover').count(),0);
     await p.tap('[data-action=bloom]');
