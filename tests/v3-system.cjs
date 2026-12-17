@@ -12,6 +12,9 @@ async function audit(p,language){
   for(const page of pages){
     await p.goto(url(page+'.html?lang='+language+(page==='play'?'&lesson=aces&start=1':'')));
     if(page!=='play')assert.equal(await p.locator('.navlinks a').count(),5);
+    const mark=p.locator(page==='play'?'#home .wordmark':'#nav .brand .wordmark');
+    assert.equal(await mark.getAttribute('src'),'../assets/wordmark-'+(language==='en'?'en':'zh')+'.svg');
+    assert.equal(await mark.getAttribute('alt'),language==='en'?'3Card Royale':'深圳花牌');
     const paths=await p.evaluate(()=>[...document.querySelectorAll('a[href],img[src],link[href]')]
       .map(el=>el.getAttribute('href')||el.getAttribute('src')).filter(s=>s&&!/^(https?:|#)/.test(s)));
     for(const s of paths)assert.ok(fs.existsSync(path.resolve(dir,s.split(/[?#]/)[0])),s);
@@ -324,7 +327,19 @@ async function resumeAndExplore(p){
 }
 
 async function previewSuggestion(p){
-  await p.goto(url('play.html?lesson=flush&start=1'));
+  // The rank tiebreak lesson should preview the exact deal without submitting a defense.
+  await p.goto(url('rules.html?lang=en'));
+  await p.getByRole('button',{name:'Ranks',exact:true}).click();
+  const faces=selector=>p.locator(selector+' .pc').evaluateAll(els=>els.map(el=>+el.dataset.face).sort((a,b)=>a-b));
+  const attack=await faces('.rb-player:first-child'),defense=await faces('.rb-player:last-child');
+  assert.deepEqual(attack,[41,42,43]);
+  assert.deepEqual(defense,[13,48,49]);
+  await p.click('#rb-practice');
+  await p.waitForSelector('#you .pick');
+  assert.deepEqual(await faces('.lane[data-owner="1"]'),attack);
+  assert.deepEqual(await faces('.lane[data-owner="0"]'),defense);
+  assert.equal(await p.getAttribute('#battle .declared','data-as'),'50');
+  assert.deepEqual(await p.evaluate(()=>[BayMatch.game.phase,BayMatch.history.length]),['defend',0]);
   const picked=()=>p.locator('#you .pick[aria-pressed=true]').evaluateAll(els=>els.map(el=>+el.dataset.card).sort((a,b)=>a-b));
   assert.deepEqual(await picked(),[13,48,49]);
   await p.click('[data-action=hint]');
@@ -437,6 +452,15 @@ async function flowerStates(p){
     console.log('V3 identity, deck, rules, practice, saved picks and all 13 levels passed.');
     for(const language of ['zh-CN','en'])await audit(page,language);
     await englishType(page);
+    await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Storage disabled','SecurityError')}}));
+    await page.setViewportSize({width:1200,height:800});
+    await page.goto(url('index.html?lang=en'));
+    await page.click('.navlinks a[href^="rules.html"]');
+    await page.waitForSelector('#rb-practice');
+    assert.equal(await page.getAttribute('html','lang'),'en');
+    await page.click('#rb-practice');
+    await page.waitForSelector('#you .pick');
+    assert.equal(await page.getAttribute('html','lang'),'en');
     console.log('English brand, seat labels, tiebreaks, place names and theme assets passed.');
     assert.deepEqual(errors,[]);
     console.log('V3 layouts passed across five pages, six viewports, two themes and both languages.');

@@ -33,7 +33,7 @@
   const host=t('回到首页','Home'), help=t('牌型速查','Quick rules'), setting=t('设置','Settings');
   const coach=t('出牌建议','Suggestions'), logLabel=t('对局日志','Game log'),reviewLabel=t('逐手复盘','Review');
   document.title=`${names[match.slot]} · ${t('深圳花牌','3Card Royale')}`;
-  $('#home').innerHTML=`<img src="petal.svg" alt=""><img class="wordmark" src="../assets/wordmark-${t('zh','en')}.svg" alt="${V3.brandName}">`;
+  $('#home').innerHTML=V3.brandMark;
   $('#home').href=V3.tableLink('index.html');
   $('#home').setAttribute('aria-label',V3.brandName+' · '+host);
   $('#tools').innerHTML=`<button class="ib large" data-sound></button><button class="ib large" data-theme-btn></button>${tool('log','log',logLabel,'compact')}${tool('rules','book',help)}${tool('settings','settings',setting)}`;
@@ -58,6 +58,11 @@
   function schedule(motionTime=0){
     pause();
     if(sheet.open||document.hidden)return;
+    // Resume the last landing after a sheet or background tab interrupted it.
+    if(resultDue!==null){
+      timer=setTimeout(result,Math.max(0,resultDue-performance.now()));
+      return;
+    }
     if(g.currentActor()===1)timer=setTimeout(()=>{
       match.ai();sound(g.phase==='refresh'?'swap':'play');step();
     },Math.max(speed(),motionTime));
@@ -600,6 +605,7 @@
       html+=g.round===1?dealLine(g.first):eventLine(t('本轮','')+firstAttack(g.first));
     }
     if(first)html+=action('earlier',t('更早的记录','Earlier plays'),'earlier');
+    else if(entries.length<g.stats.battles)html+=eventLine(t('仅保留了最近的记录。','Only recent plays were saved.'));
     if(!entries.length&&showTips())html+=`<p class="empty-log">${g.attacker===0
       ?t('进攻赢几分，对手就受几伤。先受满 5 伤的一方输掉这一局。','Win an attack by 2 points to deal 2 wounds. At 5 wounds, you lose the game.')
       :t('防守赢几分，就能换几次牌。同型比点数，胜方得 1 分。','Each point won on defense earns a swap. A rank tiebreak is worth one.')}</p>`;
@@ -655,7 +661,7 @@
       if(Array.isArray(ids)&&ids.length<=(swapping()?1:5)&&ids.every(id=>g.available(0).includes(id)))return ids;
     }catch{}
   }
-  let bloomPending=false;
+  let resultDue=null;
   function step(initial,restart=false){
     g=match.game;
     if(restart)window.TableMotion?.reset();
@@ -672,15 +678,13 @@
     redraw();
     if(tab==='log')$('#panel').scrollTop=0;
     const motionTime=window.TableMotion?.run(before,g.lastCombat,g.attacker,done()?g.results.at(-1):null);
-    schedule(motionTime);
+    resultDue=null;
     if(done()){
+      if(!before)return result();
       if(!g.results.at(-1).winner)sound('win');
-      // A tap on Results during the last impact should still play the bloom.
-      bloomPending=g.phase==='match_over'&&!!before;
-      // Let the decisive cards land, then carry them straight into the bloom.
-      if(before)timer=setTimeout(result,bloomPending?600:760);
-      else result();
+      resultDue=performance.now()+(g.phase==='match_over'?600:760);
     }
+    schedule(motionTime);
   }
   function advance(){
     if(g.phase!=='resolved')return;
@@ -841,11 +845,13 @@
     $('#alternative').innerHTML=html;
   }
   function result(){
+    const fromTable=resultDue!==null;
+    resultDue=null;
     const r=g.results.at(-1),won=!r.winner;
     if(g.phase==='match_over'){
       const view=V3Finale.summary(g);
       open(t('整场结果','Match result'),V3Finale.markup(view,aceResult(r,false),match.history.length>0),'finale');
-      if(bloomPending){bloomPending=false;V3Finale.bloom({fromTable:true})}
+      if(fromTable)V3Finale.bloom({fromTable:true});
       return;
     }
     const headline=won?t('你赢下了这一局','You won this game'):t('对手赢下了这一局','Rival won this game');

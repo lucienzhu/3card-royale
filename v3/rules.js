@@ -41,7 +41,7 @@
   const presets = [
     { title: t('进攻胜', 'Attack'), scores: [5, 3], lesson: 'aces' },
     { title: t('防守胜', 'Defense'), scores: [2, 5] },
-    { title: t('比点数', 'Ranks'), scores: [4, 4], lesson: 'defense' },
+    { title: t('比点数', 'Ranks'), scores: [4, 4], lesson: 'flush' },
     { title: t('平手', 'Tie'), scores: [1, 1], tie: true }
   ];
   const players = all('.rb-player');
@@ -58,7 +58,7 @@
     // The two playable lessons reproduce the opening exchanges of deals
     // 103 and 2. A five of a kind always takes priority for the one wild.
     if (i === 0 && scores[0] === 5 && scores[1] !== 7) return coverHand.slice();
-    if (i === 1 && scores[1] === 4 && ![5, 7].includes(scores[0])) return ids('♦J ♦Q ♥2');
+    if (i === 1 && scores[1] === 4 && ![5, 7].includes(scores[0])) return V3.flushHand.slice();
     return ids(rows[i][scores[i]]);
   }
 

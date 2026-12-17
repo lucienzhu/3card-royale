@@ -18,7 +18,7 @@
     const caption=(rival?t('对手，','My rival, '):t('我，','Me, '))+phrase;
     const record=t(`全场 ${games} 局 · ${rounds} 轮`,`${games} game${games===1?'':'s'} · ${rounds} round${rounds===1?'':'s'}`);
     const finish=t(`第 ${attempt} 次冲 A 成功`,`Ace cleared on attempt ${attempt}`);
-    const wound=t(`末局伤势 · 你 ${r.damage[0]} / 对手 ${r.damage[1]}`,
+    const wound=t(`末局伤势 · 你 ${r.damage[0]} / 对手 ${r.damage[1]}`,
       `Wounds · You ${r.damage[0]} / Rival ${r.damage[1]}`);
     const move=t('决胜手 · ','')+kind(hand.kind);
     const other=game.lastCombat.moves[1-r.winner];
@@ -499,8 +499,15 @@
       save.innerHTML=icon('download')+t('保存图片','Save image');
       buttons.append(save);
       message.textContent=t('也可以长按图片保存。','You can also press and hold the image.');
-      const file=new File([blob],filename,{type:'image/png'});
-      const native=navigator.share&&navigator.canShare?.({files:[file]});
+      // Embedded browsers can expose sharing APIs but reject capability probes.
+      // Keep the image and download available even when that happens.
+      let file,native=false;
+      if(navigator.share&&navigator.canShare){
+        try{
+          file=new File([blob],filename,{type:'image/png'});
+          native=navigator.canShare({files:[file]});
+        }catch{}
+      }
       const canCopy=window.ClipboardItem&&navigator.clipboard?.write;
       if(!native&&!canCopy)return;
       const send=document.createElement('button');

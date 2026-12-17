@@ -10,7 +10,24 @@
   const t=(cn,eng)=>en?eng:cn;
   const lang=t('zh-CN','en');
   document.documentElement.lang=lang;
-  store.set('lang',lang);
+  const savedLanguage=store.set('lang',lang);
+  // Private windows can block storage. Carry the selected language on
+  // internal page transitions without changing resources or anchor links.
+  function pageUrl(path){
+    if(savedLanguage)return path;
+    const target=new URL(path,location.href);
+    target.searchParams.set('lang',lang);
+    return target.href;
+  }
+  if(!savedLanguage){
+    const keepLanguage=e=>{
+      const link=e.target.closest('a[href]');
+      const path=link?.getAttribute('href');
+      if(path && /^[\w-]+\.html(?:[?#]|$)/.test(path))link.href=pageUrl(path);
+    };
+    document.addEventListener('click',keepLanguage,true);
+    document.addEventListener('auxclick',keepLanguage,true);
+  }
   const kind=i=>t(['高牌','对子','顺子','同花','三炸','同花顺','四炸','五炸'],['High card','Pair','Straight','Flush','Three of a kind','Straight flush','Four of a kind','Five of a kind'])[i];
   const paths={
     flip:'M8 4H5Q3 4 3 6V18Q3 20 5 20H8M16 4H19Q21 4 21 6V18Q21 20 19 20H16M12 2V6M12 18V22M6 12H18M15 9L18 12L15 15',
@@ -223,6 +240,7 @@
     });
   }
   const brandName=t('深圳花牌','3Card Royale');
+  const brandMark=`<img src="petal.svg" alt="" width="26" height="26"><img class="wordmark" src="../assets/wordmark-${t('zh','en')}.svg" alt="${brandName}">`;
   const signature=mode=>(en?'signature-en-':'signature-')+mode;
   const languages=`<label class="lang"><select data-lang aria-label="${t('语言','Language')}"><option lang="zh-CN" value="zh-CN" ${en?'':'selected'}>简体中文</option><option lang="en" value="en" ${en?'selected':''}>English</option></select>${icon('chevron')}</label>`;
   const coverHand=Object.freeze([12,38,13]);
@@ -235,11 +253,12 @@
     if(!file.startsWith('play.html'))args.set('from','table');
     if(page==='play'||returning){
       for(const k of ['lesson','daily','seed','first'])if(query.has(k))args.set(k,query.get(k));
+      if(returning&&file==='play.html'&&!args.size)args.set('resume','1');
     }
     return file+(args.toString()?'?'+args.toString():'');
   }
   const homeUrl=returning?tableLink('index.html'):'index.html';
-  const brand=`<a class="brand" href="${homeUrl}" aria-label="${brandName} · ${t('首页','Home')}"><img src="petal.svg" alt="" width="26" height="26"><img class="wordmark" src="../assets/wordmark-en.svg" alt="3Card Royale"></a>`;
+  const brand=`<a class="brand" href="${homeUrl}" aria-label="${brandName} · ${t('首页','Home')}">${brandMark}</a>`;
   const playLabel=returning?t('返回牌桌','Back to table'):t('进入牌桌','Play a game');
   const pages=[
     ['play','play.html',returning?playLabel:t('牌桌','Play'),'index.html'],
@@ -370,5 +389,5 @@
     });
     return `<div class="spread${cards.length>3?' long':''}">${cards.join('')}${'<span class="empty"></span>'.repeat(Math.max(0,3-cards.length))}</div>`;
   }
-  window.V3={t,en,lang,coverHand,flushHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,setGold,setDeclaration,revealWild,previewWild,face,wildAs,store,sound,themePref,themes,sortPref,sorted,tableControls,refresh,brand,brandName,signature,tableLink,playLabel,languages,versions,daily,reference};
+  window.V3={t,en,lang,coverHand,flushHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,setGold,setDeclaration,revealWild,previewWild,face,wildAs,store,sound,themePref,themes,sortPref,sorted,tableControls,refresh,brand,brandName,brandMark,signature,pageUrl,tableLink,playLabel,languages,versions,daily,reference};
 })();

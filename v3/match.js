@@ -35,7 +35,13 @@
       game=GK.Game.restore(saved.game);
       history=saved.history;firstPlay=saved.first;frame=saved.frame;
       reserve=saved.reserve??null;
-      if(!Array.isArray(history)||(slot==='match'&&game.phase==='match_over'))return false;
+      if(!Array.isArray(history))return false;
+      // A fresh Free Play starts a new deal. Refresh, language changes and
+      // explicit returns to this table must preserve the completed report.
+      if(slot==='match'&&game.phase==='match_over'&&query.get('resume')!=='1'){
+        const navigation=window.performance?.getEntriesByType?.('navigation')?.[0];
+        if(!['reload','back_forward'].includes(navigation?.type))return false;
+      }
       syncHistory();
       return true;
     }catch{return false}
@@ -73,7 +79,10 @@
   function persist(){
     syncHistory();
     // No engine event snapshots are needed. The review log contains public plays and our own pool.
-    return store.set(key,{v:1,game:game.save(),history:history.slice(-200),frame,reserve,first:firstPlay,firstOption:first??null});
+    const save={v:1,game:game.save(),history,frame,reserve,first:firstPlay,firstOption:first??null};
+    if(store.set(key,save))return true;
+    // If storage is nearly full, preserve the deal and its most recent plays.
+    return history.length>200 && store.set(key,{...save,history:history.slice(-200)});
   }
   function log(){
     if(game.lastCombat&&frame){

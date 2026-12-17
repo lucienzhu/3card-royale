@@ -74,7 +74,7 @@ main[tabindex="-1"]:focus{outline:none}
 .brand{font:600 17px/1.2 "Helvetica Neue",var(--ui);letter-spacing:-.025em;white-space:nowrap}
 .brand img{width:26px;height:26px}
 #nav .brand{gap:8px;min-height:44px}
-.brand .wordmark{width:107px;height:auto}
+.brand .wordmark{width:80px;height:auto}
 #nav .brand img:first-child{margin-top:1px}
 .brand:lang(en) .wordmark{width:var(--brand-width);margin-top:2px}
 #nav:lang(en) .brand,#home:lang(en){gap:var(--brand-gap)}
@@ -187,7 +187,7 @@ main[tabindex="-1"]:focus{outline:none}
  .text-link{font-size:14px}
  .segment button{padding-inline:11px;font-size:13px}
 }
-@media(max-width:360px){.brand{font-size:15px}#nav:lang(zh) .brand .wordmark{width:97px}#nav .tools .ib{width:40px}.segment button{padding-inline:7px}}
+@media(max-width:360px){.brand{font-size:15px}#nav .tools .ib{width:40px}.segment button{padding-inline:7px}}
 @media(max-height:560px) and (orientation:landscape){:root{--nav:46px}}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:0s!important;transition-delay:0s!important;scroll-behavior:auto!important}

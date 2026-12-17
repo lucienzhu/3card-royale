@@ -463,17 +463,17 @@ async function run() {
     assert.equal(await wounds.locator('.empty').count(),0);
     assert.match(await wounds.getAttribute('aria-label'),/3\/5/);
     // Play real deals up to the required state, then use the normal saved-game loader.
-    async function loadDeal(seed,game,phase,beforeLast=false){
-      await p.evaluate(({seed,game,phase,beforeLast})=>{
+    async function loadDeal(seed,game,phase,beforeLast=false,slot='seed'){
+      await p.evaluate(({seed,game,phase,beforeLast,slot})=>{
         const g=new GK.Game(seed,{first:0,record:false});
         let last;
         while(g.game!==game||g.phase!==phase){
           if(beforeLast&&g.game===game&&g.phase==='defend')last=g.save();
           if(g.game>game||!g.aiStep())throw Error('Missed Ace scenario');
         }
-        V3.store.set('seed',{v:1,game:beforeLast?last:g.save(),first:0,firstOption:0,history:[]});
-      },{seed,game,phase,beforeLast});
-      await p.goto(url('play.html?seed='+seed+'&first=0&lang=zh-CN'));
+        V3.store.set(slot,{v:1,game:beforeLast?last:g.save(),first:0,firstOption:slot==='match'?null:0,history:[]});
+      },{seed,game,phase,beforeLast,slot});
+      await p.goto(url(slot==='match'?'play.html?lang=zh-CN':'play.html?seed='+seed+'&first=0&lang=zh-CN'));
     }
     await p.setViewportSize({width:320,height:568});
     await loadDeal(1,3,'attack');
@@ -577,7 +577,7 @@ async function run() {
     // Simulate dismissing a native share sheet. Never send the test file.
     await p.evaluate(()=>{
       window.shares=[];
-      Object.defineProperty(navigator,'canShare',{value:()=>true});
+      Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});
       Object.defineProperty(navigator,'share',{value:async data=>{
         window.shares.push([Object.keys(data),data.files.length,data.files[0].type]);
         throw new DOMException('Cancelled','AbortError');
@@ -600,6 +600,12 @@ async function run() {
     await p.tap('#sheet [data-action=result]');
     await flower.waitFor({state:'visible'});
     assert.equal(await p.evaluate(()=>BayMatch.game.phase),'match_over');
+    // A blocked share capability check must not discard the rendered image.
+    await p.evaluate(()=>Object.defineProperty(navigator,'canShare',{value:()=>{throw new Error('Blocked')}}));
+    await report.tap();
+    await poster.waitFor({state:'visible'});
+    assert.ok(await p.isVisible('#sheet a[download]'));
+    assert.equal(await p.locator('.report textarea').count(),0);
     await p.goto(url('play.html?seed=22&first=0&lang=en'));
     await report.waitFor({state:'visible'});
     assert.equal(await p.textContent('.finale-copy h3'),'You, in bloom.');
@@ -756,6 +762,40 @@ async function run() {
       return rect.x+rect.width/2;
     }));
     assert.ok(Math.max(...centers)-Math.min(...centers)<1,'Wound scores must share a column');
+    // Pause a real final hand during the landing. Closing the log should
+    // resume the bloom exactly once, even if the original delay elapsed.
+    await loadDeal(22,18,'match_over',true,'match');
+    await p.waitForFunction(()=>BayMatch.game.phase==='match_over');
+    await click('log');
+    await p.waitForTimeout(700);
+    assert.equal(await p.getAttribute('#sheet','data-mode'),'log');
+    await p.tap('#close');
+    await p.locator('.bloom-stage.playing').waitFor({state:'visible'});
+    await p.tap('.skip-bloom span');
+    await report.waitFor({state:'visible'});
+    await p.tap('#close');
+    await p.waitForTimeout(100);
+    assert.equal(await p.isVisible('#sheet'),false);
+
+    // A completed free match survives a reload, language change and rules visit.
+    await p.reload();
+    await report.waitFor({state:'visible'});
+    await p.tap('#close');
+    await click('settings');
+    await p.selectOption('#sheet [data-lang]','en');
+    await report.waitFor({state:'visible'});
+    assert.equal(await p.innerText('.finale-copy h3'),'You, in bloom.');
+    await p.tap('#close');
+    await click('rules');
+    await p.tap('#sheet a[href^="rules.html"]');
+    await p.tap('#rb-play');
+    await report.waitFor({state:'visible'});
+    assert.deepEqual(await p.evaluate(()=>[BayMatch.slot,BayMatch.game.seed,BayMatch.game.phase]),['match',22,'match_over']);
+    await p.setViewportSize({width:568,height:320});
+    assert.ok(await report.evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight));
+    await report.tap();
+    await poster.waitFor({state:'visible'});
+    assert.ok(await p.locator('#body').evaluate(el=>el.scrollHeight<=el.clientHeight+1 && el.scrollWidth<=el.clientWidth+1));
     assert.deepEqual(errors,[]);
     console.log('V3 Chrome passed. Shared axis, overtaking, tied ranks, Ace attempts, reset, win, flower, defense, wounds, swaps, auto/manual advance, hint, reload, review, touch, five of a kind, sorting, blooms, reduced motion and nine sizes.');
   } finally {

@@ -35,7 +35,7 @@ function drawSheet(){
         'Attack face up. Defend with any legal play. Choose from your hand and face-up wounds. Play three cards unless making four or five of a kind. Switch roles without refilling.')],
     [t('比较大小','Compare hands'),
       t('先比分数。同分看点数，A 最大，2 最小。对子先比对子，再比单张。同花和高牌从大到小逐张比。A23 最小，QKA 最大，KA2 不成顺。花色不分大小。',
-        'Higher score wins, then higher rank. Compare pairs before kickers. For a flush or high card, compare from highest down. Straights run from A23 to QKA. KA2 is invalid. Suits never break ties.')],
+        'Higher score wins, then higher rank. Compare pairs before kickers. For a flush or high card, compare from highest down. Straights run from A23 to QKA. KA2 is not a straight. Suits never break ties.')],
     [t('受伤与换牌','Wounds and swaps'),
       t('弃掉打过的牌，先补回用过的伤牌。进攻胜，对手按分差增加公开伤牌。防守胜，按分差获得换牌次数。同分比点胜算 1，平手无伤也不换牌。',
         'Discard played cards. Replace spent wounds face up. Win on attack to inflict wounds, on defense to earn swaps. Count the point gap, one for a rank win or zero for a tie.')],

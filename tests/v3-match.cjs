@@ -13,8 +13,8 @@ const store = {
   set(key, value) { data.set(key, JSON.stringify(value)); return true; }
 };
 let randomSeed = 42, today = 20261213;
-function open(search = '') {
-  const window = {};
+function open(search = '', navigation = 'navigate') {
+  const window = {performance:{getEntriesByType:()=>[{type:navigation}]}};
   const V3 = { store, query: new URLSearchParams(search), daily: () => today };
   const crypto = { getRandomValues(array) { return array.fill(randomSeed++); } };
   script.runInNewContext({ window, GK, V3, crypto });
@@ -163,18 +163,22 @@ assert.deepEqual(open().game.save(), free.game.save());
 // uninterrupted engine run, including reloads in between games and review frames.
 const baseline = new GK.Game(42, { record: false });
 for (let step = 0; baseline.aiStep(); step++) assert.ok(step < 5000, 'baseline should terminate');
-for (let step = 0; free.game.phase !== 'match_over'; step++) {
-  assert.ok(step < 5000, 'match should terminate');
-  const g = free.game;
-  if (g.phase === 'game_over') {
-    free = reload(free);
-    free.game.nextGame();
-  } else if (g.phase === 'resolved') g.advance();
-  else if (g.currentActor() === 1) free.ai();
-  else if (g.phase === 'refresh') g.refresh(GK.chooseRefresh(g.view(0)));
-  else free.play(GK.choosePlay(g.view(0)));
-  assert.ok(free.persist());
+function complete(match, search = '') {
+  for (let step = 0; match.game.phase !== 'match_over'; step++) {
+    assert.ok(step < 5000, 'match should terminate');
+    const g = match.game;
+    if (g.phase === 'game_over') {
+      match = reload(match, search);
+      match.game.nextGame();
+    } else if (g.phase === 'resolved') g.advance();
+    else if (g.currentActor() === 1) match.ai();
+    else if (g.phase === 'refresh') g.refresh(GK.chooseRefresh(g.view(0)));
+    else match.play(GK.choosePlay(g.view(0)));
+    assert.ok(match.persist());
+  }
+  return match;
 }
+free = complete(free);
 assert.deepEqual(free.game.save(), baseline.save());
 assert.equal(free.history.length, baseline.stats.battles);
 for (const entry of free.history) {
@@ -192,5 +196,25 @@ for (const entry of free.history) {
   assert.equal(Array.isArray(entry.refill), dealt);
 }
 assert.ok(free.persist());
+for (const [search,type] of [['?lang=en','reload'],['','back_forward'],['?resume=1','navigate']]) {
+  const completed = open(search,type);
+  assert.deepEqual(completed.game.save(),baseline.save());
+  assert.equal(completed.history.length,baseline.stats.battles);
+}
 assert.notEqual(open().game.seed, baseline.seed); // fresh free play after a completed match
+
+// Long matches should keep the opening hand as well as the last. Simulate a
+// storage limit separately so the smaller fallback still restores the deal.
+const long = complete(open('?seed=18'), '?seed=18');
+assert.ok(long.history.length>200);
+assert.equal(reload(long,'?seed=18').history[0].game,1);
+const write=store.set;
+try{
+  store.set=(key,value)=>value.history.length<=200 && write(key,value);
+  assert.ok(long.persist());
+}finally{store.set=write}
+const limited=open('?seed=18');
+assert.deepEqual(limited.game.save(),long.game.save());
+assert.equal(limited.history.length,200);
+assert.equal(JSON.stringify(limited.history),JSON.stringify(long.history.slice(-200)));
 console.log('V3 match passed:', baseline.game, 'games,', free.history.length, 'reviews');

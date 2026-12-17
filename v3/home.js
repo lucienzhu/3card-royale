@@ -73,7 +73,7 @@
       return {id:Number(el.dataset.face),x:r.left+r.width/2,y:r.top+r.height/2,w:el.offsetWidth,angle:Math.atan2(matrix.b,matrix.a)*180/Math.PI};
     });
     try{sessionStorage.setItem('sz3.deal',JSON.stringify({strike,cards,time:Date.now()}))}catch{}
-    if(strike)location.href='play.html?lesson=aces&start=1&strike=1';
+    if(strike)location.href=V3.pageUrl('play.html?lesson=aces&start=1&strike=1');
   }
   fan.onpointerdown=e=>{
     if(!e.isPrimary||e.button!==0)return;
@@ -224,7 +224,7 @@
     selected.clear();plans[+b.dataset.plan].cards.forEach(id=>selected.add(id));preview();sound('swap');
     if(matchMedia('(max-width:850px)').matches)$('#demo').scrollIntoView({block:'nearest'});
   };
-  $('#try-play').onclick=()=>{if(valid)location.href='play.html?lesson='+[...selected].join('.')+'&start=1'};
+  $('#try-play').onclick=()=>{if(valid)location.href=V3.pageUrl('play.html?lesson='+[...selected].join('.')+'&start=1')};
   preview();
   const cities=[4,25,26,40];
   const deckUrl=returning?V3.tableLink('deck.html')+'&view=all':'deck.html?view=all';
