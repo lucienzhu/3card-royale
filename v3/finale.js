@@ -104,8 +104,9 @@
     </div>`;
   }
 
-  // The three bracts are already separate when the paper starts to open.
-  const lift=350,spreadAt=1250,markAt=2420,pull=3620,duration=1080;
+  // The blooms start while the bracts are opening. Keep one short beat
+  // for the completed heart before the cover returns to the result.
+  const lift=200,spreadAt=440,markAt=850,heartAt=1100,pull=1370,duration=430;
   const fullSize=1.21,settle='cubic-bezier(.46,0,.28,1)';
   const out='cubic-bezier(.18,.78,.23,1)';
   const pose=(x,y,r=1,angle=0,thin=1)=>
@@ -133,7 +134,7 @@
 
   function liftHand(stage,hand,source,{cx,cy,radius,w},move){
     const n=hand.length,width=Math.min((w-36)/(n*1.1),radius*.56);
-    const start=lift+(n>3?135:0);
+    const start=lift+(n>3?70:0),land=start+65;
     const boxes=source.map(face=>face.getBoundingClientRect());
     for(const [i,face] of hand.entries()){
       const card=face.cloneNode(true),side=i-(n-1)/2;
@@ -142,19 +143,19 @@
       card.setAttribute('aria-hidden','true');
       stage.append(card);
       const from=box?.width?pose(box.x+box.width/2,box.y+box.height/2,box.width/width):pose(x,cy+75,.65);
-      if(box?.width)move(source[i],0,320,[{opacity:0},{opacity:0}],'linear','none');
+      if(box?.width)move(source[i],0,lift,[{opacity:0},{opacity:0}],'linear','none');
       // The middle two share a bract in a four-card play. In a five-card
       // play each outside pair shares one, with the centre card on its own.
       const axis=side<=-1?-1:side>=1?1:0;
-      move(card,0,start+105,[
+      move(card,0,land,[
         {transform:from,easing:'cubic-bezier(.3,0,.22,1)'},
-        {transform:pose(x,cy),offset:lift/(start+105),easing:settle},
-        ...(n>3?[{transform:pose(cx+axis*width*1.1,cy),offset:start/(start+105)}]:[]),
+        {transform:pose(x,cy),offset:lift/land,easing:settle},
+        ...(n>3?[{transform:pose(cx+axis*width*1.1,cy),offset:start/land}]:[]),
         {transform:pose(cx+axis*width*1.1,cy+(axis ? .02 : -.06)*width)}
       ]);
       // Hide a covered face before the top one dissolves to avoid ghost pips.
       const covered=(n===4&&i===1)||(n===5&&(i===0||i===3));
-      move(card,covered?start-25:start,covered?25:130,[{opacity:1},{opacity:0}],'ease-in-out');
+      move(card,covered?start-20:start,covered?20:75,[{opacity:1},{opacity:0}],'ease-in-out');
     }
     return {width:width*66/(radius*fullSize),start};
   }
@@ -162,10 +163,10 @@
   function growBracts(hero,{width,start},rival,move){
     const colour=rival?light.gold:brand.red;
     hero.querySelectorAll('.bract').forEach((bract,i)=>{
-      const surface=bract.firstElementChild,delay=[0,65,105][i];
-      const span=markAt+480-start;
+      const surface=bract.firstElementChild,delay=[0,25,45][i];
+      const span=heartAt-45-start;
       const at=t=>(t-start)/span;
-      const unfurl=at(820+delay*.4),spread=at(1480+delay);
+      const unfurl=at(390+delay*.4),spread=at(600+delay);
       const pathFrames=[
         {d:curve(paperOutline(i,width)),offset:0,easing:'ease-in-out'},
         {d:curve(young),offset:unfurl,easing:'cubic-bezier(.32,0,.25,1)'},
@@ -208,14 +209,15 @@
 
   function florets(hero,rival,move){
     const centre=hero.querySelector('.inlay'),cream='#fff9e6';
-    const begin=spreadAt-170,end=markAt+620;
+    const begin=spreadAt,end=heartAt;
     const frames=[];
     // Keep the three blooms on the bract axes. Start their outlines on
     // the edges nearest their eventual arcs so none has to flip over.
-    const positions=[[0,-9,-27],[-7.794,4.5,-100],[7.794,4.5,110]];
-    for(let ms=begin;ms<=begin+1100;ms+=50){
-      const d=positions.map(([x,y,angle],i)=>{
-        const t=Math.min(1,Math.max(0,(ms-begin-[0,220,500][i])/600));
+    const positions=[[0,-9,-27,0],[-7.794,4.5,-100,70],[7.794,4.5,110,140]];
+    const opening=200,lastBud=positions.at(-1)[3];
+    for(let ms=begin;ms<=begin+lastBud+opening;ms+=20){
+      const d=positions.map(([x,y,angle,lag])=>{
+        const t=Math.min(1,Math.max(0,(ms-begin-lag)/opening));
         const u=t*t*(3-2*t);
         return rim(x,y,angle,4*u,8*u);
       }).join('');
@@ -227,7 +229,7 @@
     const touch=rim(6.3,-6.2,-50,7.2,8.2)+rim(-5.5,-5.4,-112,7.2,8.2)+
       'M9.8 -1.4C9.6 3.8 3.5 10.4 .45 10.4C-2.6 10.4 -9 4 -9 -1.4C-9 -6.5 -8 -8.5 -6.8 -9C-4 -10 -1 -10 3 -9.5C7 -9 9 -5.5 9.8 -1.4Z';
     frames.push([markAt,open,'cubic-bezier(.4,0,.46,.72)'],
-      [markAt+260,touch,'cubic-bezier(.26,.22,.3,1)'],[end,joined]);
+      [markAt+105,touch,'cubic-bezier(.26,.22,.3,1)'],[end,joined]);
     const span=end-begin;
     if(pathMotion){
       move(centre,begin,span,frames.map(([ms,d,easing='linear'])=>({offset:(ms-begin)/span,d:curve(d),easing})));
@@ -251,7 +253,7 @@
 
   function bloomMark(svg,{x,y,r},paper,rival,move){
     const hero=svg.querySelector('.hero'),open=pose(x,y,r/66);
-    move(hero,paper.start,pathMotion?92:210,[{opacity:0},{opacity:1}],'ease-in-out');
+    move(hero,paper.start,pathMotion?55:105,[{opacity:0},{opacity:1}],'ease-in-out');
     move(hero,markAt,pull-markAt,[{transform:pose(x,y,r/66*fullSize)},{transform:open}],'ease-in-out');
     move(hero,pull,duration,[{transform:open},{transform:pose(0,0,size)}],settle,'forwards');
     growBracts(hero,paper,rival,move);
@@ -265,15 +267,15 @@
     layer.setAttribute('fill',rival?light.gold:brand.red);
     // Stagger the arcs so the six silhouettes never line up in two columns.
     for(const [dx,dy,scale,lag] of [
-      [-.62,-.98,.14,0],[-.90,.02,.11,180],[-.50,.97,.16,85],
-      [ .76,-.75,.13,95],[ .91,.32,.16,20],[ .39,1.2,.10,230]
+      [-.62,-.98,.14,0],[-.90,.02,.11,70],[-.50,.97,.16,35],
+      [ .76,-.75,.13,40],[ .91,.32,.16,10],[ .39,1.2,.10,90]
     ]){
       const petal=document.createElementNS(layer.namespaceURI,'path');
       petal.setAttribute('d',blade);
       layer.append(petal);
       const x=dx*reach,y=dy*r,s=r*scale/66;
       const angle=Math.atan2(x,-y)*180/Math.PI,turn=Math.sign(dx);
-      move(petal,markAt+400+lag,1170-160*dy,[
+      move(petal,heartAt-75+lag,510-65*dy,[
         {transform:pose(x*.54,y*.49,s*.45,angle),opacity:0,easing:out},
         {transform:pose(x,y,s,angle+turn*25,.77),opacity:.55,offset:.35,easing:'ease-in'},
         {transform:pose(x*1.08,y*.86+drop*.23,s,angle+turn*92,.42),opacity:.36,offset:.69},
@@ -358,17 +360,17 @@
     // On replay the visible source is the smaller spread on the result itself.
     const hand=[...root.querySelectorAll('.last-play .pc')];
     const source=fromTable?[...document.querySelectorAll(`.lane[data-owner="${root.dataset.side}"] .pc`)]:hand;
-    if(fromTable)move(sheet,0,360,[{visibility:'hidden'},{visibility:'hidden'}],'linear','none');
-    move(svg,0,300,[{opacity:0},{opacity:1}],'ease-in-out');
-    move(controls,120,200,[{opacity:0},{opacity:1}],'ease-out','backwards');
+    if(fromTable)move(sheet,0,lift,[{visibility:'hidden'},{visibility:'hidden'}],'linear','none');
+    move(svg,0,165,[{opacity:0},{opacity:1}],'ease-in-out');
+    move(controls,70,110,[{opacity:0},{opacity:1}],'ease-out','backwards');
     const from=(el,transform)=>move(el,pull,duration,[{transform},{transform:pose(0,0)}],settle);
     const bay=svg.querySelector('.bay');
     from(bay,pose(180+x-180*bayScale,(h-box.top)/unit-horizon*bayScale,bayScale));
     // Bleed the sky a pixel beyond the clip to cover fractional viewport edges.
     from(svg.querySelector('.sky'),`translate(${(-box.left-1)/unit}px,${(-box.top-1)/unit}px) scale(${(w+2)/box.width},${(h+2)/box.height})`);
-    move(svg.querySelector('.coast'),0,1250,[{opacity:0},{opacity:svg.querySelector('.coast').getAttribute('opacity')}],out);
+    move(svg.querySelector('.coast'),0,spreadAt,[{opacity:0},{opacity:svg.querySelector('.coast').getAttribute('opacity')}],out);
     svg.querySelectorAll('.garden use').forEach((item,i)=>{
-      move(item,pull-60+Math.min(i,tips.length-i-1)*42,530,[{transform:'scale(.01)',opacity:0},
+      move(item,pull-25+Math.min(i,tips.length-i-1)*18,235,[{transform:'scale(.01)',opacity:0},
         {transform:'scale(1.21)',opacity:1,offset:.65},{transform:'scale(1)'}],out);
     });
     const paper=liftHand(stage,hand,source,scene,move);
@@ -376,33 +378,33 @@
     cascade(layer,scene,rival,move);
     const phrase=title.querySelector('span');
     const shift=(phrase.offsetWidth-parseFloat(getComputedStyle(title).paddingLeft))/2;
-    move(title,855,990,[
+    move(title,310,340,[
       {opacity:0,transform:`translate(${shift}px,9px)`,easing:out},
       {opacity:1,transform:`translate(${shift}px,0)`,offset:.42,easing:settle},
       {opacity:1,transform:'translate(0,0)'}
     ]);
-    move(phrase,spreadAt+110,560,[{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],out);
-    move(title,pull-130,370,[{opacity:1},{opacity:0}],'ease-in','forwards');
-    move(controls,pull-130,240,[{opacity:1},{opacity:0}],'linear','forwards');
+    move(phrase,spreadAt+25,195,[{opacity:0,translate:'0 8px'},{opacity:1,translate:'0 0'}],out);
+    move(title,pull-55,150,[{opacity:1},{opacity:0}],'ease-in','forwards');
+    move(controls,pull-55,100,[{opacity:1},{opacity:0}],'linear','forwards');
     // Carry the text with the closing edge so it never cuts through a line.
     // On short landscape screens the controls sit to the right of the cover.
     const beside=root.querySelector('.last-play').getBoundingClientRect().left>=box.right-1;
     function reveal(selector,delay){
-      const end=pull+delay+290;
+      const fade=160,end=pull+delay+fade;
       for(const el of sheet.querySelectorAll(selector)){
         if(!el.matches('.sheet-head,.ib')){
           const start=beside&&!el.matches('.finale-copy')?pose(w-box.right,0):pose(0,h-box.bottom);
           move(el,pull,duration,[{transform:start},{transform:pose(0,0)}],settle,'none');
         }
         move(el,0,end,[
-          {opacity:fromTable?0:1},{opacity:0,offset:250/end},
-          {opacity:0,offset:1-290/end,easing:'ease-out'},{opacity:1}
+          {opacity:fromTable?0:1},{opacity:0,offset:140/end},
+          {opacity:0,offset:1-fade/end,easing:'ease-out'},{opacity:1}
         ]);
       }
     }
-    reveal('.finale-copy',530);
-    reveal('.last-play',670);
-    reveal('.pair-actions,.sheet-head,.finale-cover>.ib',790);
+    reveal('.finale-copy',170);
+    reveal('.last-play',220);
+    reveal('.pair-actions,.sheet-head,.finale-cover>.ib',270);
     const crop=`inset(${box.top}px ${w-box.right}px ${h-box.bottom}px ${box.left}px round 15px 15px 0 0)`;
     move(stage,pull,duration,[{clipPath:'inset(0 round 0)'},{clipPath:crop}],settle).onfinish=finish;
   }

@@ -600,7 +600,7 @@ async function run() {
       // The card faces stay upright. The outside corners become the side
       // tips, remaining on opposite sides throughout the paper transition.
       let spin=0,minSpan=Infinity;
-      for(let t=350;t<=1000;t+=25){
+      for(let t=200;t<=500;t+=1000/60){
         seek(t);
         for(const card of cards){
           const m=new DOMMatrixReadOnly(getComputedStyle(card).transform);
@@ -609,9 +609,9 @@ async function run() {
         const [,l,r]=tips();
         minSpan=Math.min(minSpan,r.x-l.x);
       }
-      seek(870);
+      seek(410);
       const young=bracts.map(path=>path.getBBox().width);
-      const sequence=[1200,1530,1760,2200].map(t=>{
+      const sequence=[480,605,675,800].map(t=>{
         seek(t);
         // Probe just outside each bud, within the open flower.
         return [[3.2,-9],[-4.6,4.5],[11,4.5]].filter(([x,y])=>inside(x,y)).length;
@@ -626,18 +626,21 @@ async function run() {
       // The same opaque outline must bridge the gap, then match the
       // printed mark. Sampling the fill also catches holes between lobes.
       let continuous=true;
-      for(let t=2400;t<=3050;t+=1000/60){
+      for(let t=850;t<=1100;t+=1000/120){
         seek(t);
         const box=centre.getBBox();
         continuous &&= getComputedStyle(centre).opacity==='1' && box.width>20 && box.height>20;
-        if(t>=2630)continuous &&= inside(0,0)&&inside(-4,-5)&&inside(4,-5)&&inside(0,5);
+        if(t>=940)continuous &&= inside(0,0)&&inside(-4,-5)&&inside(4,-5)&&inside(0,5);
       }
-      seek(3100);
+      seek(1100);
       const logo=el.querySelector('#floret path:last-child');
       let printed=new Set(colours()).size>1;
       for(let y=-22;y<17;y++)for(let x=-20;x<=20;x++)
         if(inside(x,y)!==logo.isPointInFill(new DOMPoint(x,y)))printed=false;
-      return {aligned,spin,minSpan,openSpan,young,widths,sequence,separate,flat,continuous,printed,clearance};
+      const curtain=el.getAnimations().find(a=>a.onfinish).effect.getComputedTiming();
+      const lastEnd=Math.max(...animations.map(a=>a.effect.getComputedTiming().endTime));
+      return {aligned,spin,minSpan,openSpan,young,widths,sequence,separate,flat,continuous,printed,clearance,
+        pull:curtain.delay,end:curtain.endTime,lastEnd};
     });
     assert.ok(sweep.aligned,'Replay must lift the visible winning spread');
     assert.ok(sweep.spin<.01 && sweep.minSpan>sweep.openSpan*.6,'Faces must open directly without spinning into a bud');
@@ -646,6 +649,8 @@ async function run() {
     assert.ok(sweep.flat,'Use solid fills without strokes or textures');
     assert.ok(sweep.separate && sweep.continuous,'The open flowers must join without fading or shrinking away');
     assert.ok(sweep.printed,'The merged outline must match the printed heart');
+    assert.ok(sweep.pull>=1300 && sweep.end<=1800,'Hold the completed heart briefly and return within 1.8 seconds');
+    assert.ok(sweep.lastEnd<=sweep.end,'No effects should be cut short by the return to the report');
     assert.ok(sweep.clearance>8,'The title must clear the upper bract');
     await p.tap('.skip-bloom span');
     await p.locator('.skip-bloom').waitFor({state:'hidden'});

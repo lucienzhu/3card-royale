@@ -677,7 +677,8 @@
       if(!g.results.at(-1).winner)sound('win');
       // A tap on Results during the last impact should still play the bloom.
       bloomPending=g.phase==='match_over'&&!!before;
-      if(before)timer=setTimeout(result,bloomPending?980:760);
+      // Let the decisive cards land, then carry them straight into the bloom.
+      if(before)timer=setTimeout(result,bloomPending?600:760);
       else result();
     }
   }
