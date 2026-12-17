@@ -577,7 +577,9 @@ async function run() {
     assert.deepEqual(await stage.locator(':scope > .pc').evaluateAll(cards=>cards.map(c=>c.dataset.face)),
       await p.locator('.last-play .pc').evaluateAll(cards=>cards.map(c=>c.dataset.face)));
     assert.equal(await stage.evaluate(el=>el.offsetWidth===innerWidth&&el.offsetHeight===innerHeight),true);
-    assert.ok(await stage.locator('.cascade use').count()>10);
+    assert.equal(await stage.locator('.cascade > path').count(),6);
+    assert.equal(await stage.locator('.cascade use').count(),0,'Only single bracts should drift past the mark');
+    assert.equal(await stage.locator('.bract > *, .truss path').count(),6,'One silhouette per bract and flower');
     // Scrub the actual Web Animations clock, independent of the host frame rate.
     const sweep=await stage.evaluate(el=>{
       const animations=el.closest('dialog').getAnimations({subtree:true});
@@ -616,20 +618,24 @@ async function run() {
       const widths=bracts.map(path=>path.getBBox().width);
       const openSpan=tips()[2].x-tips()[1].x;
       const visible=opacity('.truss')===1&&opacity('.inlay')===0;
+      const solid=nodes=>new Set(nodes.map(node=>getComputedStyle(node).fill)).size===1 &&
+        nodes.every(node=>getComputedStyle(node).stroke==='none' && !getComputedStyle(node).fill.includes('url('));
+      const flat=solid(bracts)&&solid(flowers);
       const clearance=tips()[0].y-el.querySelector('.bloom-title').getBoundingClientRect().bottom;
       seek(3000);
       const printed=opacity('.truss')===0&&opacity('.inlay')===1;
-      return {aligned,spin,minSpan,openSpan,young,widths,sequence,visible,printed,clearance};
+      return {aligned,spin,minSpan,openSpan,young,widths,sequence,visible,flat,printed,clearance};
     });
     assert.ok(sweep.aligned,'Replay must lift the visible winning spread');
     assert.ok(sweep.spin<.01 && sweep.minSpan>sweep.openSpan*.6,'Faces must open directly without spinning into a bud');
     assert.ok(sweep.widths.every((w,i)=>w>sweep.young[i]*1.5),'All three bracts must unfurl');
     assert.deepEqual(sweep.sequence,[0,1,2,3],'The flowers must open in succession');
+    assert.ok(sweep.flat,'Use solid fills without strokes or textures');
     assert.ok(sweep.visible && sweep.printed,'Show all three flowers before revealing the heart');
     assert.ok(sweep.clearance>8,'The title must clear the upper bract');
     await p.tap('.skip-bloom span');
     await p.locator('.skip-bloom').waitFor({state:'hidden'});
-    assert.equal(await stage.locator('.truss,.paper-detail').count(),0);
+    assert.equal(await stage.locator('.truss').count(),0);
     assert.equal(await stage.locator('.cascade > *').count(),0);
     assert.equal(await p.locator('.replay-cover').count(),0);
     await p.tap('[data-action=bloom]');
