@@ -30,8 +30,9 @@
   }
 
   // Local (0,0) is (60,69) in petal.svg, where all three open petals meet.
-  const bladeEdge=p=>`M${p(-24.25,-14)}C${p(-40,-31)} ${p(-16,-48)} ${p(0,-66)}C${p(16,-48)} ${p(40,-31)} ${p(24.25,-14)}`;
-  const blade=bladeEdge((x,y)=>x+' '+y)+'L0 3Z';
+  // Split both curved edges of the logo at their midpoint. The six cubics
+  // follow the paper from the tip to the base and back through every stage.
+  const blade='M0 -66C8 -57 18 -48.25 24.03125 -39.625C30.0625 -31 32.125 -22.5 24.25 -14C16 -8.22 8 -2.61 0 3C-8 -2.61 -16 -8.22 -24.25 -14C-32.125 -22.5 -30.0625 -31 -24.03125 -39.625C-18 -48.25 -8 -57 0 -66Z';
   const silk='M0 -66C16 -48 40 -31 24.25 -14L0 3Q-10 -24 0 -66Z';
   const heart='M0 16.24C-1.62 15.03 -19.8 2.91 -19.8 -10.22C-19.8 -16.89 -14.95 -22.14 -8.89 -22.14C-5.05 -22.14 -2.02 -19.92 0 -16.89C2.02 -19.92 5.05 -22.14 8.89 -22.14C14.95 -22.14 19.8 -16.89 19.8 -10.22C19.8 2.91 1.62 15.03 0 16.24Z';
   const angles=[0,-120,120];
@@ -39,7 +40,6 @@
   function flower(rival){
     const petals=angles.map(angle=>`<g class="bract" transform="rotate(${angle})">
       <path d="${blade}"/>
-      <path class="fold" opacity="0" fill="url(#silk)" d="${silk}"/>
     </g>`).join('');
     return `<g transform="translate(180 ${centre})"><g class="hero" transform="scale(${size})">
       <g fill="${rival?light.gold:brand.red}">${petals}</g>
@@ -105,96 +105,193 @@
     </div>`;
   }
 
-  const openAt=1100,fullSize=1.08,pull=2640,duration=1080;
-  const settle='cubic-bezier(.46,0,.28,1)';
+  // A short time-lapse. The bracts are already separated when the cards
+  // dissolve. Their veins and the three tubes develop before the flowers open.
+  const lift=350,spreadAt=1250,markAt=2420,pull=3620,duration=1080;
+  const fullSize=1.21,settle='cubic-bezier(.46,0,.28,1)';
   const out='cubic-bezier(.18,.78,.23,1)';
   const pose=(x,y,r=1,angle=0,thin=1)=>
     `translate(${x}px,${y}px) rotate(${angle}deg) scale(${r*thin},${r})`;
   let stop;
 
-  // Start the curve just above the paper so the corners round off as it turns.
-  // Both paths have the same commands. The lower corners meet the shoulders.
-  function paperMasks(w){
-    const h=w*1.4;
-    const pt=(x,y)=>`${(x+32)*w/64} ${(y+66)*h/69}`;
-    const top=-h*.2,edge=h*.65;
-    const flat=`M0 ${edge}C0 ${top} 0 ${top} ${w/2} ${top}C${w} ${top} ${w} ${top} ${w} ${edge}L${w} ${h}L${w/2} ${h}L0 ${h}Z`;
-    const petal=bladeEdge(pt)+`L${pt(24.25,-14)}L${pt(0,3)}L${pt(-24.25,-14)}Z`;
-    return [flat,petal].map(path=>({clipPath:`path("${path}")`}));
+  const young='M5 -53C6 -45 10 -43 11 -33C12 -27 9 -15 7 -10C5 -5 2 -3 0 2C-3 -4 -7 -6 -10 -13C-16 -23 -14 -32 -9 -39C-5 -46 2 -46 5 -53Z';
+  const mature='M-2 -66C5 -57 18 -55 23 -41C30 -26 23 -10 15 -6C10 -3 5 -6 0 2C-5 -2 -12 0 -17 -7C-24 -15 -29 -29 -21 -43C-15 -54 -5 -56 -2 -66Z';
+  const pathMotion=CSS.supports('d','path("M0 0Z")');
+  const curve=d=>`path("${d}")`;
+
+  // Put each paper outline in its bract's local coordinates. The side cards
+  // use their outside corners as tips, so their faces never spin or fold in.
+  function paperOutline(i,width){
+    const a=angles[i]*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+    const corners=[[0,-.7],[.5,-.7],[.5,.7],[0,.7],[-.5,.7],[-.5,-.7]];
+    const points=corners.map((_,j)=>{
+      const [u,v]=corners[(j+[0,4,2][i])%6],x=u+Math.sign(a)*1.1;
+      return `${width*(c*x+s*v)} ${width*(c*v-s*x)}`;
+    });
+    return 'M'+points[0]+points.map((p,j)=>{
+      const q=points[(j+1)%6];return `C${p} ${q} ${q}`;
+    }).join('')+'Z';
   }
 
-  // Each card opens straight into its own petal. Only the bases come together.
-  // With four cards the middle pair share the top. With five, each side has a pair.
-  function fanCards(stage,hand,source,{cx,cy,radius,w},rival,move){
+  function liftHand(stage,hand,source,{cx,cy,radius,w},move){
     const n=hand.length,width=Math.min((w-36)/(n*1.1),radius*.56);
-    const lift='cubic-bezier(.3,0,.22,1)',turn=374;
-    const scale=radius*fullSize*69/(66*width*1.4);
-    // Rotate about the centre of each face. In the mark's -66…3 coordinate
-    // range that point is 31.5 units from the heart, along the petal's axis.
-    const reach=radius*fullSize*31.5/66;
-    const masks=paperMasks(width);
+    const start=lift+(n>3?135:0);
     const boxes=source.map(face=>face.getBoundingClientRect());
     for(const [i,face] of hand.entries()){
-      const card=face.cloneNode(true);
-      const side=i-(n-1)/2;
-      const angle=angles[side<=-1?1:side>=1?2:0];
-      const x=cx+Math.sign(angle)*width*1.1;
+      const card=face.cloneNode(true),side=i-(n-1)/2;
+      const x=cx+side*width*1.1,box=boxes[i];
       card.style.setProperty('--cw',width+'px');
       card.setAttribute('aria-hidden','true');
       stage.append(card);
-      const box=boxes[i];
       const from=box?.width?pose(box.x+box.width/2,box.y+box.height/2,box.width/width):pose(x,cy+75,.65);
-      const row=pose(x,cy);
-      const rad=angle*Math.PI/180;
-      const petal=pose(cx+reach*Math.sin(rad),cy-reach*Math.cos(rad),scale,angle,64*1.4/69);
       if(box?.width)move(source[i],0,320,[{opacity:0},{opacity:0}],'linear','none');
-      move(card,0,openAt,[
-        {transform:from,easing:lift},
-        {transform:row,offset:turn/openAt,easing:'cubic-bezier(.38,0,.24,1)'},
-        {transform:petal}
+      // The middle two share a bract in a four-card play. In a five-card
+      // play each outside pair shares one, with the centre card on its own.
+      const axis=side<=-1?-1:side>=1?1:0;
+      move(card,0,start+105,[
+        {transform:from,easing:'cubic-bezier(.3,0,.22,1)'},
+        {transform:pose(x,cy),offset:lift/(start+105),easing:settle},
+        ...(n>3?[{transform:pose(cx+axis*width*1.1,cy),offset:start/(start+105)}]:[]),
+        {transform:pose(cx+axis*width*1.1,cy+(axis ? .02 : -.06)*width)}
       ]);
-      // The extra spacing lasts only while the individual faces are readable.
-      const spacing=(side-Math.sign(angle))*width*1.1;
-      if(spacing)move(card,0,675,[
-        {translate:'-50% -50%',easing:lift},
-        {translate:`calc(-50% + ${spacing}px) -50%`,offset:turn/675,easing:settle},
-        {translate:'-50% -50%'}
-      ]);
-      card.insertAdjacentHTML('beforeend',`<svg class="petal-ink" viewBox="-32 -66 64 69" preserveAspectRatio="none">
-        <rect x="-32" y="-66" width="64" height="69" fill="${rival?light.gold:brand.red}"/>
-        <path fill="url(#silk)" d="${silk}"/></svg>`);
-      const ink=card.lastElementChild;
-      move(ink,415,180,[{opacity:0},{opacity:1}],'ease-in-out');
-      move(ink.querySelector('path'),615,250,[{opacity:0},{opacity:1}],'ease-in-out');
-      move(card,400,390,masks,settle,'forwards');
-      move(card,openAt,55,[{opacity:1},{opacity:0}],'ease-in-out','forwards');
+      // Hide a covered face before the top one dissolves to avoid ghost pips.
+      const covered=(n===4&&i===1)||(n===5&&(i===0||i===3));
+      move(card,covered?start-25:start,covered?25:130,[{opacity:1},{opacity:0}],'ease-in-out');
     }
+    return {width:width*66/(radius*fullSize),start};
   }
 
-  function bloomMark(svg,{x,y,r,cx,cy,radius},move){
-    const hero=svg.querySelector('.hero');
-    const open=pose(x,y,r/66);
-    // The mark takes over at full span, with the same angles and print size.
-    move(hero,openAt-40,40,[{opacity:0},{opacity:1}],'ease-in-out');
-    move(hero,openAt,pull-openAt,[{transform:pose(x,y,r/66*fullSize)},{transform:open}],'ease-in-out');
+  // A curved midrib, alternating lateral veins and a translucent folded edge.
+  // These details live only on the animated print, never on the small icon.
+  function veins(){
+    return `<g class="veins">
+      <path d="M0 0Q-3 -26 -2 -61Q1 -30 0 0" fill="#fff2d4" opacity=".5"/>
+      <g stroke="#fff0d2" stroke-width=".45" fill="none" stroke-linecap="round" opacity=".43">
+        <path d="M-1 -12Q-12 -15 -19 -30M-1 -18Q12 -20 21 -36M-1.6 -27Q-11 -31 -16 -43M-2 -33Q8 -37 14 -47M-2 -42Q-8 -46 -9 -51M-2 -48L6 -53"/>
+        <path stroke-width=".28" d="M-10 -17L-18 -21M-13 -21L-13 -28M9 -22L18 -23M15 -27L16 -33M-9 -32L-16 -35M7 -39L13 -41"/>
+      </g></g>`;
+  }
+
+  function growBracts(hero,{width,start},rival,move){
+    const colour=rival?light.gold:brand.red;
+    const tint=rival?['#d7bd69','#c99a30','#dfa93a']:['#c74571','#b43362','#d65a7b'];
+    hero.querySelectorAll('.bract').forEach((bract,i)=>{
+      const surface=bract.firstElementChild,delay=[0,65,105][i];
+      const span=markAt+480-start;
+      const at=t=>(t-start)/span;
+      const unfurl=at(820+delay*.4),spread=at(1480+delay);
+      const pathFrames=[
+        {d:curve(paperOutline(i,width)),offset:0,easing:'ease-in-out'},
+        {d:curve(young),offset:unfurl,easing:'cubic-bezier(.32,0,.25,1)'},
+        {d:curve(mature),offset:spread},
+        {d:curve(mature),offset:at(markAt),easing:settle},
+        {d:curve(blade)}
+      ];
+      if(pathMotion)move(surface,start,span,pathFrames);
+      move(surface,start,span,[
+        {fill:'#fff3db'},{fill:rival?'#e8d78a':'#e6e2b5',offset:at(start+130)},
+        {fill:rival?'#efcd74':'#ed9897',offset:unfurl},
+        {fill:tint[i],offset:spread},{fill:tint[i],offset:at(markAt)},{fill:colour}
+      ]);
+      const angle=angles[i],bend=[-6,7,-5][i];
+      move(bract,start,span,[
+        {transform:pose(0,0,pathMotion?1:.68,angle,pathMotion?1:.48),easing:settle},
+        {transform:pose(0,0,.97,angle+bend,pathMotion?1:.55),offset:unfurl,easing:'ease-in-out'},
+        {transform:pose(0,0,[1.02,.98,1][i],angle+bend*.63,[.99,1.04,.96][i]),offset:spread},
+        {transform:pose(0,0,1,angle+bend*.35),offset:at(markAt),easing:settle},
+        {transform:pose(0,0,1,angle)}
+      ]);
+      bract.insertAdjacentHTML('beforeend',`<g class="paper-detail"><path fill="url(#tissue)" d="${blade}"/>${veins()}</g>`);
+      const detail=bract.lastElementChild;
+      if(pathMotion)move(detail.firstElementChild,start,span,pathFrames);
+      move(detail,655+delay,markAt+380-655-delay,[
+        {opacity:0},{opacity:1,offset:.24},{opacity:1,offset:.78},{opacity:0}
+      ]);
+      move(detail.querySelector('.veins'),800+delay,610,[
+        {transform:pose(0,0,.72,0,.58),opacity:0},{transform:pose(0,0),opacity:1}
+      ],'ease-in-out');
+    });
+  }
+
+  // Each flower is one tube. Its rim opens at five creases, with the
+  // shallow notches reaching full width after the tips have turned out.
+  function rim(throat,lip,curl){
+    const point=(a,r)=>{
+      const rad=a*Math.PI/180;
+      return (Math.sin(rad)*r).toFixed(3)+' '+(-Math.cos(rad)*r).toFixed(3);
+    };
+    let d='M'+point(-36,throat);
+    for(let i=0;i<5;i++){
+      const a=i*72,r=lip*[1,.96,1.04,.91,.97][i];
+      d+=`C${point(a-25,r)} ${point(a-13,r+curl)} ${point(a,r)}`+
+         `C${point(a+12,r+curl*.6)} ${point(a+27,r)} ${point(a+36,throat)}`;
+    }
+    return d+'Z';
+  }
+  const closed=rim(1.5,1.8,.2),cupped=rim(2.3,4.8,1.3),openRim=rim(4.8,7,1.2);
+  const ribs=Array.from({length:5},(_,i)=>`<path transform="rotate(${72*i})" d="M0 0L2.85 -3.88Q1.2 -1.1 0 0"/>`).join('');
+  function florets(hero,move){
+    const heart=hero.querySelector('.inlay');
+    heart.insertAdjacentHTML('beforebegin',`<g class="truss">
+      <defs>
+        <linearGradient id="tissue" x1="0" y1=".65" x2="1" y2=".35">
+          <stop stop-color="#600127" stop-opacity=".22"/><stop offset=".46" stop-color="#fff4cc" stop-opacity=".19"/>
+          <stop offset=".53" stop-color="#711433" stop-opacity=".08"/><stop offset="1" stop-color="#fff4cc" stop-opacity=".28"/>
+        </linearGradient>
+        <radialGradient id="cream"><stop stop-color="#ce9434"/><stop offset=".31" stop-color="#ffe897"/>
+          <stop offset=".69" stop-color="#fffbe4"/><stop offset="1" stop-color="#fffffb"/></radialGradient>
+        <linearGradient id="tube" x2="0" y2="1">
+          <stop stop-color="#ab4d46" stop-opacity="0"/><stop offset=".46" stop-color="#b75942"/>
+          <stop offset=".84" stop-color="#eeb65c"/><stop offset="1" stop-color="#fff1ad"/>
+        </linearGradient>
+      </defs>
+    </g>`);
+    const truss=heart.previousElementSibling;
+    for(const [i,angle] of angles.entries()){
+      const reach=[10,9,11][i],turn=[9,-16,26][i],start=spreadAt+[0,220,500][i];
+      truss.insertAdjacentHTML('beforeend',`<g transform="rotate(${angle})">
+        <g class="tube">
+          <path fill="url(#tube)" d="M-1 -26Q-4 -15 -1.5 -${reach}L1.5 -${reach}Q-2 -15 0 -26Z"/>
+          <g transform="translate(0 -${reach}) rotate(${turn}) scale(${[1.03,.96,.91][i]})">
+            <path class="rim" d="${openRim}" fill="url(#cream)"/>
+            <g class="throat">
+              <g fill="#c59138" opacity=".46">${ribs}</g>
+              <circle r="1.25" fill="#ac7026"/>
+              <path d="M-.8 -.55h.15M.65 -.92H.8M.2 .6h.15" stroke="#fff8d8" stroke-width=".86" stroke-linecap="round"/>
+            </g>
+          </g>
+        </g>
+      </g>`);
+      const tube=truss.lastElementChild.firstElementChild;
+      const bud=tube.querySelector('.rim');
+      // Keep the base rooted on the midrib as the tube elongates.
+      move(tube,840+i*90,start-840-i*90,[
+        {transform:pose(0,-18.2,.3),opacity:0},{opacity:1,offset:.48},
+        {transform:pose(0,0),opacity:1}
+      ],'ease-in-out');
+      if(pathMotion)move(bud,start,430,[
+        {d:curve(closed)},{d:curve(cupped),offset:.43},{d:curve(openRim)}
+      ],'ease-in-out');
+      else move(bud,start,430,[{transform:'scale(.23)'},{transform:'scale(1)'}],'ease-in-out');
+      move(tube.querySelector('.throat'),start+85,335,[
+        {opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1)'}
+      ],out);
+    }
+    // The heart belongs to the printed mark. Keep the three living flowers
+    // readable first, then let the inlay cover their shared centre.
+    move(truss,markAt,380,[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.72)'}],settle);
+    move(heart,markAt+25,495,[
+      {opacity:0,transform:'scale(.18)'},{opacity:1,offset:.52},{transform:'scale(1)'}
+    ],settle);
+  }
+
+  function bloomMark(svg,{x,y,r},paper,rival,move){
+    const hero=svg.querySelector('.hero'),open=pose(x,y,r/66);
+    move(hero,paper.start,pathMotion?92:210,[{opacity:0},{opacity:1}],'ease-in-out');
+    move(hero,markAt,pull-markAt,[{transform:pose(x,y,r/66*fullSize)},{transform:open}],'ease-in-out');
     move(hero,pull,duration,[{transform:open},{transform:pose(0,0,size)}],settle,'forwards');
-    for(const fold of svg.querySelectorAll('.bract .fold'))move(fold,openAt,1350,[{opacity:1},{opacity:0}]);
-    // The heart opens above the moving paper and meets the printed heart below.
-    const inlay=document.createElementNS(svg.namespaceURI,'svg');
-    inlay.setAttribute('viewBox','-66 -66 132 132');
-    inlay.setAttribute('aria-hidden','true');
-    inlay.append(svg.querySelector('.inlay').cloneNode());
-    const half=radius*fullSize;
-    Object.assign(inlay.style,{position:'absolute',left:cx-half+'px',top:cy-half+'px',width:2*half+'px'});
-    svg.parentElement.append(inlay);
-    move(inlay,550,670,[
-      {transform:'translateY(5%) scale(.04)',opacity:0,easing:'cubic-bezier(.3,0,.22,1)'},
-      {opacity:1,offset:.2},
-      {transform:'translateY(0) scale(1.09)',offset:.5,easing:'ease-in-out'},
-      {transform:'translateY(0) scale(1)',opacity:1,offset:.82},
-      {opacity:1,offset:.91},
-      {transform:'translateY(0) scale(1)',opacity:0}
-    ]);
+    growBracts(hero,paper,rival,move);
+    florets(hero,move);
   }
 
   // Equal-area spiral. The second wave opens farther from the heart, leaving
@@ -202,7 +299,7 @@
   function cascade(svg,{w,h,cx,cy,radius,unit,caption,bayScale},rival,move){
     const tones=petals(rival);
     const area=svg.querySelector('.cascade');
-    const count=Math.min(136,Math.max(54,Math.round(w*h/5400)));
+    const count=Math.min(106,Math.max(46,Math.round(w*h/7100)));
     const spacing=Math.sqrt(w*h/count);
     const reach=Math.hypot(w/2,Math.max(h-cy,cy));
     // Let four of the lower flowers seed the two banks. The same coordinates
@@ -225,15 +322,15 @@
       if(Math.abs(y-caption.y)<caption.h*.7+spacing*.32&&Math.abs(dx)<caption.w*.58+18)continue;
       if(y<72&&x>w-95)continue;
       const k=d/reach,spin=Math.round(theta*36)%120-60;
-      const grow=openAt-80+Math.round(730*k)+i%3*23;
+      const grow=markAt-40+Math.round(600*k)+i%3*23;
       const landing=landings.findIndex(p=>Math.abs(p.x*unit-dx)<spacing*.66&&dy>h*.12&&dy<p.y*unit-25);
-      const fall=landing<0?pull-650+Math.round(360*k)+i%7*54:Math.max(pull-720,grow+470);
-      const color=tones[i%3],scale=spacing*(.145+.173*(i%7)/6)/(66*unit);
+      const fall=landing<0?Math.max(grow+365,pull-600+Math.round(360*k)+i%7*54):Math.max(pull-720,grow+470);
+      const color=tones[i%3],scale=spacing*(.128+.159*(i%7)/6)/(66*unit);
       const px=(dx/unit),py=(dy/unit);
       const bloom=make('use',{href:'#floret',fill:color});
       const end=pose(px,py,scale,spin);
       move(bloom,grow,fall-grow+230,[
-        {transform:pose(px*.21-py*.16,py*.21+px*.16,.008,spin-88),opacity:0,easing:out},
+        {transform:pose(px*.21-py*.16,py*.21+px*.16,.008,spin-39),opacity:0,easing:out},
         {opacity:1,offset:.17},
         {transform:pose(px*.98,py*.98,scale*1.12,spin-5),offset:.46,easing:'ease-in-out'},
         {transform:end,opacity:.95,offset:1-230/(fall-grow+230)},
@@ -288,9 +385,11 @@
     const {width:w,height:h}=stage.getBoundingClientRect();
     const unit=box.width/360;
     // Work backwards from the exact printed frame. No cut or swap of artwork.
-    const cx=w/2,cy=h*.455,radius=Math.min(w*.269,h*.21,167);
-    const x=(cx-box.left)/unit-180,y=(cy-box.top)/unit-centre;
     const caption=title.getBoundingClientRect();
+    const cx=w/2,radius=Math.min(w*.269,h*.21,167);
+    // Leave room above the tallest bract for the title on landscape phones.
+    const cy=Math.max(h*.455,caption.bottom+radius*fullSize*1.02+14);
+    const x=(cx-box.left)/unit-180,y=(cy-box.top)/unit-centre;
     const bayScale=Math.min(w,h*1.24)/box.width;
     const scene={w,h,unit,x,y,cx,cy,radius,r:radius/unit,bayScale,
       caption:{y:caption.top+caption.height/2,h:caption.height,w:caption.width}};
@@ -306,6 +405,7 @@
     function finish(){
       events.abort();
       for(const animation of animations)animation.cancel();
+      svg.querySelectorAll('.paper-detail,.truss').forEach(node=>node.remove());
       layer.replaceChildren();
       layer.removeAttribute('transform');
       stage.replaceChildren(svg);
@@ -347,17 +447,17 @@
       move(item,pull-60+Math.min(i,tips.length-i-1)*42,530,[{transform:'scale(.01)',opacity:0},
         {transform:'scale(1.21)',opacity:1,offset:.65},{transform:'scale(1)'}],out);
     });
-    fanCards(stage,hand,source,scene,rival,move);
-    bloomMark(svg,scene,move);
+    const paper=liftHand(stage,hand,source,scene,move);
+    bloomMark(svg,scene,paper,rival,move);
     cascade(svg,scene,rival,move);
     const phrase=title.querySelector('span');
     const shift=(phrase.offsetWidth-parseFloat(getComputedStyle(title).paddingLeft))/2;
-    move(title,660,960,[
+    move(title,855,990,[
       {opacity:0,transform:`translate(${shift}px,9px)`,easing:out},
       {opacity:1,transform:`translate(${shift}px,0)`,offset:.42,easing:settle},
       {opacity:1,transform:'translate(0,0)'}
     ]);
-    move(phrase,openAt+110,560,[{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],out);
+    move(phrase,spreadAt+110,560,[{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],out);
     move(title,pull-130,370,[{opacity:1},{opacity:0}],'ease-in','forwards');
     move(controls,pull-130,240,[{opacity:1},{opacity:0}],'linear','forwards');
     // Carry the text with the closing edge so it never cuts through a line.

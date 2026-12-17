@@ -590,39 +590,46 @@ async function run() {
         const a=card.getBoundingClientRect(),b=hand[i].getBoundingClientRect();
         return getComputedStyle(card).opacity==='1' && Math.abs(a.x-b.x)<1 && Math.abs(a.y-b.y)<1;
       });
-      // The paper itself makes the full turn. Its tips must stay apart even
-      // before the three fixed petals of the printed mark become visible.
-      const wings=[cards[0],cards.at(-1)],angles=[[],[]];
       const hero=el.querySelector('.hero');
-      // Compare tip to tip. The rotated SVG bounds include empty corners.
-      const [left,right]=[...hero.querySelectorAll('.bract')].slice(1).map(leaf=>
-        new DOMPoint(0,-66).matrixTransform(leaf.getScreenCTM()).x);
-      const span=right-left;
-      let minSpan=Infinity,firstVisible;
-      for(let t=360;t<1140;t+=1000/60){
+      const bracts=[...hero.querySelectorAll('.bract > path')];
+      const flowers=[...hero.querySelectorAll('.rim')];
+      const opacity=selector=>Number(getComputedStyle(hero.querySelector(selector)).opacity);
+      const tips=()=>bracts.map(path=>path.getPointAtLength(0).matrixTransform(path.getScreenCTM()));
+      // The card faces stay upright. The outside corners become the side
+      // tips, remaining on opposite sides throughout the paper transition.
+      let spin=0,minSpan=Infinity;
+      for(let t=350;t<=1000;t+=25){
         seek(t);
-        const tips=wings.map((card,i)=>{
+        for(const card of cards){
           const m=new DOMMatrixReadOnly(getComputedStyle(card).transform);
-          angles[i].push((i?1:-1)*Math.atan2(m.b,m.a)*180/Math.PI);
-          return m.e-m.c*card.offsetHeight/2;
-        });
-        minSpan=Math.min(minSpan,(tips[1]-tips[0])/span);
-        if(!firstVisible&&Number(getComputedStyle(hero).opacity)>0)
-          firstVisible=angles.map(row=>row.at(-1));
+          spin=Math.max(spin,Math.abs(m.b));
+        }
+        const [,l,r]=tips();
+        minSpan=Math.min(minSpan,r.x-l.x);
       }
-      return {aligned,angles,firstVisible,minSpan};
+      seek(870);
+      const young=bracts.map(path=>path.getBBox().width);
+      const sequence=[1200,1530,1760,2200].map(t=>{
+        seek(t);
+        return flowers.filter(f=>f.getBBox().width>9).length;
+      });
+      const widths=bracts.map(path=>path.getBBox().width);
+      const openSpan=tips()[2].x-tips()[1].x;
+      const visible=opacity('.truss')===1&&opacity('.inlay')===0;
+      const clearance=tips()[0].y-el.querySelector('.bloom-title').getBoundingClientRect().bottom;
+      seek(3000);
+      const printed=opacity('.truss')===0&&opacity('.inlay')===1;
+      return {aligned,spin,minSpan,openSpan,young,widths,sequence,visible,printed,clearance};
     });
     assert.ok(sweep.aligned,'Replay must lift the visible winning spread');
-    assert.ok(sweep.minSpan>.6,'The moving cards closed into a bud');
-    assert.ok(sweep.firstVisible?.every(angle=>angle>105),'The mark appeared before the cards opened');
-    for(const angles of sweep.angles){
-      assert.ok(Math.abs(angles[0])<.1 && Math.abs(angles.at(-1)-120)<.1);
-      const steps=angles.slice(1).map((angle,i)=>angle-angles[i]);
-      assert.ok(steps.every(step=>step>=-.01),'A side card reversed direction');
-      assert.ok(steps.slice(1).every((d,i)=>Math.abs(d-steps[i])<2),'A side petal stopped and restarted mid-sweep');
-    }
+    assert.ok(sweep.spin<.01 && sweep.minSpan>sweep.openSpan*.6,'Faces must open directly without spinning into a bud');
+    assert.ok(sweep.widths.every((w,i)=>w>sweep.young[i]*1.5),'All three bracts must unfurl');
+    assert.deepEqual(sweep.sequence,[0,1,2,3],'The flowers must open in succession');
+    assert.ok(sweep.visible && sweep.printed,'Show all three flowers before revealing the heart');
+    assert.ok(sweep.clearance>8,'The title must clear the upper bract');
     await p.tap('.skip-bloom span');
     await p.locator('.skip-bloom').waitFor({state:'hidden'});
+    assert.equal(await stage.locator('.truss,.paper-detail').count(),0);
     assert.equal(await stage.locator('.cascade > *').count(),0);
     assert.equal(await p.locator('.replay-cover').count(),0);
     await p.tap('[data-action=bloom]');
