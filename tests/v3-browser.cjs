@@ -156,7 +156,8 @@ async function run() {
     await p.tap('#close');
     await p.tap('#info .wild-level');
     assert.match(await p.innerText('.match-progress'),/第 1 局 · 第 1 轮/);
-    assert.match(await p.innerText('.match-progress'),/牌库 36 · 弃牌 0/);
+    assert.doesNotMatch(await p.innerText('.match-progress'),/弃牌/);
+    assert.equal(await p.getAttribute('#battle .stock','aria-label'),'牌库剩余 36 张');
     assert.equal(await p.locator('#body .track > .tick').count(),13);
     assert.match(await p.innerText('#body [aria-current=step]'),/对手先攻/);
     await p.tap('#body [data-action=log]');
@@ -264,7 +265,7 @@ async function run() {
       const issues = await p.evaluate(()=>{
         const r = document.querySelector('.felt').getBoundingClientRect(),errors=[];
         const stacks=document.querySelector('#battle .supplies').getBoundingClientRect();
-        const verdict=document.querySelector('#battle .score').getBoundingClientRect();
+        const verdict=document.querySelector('#battle .score')?.getBoundingClientRect();
         if(Math.abs(stacks.x+stacks.width/2-r.x-r.width/2)>1)errors.push('piles off center');
         const levels=document.querySelector('#progress .level-line'),line=levels.getBoundingClientRect();
         const ranks=levels.querySelectorAll('.track > .tick');
@@ -272,7 +273,9 @@ async function run() {
         if([...ranks].some(rank=>{const box=rank.getBoundingClientRect();return !box.width || box.left<line.left || box.right>line.right}))errors.push('level clipped');
         if(line.bottom>r.top+1 && line.left<r.right)errors.push('level line covers table');
         const portrait=innerWidth<=720 && innerHeight>innerWidth;
-        if(!portrait && stacks.bottom>verdict.top)errors.push('piles cover verdict');
+        if(verdict?.height && stacks.bottom>verdict.top)errors.push('deck covers verdict');
+        const battle=document.querySelector('#battle').getBoundingClientRect();
+        if(Math.abs(stacks.y+stacks.height/2-battle.y-battle.height/2)>1)errors.push('off-center deck');
         for(const art of document.querySelectorAll('#battle .pile-art')){
           if(parseFloat(getComputedStyle(art).rotate))errors.push('tilted stack');
         }
@@ -347,12 +350,18 @@ async function run() {
     await click('hint');
     await click('adopt');
     assert.equal(await bloom.count(),0);
-    const piles=()=>p.locator('#battle .supplies [data-count]').evaluateAll(els=>els.map(el=>+el.dataset.count));
-    assert.deepEqual(await piles(),[36,0]);
+    const deck=async count=>{
+      assert.equal(await p.locator('#battle .supplies [data-count]').count(),1);
+      assert.equal(await p.locator('#battle .discard').count(),0);
+      assert.equal(await p.locator('#battle .stock .pile-art b:not([aria-hidden])').innerText(),String(count));
+      assert.equal(await p.evaluate(()=>BayMatch.game.stock.length),count);
+    };
+    await deck(36);
     assert.ok(await p.isVisible('.lane[data-owner="0"].preview.winner strong'));
     assert.match(await p.innerText('#prompt'),/2 swaps/);
     await click('play');
-    assert.deepEqual(await piles(),[36,7]);
+    await deck(36);
+    assert.equal(await p.evaluate(()=>BayMatch.game.discard.length),7);
     assert.ok(await p.isVisible('.lane[data-owner="0"].winner:not(.preview) strong'));
     const foe=await p.locator('.lane[data-owner="1"]').boundingBox();
     const mine=await p.locator('.lane[data-owner="0"]').boundingBox();
@@ -365,6 +374,7 @@ async function run() {
     await p.tap('[data-card="19"]');
     const target=await p.locator('.pile[data-target=deck]').boundingBox();
     assert.ok(target.width>=44&&target.height>=44);
+    assert.match(await p.getAttribute('.pile[data-target=deck]','aria-label'),/Discard and draw.*36 cards/);
     const paths=await p.evaluate(()=>{
       document.querySelector('.pile[data-target=deck]').click();
       return [...document.querySelectorAll('[data-flight]')].map(el=>el.dataset.flight);
@@ -372,13 +382,19 @@ async function run() {
     assert.deepEqual(paths,['discard','turn']);
     assert.equal(await p.locator('#prompt>div .face').count(),2);
     assert.ok(!await p.isVisible('#toast'));
-    assert.deepEqual(await piles(),[35,8]);
+    await deck(35);
     assert.equal(await bloom.count(),0);
     await p.reload();
     assert.equal(await bloom.count(),0);
     await click('skip');
     const collection=await p.evaluate(()=>{
       document.querySelector('[data-action=advance]').click();
+      // Check the squared-up packet before the cards turn and leave the felt.
+      const deck=document.querySelector('.stock .pile-art').getBoundingClientRect();
+      for(const card of document.querySelectorAll('[data-flight=collect]')){
+        card.getAnimations()[0].currentTime=225;
+        if(card.getBoundingClientRect().left<=deck.right)throw Error('Spent cards cover the draw count');
+      }
       return Array.from(document.querySelectorAll('[data-flight]'),el=>{
         if(el.hasAttribute('data-face')||el.getAttribute('aria-hidden')!=='true'||getComputedStyle(el).pointerEvents!=='none')throw Error('Interactive copy');
         return el.dataset.flight;
@@ -386,7 +402,8 @@ async function run() {
     });
     assert.deepEqual(collection,[...Array(7).fill('collect'),'packet']);
     await p.waitForFunction(()=>!document.querySelector('[data-flight]'));
-    assert.deepEqual(await piles(),[35,8],'Gathering the public copies must not discard twice');
+    await deck(35);
+    assert.equal(await p.evaluate(()=>BayMatch.game.discard.length),8,'Gathering the public copies must not discard twice');
     await p.goto(url('play.html?lesson=aces&start=1'));
     await click('play');
     assert.equal(await bloom.count(),1);
@@ -577,7 +594,8 @@ async function run() {
     assert.deepEqual(await stage.locator(':scope > .pc').evaluateAll(cards=>cards.map(c=>c.dataset.face)),
       await p.locator('.last-play .pc').evaluateAll(cards=>cards.map(c=>c.dataset.face)));
     assert.equal(await stage.evaluate(el=>el.offsetWidth===innerWidth&&el.offsetHeight===innerHeight),true);
-    assert.equal(await stage.locator('.cascade > path').count(),5);
+    assert.equal(await stage.locator('.cascade > path').count(),2);
+    assert.equal(await stage.locator('.garden .loose').count(),3);
     assert.equal(await stage.locator('.cascade use').count(),0,'Only single bracts should drift past the mark');
     assert.equal(await stage.locator('.hero path').count(),4,'Three bracts and one continuous centre');
     // Scrub the actual Web Animations clock, independent of the host frame rate.
@@ -647,6 +665,14 @@ async function run() {
         });
       const curtain=el.getAnimations().find(a=>a.onfinish).effect.getComputedTiming();
       const lastEnd=Math.max(...animations.map(a=>a.effect.getComputedTiming().endTime));
+      const turn=()=>new DOMMatrixReadOnly(getComputedStyle(hero.querySelector('.bract')).transform);
+      const banks=[...el.querySelectorAll('.garden .loose')];
+      const atBank=()=>banks.map(p=>new DOMMatrixReadOnly(getComputedStyle(p).transform).f);
+      const roots=atBank();
+      seek(1970);
+      const lifts=atBank().every((y,i)=>y<roots[i]-4);
+      const rotating=turn().b>.4 && Math.abs(centre.getScreenCTM().b)<.001;
+      seek(1750);
       // Track the base of each bract independently of its changing angle.
       const loose=[...el.querySelectorAll('.cascade > path')];
       const heights=()=>loose.map(p=>p.getScreenCTM().f);
@@ -659,8 +685,10 @@ async function run() {
         prev=next;
       }
       falling &&= prev.every((y,i)=>y>start[i]+20);
+      const registered=Math.abs(turn().a+.5)<.01 && Math.abs(turn().b-Math.sqrt(3)/2)<.01;
       seek(1500);
       return {aligned,spin,minSpan,openSpan,young,widths,sequence,separate,flat,continuous,printed,still,falling,clearance,
+        rotating,registered,lifts,
         pull:curtain.delay,end:curtain.endTime,lastEnd};
     });
     assert.ok(sweep.aligned,'Replay must lift the visible winning spread');
@@ -672,6 +700,8 @@ async function run() {
     assert.ok(sweep.printed,'The merged outline must match the printed heart');
     assert.ok(sweep.still,'Hold the completed heart and caption still for at least 450 ms');
     assert.ok(sweep.falling,'The rising skyline must not pull loose bracts upwards');
+    assert.ok(sweep.lifts,'The corner bracts should rise away from the banks');
+    assert.ok(sweep.rotating && sweep.registered,'Rotate the petals by one third while the heart stays upright');
     assert.ok(sweep.end-sweep.pull>=500 && sweep.end<=2500,'Leave a smooth pullback within a short finale');
     assert.ok(sweep.lastEnd<=sweep.end,'No effects should be cut short by the return to the report');
     assert.ok(sweep.clearance>8,'The title must clear the upper bract');
@@ -682,7 +712,7 @@ async function run() {
     assert.equal(await p.locator('.replay-cover').count(),0);
     await p.tap('[data-action=bloom]');
     const drift=await stage.evaluate(async el=>{
-      const art=[...el.querySelectorAll('.hero,.garden > g,.cascade > path')];
+      const art=[...el.querySelectorAll('.hero,.garden > g,.loose')];
       const rect=()=>art.flatMap(node=>{
         const {x,y,width,height}=node.getBoundingClientRect();
         return [x,y,width,height];

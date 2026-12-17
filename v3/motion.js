@@ -145,16 +145,13 @@
 
   function capture(){
     stop();
-    const supplies=document.querySelector('#battle .supplies');
-    if(!canMove()||!supplies)return null;
+    const stock=document.querySelector('#battle .stock');
+    if(!canMove()||!stock)return null;
     const faces=selector=>new Map(Array.from(document.querySelectorAll(selector),el=>[el.dataset.face,box(el)]));
-    const pile=type=>{
-      const stack=supplies.querySelector('.'+type);
-      return {...box(stack.querySelector('.pile-art')),type,count:Number(stack.dataset.count)};
-    };
     return {
       tied:!!document.querySelector('#progress .tick.mine.theirs'),
-      deck:pile('stock'),discard:pile('discard'),center:box(document.querySelector('#battle .score')),
+      deck:{...box(stock.querySelector('.pile-art')),type:'stock',count:Number(stock.dataset.count)},
+      edge:stock.closest('.felt').getBoundingClientRect().right,
       seats:faces('.seat .pc[data-face]'),
       battle:faces('#battle .lane:not(.preview) .spread .pc[data-face]'),
       backs:Array.from(document.querySelectorAll('#rival .backs > .back'),box)
@@ -168,16 +165,17 @@
       if(temporary)el.remove();
     };
   }
-  // Only cards that left the DOM need a temporary copy. Keep these out of the
-  // board, keyboard order, accessibility tree and all card identity queries.
-  function copy(from,flight){
+  // Temporary copies never enter the keyboard order, accessibility tree
+  // or any query for the identity of a playable card.
+  function copy(from,flight,local){
     const el=from.type?document.createElement('span'):from.el.cloneNode(true);
-    if(from.type)el.className=from.type==='discard'?'pile-art sealed':'pc back';
+    if(from.type)el.className='pc back';
     el.dataset.flight=flight;
     el.removeAttribute('data-face');
     el.setAttribute('aria-hidden','true');
-    el.style.cssText=`position:fixed;pointer-events:none;z-index:8;--cw:${from.w}px;--tile:${from.w}px;left:${from.x-from.w/2}px;top:${from.y-from.w*.7}px`;
-    document.body.append(el);
+    const {layer,left,top}=local||{layer:document.body,left:0,top:0};
+    el.style.cssText=`position:${local?'absolute':'fixed'};pointer-events:none;z-index:${local?0:8};--cw:${from.w}px;left:${from.x-left-from.w/2}px;top:${from.y-top-from.w*.7}px`;
+    layer.append(el);
     return el;
   }
   const shift=(a,b,f=1)=>`${(a.x-b.x)*f}px ${(a.y-b.y)*f}px`;
@@ -227,12 +225,23 @@
   }
   function give(from,to){
     const peak={x:(from.x+to.x)*.5,y:(from.y+to.y)*.5-Math.min(44,from.w*.46)};
-    animate(copy(from,to.type||'trade'),[
+    animate(copy(from,'trade'),[
       {translate:'0 0',scale:'1',rotate:'0deg'},
       {translate:shift(peak,from),scale:String((from.w+to.w)*.54/from.w),rotate:'-8deg',offset:.45},
       {translate:shift(to,from),scale:String(to.w/from.w),rotate:'0deg',opacity:1,offset:.93},
       {translate:shift(to,from),scale:String(to.w/from.w),opacity:0}
     ],285,0,true,'cubic-bezier(.39,.08,.26,1)');
+  }
+  // A spent card leaves along the right edge of the felt. It never lands
+  // on the draw stack or crosses into the log on a wide table.
+  function discard(from,{deck,edge}){
+    const end={x:edge-deck.w*.6,y:from.y+(deck.y-from.y)*.57};
+    const mid={x:(from.x+end.x)*.5,y:(from.y+end.y)*.5-from.w*.32};
+    animate(copy(from,'discard'),[
+      {translate:'0 0',scale:'1',rotate:'0deg',opacity:1},
+      {translate:shift(mid,from),scale:'.78',rotate:'5deg',opacity:.9,offset:.52},
+      {translate:shift(end,from),scale:String(deck.w/from.w),rotate:'9deg',opacity:0}
+    ],280,0,true,'cubic-bezier(.36,0,.4,1)');
   }
   // A marker is exactly one grid cell wide. Use that width for every
   // step, even when a player passes the other or falls back from Ace.
@@ -266,7 +275,7 @@
     animate(pile.el,[{scale:'1'},{scale:'.91',offset:.32},{scale:'1'}],180,delay);
   }
   function countChange(before,pile,delay){
-    const el=pile.el.closest('.stack').querySelector('b');
+    const el=pile.el.querySelector('b');
     // The accessible count updates with the game. Visually switch digits
     // at contact, even when the player interrupts a flight to act again.
     const old=el.cloneNode(false);
@@ -278,21 +287,23 @@
     settlePile(pile,delay);
   }
   function collect(prev,next){
-    // The rules have already discarded these plays at resolution. Gather the
-    // public copies once, including when they have since been shuffled back in.
+    // These cards have already been scored. Only their public copies move.
     const cards=[...prev.battle.values()];
-    const dest=next.discard.count<cards.length?next.deck:next.discard;
+    // Keep collecting faces below the count even as they cross the midline.
+    const layer=next.deck.el.closest('#battle');
+    const {left,top}=layer.getBoundingClientRect();
     const width=Math.min(74,cards[0].w*.76);
-    // The verdict sits below both hands on phones. Gather on the line of play.
-    const stack={x:prev.center.x,y:cards.reduce((sum,c)=>sum+c.y,0)/cards.length};
-    const hinge={x:stack.x+(dest.x-stack.x)*.36,y:stack.y+(dest.y-stack.y)*.55};
+    // Fold the two plays together, then turn them away from the draw stack.
+    const gap=prev.deck.w*.5+width*.74+8;
+    const stack={x:prev.deck.x+gap,y:cards.reduce((sum,c)=>sum+c.y,0)/cards.length};
+    const hinge={x:stack.x+Math.min(width*.65,(next.edge-stack.x)*.3),y:stack.y};
     // Close the fan first. Once squared up, all cards turn together instead
     // of chasing one another across the other player's hand.
     for(const [i,card] of cards.entries()){
       const d=i-(cards.length-1)*.5;
       const rest={x:stack.x+d*width*.043,y:stack.y-d*.85};
       const angle=(d*1.65)+'deg',scale=String(width/card.w);
-      animate(copy(card,'collect'),[
+      animate(copy(card,'collect',{layer,left,top}),[
         {translate:'0 0',scale:'1',rotate:'0deg',easing:'cubic-bezier(.38,.04,.24,1)'},
         {translate:shift(rest,card),rotate:angle,scale,offset:.49+i*.014},
         {translate:shift(rest,card),rotate:angle,scale,offset:.68,easing:'ease-in'},
@@ -300,17 +311,16 @@
         {translate:shift(hinge,card),rotate:'-6deg',scale:`.015 ${width*.74/card.w}`,opacity:0}
       ],356,0,true,'linear');
     }
-    animate(copy(dest,'packet'),[
-      {translate:shift(hinge,dest),scale:`.02 ${width*.74/dest.w}`,rotate:'-6deg',opacity:0},
+    const packet={...hinge,w:width*.74,type:'back'};
+    const end={x:next.edge-packet.w*.6,y:stack.y-packet.w*.28};
+    animate(copy(packet,'packet'),[
+      {translate:'0 0',scale:'.02 1',rotate:'-6deg',opacity:0},
       {opacity:1,offset:.04},
-      {translate:'0 0',scale:'1',rotate:'0deg',opacity:1,offset:.93},
-      {translate:'0 0',scale:'1',rotate:'0deg',opacity:0}
-    ],186,350,true,'cubic-bezier(.18,.6,.34,1)');
-    settlePile(dest,502);
-    // Keep the two piles visible as the new lanes arrive.
-    for(const lane of document.querySelectorAll('#battle .lane'))animate(lane,[{opacity:0},{opacity:1}],190,200);
-    animate(next.center.el,[{opacity:0},{opacity:1}],140,390);
-    return 536;
+      {translate:shift(end,packet,.26),scale:'.94',rotate:'0deg',opacity:.92,offset:.34},
+      {translate:shift(end,packet),scale:'.66',rotate:'6deg',opacity:0}
+    ],230,350,true,'cubic-bezier(.27,.08,.34,1)');
+    for(const lane of document.querySelectorAll('#battle .lane'))animate(lane,[{opacity:0},{opacity:1}],160,420);
+    return 580;
   }
   // The before/after table contains all necessary information. In particular,
   // never look up a rival's hand, a blind index or the next card in the deck.
@@ -339,20 +349,17 @@
       land(landed,combat,205+playDelay);
       busy=270+playDelay;
     }
-    // A discard and draw changes the two counts. Public and blind exchanges,
-    // including a skipped swap, never take a card from the stock.
+    // Public trades, blind swaps and skips leave the stock unchanged.
     const exchange=next.battle.size&&prev.battle.size===next.battle.size;
-    const usedDeck=prev.deck.count!==next.deck.count||prev.discard.count!==next.discard.count;
+    const usedDeck=prev.deck.count!==next.deck.count;
     const sent=exchange&&[...prev.seats.keys()].find(id=>!next.seats.has(id));
     const blind=sent&&!usedDeck&&prev.backs.at(-1);
     const hiddenDraw=exchange&&usedDeck&&!sent&&combat?.actor===1&&combat.refreshes?.at(-1)?.source.zone==='hand';
-    const recycled=next.discard.count<prev.discard.count||next.deck.count>prev.deck.count;
-    if(sent)give(prev.seats.get(sent),blind||prev.discard);
-    if(hiddenDraw&&prev.backs.length)give(prev.backs.at(-1),prev.discard);
+    if(sent&&blind)give(prev.seats.get(sent),blind);
+    else if(sent)discard(prev.seats.get(sent),next);
+    if(hiddenDraw&&prev.backs.length)discard(prev.backs.at(-1),next);
     const drawStart=clearing?420:landed?190:exchange?105:0;
-    if(prev.discard.count!==next.discard.count)countChange(prev.discard,next.discard,exchange?240:landed?220:350);
-    if(prev.deck.count!==next.deck.count)countChange(prev.deck,next.deck,drawStart);
-    if(recycled&&!clearing)give(prev.discard,next.deck);
+    if(usedDeck)countChange(prev.deck,next.deck,drawStart);
     const draws=[[],[]];
     for(const [id,to] of next.seats){
       if(prev.seats.has(id))move(prev.seats.get(id),to);

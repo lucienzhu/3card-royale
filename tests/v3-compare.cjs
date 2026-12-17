@@ -64,7 +64,11 @@ function expectComparison(html, mode, a, sign, b) {
 }
 
 const { game, click, html } = table();
-assert.match(html(), />VS</);
+function expectDeckOnly(){
+  assert.match(html(),new RegExp(`class="stock" data-count="${game.stock.length}"`));
+  assert.doesNotMatch(html(),/>VS<|class="score[ "]|class="discard/);
+}
+expectDeckOnly();
 assert.match(html('#rival'), /--count:5/);
 const before = game.save();
 click({ plan: '0' });
@@ -79,7 +83,7 @@ assert.match(html(), /可换 <em>1<\/em> 次/);
 assert.deepEqual(faces(html(), true), [43, 13]); // ♦6 and ♥2 played as ♦K
 assert.deepEqual(faces(html()), [41, 42, 43, 48, 49, 13]);
 click({ card: '19' }); // an invalid four-card selection
-assert.match(html(), />VS</);
+expectDeckOnly();
 assert.doesNotMatch(html(), /compare|verdict|decisive|winner/);
 click({ card: '19' });
 assert.deepEqual(game.save(), before, 'previews never modify the match');
@@ -90,7 +94,7 @@ expectComparison(html(), 'rank', '6', '&lt;', 'K');
 click({ action: 'skip' });
 assert.equal(game.phase, 'resolved');
 click({ action: 'advance' });
-assert.match(html(), />VS</);
+expectDeckOnly();
 click({ action: 'last' });
 expectComparison(html('#body'), 'rank', '6', '&lt;', 'K');
 assert.deepEqual(faces(html('#body'), true), [43, 13]);

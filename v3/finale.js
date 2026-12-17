@@ -57,13 +57,16 @@
   // Frame the water from the near bank. Keep the bridge and the sail clear.
   // Each spray is cropped by the print, with the larger one on the left.
   const sprays=[[[4,177,23,-13],[24,176,14,21],[39,182,10,40]],[[355,177,18,-29],[341,184,9,9]]];
-  // Launch offsets in flower radii, landing poses in print coordinates.
+  // Two bracts fall from the mark. The other three travel with the near
+  // bank, so their small arcs stay attached to the corners during the pull.
   const drift=[
-    {dx:-1.10,dy:-.53,x:55,y:168,length:8,angle:58,tone:1,lag:0},
-    {dx:-.84,dy:-.22,x:75,y:179,length:6,angle:-66,tone:2,lag:80},
-    {dx:-.57,dy:-.16,x:113,y:166,length:5,angle:71,tone:2,lag:155},
-    {dx:.61,dy:-.42,x:287,y:176,length:6,angle:-55,tone:1,lag:60},
-    {dx:.95,dy:-.88,x:331,y:175,length:7,angle:38,tone:2,lag:120}
+    {dx:-.86,dy:-.36,x:113,y:166,length:5,angle:71,tone:2,lag:70},
+    {dx:.79,dy:-.6,x:287,y:176,length:6,angle:-55,tone:1,lag:20}
+  ];
+  const breeze=[
+    {bank:0,sx:14,sy:173,rise:29,x:55,y:168,length:8,angle:58,tone:1,lag:0},
+    {bank:0,sx:35,sy:178,rise:17,x:75,y:179,length:6,angle:-66,tone:2,lag:105},
+    {bank:1,sx:366,sy:154,rise:15,x:331,y:175,length:7,angle:38,tone:2,lag:45}
   ];
   function foreground(rival){
     const tones=rival?['#ba8418',light.gold,'#f1c766']:[light.redDeep,brand.red,'#e68098'];
@@ -72,11 +75,12 @@
       <path fill="${tones[i%2?1:2]}" transform="rotate(9) scale(.87 1)" d="${mature}"/>
       <path fill="${tones[i%2?2:1]}" transform="rotate(91) scale(1 .86)" d="${mature}"/>
       <circle fill="#fff3cc" r="7"/></g>`;
-    const banks=sprays.map(group=>`<g clip-path="url(#shore)">${group.map(flower).join('')}</g>`).join('');
-    const pieces=drift.map(({x,y,length,angle,tone})=>`<path fill="${tones[tone]}" d="${mature}"
-      transform="translate(${x} ${y}) rotate(${angle}) scale(${length/66*.72} ${length/66})"/>`).join('');
+    const piece=({x,y,length,angle,tone})=>`<path class="loose" fill="${tones[tone]}" d="${mature}"
+      transform="translate(${x} ${y}) rotate(${angle}) scale(${length/66*.72} ${length/66})"/>`;
+    const banks=sprays.map((group,i)=>`<g clip-path="url(#shore)">${group.map(flower).join('')}
+      ${breeze.filter(p=>p.bank===i).map(piece).join('')}</g>`).join('');
     return `<g class="garden">${banks}</g>
-      <g class="cascade">${pieces}</g>`;
+      <g class="cascade">${drift.map(piece).join('')}</g>`;
   }
   // The hero, shoreline and city are also the static still for the report and reduced motion.
   function art(rival,dark=false){
@@ -202,6 +206,11 @@
         {transform:pose(0,0,1,angle+bend*.35),offset:at(markAt),easing:settle},
         {transform:pose(0,0,1,angle)}
       ]);
+      // Each bract takes its neighbour's place. Rotating around their shared
+      // base keeps both the heart and the final printed bounds unchanged.
+      move(bract,release,pull+duration-release,[
+        {transform:pose(0,0,1,angle)},{transform:pose(0,0,1,angle+120)}
+      ],'cubic-bezier(.42,0,.27,1)','forwards');
     });
   }
 
@@ -272,6 +281,20 @@
     move(hero,pull,duration,[{transform:open},{transform:pose(0,0,size)}],settle);
     growBracts(hero,paper,rival,move);
     florets(hero,rival,move);
+  }
+  function liftFromBank(garden,move){
+    garden.querySelectorAll('.loose').forEach((path,i)=>{
+      const {sx,sy,rise,x,y,length,angle,lag}=breeze[i];
+      const start=release+lag,turn=Math.sign(x-sx);
+      // Sample a continuous arc. The petal keeps moving sideways at its apex.
+      const frames=Array.from({length:17},(_,j)=>{
+        const t=j/16,arc=4*t*(1-t);
+        const scale=length/66*(1+.6*arc);
+        return {transform:pose(sx+(x-sx)*t,sy+(y-sy)*t-rise*arc,
+          scale,angle-turn*113*(1-t),.72-.13*arc),opacity:Math.min(1,t*5)};
+      });
+      move(path,start,pull+duration-start,frames,'cubic-bezier(.23,.05,.33,1)');
+    });
   }
 
   // Follow the camera sideways on wide screens, but fall in screen space.
@@ -374,7 +397,8 @@
     const garden=svg.querySelector('.garden');
     from(garden.firstElementChild,pose(-box.left/unit,waterline,bayScale));
     from(garden.lastElementChild,pose((w-box.left)/unit-360*bayScale,waterline,bayScale));
-    move(garden,pull+100,380,[{transform:pose(0,12),opacity:0},{transform:pose(0,0),opacity:1}],settle);
+    move(garden,lift,420,[{transform:pose(0,8),opacity:0},{transform:pose(0,0),opacity:1}],settle);
+    liftFromBank(garden,move);
     const paper=liftHand(stage,hand,source,scene,move);
     bloomMark(svg,scene,paper,rival,move);
     cascade(svg.querySelector('.cascade'),scene,move);

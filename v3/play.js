@@ -232,12 +232,13 @@
       `<div class="${cls}" style="${style}">${content}</div>`;
   }
   function supplies(){
-    const stack=(type,label,count)=>`<span class="stack ${type}" data-count="${count}" title="${label} ${count}">
-      <span class="pile-art" aria-hidden="true"></span><span class="pile-meta"><span>${label}</span><b>${count}</b></span></span>`;
-    const stock=stack('stock',t('牌库','Deck'),g.stock.length);
-    return `<div class="supplies">
-      ${zone(destinations(),'deck','pile',t('弃掉所选的牌，摸一张新牌','Discard and draw'),stock)}
-      ${stack('discard',t('弃牌','Discard'),g.discard.length)}</div>`;
+    const count=g.stock.length;
+    const left=t(`牌库剩余 ${count} 张`,`${count} ${count===1?'card':'cards'} left in the deck`);
+    const draw=t(`弃掉所选的牌，摸一张新牌。${left}`,`Discard and draw. ${left}`);
+    const targets=destinations();
+    const stock=`<span class="stock" data-count="${count}" ${targets.has('deck')?'aria-hidden="true"':`role="img" aria-label="${left}" title="${left}"`}>
+      <span class="pile-art"><b>${count}</b></span></span>`;
+    return `<div class="supplies">${zone(targets,'deck','pile',draw,stock)}</div>`;
   }
   function duel(owner,m,result,side){
     const active=g.currentActor()===owner&&!g.lastCombat;
@@ -253,7 +254,7 @@
   }
   // Show the consequence here. Replay keeps the full comparison for review.
   function verdict(result,attack,defense){
-    if(!result)return comparator(null);
+    if(!result)return '';
     const {winner,mode,values,delta}=result;
     const preview=!g.lastCombat,defender=1-attack,n=Math.abs(delta);
     const state=preview?'forecast':'settled';
@@ -508,7 +509,6 @@
     }).join('');
     return `<section class="match-progress"><div class="progress-head"><b>${roundLabel(g)} · ${t('第 '+(g.battleIndex+1)+' 手','Play '+(g.battleIndex+1))}</b><span>${phaseName()}</span></div>${roundSteps()}
       <p>${t('本局花牌','Wild')} ${face(wild())} · ${turn}</p>
-      <p>${t('牌库','Deck')} ${g.stock.length} · ${t('弃牌','Discard')} ${g.discard.length}</p>
       <p class="wound-total">${t('伤势','Wounds')}${g.players.map((player,i)=>
         `<span class="${i?'theirs':'mine'}">${levelDot}${who(i)} ${player.table.length}/5</span>`).join('')}</p>
       <div class="level-line">${levelLine({full:true})}</div>

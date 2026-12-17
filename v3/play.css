@@ -35,27 +35,25 @@ body{--bar:66px;--pad:clamp(12px,1.75vw,26px);--edge:var(--line);--dock:94px;bac
 @keyframes remaining{to{transform:scaleX(0)}}
 button.backs{position:relative;isolation:isolate}
 button.backs:before,button.pile:before{content:"";position:absolute;inset:-6px -9px;outline:2px solid var(--leaf);border-radius:10px;background:var(--green-tint);z-index:-1}
-button.pile{color:var(--leaf)}
+button.pile:before{inset:0;outline-width:1.5px}
 @media(hover:hover){button.backs:hover:before,button.pile:hover:before{outline-width:3px}.pick[data-target]:hover .pc:before{border-width:3px}}
 
 .seat{position:relative;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;min-height:0}
 .player,.sort{position:absolute;z-index:3}
 .sort{right:3.1%;top:9%;font-size:13px;color:var(--muted);line-height:1.65}
-.table-center{display:grid;justify-items:center;align-items:center;gap:clamp(14px,2.5cqh,26px)}
-.table-center .score{min-height:clamp(44px,5.4cqw,62px);display:grid;align-content:center;justify-items:center}
-.supplies{display:flex;align-items:center;gap:clamp(14px,2.1cqw,26px);--tile:min(3.3cqw,5.3cqh,38px);font-size:clamp(11px,1.28cqw,13px);color:var(--muted)}
+.table-center{display:grid;align-self:stretch;place-items:center;grid-template-rows:1fr auto 1fr}
+.table-center .score{grid-row:3;display:grid;align-content:center;justify-items:center}
+.supplies{grid-row:2;z-index:1;--tile:clamp(24px,min(3.45cqw,5.3cqh),38px)}
 .felt:has(.petal-flight) .supplies{background:var(--mat);box-shadow:0 0 6px 4px var(--mat)}
-.pile{position:relative;isolation:isolate}
-.stack{display:flex;align-items:center;gap:clamp(5px,.7cqw,10px)}
-.pile-art{width:var(--tile);aspect-ratio:5/7;position:relative;display:block;flex:none;border-radius:10% / 7%;
-  background:var(--face);box-shadow:inset 0 0 0 1px #242c2024,0 1px #dfdfd7,0 2px #a5aa9e80,0 3px #f4f4ec,0 4px #a5aa9e77,0 5px 7px #1e231c1a}
-.stock .pile-art{background:url(petal.svg) center/49% auto no-repeat,var(--stock)}
-.discard .pile-art:after,.pile-art.sealed:after{content:"";position:absolute;inset:0;background:url(petal.svg) center/49% auto no-repeat;filter:grayscale(1);opacity:.4}
-.stack[data-count="0"] .pile-art{background:none;box-shadow:none;border:1px dashed var(--slot-edge)}
-.stack[data-count="0"] .pile-art:after{display:none}
-.pile-meta{position:relative;display:grid;gap:3px;justify-items:start;line-height:1.15;white-space:nowrap}
-.pile-meta b{font:800 clamp(16px,2.1cqw,22px)/1 Rank,Arial,sans-serif;color:var(--ink);min-width:1.25em;text-align:left;font-variant-numeric:tabular-nums}
-.pile-meta b[aria-hidden]{position:absolute;left:0;bottom:0}
+.pile{position:relative;isolation:isolate;display:grid;place-items:center;
+  min-width:44px;min-height:44px;padding:5px 8px 7px}
+.stock .pile-art{
+  width:var(--tile);aspect-ratio:5/7;display:grid;place-items:center;border-radius:10% / 7%;
+  background:var(--stock);color:#59421d;
+  box-shadow:inset 0 0 0 1px #916e242e,0 1px #fff3d7,0 2px #ab915872,0 3px #f7edd9,0 4px #a78e5466,0 5px 6px #1023191a
+}
+.pile-art b{grid-area:1/1;font:650 calc(var(--tile)*.53)/1 var(--ui);font-variant-numeric:tabular-nums}
+.stock[data-count="0"] .pile-art{background:none;color:var(--muted);box-shadow:none;outline:1px dashed var(--slot-edge)}
 .sort button{font-size:13px;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 9px;border-radius:10px}
 .sort button .i{width:16px;height:16px}
 .player{left:3.1%;top:9%;font-size:16px}
@@ -461,19 +459,11 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
    #battle .spread.long{gap:0}
    #battle .spread.long .pc+.pc{margin-left:calc(-.48 * var(--cw))}
    .table-center{display:contents}
-   /* The prompt already announces the outcome. Keep its measured origin
-      at the table center for collecting the played cards. */
-   #battle .score{grid-area:2/1;min-height:0;clip-path:inset(50%)}
-   .supplies{
-     grid-area:2/1;z-index:1;background:var(--mat);padding:0 4cqw;
-     --tile:clamp(16px,5.5cqw,23px);gap:clamp(20px,6cqw,32px)
-   }
-   .stack{gap:6px;min-height:44px}
-   .pile-art{box-shadow:inset 0 0 0 1px #242c201c,0 1px #dfdfd7,0 2px #a5aa9e80,0 2px 4px #1e231c18}
-   .pile-meta>span{position:absolute;clip-path:inset(50%)}
-   .pile-meta b{font:600 clamp(13px,3.6cqw,16px)/1 var(--ui);font-variant-numeric:tabular-nums;color:var(--muted)}
-   button.pile:before{inset:4px -7px;outline-width:1.5px}
-   button.pile:after{content:"";position:absolute;inset:0 -6px}
+   /* The prompt already announces the outcome on phones. */
+   #battle .score{display:none}
+   .supplies{grid-area:2/1;background:var(--mat);padding:0 10px;--tile:clamp(23px,min(6.6cqw,4.5cqh),28px)}
+   #battle:has([data-flight=collect]) .supplies{background:transparent}
+   .pile{padding:0 6px 2px}
    #actions .btn[data-action=skip]{border:0;background:none;color:var(--muted)}
    @media(max-height:680px){
      body{--bar:44px;--dock:calc(78px + env(safe-area-inset-bottom))}
@@ -514,18 +504,9 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  #progress .track{--axis:6px;--diameter:10px;--label:14px;height:26px;font-size:11px}
  #progress .tick.mine.theirs{--diameter:12px}
  #home,#info button{min-height:var(--bar)}
- .table-center{gap:min(4cqh,11px)}
- .table-center .score{min-height:32px}
- .supplies{--tile:min(3.1cqw,9cqh);gap:clamp(8px,1.45cqw,15px)}
- .stack{flex-direction:row;min-width:0;gap:3px}
- .pile-meta>span{position:absolute;clip-path:inset(50%)}
- .pile-meta b{font-size:clamp(12px,1.7cqw,15px)}
- button.pile:before{inset:-4px -3px}
- /* Leave room for a tap even on a short landscape table. */
- button.pile:after{content:"";position:absolute;inset:-8px -4px}
- #battle .verdict{font-size:clamp(12px,2cqw,16px);gap:2px}
- .verdict small,.verdict:lang(en) small{font-size:10px}
- .verdict .i{display:none}
+ #battle .score{display:none}
+ .supplies{--tile:clamp(21px,8cqh,26px)}
+ .pile{padding:0 6px 2px}
  @media(width<640px){
    .player .emblem{display:none}
  }
