@@ -31,7 +31,8 @@
 
   // All three leaves hinge at the same point, including on the printed result.
   // Local (0,0) is (60,69) in petal.svg. The two side leaves fold up into a bud.
-  const blade='M-24.25 -14C-40 -31 -16 -48 0 -66C16 -48 40 -31 24.25 -14L0 3Z';
+  const bladeEdge=p=>`M${p(-24.25,-14)}C${p(-40,-31)} ${p(-16,-48)} ${p(0,-66)}C${p(16,-48)} ${p(40,-31)} ${p(24.25,-14)}`;
+  const blade=bladeEdge((x,y)=>x+' '+y)+'L0 3Z';
   const heart='M0 16.24C-1.62 15.03 -19.8 2.91 -19.8 -10.22C-19.8 -16.89 -14.95 -22.14 -8.89 -22.14C-5.05 -22.14 -2.02 -19.92 0 -16.89C2.02 -19.92 5.05 -22.14 8.89 -22.14C14.95 -22.14 19.8 -16.89 19.8 -10.22C19.8 2.91 1.62 15.03 0 16.24Z';
   const angles=[0,-120,120];
   const horizon=184, centre=74, size=.76;
@@ -104,18 +105,31 @@
     </div>`;
   }
 
-  const pull=3320,duration=850;
-  const settle='cubic-bezier(.65,0,.23,1)';
+  const pull=3090,duration=1080;
+  const settle='cubic-bezier(.46,0,.28,1)';
   const out='cubic-bezier(.18,.78,.23,1)';
   const pose=(x,y,r=1,angle=0,thin=1)=>
     `translate(${x}px,${y}px) rotate(${angle}deg) scale(${r*thin},${r})`;
   let stop;
+
+  // Fold the paper to the very same Bézier outline the SVG will open.
+  // Both paths have the same commands. The lower corners meet the shoulders.
+  function paperMasks(w){
+    const h=w*1.4;
+    const pt=(x,y)=>`${(x+32)*w/64} ${(y+66)*h/69}`;
+    const flat=`M0 0C0 0 0 0 ${w/2} 0C${w} 0 ${w} 0 ${w} 0L${w} ${h}L${w/2} ${h}L0 ${h}Z`;
+    const folded=bladeEdge(pt)+`L${pt(24.25,-14)}L${pt(0,3)}L${pt(-24.25,-14)}Z`;
+    return [flat,folded].map(path=>({clipPath:`path("${path}")`}));
+  }
+  const foldedLeaf=side=>side?{length:.7,thin:.58,angle:side*25.2}:{length:.87,thin:.67,angle:0};
 
   // Use the actual last spread, including the played rank of a wild card.
   // A fourth or fifth card folds behind a side leaf, never a fourth petal.
   function gather(stage,hand,source,{cx,cy,radius,w,h},move){
     const n=hand.length,width=Math.min((w-36)/(n*1.1),radius*.76,h*.17);
     const bottom=cy+width*.63;
+    const masks=paperMasks(width);
+    const boxes=source.map(face=>face.getBoundingClientRect());
     for(const [i,face] of hand.entries()){
       const card=face.cloneNode(true);
       const side=i-(n-1)/2,branch=i===Math.floor(n/2)?0:Math.sign(side);
@@ -124,27 +138,27 @@
       card.style.left=-width/2+'px';
       card.setAttribute('aria-hidden','true');
       stage.append(card);
-      const box=source[i]?.getBoundingClientRect();
+      const box=boxes[i];
       const from=box?.width?pose(box.x+box.width/2,box.bottom,box.width/width):pose(x,bottom+75,.65);
       const row=pose(x,bottom);
-      const bud=pose(cx,cy+radius*.27,radius*(branch ? .5 : .62)/width,branch*25,.68);
-      move(card,24*i,1040,[
-        {transform:from,opacity:0,easing:out},
-        {opacity:1,offset:.12},
-        {transform:row,offset:.38},
+      const {length,thin,angle}=foldedLeaf(branch);
+      // The common hinge is three units above the end of the 69-unit leaf.
+      const bud=pose(cx,cy+radius*.27,radius*length*69/(66*width*1.4),angle,thin*64*1.4/69)
+        +` translateY(${300/69}%)`;
+      if(box?.width)move(source[i],0,320,[{opacity:0},{opacity:0}],'linear','none');
+      move(card,16*i,960-16*i,[
+        {transform:from,easing:'cubic-bezier(.3,0,.22,1)'},
+        {transform:row,offset:.42},
         {transform:row,offset:.49,easing:settle},
-        {transform:bud,offset:1}
+        {transform:bud}
       ]);
       // Curl the corners in as the printed side rolls away.
       const ink=document.createElement('span');
       ink.className='petal-ink';
       card.append(ink);
-      move(ink,622+15*i,225,[{opacity:0},{opacity:1}],'ease-in-out');
-      move(card,620+18*i,420,[
-        {borderRadius:'7%',opacity:1},
-        {borderRadius:'68% 5% 62% 20%',opacity:1,offset:.56},
-        {borderRadius:'85% 4% 75% 18%',opacity:0}
-      ],'linear','forwards');
+      move(ink,535+12*i,200,[{opacity:0},{opacity:1}],'ease-in-out');
+      move(card,590,370,masks,settle,'forwards');
+      move(card,895,160,[{opacity:1},{opacity:0}],'ease-in-out','forwards');
     }
   }
 
@@ -152,27 +166,27 @@
     const hero=svg.querySelector('.hero');
     const bud=pose(x,y+r*.27,r/66);
     const open=pose(x,y,r/66);
-    move(hero,740,1630,[
-      {transform:bud,opacity:0},
-      {transform:bud,opacity:1,offset:.14},
-      {transform:pose(x,y+r*.3,r/66*.91),offset:.25,easing:out},
-      {transform:pose(x,y,r/66*1.09),offset:.6,easing:'ease-in-out'},
+    move(hero,825,125,[{opacity:0},{opacity:1}],'ease-in-out');
+    move(hero,980,pull-980,[
+      {transform:bud,easing:'ease-in-out'},
+      {transform:pose(x,y+r*.285,r/66*.97),offset:.06,easing:'cubic-bezier(.34,0,.2,1)'},
+      {transform:pose(x,y-r*.025,r/66*1.08),offset:.37,easing:'cubic-bezier(.3,0,.26,1)'},
       {transform:open}
     ]);
     move(hero,pull,duration,[{transform:open},{transform:pose(0,0,size)}],settle,'forwards');
     svg.querySelectorAll('.bract').forEach((leaf,i)=>{
-      const angle=angles[i],start=angle*.21;
-      move(leaf,1080+i*58,970,[
-        {transform:pose(0,0,i ? .7 : .87,start,i ? .58 : .67),easing:'cubic-bezier(.42,0,.16,1)'},
-        {transform:pose(0,0,1.05,angle*.64,.76),offset:.38,easing:out},
-        {transform:pose(0,0,1.025,angle*1.04),offset:.71,easing:'ease-in-out'},
+      const angle=angles[i],start=foldedLeaf(Math.sign(angle));
+      // One sweep through the horizontal. Only the small recoil reverses direction.
+      move(leaf,1040+i*48,1020,[
+        {transform:pose(0,0,start.length,start.angle,start.thin),easing:'cubic-bezier(.36,0,.22,1)'},
+        {transform:pose(0,0,1.025,angle*1.035),offset:.67,easing:'ease-in-out'},
         {transform:pose(0,0,1,angle)}
       ]);
       move(leaf.querySelector('.fold'),1570,1350,[{opacity:1},{opacity:0}]);
     });
-    move(svg.querySelector('.inlay'),1430,680,[
-      {transform:pose(0,0,.05,0,.12),opacity:0,easing:out},
-      {transform:pose(0,0,1.23),opacity:1,offset:.59,easing:'ease-in-out'},
+    move(svg.querySelector('.inlay'),1380,690,[
+      {transform:pose(0,0,.05,0,.12),opacity:0,easing:'cubic-bezier(.3,0,.22,1)'},
+      {transform:pose(0,0,1.15),opacity:1,offset:.58,easing:'ease-in-out'},
       {transform:pose(0,0,1)}
     ]);
   }
@@ -240,7 +254,7 @@
       ]);
     }
   }
-  function bloom(){
+  function bloom({fromTable=false}={}){
     stop?.();
     const stage=document.querySelector('.bloom-stage');
     if(!stage||reduced.matches||document.hidden||!stage.animate)return;
@@ -249,6 +263,14 @@
     const rival=root.dataset.side==='1';
     const box=svg.getBoundingClientRect();
     if(!box.width)return;
+    // A replay lifts the cards off the printed result. Leave the cover in
+    // place underneath until the sky obscures it, reusing the original defs.
+    const still=fromTable?null:svg.cloneNode(true);
+    if(still){
+      still.querySelectorAll('defs,clipPath').forEach(node=>node.remove());
+      still.setAttribute('class','replay-cover');
+      stage.after(still);
+    }
     const controls=document.createElement('button');
     controls.className='skip-bloom';
     controls.innerHTML=`<span>${t('跳过','Skip')}${icon('next')}</span>`;
@@ -281,6 +303,7 @@
       layer.replaceChildren();
       layer.removeAttribute('transform');
       stage.replaceChildren(svg);
+      still?.remove();
       svg.removeAttribute('style');
       stage.classList.remove('playing');
       stop=null;
@@ -301,17 +324,24 @@
     document.addEventListener('visibilitychange',finish,opts);
     reduced.addEventListener('change',finish,opts);
 
+    // Keep the winning hand in sight while the table dissolves into the sky.
+    // On replay the visible source is the smaller spread on the result itself.
+    const hand=[...root.querySelectorAll('.last-play .pc')];
+    const source=fromTable?[...document.querySelectorAll(`.lane[data-owner="${root.dataset.side}"] .pc`)]:hand;
+    if(fromTable)move(sheet,0,360,[{visibility:'hidden'},{visibility:'hidden'}],'linear','none');
+    move(svg,0,300,[{opacity:0},{opacity:1}],'ease-in-out');
+    move(controls,120,200,[{opacity:0},{opacity:1}],'ease-out','backwards');
     const from=(el,transform)=>move(el,pull,duration,[{transform},{transform:pose(0,0)}],settle);
     const bay=svg.querySelector('.bay');
     from(bay,pose(180+x-180*bayScale,(h-box.top)/unit-horizon*bayScale,bayScale));
-    from(svg.querySelector('.sky'),`translate(${-box.left/unit}px,${-box.top/unit}px) scale(${w/box.width},${h/box.height})`);
+    // Bleed the sky a pixel beyond the clip to cover fractional viewport edges.
+    from(svg.querySelector('.sky'),`translate(${(-box.left-1)/unit}px,${(-box.top-1)/unit}px) scale(${(w+2)/box.width},${(h+2)/box.height})`);
     move(svg.querySelector('.coast'),0,1250,[{opacity:0},{opacity:svg.querySelector('.coast').getAttribute('opacity')}],out);
     svg.querySelectorAll('.garden use').forEach((item,i)=>{
       move(item,3030+Math.min(i,tips.length-i-1)*42,530,[{transform:'scale(.01)',opacity:0},
         {transform:'scale(1.21)',opacity:1,offset:.65},{transform:'scale(1)'}],out);
     });
-    gather(stage,[...root.querySelectorAll('.last-play .pc')],
-      document.querySelectorAll(`.lane[data-owner="${root.dataset.side}"] .pc`),scene,move);
+    gather(stage,hand,source,scene,move);
     unfold(svg,scene,move);
     cascade(svg,scene,rival,move);
     const phrase=title.querySelector('span');
@@ -321,9 +351,28 @@
       {opacity:1,transform:`translate(${shift}px,0)`,offset:.42,easing:settle},
       {opacity:1,transform:'translate(0,0)'}
     ]);
-    move(phrase,1730,570,[{opacity:0,translate:'0 15px'},{opacity:1,translate:'0 0'}],out);
+    move(phrase,1660,560,[{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],out);
     move(title,pull-130,370,[{opacity:1},{opacity:0}],'ease-in','forwards');
     move(controls,pull-130,240,[{opacity:1},{opacity:0}],'linear','forwards');
+    // Carry the text with the closing edge so it never cuts through a line.
+    // On short landscape screens the controls sit to the right of the cover.
+    const beside=root.querySelector('.last-play').getBoundingClientRect().left>=box.right-1;
+    function reveal(selector,delay){
+      const end=pull+delay+290;
+      for(const el of sheet.querySelectorAll(selector)){
+        if(!el.matches('.sheet-head,.ib')){
+          const start=beside&&!el.matches('.finale-copy')?pose(w-box.right,0):pose(0,h-box.bottom);
+          move(el,pull,duration,[{transform:start},{transform:pose(0,0)}],settle,'none');
+        }
+        move(el,0,end,[
+          {opacity:fromTable?0:1},{opacity:0,offset:250/end},
+          {opacity:0,offset:1-290/end,easing:'ease-out'},{opacity:1}
+        ]);
+      }
+    }
+    reveal('.finale-copy',530);
+    reveal('.last-play',670);
+    reveal('.pair-actions,.sheet-head,.finale-cover>.ib',790);
     const crop=`inset(${box.top}px ${w-box.right}px ${h-box.bottom}px ${box.left}px round 15px 15px 0 0)`;
     move(stage,pull,duration,[{clipPath:'inset(0 round 0)'},{clipPath:crop}],settle).onfinish=finish;
   }

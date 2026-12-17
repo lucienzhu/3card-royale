@@ -6,11 +6,14 @@
 .finale{gap:0;--inset:clamp(14px,5vw,24px);padding-bottom:var(--inset)}
 .finale-cover{position:relative;aspect-ratio:360/184}
 .finale-art{display:block;width:100%;height:auto}
+.replay-cover{position:absolute;inset:0;width:100%;pointer-events:none}
 /* Keep the real cover's space reserved while its window fills the viewport.
    A transform on the dialog would make it the fixed layer's containing block. */
 #sheet[data-mode=finale]{animation:none}
-.bloom-stage.playing{position:fixed;inset:0;overflow:hidden;z-index:3;background:#f9f8f2;isolation:isolate}
-[data-theme=dark] .bloom-stage.playing{background:#19241f}
+#sheet[data-mode=finale]::backdrop{visibility:inherit}
+#body:has(.bloom-stage.playing){overflow:clip}
+.bloom-stage.playing{position:fixed;inset:0;overflow:hidden;z-index:3;visibility:visible;isolation:isolate}
+#sheet:has(.bloom-stage.playing) :is(.sheet-head,.finale-cover>.ib){z-index:4;pointer-events:none}
 .playing .finale-art{position:absolute;overflow:visible;pointer-events:none}
 .bloom-stage>.pc{position:absolute;top:0;translate:0 -100%;transform-origin:50% 100%;overflow:hidden;--depth:var(--lift)}
 .petal-ink{position:absolute;inset:0;z-index:2;border-radius:inherit;background:linear-gradient(120deg,#fffbdd36 45%,#60082021 50%),var(--primary)}

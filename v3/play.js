@@ -844,7 +844,7 @@
     if(g.phase==='match_over'){
       const view=V3Finale.summary(g);
       open(t('整场结果','Match result'),V3Finale.markup(view,aceResult(r,false),match.history.length>0),'finale');
-      if(bloomPending){bloomPending=false;V3Finale.bloom()}
+      if(bloomPending){bloomPending=false;V3Finale.bloom({fromTable:true})}
       return;
     }
     const headline=won?t('你赢下了这一局','You won this game'):t('对手赢下了这一局','Rival won this game');

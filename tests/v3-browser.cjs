@@ -578,9 +578,51 @@ async function run() {
       await p.locator('.last-play .pc').evaluateAll(cards=>cards.map(c=>c.dataset.face)));
     assert.equal(await stage.evaluate(el=>el.offsetWidth===innerWidth&&el.offsetHeight===innerHeight),true);
     assert.ok(await stage.locator('.cascade use').count()>10);
+    // Scrub the actual Web Animations clock, independent of the host frame rate.
+    const sweep=await stage.evaluate(el=>{
+      const animations=el.closest('dialog').getAnimations({subtree:true});
+      for(const a of animations)a.pause();
+      const seek=t=>{for(const a of animations)a.currentTime=t};
+      seek(0);
+      const hand=document.querySelectorAll('.last-play .pc');
+      const aligned=[...el.querySelectorAll(':scope > .pc')].every((card,i)=>{
+        const a=card.getBoundingClientRect(),b=hand[i].getBoundingClientRect();
+        return getComputedStyle(card).opacity==='1' && Math.abs(a.x-b.x)<1 && Math.abs(a.y-b.y)<1;
+      });
+      const leaves=[...el.querySelectorAll('.bract')].slice(1);
+      const angles=leaves.map(()=>[]);
+      for(let t=1000;t<2200;t+=1000/60){
+        seek(t);
+        leaves.forEach((leaf,i)=>{
+          const m=leaf.getCTM();
+          angles[i].push(Math.abs(Math.atan2(m.b,m.a)*180/Math.PI));
+        });
+      }
+      return {aligned,angles};
+    });
+    assert.ok(sweep.aligned,'Replay must lift the visible winning spread');
+    for(const angles of sweep.angles){
+      assert.ok(angles[0]<30 && Math.abs(angles.at(-1)-120)<.1);
+      const steps=angles.slice(1).map((angle,i)=>angle-angles[i]);
+      assert.ok(steps.slice(1).every((d,i)=>Math.abs(d-steps[i])<2),'A side petal stopped and restarted mid-sweep');
+    }
     await p.tap('.skip-bloom span');
     await p.locator('.skip-bloom').waitFor({state:'hidden'});
     assert.equal(await stage.locator('.cascade > *').count(),0);
+    assert.equal(await p.locator('.replay-cover').count(),0);
+    await p.tap('[data-action=bloom]');
+    const drift=await stage.evaluate(async el=>{
+      const art=el.querySelector('.hero');
+      const rect=()=>{const {x,y,width,height}=art.getBoundingClientRect();return [x,y,width,height]};
+      const curtain=el.getAnimations().find(a=>a.onfinish);
+      const end=curtain.effect.getComputedTiming().endTime;
+      for(const a of el.closest('dialog').getAnimations({subtree:true}))a.currentTime=end-1;
+      const before=rect();
+      await new Promise(resolve=>curtain.addEventListener('finish',resolve,{once:true}));
+      return Math.max(...rect().map((v,i)=>Math.abs(v-before[i])));
+    });
+    assert.ok(drift<1,'Flower must land on its printed position without a cut');
+    assert.equal(await p.locator('.bloom-stage.playing,.replay-cover').count(),0);
     await p.tap('[data-action=bloom]');
     await p.emulateMedia({reducedMotion:'reduce'});
     await p.locator('.bloom-stage.playing').waitFor({state:'hidden'});
