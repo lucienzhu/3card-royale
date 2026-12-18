@@ -92,7 +92,7 @@ button.pile:before{inset:0;outline-width:1.5px}
   border:1px solid color-mix(in srgb,currentColor 32%,transparent);
   font-size:clamp(10px,.33 * var(--cw),14px);font-weight:600;line-height:1.2;white-space:nowrap
 }
-#rival .wounds .empty{color:var(--gold)}
+:where(#rival) .wounds .empty{color:var(--gold)}
 .pick{display:flex;touch-action:pan-y;flex-shrink:0;position:relative;transition:transform .17s var(--ease);border-radius:8px;line-height:1}
 /* Only the exposed part of each card occupies a slot. Leave the last card
    whole and keep the corners in the same order when a choice rises. */
@@ -372,6 +372,31 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  #tools .ib{color:var(--muted);width:clamp(36px,11.25vw,44px);height:44px}
  #tools .i{width:18px;height:18px}
  .sort,.swap-count,.pick-count{display:none}
+ /* A wound is the same physical card as in the hand. Keep its relief
+    visible and leave a clear gap between the small corner and gold seal. */
+ .wounds .pc .idx{--index:clamp(.355em,.19em + 9px,.49em)}
+ .wounds .pc .engraving{opacity:.7}
+ .wounds .pc .watermark{width:41%;right:31%;bottom:52%}
+ .wounds .unhurt{background:color-mix(in srgb,var(--ink) 2.6%,transparent)}
+ .wounds .unhurt svg{width:clamp(6px,.22 * var(--cw),10px);opacity:.85}
+ .seat .wounds .empty{
+   border:1px dashed var(--slot-edge);background:color-mix(in srgb,var(--panel) 50%,transparent);
+   color:var(--muted);font-size:clamp(10px,.3 * var(--cw),13px);font-weight:500
+ }
+ /* Use the space between cards for touch without moving the five slots
+    when buttons turn into loose cards, trade targets or pending refills. */
+ .wounds .pick{
+   --pad-x:calc(var(--gap) / 2 - .25px);
+   --pad-y:clamp(0px,22px - .7 * var(--cw),.7cqh);
+   padding:var(--pad-y) var(--pad-x);margin:calc(-1 * var(--pad-y)) calc(-1 * var(--pad-x))
+ }
+ /* Only a finished game can exceed five wounds. Overlap the lower
+    artwork on long rows while keeping each corner in view. */
+ .seat .wounds.many{
+   --span:56cqw;--gap:0px;
+   --cw:min(var(--wound-size),var(--span) / (1 + .66 * (var(--count) - 1)))
+ }
+ .wounds.many .pc+.pc{margin-left:min(2px,(var(--span) - var(--cw) * var(--count)) / (var(--count) - 1))}
 }
 @media(max-width:720px){
  body{--pad:6px;--bar:48px;--dock:calc(80px + env(safe-area-inset-bottom))}
@@ -407,16 +432,11 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
    .player .identity{display:none}
 
    .seat .wounds{
-     grid-area:2/1/3/-1;width:100%;--gap:clamp(3px,1.25cqw,6px);
-     --cw:min(10.5cqw,5.7cqh,48px)
+     grid-area:2/1/3/-1;width:100%;--gap:clamp(4px,11.9cqw - var(--cw),11px);
+     --wound-size:min(10.65cqw,5.95cqh,48px);--cw:var(--wound-size)
    }
    .seat .wounds small{left:3%;right:auto;width:17%;text-align:center;font-size:clamp(12px,3.25cqw,14px)}
    .seat .wounds:lang(en) small{left:0;width:24%}
-   .seat .wounds.many{--cw:min(54cqw / var(--count),5.7cqh,48px);--gap:1px}
-   .wounds .pick{isolation:isolate}
-   .wounds .pick:before{content:"";position:absolute;z-index:-1;inset:-2px calc(-.5 * var(--gap))}
-   .wounds .pc .engraving,.wounds .imprint,.wounds .watermark{display:none}
-   .wounds .pc .idx{inset:0;justify-content:center;font-size:.47em}
 
    /* The two hands have the same card size. Center each mark on the
       exposed part of its back, including the narrower slots in a full hand. */
@@ -529,9 +549,9 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  .rack{max-width:48cqw}
  .rack>*{width:var(--cw);rotate:none;transform:none}
  .backs{--cw:min(5.7cqw,16cqh)}
- #rival .wounds,#you .wounds{--cw:min(4.1cqw,13cqh);position:absolute;right:3%;top:50%;transform:translateY(-50%);margin:0;gap:1px}
+ .seat .wounds{--wound-size:min(4.1cqw,13cqh);--cw:var(--wound-size);position:absolute;right:3%;top:50%;transform:translateY(-50%);margin:0;--gap:1.5px}
  .wounds small{display:none}
- #rival .wounds.many,#you .wounds.many{--cw:calc(19cqw / var(--count))}
+ .seat .wounds.many{--span:21.5cqw}
  .lane{--cw:min(6.7cqw,18cqh);display:flex;align-items:center;gap:1.2cqw;font-size:12px}
  .lane-label{font-size:11px}#battle{width:99%;grid-template-columns:1fr 15cqw 1fr}
  .lane:lang(en){justify-content:center;text-align:center;line-height:1.22}

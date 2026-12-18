@@ -7,8 +7,8 @@ const path = require('node:path');
 const base = pathToFileURL(path.resolve(__dirname, '../v3/index.html'));
 const url = route => new URL(route, base).href;
 
-async function swipe(page, end) {
-  const points = await page.locator('.rack .pick').evaluateAll(row => row.map(b => {
+async function swipe(page, end, selector = '.rack .pick') {
+  const points = await page.locator(selector).evaluateAll(row => row.map(b => {
     const {x,y,height} = b.getBoundingClientRect();
     return {x:x+10,y:y+height/2};
   }));
@@ -248,6 +248,10 @@ async function run() {
       g.stock=Array.from({length:52},(_,i)=>i).filter(id=>!g.available(0).includes(id)&&!g.available(1).includes(id));
       g.check();
       V3.store.set('seed',{v:1,game:g.save(),firstOption:0,first:0,history:[]});
+      // Put the same wild in a wound for the small-card and overkill cases.
+      [g.players[0].hand[0],g.players[0].table[0].card]=[18,13];
+      g.check();
+      V3.store.set('testWounds',g.save());
     });
     await p.goto(url('play.html?seed=16&first=0&lang=en'));
     await p.keyboard.press('h');
@@ -284,10 +288,20 @@ async function run() {
         for(const seat of document.querySelectorAll('.seat')){
           const slots=seat.querySelectorAll('.wounds > :is(.pick,.pc,.unhurt)');
           if(slots.length!==5||!slots[4].matches('.unhurt'))errors.push('wrong wound slots');
-          const row=Array.from(slots,slot=>slot.getBoundingClientRect());
+          // Buttons can extend into the gaps on a small phone. Measure the
+          // visible row separately from the non-overlapping touch targets.
+          const row=Array.from(slots,slot=>(slot.querySelector('.pc')||slot).getBoundingClientRect());
           if(row.some((a,j)=>j && (a.left<row[j-1].right || Math.abs(a.y-row[0].y)>1)))errors.push('wounds not in one row');
+          const targets=Array.from(slots,slot=>slot.getBoundingClientRect());
+          if(targets.some((a,j)=>j && a.left<targets[j-1].right))errors.push('overlapping wound targets');
           const hand=seat.querySelector('.rack,.backs').getBoundingClientRect();
-          if(row.some(a=>a.right>hand.left && a.left<hand.right && a.top<hand.bottom && a.bottom>hand.top))errors.push('wounds cover hand');
+          if(targets.some(a=>a.right>hand.left && a.left<hand.right && a.top<hand.bottom && a.bottom>hand.top))errors.push('wounds cover hand');
+          for(const card of seat.querySelectorAll('.wounds .pc')){
+            const face=card.getBoundingClientRect(),corner=card.querySelector('.idx').getBoundingClientRect();
+            const relief=card.querySelector('.engraving');
+            if(!relief.offsetWidth || getComputedStyle(relief).backgroundImage==='none')errors.push('missing wound engraving');
+            if(corner.left>face.left+face.width*.15 || corner.top>face.top+face.height*.15)errors.push('misplaced wound corner');
+          }
         }
         if(portrait){
           const bounds=sel=>document.querySelector(sel).getBoundingClientRect();
@@ -448,6 +462,12 @@ async function run() {
     await click('advance');
     const faces=()=>wounds.locator('.pc').evaluateAll(cards=>cards.map(c=>+c.dataset.face));
     assert.deepEqual(await faces(),[33,11,3]);
+    const positions=()=>wounds.locator('.pc,.empty,.unhurt').evaluateAll(slots=>slots.map(el=>Math.round(el.getBoundingClientRect().x)));
+    const rowBefore=await positions();
+    assert.ok(await wounds.locator('.pick').evaluateAll(row=>row.every(el=>el.offsetWidth>=44&&el.offsetHeight>=44)));
+    await swipe(p,'touchEnd','#you .wounds .pick');
+    assert.equal(await wounds.locator('[aria-pressed=true]').count(),3);
+    await p.keyboard.press('Escape');
     for(const id of [11,49,14])await p.tap(`#you [data-card="${id}"]`);
     assert.equal(await wounds.locator('[aria-pressed=true]').count(),1);
     const played=await p.evaluate(()=>{
@@ -457,11 +477,38 @@ async function run() {
         el.matches('.unhurt')?null:+el.dataset.face);
     });
     assert.deepEqual(played,[33,'待补',3,null,null]);
+    assert.deepEqual(await positions(),rowBefore);
     await p.waitForSelector('#you .wounds [data-face="6"]');
     assert.deepEqual(await faces(),[33,6,3]);
+    assert.deepEqual(await positions(),rowBefore);
     assert.equal(await wounds.locator('.unhurt').count(),2);
     assert.equal(await wounds.locator('.empty').count(),0);
     assert.match(await wounds.getAttribute('aria-label'),/3\/5/);
+    // Keep the gold motif clear of the suit even on a very small screen.
+    await p.evaluate(()=>V3.store.set('seed',{v:1,game:V3.store.get('testWounds'),firstOption:0,first:0,history:[]}));
+    await p.setViewportSize({width:320,height:540});
+    await p.goto(url('play.html?seed=16&first=0'));
+    assert.ok(await wounds.locator('.wild').evaluate(el=>{
+      const stamp=el.querySelector('.watermark').getBoundingClientRect();
+      return stamp.width>0 && el.querySelector('.imprint').offsetWidth>0 &&
+        stamp.left>=el.querySelector('.pip').getBoundingClientRect().right;
+    }));
+    await p.evaluate(()=>{
+      const game=GK.Game.restore(V3.store.get('testWounds'));
+      game.play(0,[13,12,25,38,51]);
+      game.play(1,[26,31,41]);
+      V3.store.set('seed',{v:1,game:game.save(),firstOption:0,first:0,history:[]});
+    });
+    await p.reload();
+    await p.tap('#close');
+    for(const [width,height] of [[320,540],[568,320]]){
+      await p.setViewportSize({width,height});
+      await p.waitForFunction(w=>innerWidth===w,width);
+      assert.ok(await p.locator('#rival .wounds .rank').evaluateAll(ranks=>ranks.length===11 && ranks.every(el=>{
+        const r=el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(r.right-1,r.y+r.height/2));
+      })));
+    }
     // Play real deals up to the required state, then use the normal saved-game loader.
     async function loadDeal(seed,game,phase,beforeLast=false,slot='seed'){
       await p.evaluate(({seed,game,phase,beforeLast,slot})=>{

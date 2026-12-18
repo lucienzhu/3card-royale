@@ -746,7 +746,7 @@
     skipClick=null;
     const b=e.target.closest('.pick');
     if(!b||!picking()||hint||!e.isPrimary||e.button!==0)return;
-    // The phone wound area wraps after two. A horizontal swipe stays on its row.
+    // A horizontal swipe stays in the hand or wound row where it started.
     const row=[...b.parentElement.querySelectorAll('.pick')].filter(el=>el.offsetTop===b.offsetTop);
     drag={pid:e.pointerId,game:g,button:b,x:e.clientX,y:e.clientY,before:new Set(sel),
       slots:row.map(el=>({id:Number(el.dataset.card),left:el.getBoundingClientRect().left})),
