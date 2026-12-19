@@ -242,7 +242,7 @@
     const draw=t(`弃掉所选的牌，摸一张新牌。${left}`,`Discard and draw. ${left}`);
     const targets=destinations();
     const stock=`<span class="stock" data-count="${count}" ${targets.has('deck')?'aria-hidden="true"':`role="img" aria-label="${left}" title="${left}"`}>
-      <span class="pile-art"><b>${count}</b></span></span>`;
+      <span class="pile-art"></span><span class="pile-count">${count}</span></span>`;
     return `<div class="supplies">${zone(targets,'deck','pile',draw,stock)}</div>`;
   }
   function duel(owner,m,result,side){

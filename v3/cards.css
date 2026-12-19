@@ -29,7 +29,7 @@
   color:var(--heart);
 }
 .pc.back,.pc.wild{--edge-color:#98702b47}
-.pc.back{background:url(petal.svg) center/46% auto no-repeat,var(--stock)}
+.pc.back,.stock .pile-art{background:url(petal.svg) center/46% auto no-repeat,var(--stock)}
 /* A single sheet of gold. Both engravings use the same die as the white faces. */
 .pc .gilt{
   position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;

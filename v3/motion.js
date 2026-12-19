@@ -150,7 +150,7 @@
     const faces=selector=>new Map(Array.from(document.querySelectorAll(selector),el=>[el.dataset.face,box(el)]));
     return {
       tied:!!document.querySelector('#progress .tick.mine.theirs'),
-      deck:{...box(stock.querySelector('.pile-art')),type:'stock',count:Number(stock.dataset.count)},
+      deck:{...box(stock.querySelector('.pile-art')),type:'stock',stock,count:Number(stock.dataset.count)},
       edge:stock.closest('.felt').getBoundingClientRect().right,
       seats:faces('.seat .pc[data-face]'),
       battle:faces('#battle .lane:not(.preview) .spread .pc[data-face]'),
@@ -275,7 +275,7 @@
     animate(pile.el,[{scale:'1'},{scale:'.91',offset:.32},{scale:'1'}],180,delay);
   }
   function countChange(before,pile,delay){
-    const el=pile.el.querySelector('b');
+    const el=pile.stock.querySelector('.pile-count');
     // The accessible count updates with the game. Visually switch digits
     // at contact, even when the player interrupts a flight to act again.
     const old=el.cloneNode(false);
@@ -293,9 +293,9 @@
     const layer=next.deck.el.closest('#battle');
     const {left,top}=layer.getBoundingClientRect();
     const width=Math.min(74,cards[0].w*.76);
-    // Fold the two plays together, then turn them away from the draw stack.
-    const gap=prev.deck.w*.5+width*.74+8;
-    const stack={x:prev.deck.x+gap,y:cards.reduce((sum,c)=>sum+c.y,0)/cards.length};
+    // Draw from the back itself, but gather spent cards beyond the counter.
+    const right=next.deck.stock.getBoundingClientRect().right;
+    const stack={x:right+width*.74+8,y:cards.reduce((sum,c)=>sum+c.y,0)/cards.length};
     const hinge={x:stack.x+Math.min(width*.65,(next.edge-stack.x)*.3),y:stack.y};
     // Close the fan first. Once squared up, all cards turn together instead
     // of chasing one another across the other player's hand.

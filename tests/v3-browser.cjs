@@ -199,7 +199,7 @@ async function run() {
     await p.tap('[data-card="19"]');
     assert.equal(await p.locator('[data-target]').count(),0);
     await p.tap('[data-card="19"]');
-    await p.tap('.pile[data-target=deck]');
+    await p.tap('.pile[data-target=deck] .pile-count');
     await p.waitForFunction(()=>BayMatch.game.phase==='attack'&&BayMatch.game.currentActor()===0);
     assert.equal(await p.evaluate(()=>BayMatch.game.players[0].hand.includes(33)),true);
     for(const id of [1,14,40])await p.tap(`[data-card="${id}"]`);
@@ -278,9 +278,12 @@ async function run() {
         const portrait=innerWidth<=720 && innerHeight>innerWidth;
         const battle=document.querySelector('#battle').getBoundingClientRect();
         if(Math.abs(stacks.y+stacks.height/2-battle.y-battle.height/2)>1)errors.push('off-center deck');
-        for(const art of document.querySelectorAll('#battle .pile-art')){
-          if(parseFloat(getComputedStyle(art).rotate))errors.push('tilted stack');
-        }
+        const art=document.querySelector('#battle .pile-art'),back=art.getBoundingClientRect();
+        const counter=document.querySelector('#battle .pile-count').getBoundingClientRect();
+        if(parseFloat(getComputedStyle(art).rotate))errors.push('tilted stack');
+        if(art.textContent || !getComputedStyle(art).backgroundImage.includes('petal.svg'))errors.push('missing plain flower back');
+        if(counter.left<back.right+5 || counter.right>stacks.right ||
+          Math.abs(counter.y+counter.height/2-stacks.y-stacks.height/2)>1)errors.push('misplaced draw count');
         const sort=document.querySelector('.sort button'),s=sort.getBoundingClientRect();
         if(innerWidth<=720 || innerHeight<=540){
           if(s.width || document.querySelector('#info .full-round').offsetWidth)errors.push('secondary controls on phone');
@@ -365,7 +368,7 @@ async function run() {
     const deck=async count=>{
       assert.equal(await p.locator('#battle .supplies [data-count]').count(),1);
       assert.equal(await p.locator('#battle .discard').count(),0);
-      assert.equal(await p.locator('#battle .stock .pile-art b:not([aria-hidden])').innerText(),String(count));
+      assert.equal(await p.locator('#battle .stock > .pile-count:not([aria-hidden])').innerText(),String(count));
       assert.equal(await p.evaluate(()=>BayMatch.game.stock.length),count);
     };
     await deck(36);
@@ -395,6 +398,10 @@ async function run() {
         if(Math.abs(x-field.x-field.width/2)>1 || Math.abs(y-field.y-field.height/2)>1)errors.push('deck shifted');
         if(rect('.pile-art').width<minWidth)errors.push('deck too small');
         if(target.width<44 || target.height<44 || !deck.contains(document.elementFromPoint(x,y)))errors.push('deck unavailable');
+        for(const selector of ['.pile-art','.pile-count']){
+          const r=rect(selector);
+          if(!deck.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)))errors.push(selector+' outside draw target');
+        }
         const title=rect('.verdict small'),amount=rect('.verdict b');
         if(title.height && (title.top<field.top || title.bottom>target.top-2 ||
           amount.top<target.bottom+2 || amount.bottom>field.bottom))errors.push('verdict clipped or touching deck');
@@ -420,7 +427,7 @@ async function run() {
     const collection=await p.evaluate(()=>{
       document.querySelector('[data-action=advance]').click();
       // Check the squared-up packet before the cards turn and leave the felt.
-      const deck=document.querySelector('.stock .pile-art').getBoundingClientRect();
+      const deck=document.querySelector('.stock').getBoundingClientRect();
       for(const card of document.querySelectorAll('[data-flight=collect]')){
         card.getAnimations()[0].currentTime=225;
         if(card.getBoundingClientRect().left<=deck.right)throw Error('Spent cards cover the draw count');
