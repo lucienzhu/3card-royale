@@ -571,8 +571,6 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  .dock{padding:0 10px}
 }
 
-@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
-
 /* A quiet surface keeps each corner visible during motion. */
 #battle:before,#battle:after{background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent)}
 #you .pick[aria-pressed=true]{touch-action:none}
@@ -580,7 +578,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
 #you.release .pick[aria-pressed=true] .pc{--depth:0 .16em .24em -.06em #0004}
 #actions{position:relative}
 #release-note{position:absolute;inset:0 0 0 auto;display:grid;place-items:center;border-radius:32px;min-width:100%;background:var(--ink);color:var(--bg);pointer-events:none}
-@media(prefers-reduced-motion:reduce){#you.raise .pick[aria-pressed=true]{translate:none}}
+:root[data-card-motion=off] #you.raise .pick[aria-pressed=true]{translate:none}
 
 /* Record actions and transport stay in the sheet, outside the card area. */
 #deal-seed,#player-name{box-sizing:border-box;width:140px;border-radius:11px;background:var(--panel);color:var(--ink);border:1px solid var(--line);font:500 16px/1.35 var(--ui);padding:9px 12px}
@@ -593,7 +591,5 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
 #circuit-layer{inset:0;position:absolute;width:100%;height:100%;pointer-events:none;z-index:-1;stroke:var(--green);fill:none;stroke-linejoin:round;stroke-linecap:round}
 #circuit-layer :is(path,circle){vector-effect:non-scaling-stroke;opacity:.13}
 #circuit-layer .pulse{stroke:var(--primary);stroke-width:1.5;opacity:.45;stroke-dasharray:8 680}
-@media(prefers-reduced-motion:no-preference){
-  :root:not([data-card-motion=off]) #circuit-layer .pulse{animation:trace-flow 6s linear infinite}
-}
+:root[data-card-motion=on] #circuit-layer .pulse{animation:trace-flow 6s linear infinite}
 @keyframes trace-flow{to{stroke-dashoffset:-688}}

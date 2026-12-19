@@ -197,14 +197,21 @@
     else{selected.add(id);sound('tap')}
     evaluate();
   });
+  const dealt=new Map();
   function deal(){
     if(V3Appearance.motion.matches)return;
     [...hand.children].forEach((b,i)=>{
-      b.getAnimations?.().forEach(a=>a.cancel());
-      b.animate?.([{opacity:0,transform:'translate(-42%, -16%) rotate(-7deg)'},{opacity:1,transform:'none'}],
+      dealt.get(b)?.cancel();
+      const animation=V3Appearance.animate(b,[{opacity:0,transform:'translate(-42%, -16%) rotate(-7deg)'},{opacity:1,transform:'none'}],
         {duration:310,delay:i*45,easing:'cubic-bezier(.2,.78,.24,1)',fill:'backwards'});
+      dealt.set(b,animation);
+      animation.onfinish=()=>{if(dealt.get(b)===animation)dealt.delete(b)};
     });
   }
+  V3Appearance.motion.addEventListener('change',()=>{
+    for(const animation of dealt.values())animation.cancel();
+    dealt.clear();
+  });
   byId('controls').addEventListener('click',e=>{
     const action=e.target.closest('[data-example]')?.dataset.example;
     if(!action)return;

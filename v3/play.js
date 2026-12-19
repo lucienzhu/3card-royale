@@ -68,7 +68,16 @@
     else $('#close').focus({preventScroll:true});
     $('#body').scrollTop=0;
   }
-  function schedule(motionTime=0){
+  let motionUntil=0,pendingOpening=null;
+  function deal(restart){
+    if(document.hidden){
+      pendingOpening=restart;
+      return 0;
+    }
+    pendingOpening=null;
+    return window.TableMotion?.opening(match,restart)||0;
+  }
+  function schedule(){
     pause();
     if(sheet.open||document.hidden)return;
     // Resume the last landing after a sheet or background tab interrupted it.
@@ -79,7 +88,7 @@
     if(g.currentActor()===1)timer=setTimeout(async()=>{
       if(!await match.ai())return;
       sound(g.phase==='refresh'?'swap':'play');step();
-    },Math.max(speed(),motionTime));
+    },Math.max(speed(),motionUntil?motionUntil-performance.now():0));
     else if(g.phase==='resolved'&&automatic()){
       const wait=speed()+750,button=$('#actions [data-action=advance]');
       button.style.setProperty('--wait',wait+'ms');
@@ -88,7 +97,11 @@
       timer=setTimeout(advance,wait);
     }
   }
-  document.addEventListener('visibilitychange',()=>schedule());
+  document.addEventListener('visibilitychange',()=>{
+    // Some WebViews load the entire table before revealing the page.
+    if(!document.hidden&&pendingOpening!==null)motionUntil=performance.now()+deal(pendingOpening);
+    schedule();
+  });
   sheet.addEventListener('close',()=>schedule());
   sheet.addEventListener('click',e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()}});
   function effect(n){
@@ -675,11 +688,13 @@
       if(Array.isArray(ids)&&ids.length<=(swapping()?1:5)&&ids.every(id=>g.available(0).includes(id)))return ids;
     }catch{}
   }
-  let resultDue=null;
+  let resultDue=null,firstPaint=true;
   function step(initial,restart=false){
     g=match.game;
     if(restart)window.TableMotion?.reset();
-    const before=restart?null:window.TableMotion?.capture();
+    const opening=firstPaint||restart;
+    firstPaint=false;
+    const before=opening?null:window.TableMotion?.capture();
     sel.clear();plans=null;hint=false;
     syncReserve();
     if(initial&&!sel.size)initial.forEach(id=>sel.add(id));
@@ -691,14 +706,17 @@
     if(!match.history.length)logLimit=pageSize;
     redraw();
     if(tab==='log')$('#panel').scrollTop=0;
-    const motionTime=window.TableMotion?.run(before,g.lastCombat,g.attacker,done()?g.results.at(-1):null);
+    const duration=opening?deal(restart):
+      window.TableMotion?.run(before,g.lastCombat,g.attacker,done()?g.results.at(-1):null);
+    // Closing the restart sheet also reschedules the AI. Keep the same deadline.
+    motionUntil=duration?performance.now()+duration:0;
     resultDue=null;
     if(done()){
       if(!before)return result();
       if(!g.results.at(-1).winner)sound('win');
       resultDue=performance.now()+(g.phase==='match_over'?600:760);
     }
-    schedule(motionTime);
+    schedule();
   }
   function advance(){
     if(g.phase!=='resolved')return;
@@ -1131,7 +1149,6 @@
   // Preview the same straight flush as the design sample, without playing it.
   const flush=V3.query.get('lesson')==='flush'&&V3.query.get('start')==='1';
   step(draft()??(flush?V3.flushHand:null));
-  window.TableMotion?.opening(match);
   if(V3.query.has('version')&&V3.query.get('version')!==GK.VERSION)
     toast(t('V3 采用标准 1.0，旧规则可在经典版中体验。','V3 uses Standard 1.0. Legacy rules remain in Classic.'));
   if(V3.query.get('transfer')==='1'){

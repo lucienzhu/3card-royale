@@ -1,7 +1,8 @@
 (function(){
   'use strict';
-  const reduce=window.V3Appearance?.motion||matchMedia('(prefers-reduced-motion: reduce)');
+  const {motion:reduce,animate:playFrames}=V3Appearance;
   const active=new Map();
+  let viewportWidth=innerWidth;
   function stop(){
     for(const [a,copy] of active){
       a.cancel();
@@ -11,7 +12,13 @@
   }
   function reset(){stop();clearBlooms()}
   reduce.addEventListener('change',reset);
-  window.addEventListener('resize',reset);
+  // Embedded browser chrome can send consecutive height-only resizes just
+  // as the cards leave the pile. The live targets already follow the layout.
+  window.addEventListener('resize',()=>{
+    if(innerWidth===viewportWidth)return;
+    viewportWidth=innerWidth;
+    reset();
+  });
   window.addEventListener('pagehide',reset);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});
 
@@ -28,20 +35,24 @@
     }:null;
     const angle=el.parentElement?.parentElement?.classList.contains('rack')?
       parseFloat(getComputedStyle(el.parentElement).rotate)||0:0;
-    return {el,stamp,angle,x:r.left+r.width/2,y:r.top+r.height/2,w:parseFloat(getComputedStyle(el).width)};
+    return {el,stamp,angle,x:r.left+r.width/2,y:r.top+r.height/2,w:parseFloat(getComputedStyle(el).width)||r.width};
   }
   // Each petal follows a short ballistic arc. Animate only composited properties
   // and keep the entire flourish below the printed faces and outside hit testing.
   const bract=`<svg viewBox="0 0 60 66" aria-hidden="true">
     <path fill="currentColor" d="M30 1C46 19 70 36 54 53Q47 61 30 65Q13 61 6 53C-10 36 14 19 30 1Z"/>
     <path fill="white" opacity=".2" d="M30 1C46 19 70 36 54 53Q47 61 30 65C42 40 29 30 30 1Z"/></svg>`;
-  const blooms=new Set();
-  function clearBlooms(){
-    for(const node of blooms)node.remove();
-    blooms.clear();
+  const blooms=new Map();
+  function removeBloom(node){
+    const flights=blooms.get(node);
+    if(!flights)return;
+    blooms.delete(node);
+    node.remove();
+    for(const flight of flights)flight.cancel();
   }
+  function clearBlooms(){for(const node of blooms.keys())removeBloom(node)}
   function canMove(){
-    return !reduce.matches&&!document.hidden&&!!Element.prototype.animate;
+    return !reduce.matches&&!document.hidden;
   }
   function scatter(host,target,{gold,count,reach,delay,wave=false}){
     const bounds=host.getBoundingClientRect(),r=target.getBoundingClientRect();
@@ -49,19 +60,20 @@
     const layer=document.createElement('span');
     layer.setAttribute('aria-hidden','true');
     layer.className='petal-flight'+(gold?' gilded':'');
-    layer.style.left=(r.x+r.width/2-bounds.x)+'px';
-    layer.style.top=(r.y+r.height/2-bounds.y)+'px';
+    layer.style.left=(r.left+r.width/2-bounds.left)+'px';
+    layer.style.top=(r.top+r.height/2-bounds.top)+'px';
     const radius=Math.min(reach,bounds.width*.49,bounds.height*.48);
     const size=Math.min(20,Math.max(11,radius*.098));
+    host.append(layer);
+    const flights=[];
+    blooms.set(layer,flights);
     if(wave){
       const ring=document.createElement('i');
       ring.style.width=ring.style.height=radius*2+'px';
       layer.append(ring);
-      ring.animate([{scale:'.16',opacity:0},{scale:'.47',opacity:.44,offset:.16},{scale:'1',opacity:0}],
-        {delay,duration:510,fill:'both',easing:'cubic-bezier(.16,.55,.35,1)'});
+      flights.push(playFrames(ring,[{scale:'.16',opacity:0},{scale:'.47',opacity:.44,offset:.16},{scale:'1',opacity:0}],
+        {delay,duration:510,fill:'both',easing:'cubic-bezier(.16,.55,.35,1)'}));
     }
-    host.append(layer);
-    blooms.add(layer);
     for(let i=0;i<count;i++){
       const leaf=document.createElement('span'),pollen=i%4===3;
       const length=size*(pollen ? .25 : .72+Math.random()*.54);
@@ -82,8 +94,9 @@
         return {offset:u,opacity:Math.min(u*9,1-u*u)*.95,
           transform:`translate(${x}px,${y}px) rotate(${spin*u+i*75}deg) scaleX(${turn})`};
       });
-      const flight=leaf.animate(frames,{delay:delay+i%3*9,duration:i?515+Math.random()*205:750,fill:'both'});
-      if(!i)flight.onfinish=flight.oncancel=()=>{layer.remove();blooms.delete(layer)};
+      const flight=playFrames(leaf,frames,{delay:delay+i%3*9,duration:i?515+Math.random()*205:750,fill:'both'});
+      flights.push(flight);
+      if(!i)flight.onfinish=flight.oncancel=()=>removeBloom(layer);
     }
   }
   function bloom(host,target,kind,delay){
@@ -158,7 +171,7 @@
     };
   }
   function animate(el,frames,duration,delay=0,temporary=false,easing='cubic-bezier(.22,.68,.28,1)'){
-    const a=el.animate(frames,{duration,delay,fill:temporary?'both':'backwards',easing});
+    const a=playFrames(el,frames,{duration,delay,fill:temporary?'both':'backwards',easing});
     active.set(a,temporary?el:null);
     a.onfinish=a.oncancel=()=>{
       active.delete(a);
@@ -197,6 +210,7 @@
   // A card travels as a back up to the turning point. Only the publicly
   // visible face at the destination is needed for the rest of the flight.
   function deliver(from,to,delay,{turn=false,play=false}={}){
+    if(!from.w||!to.w)return 0;
     const dx=from.x-to.x,dy=from.y-to.y;
     const height=Math.min(play?32:20,Math.hypot(dx,dy)*.115);
     const mid={x:to.x+dx*.54,y:to.y+dy*.54-height};
@@ -222,6 +236,7 @@
       {translate:'0 1px',scale:'1',rotate:'0deg',offset:turn ? .73 : .86},
       {translate:'0 0',scale:'1',rotate:'0deg'}
     ],duration-flip,delay+flip,false,turn?'cubic-bezier(.19,.68,.36,1)':'cubic-bezier(.24,.16,.28,1)');
+    return delay+duration;
   }
   function give(from,to){
     const peak={x:(from.x+to.x)*.5,y:(from.y+to.y)*.5-Math.min(44,from.w*.46)};
@@ -375,8 +390,8 @@
     let stagger=0;
     for(const side of [first,1-first]){
       for(const to of draws[side]){
-        deliver(prev.deck,to,drawStart+stagger,{turn:!to.el.classList.contains('back')});
-        busy=Math.max(busy,drawStart+stagger+224);
+        const end=deliver(prev.deck,to,drawStart+stagger,{turn:!to.el.classList.contains('back')});
+        busy=Math.max(busy,end);
         stagger+=clearing?19:28;
       }
     }
@@ -384,39 +399,45 @@
   }
   // The three cards retain their screen positions across the file: navigation.
   // The animation is presentational only. Cancelling it never runs a game action.
-  function opening(match){
+  function opening(match,restart=false){
+    viewportWidth=innerWidth;
     let transfer;
     try{
       transfer=JSON.parse(sessionStorage.getItem('sz3.deal'));
       sessionStorage.removeItem('sz3.deal');
     }catch{}
-    if(!canMove())return;
-    const fromHome=match.slot==='lesson'&&V3.query.get('lesson')==='aces'&&
+    if(!canMove())return 0;
+    const fromHome=!restart&&match.slot==='lesson'&&V3.query.get('lesson')==='aces'&&
       V3.query.get('start')==='1'&&transfer&&Date.now()-transfer.time<4500;
     const cards=fromHome&&Array.isArray(transfer.cards)?transfer.cards:[];
-    const fresh=match.game.round===1&&match.game.game===1&&match.game.battleIndex===0;
+    const fresh=match.game.round===1&&(restart||match.game.game===1)&&match.game.battleIndex===0;
     if(fresh&&match.slot==='lesson'&&V3.query.get('start')==='1'){
       if(fromHome&&transfer.strike)land(document.querySelector('#battle .lane:first-child'),null,320);
       else if(match.history.length&&match.game.lastCombat)land(document.querySelector('#battle .lane:last-child'),match.game.lastCombat,120);
     }
-    if(!fresh||(!fromHome&&match.history.length))return;
+    if(!fresh||(!restart&&!fromHome&&match.history.length))return 0;
+    let busy=0;
     const deck={...box(document.querySelector('.stock .pile-art')),type:'stock'};
     const row=fromHome&&transfer.strike?'#battle .lane:first-child .pc':'.rack .pc';
     for(const el of document.querySelectorAll(row)){
       const old=cards.find(c=>c.id===Number(el.dataset.face));
-      if(!old)continue;
+      if(!old||!old.w)continue;
       const to=box(el);
+      if(!to.w)continue;
       const spin=Number.isFinite(old.angle)?old.angle:0;
       animate(el,[{translate:offset(old,to),scale:String(old.w/to.w),rotate:(spin-to.angle)+'deg'},
         {translate:'0 0',scale:'1',rotate:'0deg'}],350);
+      busy=350;
     }
     for(const zone of ['.backs','.rack']){
       document.querySelectorAll(zone+' .pc').forEach((el,i)=>{
         if(cards.some(c=>c.id===Number(el.dataset.face)))return;
         const to=box(el);
-        deliver(deck,to,i*25+(zone==='.rack'?12:0),{turn:zone==='.rack'});
+        const end=deliver(deck,to,i*25+(zone==='.rack'?12:0),{turn:zone==='.rack'});
+        busy=Math.max(busy,end);
       });
     }
+    return busy;
   }
   window.TableMotion={capture,run,opening,handPositions,reorder,preview,clearBlooms,reset};
 })();

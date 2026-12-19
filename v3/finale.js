@@ -2,7 +2,7 @@
   'use strict';
   const {t,kind,icon,brandName}=V3;
   const {brand,light}=SZThemeTokens;
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced=window.V3Appearance?.motion||matchMedia('(prefers-reduced-motion: reduce)');
   const shareLabel=t('分享战报','Share result');
   const replayLabel=t('重播开花','Replay bloom');
 
@@ -132,8 +132,28 @@
 
   const young='M5 -53C6 -45 10 -43 11 -33C12 -27 9 -15 7 -10C5 -5 2 -3 0 2C-3 -4 -7 -6 -10 -13C-16 -23 -14 -32 -9 -39C-5 -46 2 -46 5 -53Z';
   const mature='M-2 -66C5 -57 18 -55 23 -41C30 -26 23 -10 15 -6C10 -3 5 -6 0 2C-5 -2 -12 0 -17 -7C-24 -15 -29 -29 -21 -43C-15 -54 -5 -56 -2 -66Z';
-  const pathMotion=CSS.supports('d','path("M0 0Z")');
-  const curve=d=>`path("${d}")`;
+  // WebKit versions without animated CSS paths can still interpolate the
+  // same outlines and easing curves using SVG's own animation clock.
+  function morph(node,delay,ms,frames,move){
+    if(window.CSS?.supports?.('d','path("M0 0Z")')&&typeof node.animate==='function'){
+      move(node,delay,ms,frames.map(frame=>({...frame,d:`path("${frame.d}")`})));
+      return true;
+    }
+    const effect=document.createElementNS(node.namespaceURI,'animate');
+    if(typeof effect.beginElement!=='function')return false;
+    const end=delay+ms;
+    const linear='0 0 1 1';
+    const splines=frames.slice(0,-1).map(({easing})=>
+      easing?.startsWith('cubic-bezier(')?easing.slice(13,-1).replace(/,/g,' '):linear);
+    const attrs={attributeName:'d',begin:'indefinite',dur:end+'ms',fill:'freeze',calcMode:'spline',
+      keyTimes:[0,...frames.map(({offset=1})=>(delay+ms*offset)/end)].join(';'),
+      values:[frames[0].d,...frames.map(f=>f.d)].join(';'),
+      keySplines:[linear,...splines].join(';')};
+    for(const [name,value] of Object.entries(attrs))effect.setAttribute(name,value);
+    node.append(effect);
+    try{effect.beginElement();return true}
+    catch{effect.remove();return false}
+  }
 
   // Put each paper outline in its bract's local coordinates. The side cards
   // use their outside corners as tips, so their faces never spin or fold in.
@@ -187,13 +207,13 @@
       // Carry velocity across the narrow intermediate outline.
       const open='cubic-bezier(.38,0,.58,.75)',widen='cubic-bezier(.27,.22,.24,1)';
       const pathFrames=[
-        {d:curve(paperOutline(i,width)),offset:0,easing:open},
-        {d:curve(young),offset:unfurl,easing:widen},
-        {d:curve(mature),offset:spread},
-        {d:curve(mature),offset:at(markAt),easing:settle},
-        {d:curve(blade)}
+        {d:paperOutline(i,width),offset:0,easing:open},
+        {d:young,offset:unfurl,easing:widen},
+        {d:mature,offset:spread},
+        {d:mature,offset:at(markAt),easing:settle},
+        {d:blade}
       ];
-      if(pathMotion)move(surface,start,span,pathFrames);
+      const pathMotion=morph(surface,start,span,pathFrames,move);
       move(surface,start,span,[
         {fill:'#fff3db'},{fill:rival?'#efcd74':'#ea97a9',offset:unfurl},
         {fill:colour,offset:spread},{fill:colour}
@@ -255,16 +275,9 @@
     frames.push([markAt,open,'cubic-bezier(.4,0,.46,.72)'],
       [markAt+125,touch,'cubic-bezier(.26,.22,.3,1)'],[end,joined]);
     const span=end-begin;
-    if(pathMotion){
-      move(centre,begin,span,frames.map(([ms,d,easing='linear'])=>({offset:(ms-begin)/span,d:curve(d),easing})));
-    }else{
-      // Older WebKit can interpolate SVG geometry through SMIL.
-      const times=frames.map(([ms])=>ms/end).join(';');
-      const values=frames.map(([,d])=>d).join(';');
-      centre.insertAdjacentHTML('beforeend',`<animate attributeName="d" begin="indefinite" dur="${end}ms" fill="freeze"
-        keyTimes="0;${times}" values="${frames[0][1]};${values}"/>`);
-      centre.lastElementChild.beginElement();
-    }
+    const pathFrames=frames.map(([ms,d,easing='linear'])=>({offset:(ms-begin)/span,d,easing}));
+    if(!morph(centre,begin,span,pathFrames,move))
+      move(centre,begin,span,[{transform:'scale(0)'},{transform:'scale(1)'}],settle);
     // All three contours share the same wash of colour. The replay cover
     // still uses the printed gold until it is hidden behind the sky.
     const ink=(node,prop,to)=>move(node,begin,span,[
@@ -277,7 +290,7 @@
 
   function bloomMark(svg,{x,y,r},paper,rival,move){
     const hero=svg.querySelector('.hero'),open=pose(x,y,r/66*fullSize);
-    move(hero,paper.start,pathMotion?55:105,[{opacity:0},{opacity:1}],'ease-in-out');
+    move(hero,paper.start,55,[{opacity:0},{opacity:1}],'ease-in-out');
     move(hero,pull,duration,[{transform:open},{transform:pose(0,0,size)}],settle);
     growBracts(hero,paper,rival,move);
     florets(hero,rival,move);
@@ -315,7 +328,7 @@
   function bloom({fromTable=false}={}){
     stop?.();
     const stage=document.querySelector('.bloom-stage');
-    if(!stage||reduced.matches||document.hidden||!stage.animate)return;
+    if(!stage||reduced.matches||document.hidden)return;
     const svg=stage.querySelector('svg');
     const root=stage.closest('.finale');
     const rival=root.dataset.side==='1';
@@ -348,37 +361,52 @@
     const bayScale=Math.min(w,h*1.24)/box.width;
     const scene={w,h,unit,x,y,cx,cy,radius,r:radius/unit};
     Object.assign(svg.style,{left:box.left+'px',top:box.top+'px',width:box.width+'px'});
-    const animations=[],events=new AbortController();
+    const animations=[],removeListeners=[];
+    const animate=window.V3Appearance?.animate||((el,frames,options)=>el.animate(frames,options));
     const move=(el,delay,ms,frames,easing='linear',fill='both')=>{
-      const animation=el.animate(frames,{duration:ms,delay,easing,fill});
+      const animation=animate(el,frames,{duration:ms,delay,easing,fill});
       animations.push(animation);
       return animation;
     };
+    // Some embedded engines drop finish events while the view is suspended.
+    // Always release the full-screen layer so replay and sharing stay usable.
+    const safety=setTimeout(finish,pull+duration+1000);
     function finish(){
-      events.abort();
+      if(stop!==finish)return;
+      stop=null;
+      clearTimeout(safety);
+      for(const remove of removeListeners)remove();
       for(const animation of animations)animation.cancel();
-      svg.querySelector('.inlay animate')?.remove();
+      svg.querySelectorAll('.hero animate').forEach(node=>node.remove());
       stage.replaceChildren(svg);
       still?.remove();
       svg.removeAttribute('style');
       stage.classList.remove('playing');
-      stop=null;
     }
     stop=finish;
-    const opts={signal:events.signal};
-    controls.addEventListener('click',finish,opts);
+    // Older WebViews accept the signal option but never detach its listener.
+    function listen(target,type,fn){
+      target.addEventListener(type,fn);
+      removeListeners.push(()=>target.removeEventListener(type,fn));
+    }
+    listen(controls,'click',finish);
     const sheet=root.closest('dialog');
-    sheet.addEventListener('close',finish,opts);
-    sheet.addEventListener('cancel',e=>{e.preventDefault();finish()},opts);
+    listen(sheet,'close',finish);
+    listen(sheet,'cancel',e=>{e.preventDefault();finish()});
     // A keyboard user can reach all result actions immediately.
-    document.addEventListener('keydown',e=>{
+    listen(document,'keydown',e=>{
       if(e.key==='Tab')finish();
       else if(e.key==='Enter'||e.key===' '){e.preventDefault();finish()}
-    },opts);
-    window.addEventListener('resize',finish,opts);
-    window.addEventListener('pagehide',finish,opts);
-    document.addEventListener('visibilitychange',finish,opts);
-    reduced.addEventListener('change',finish,opts);
+    });
+    // Messaging browsers emit resize when their top or bottom bar retracts.
+    // Only terminate for a real layout change such as device rotation.
+    listen(window,'resize',()=>{
+      const rect=stage.getBoundingClientRect();
+      if(Math.abs(rect.width-w)>1||Math.abs(rect.height-h)>Math.max(110,h*.2))finish();
+    });
+    listen(window,'pagehide',finish);
+    listen(document,'visibilitychange',()=>{if(document.hidden)finish()});
+    listen(reduced,'change',()=>{if(reduced.matches)finish()});
 
     // Keep the winning hand in sight while the table dissolves into the sky.
     // On replay the visible source is the smaller spread on the result itself.
@@ -402,8 +430,8 @@
     const paper=liftHand(stage,hand,source,scene,move);
     bloomMark(svg,scene,paper,rival,move);
     cascade(svg.querySelector('.cascade'),scene,move);
-    move(title,markAt-40,340,[{opacity:0,transform:pose(0,6)},
-      {opacity:1,transform:pose(0,0)}],'cubic-bezier(.25,.1,.25,1)');
+    move(title,markAt-40,340,[{opacity:0,transform:'translate(-50%,-50%) translateY(6px)'},
+      {opacity:1,transform:'translate(-50%,-50%) translateY(0)'}],'cubic-bezier(.25,.1,.25,1)');
     move(title,release,145,[{opacity:1},{opacity:0}],'ease-in-out','forwards');
     move(controls,release,100,[{opacity:1},{opacity:0}],'linear','forwards');
     // The cover retreats to uncover the report, already in reading position.
