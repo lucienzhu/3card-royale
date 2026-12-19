@@ -181,6 +181,8 @@ async function practiceHandoff(p){
 async function journey(p){
   await p.setViewportSize({width:390,height:844});
   await p.goto(url('index.html?lang=zh-CN'));
+  // Measure the resting layout and test system motion changes in flowerStates.
+  await p.evaluate(()=>{V3.store.set('motion','system');V3Appearance.applyMotion()});
   // No preference yet. Keep the level heart first, then ♠ ♥ ♣ ♦, high to low.
   assert.deepEqual(await p.locator('.trial-hand button').evaluateAll(nodes=>nodes.map(b=>+b.dataset.id)),[13,1,19,14,28,49,48,40]);
   await p.evaluate(()=>{V3.store.set('theme','light');V3.refresh()});
@@ -499,6 +501,7 @@ async function flowerStates(p){
     await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Storage disabled','SecurityError')}}));
     await page.setViewportSize({width:1200,height:800});
     await page.goto(url('index.html?lang=en'));
+    assert.equal(await page.getAttribute('html','data-card-motion'),'on');
     await page.click('.navlinks a[href^="rules.html"]');
     await page.waitForSelector('#rb-practice');
     assert.equal(await page.getAttribute('html','lang'),'en');

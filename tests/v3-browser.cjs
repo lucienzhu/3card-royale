@@ -47,6 +47,8 @@ async function run() {
     p.on('pageerror',e => errors.push(e.message));
     p.setDefaultTimeout(4500);
     await p.goto(base.href);
+    // This suite switches system motion mid-game, including during bloom.
+    await p.evaluate(()=>{V3.store.set('motion','system');V3Appearance.applyMotion()});
     assert.equal(await p.getAttribute('link[rel=icon]','href'),'favicon.svg');
     assert.equal(await p.getAttribute('link[rel=apple-touch-icon]','href'),'apple-touch-icon.png');
     const hero = p.locator('.fan');

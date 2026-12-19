@@ -35,15 +35,15 @@
     else query.addListener?.(fn);
   }
   const motion=new EventTarget();
-  let mode='system',previous;
+  let mode='on',previous;
   // matchMedia updates before its change event. Read it at animation time.
-  Object.defineProperty(motion,'matches',{get:()=>mode==='off'||(mode!=='on'&&reduced.matches)});
+  Object.defineProperty(motion,'matches',{get:()=>mode==='off'||(mode==='system'&&reduced.matches)});
   Object.defineProperty(motion,'mode',{get:()=>mode});
   function applyMotion(value){
     if(value===undefined){
       try{value=JSON.parse(localStorage.getItem('sz3.motion'))}catch{value=mode}
     }
-    mode=value==='on'||value==='off'?value:'system';
+    mode=value==='system'||value==='off'?value:'on';
     document.documentElement.dataset.motionMode=mode;
     updateMotion();
   }
