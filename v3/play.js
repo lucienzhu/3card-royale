@@ -8,8 +8,18 @@
   const showTips=()=>g.game===1&&store.get('tips',true);
   const levelDot='<span class="level-dot" aria-hidden="true"></span>';
   const who=i=>i?t('对手','Rival'):t('你','You');
+  function nickname(raw=store.get('name','')){
+    const clean=String(raw).slice(0,128).replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim();
+    const chars=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(clean)].map(s=>s.segment):Array.from(clean);
+    return chars.slice(0,16).join('');
+  }
+  const displayName=()=>nickname().replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')||who(0);
   const labels={power:t('本手最强','Strongest hand'),reserve:t('保留后手','Save a strong hand'),efficient:t('节省手牌','Use fewer cards')};
   const names={match:t('自由对局','Free play'),lesson:t('新手试牌','Practice'),daily:t('每日同局','Daily deal'),seed:t('同局挑战','Shared deal')};
+  names.classic=t('导入的对局','Imported match');
+  const recordsLabel=t('开局与记录','Deals and records');
+  let replayTimer,reviewEntries,imported;
+  const sampleLabel=t('示例回放','Sample replay');
   const speed=()=>({slow:1250,fast:220,normal:650}[store.get('speed')]||650);
   let g=match.game,tab='log',timer,toastTimer,plans=null,hint=false,reviewIndex=0,remembered=false;
   const mine=()=>g.currentActor()===0;
@@ -43,11 +53,14 @@
     const el=$('#toast');el.textContent=msg;el.hidden=false;
     clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,2200);
   }
+  document.addEventListener('v3:opponent-notice',e=>toast(e.detail));
   function pause(){
+    window.V3Opponents?.cancel();
     clearTimeout(timer);
     $('#actions [data-action=advance]')?.classList.remove('countdown');
   }
   function open(title,body,mode=''){
+    clearTimeout(replayTimer);replayTimer=null;
     if(sheet.dataset.mode==='finale')V3Finale.stop();
     cancelDrag();pause();sheet.dataset.mode=mode;
     $('#heading').textContent=title;$('#body').innerHTML=body;
@@ -63,8 +76,9 @@
       timer=setTimeout(result,Math.max(0,resultDue-performance.now()));
       return;
     }
-    if(g.currentActor()===1)timer=setTimeout(()=>{
-      match.ai();sound(g.phase==='refresh'?'swap':'play');step();
+    if(g.currentActor()===1)timer=setTimeout(async()=>{
+      if(!await match.ai())return;
+      sound(g.phase==='refresh'?'swap':'play');step();
     },Math.max(speed(),motionTime));
     else if(g.phase==='resolved'&&automatic()){
       const wait=speed()+750,button=$('#actions [data-action=advance]');
@@ -83,7 +97,7 @@
   function previewEffect(n,count,pool=g.players[0],forecast=false){
     // Spent wounds refill before swapping. Only a completely empty player has no source.
     if(n<0&&!pool.table.length&&count===pool.hand.length)return t('守住了，无牌可换','No cards to swap');
-    const verb=forecast&&V3.en&&n?`<span class="forecast-verb">${n>0?'Take':'Earn'} </span>`:'';
+    const verb=forecast&&V3.lang==='en'&&n?`<span class="forecast-verb">${n>0?'Take':'Earn'} </span>`:'';
     return verb+effect(n);
   }
   function outcome(m){
@@ -203,7 +217,7 @@
   }
   function seat(i){
     const p=g.players[i];
-    const tag=i?(store.get('ai')==='easy'&&match.slot==='match'?t('休闲 AI','Easy AI'):t('标准 AI','Standard AI')):who(0);
+    const tag=i?(match.slot==='match'&&window.V3Opponents?V3Opponents.label():t('标准 AI','Standard AI')):displayName();
     const badge=`<div class="player ${i?'enemy':''}"><div class="identity"><span class="emblem" aria-hidden="true"></span><b>${tag}</b></div>
         <b class="seat-role">${V3.en?who(i)+' <span>'+roleLabel(attacker()===i)+'</span>':roleName(i)}</b></div>`;
     const targets=destinations();
@@ -515,7 +529,7 @@
     return `<section class="match-progress"><div class="progress-head"><b>${roundLabel(g)} · ${t('第 '+(g.battleIndex+1)+' 手','Play '+(g.battleIndex+1))}</b><span>${phaseName()}</span></div>${roundSteps()}
       <p>${t('本局花牌','Wild')} ${face(wild())} · ${turn}</p>
       <p class="wound-total">${t('伤势','Wounds')}${g.players.map((player,i)=>
-        `<span class="${i?'theirs':'mine'}">${levelDot}${who(i)} ${player.table.length}/5</span>`).join('')}</p>
+        `<span class="${i?'theirs':'mine'}">${levelDot}${!i&&nickname()?'<bdi>'+displayName()+'</bdi>':who(i)} ${player.table.length}/5</span>`).join('')}</p>
       <div class="level-line">${levelLine({full:true})}</div>
       <p>${t('每轮双方各攻一次，再补到 8 张。满 5 伤输掉小局，赢家按伤势差升级。','Attack once each, then refill to eight. Five wounds end a game. Advance by the wound gap.')}</p>
       <p class="ace-rule">${aceRule}</p>
@@ -815,11 +829,18 @@
     detail.innerHTML=receipt;
     setTimeout(()=>{detail.innerHTML=previous},1800);
   }
-  function replay(i){
-    const m=match.history[i];if(!m)return;
+  function replay(i,auto=false,entries=match.history){
+    const m=entries[i];if(!m)return;
+    reviewEntries=entries;
+    const count=entries.length,demo=entries!==match.history;
+    auto=auto&&i<count-1;
     reviewIndex=i;const a=m.attacker,b=1-a;
     const result=comparison(m.moves[a],m.moves[b]);
-    open(reviewLabel,`<div class="review"><p>${roundLabel(m)} · ${t('第 '+(m.battle+1)+' 手','Play '+(m.battle+1))}</p>
+    open(demo?sampleLabel:reviewLabel,`<div class="review">
+      ${count>1?`<div class="review-track">${action('autoplay',auto?t('暂停','Pause'):t('连播','Play all'))}
+        <input type="range" aria-label="${reviewLabel}" min="0" max="${count-1}" value="${i}" id="seek">
+        <output>${i+1} / ${count}</output></div>`:''}
+      <p>${roundLabel(m)} · ${t('第 '+(m.battle+1)+' 手','Play '+(m.battle+1))}</p>
       <div class="replay-pair">${[a,b].map((j,side)=>`<div>${who(j)} · ${roleLabel(j===a)}${spread(m.moves[j],m.level,result?.keys?.[side])}
         <b>${points(m.moves[j])}</b><div>${wildAs(m.moves[j])}</div></div>`).join('')}</div>
       ${comparator(result)}
@@ -829,11 +850,19 @@
       <div class="what"><h3>${t('换个出法？','What if?')}</h3>
       <p>${a?t('用当时的牌重新防守，结果只在这里预览。','Try another defense without changing the game.'):t('对手可能改出其他牌。这里只比较出牌和余牌。','Compare your opening and reserves. The rival may respond differently.')}</p>
       <div class="picker">${[...V3.sorted(m.hand,m.level),...m.table.map(x=>x.card)].map(id=>`<button data-alt="${id}" aria-pressed="${m.moves[0].cards.includes(id)}" aria-label="${GK.label(id)}">${card(id,{level:m.level})}</button>`).join('')}</div><div id="alternative" aria-live="polite"></div></div>
-      <div class="pair-actions">${action('prev',t('上一手','Prev'),'',!i)}${action('backToLog',t('全部记录','All plays'))}${action('next',t('下一手','Next'),'',i===match.history.length-1)}</div></div>`,'review');
+      <div class="pair-actions">${action('prev',t('上一手','Prev'),'',!i)}${demo?action('records',logLabel):action('backToLog',t('全部记录','All plays'))}${action('next',t('下一手','Next'),'',i===count-1)}</div></div>`,'review');
     alternative();
+    if(auto)replayTimer=setTimeout(()=>replay(i+1,true,entries),3200);
   }
+  function stopReview(){
+    clearTimeout(replayTimer);replayTimer=null;
+    const b=sheet.querySelector('[data-action=autoplay]');
+    if(b)b.textContent=t('连播','Play all');
+  }
+  sheet.addEventListener('close',stopReview);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopReview()});
   function alternative(){
-    const m=match.history[reviewIndex],ids=$$('[data-alt][aria-pressed=true]').map(b=>+b.dataset.alt);
+    const m=reviewEntries[reviewIndex],ids=$$('[data-alt][aria-pressed=true]').map(b=>+b.dataset.alt);
     let html=t('选三张，或试四炸、五炸。','Choose any three cards, or four or five of a kind.');
     if(ids.length>2){
       try{
@@ -870,23 +899,105 @@
       <div class="pair-actions"><a class="btn" href="${V3.tableLink('deck.html')}&amp;rank=${level}&amp;wild=${level}">${t('牌面图鉴','Deck')}</a><a class="btn primary" href="${V3.tableLink('rules.html')}">${t('完整规则','Full rules')}${icon('arrow')}</a></div>`);
   }
   function settings(){
-    const keys=['sort','speed','tips','auto','theme'];
+    const keys=['sort','speed','motion','tips','auto','theme'];
     if(match.slot==='match')keys.unshift('ai');
     open(setting,`<div class="prefs">
       <a class="field table-home" href="${V3.tableLink('index.html')}">${host}${icon('next')}</a>
+      <label class="field">${t('昵称','Player name')}<input id="player-name" type="text" autocomplete="off" maxlength="128" placeholder="${who(0)}"></label>
       ${V3.tableControls(keys)}
       <div class="field">${t('音效','Sounds')}<button class="ib" data-sound></button></div>
-      <label class="field">${t('语言','Language')}<span class="select-field"><select data-lang><option value="zh-CN" ${V3.en?'':'selected'}>简体中文</option><option value="en" ${V3.en?'selected':''}>English</option></select>${icon('chevron')}</span></label>
+      <label class="field">${t('语言','Language')}<span class="select-field"><select data-lang>${V3.languageOptions}</select>${icon('chevron')}</span></label>
+      <button class="field table-home" data-action="records">${recordsLabel}${icon('next')}</button>
+      <label class="field">${t('电路板彩蛋','Circuit board')}<span class="auto-toggle"><input type="checkbox" id="circuit" ${store.get('circuit')?'checked':''}><span class="switch"></span></span></label>
       <div class="key-guide">${[['1–9',t('选牌','Pick')],['Enter',t('确认','Confirm')],['Esc',t('取消','Cancel')],
         ['H',t('建议','Hint')],['S',t('排序','Sort')],['L',logLabel]].map(([key,label])=>`<span><kbd>${key}</kbd> ${label}</span>`).join('')}</div>
       <p class="touch-guide">${t('点按或横滑选牌，上滑已选牌打出。<br>松手前滑回原位即可取消。','Tap or swipe across cards to select. Swipe up on a selected card to play, or slide back before releasing to cancel.')}</p>
       <p>${names[match.slot]} · #${g.seed}</p>
       ${action('share',icon('share')+t('复制同局开局链接','Copy opening link'))}
       <div class="pair-actions">${match.slot!=='match'?`<a class="btn" href="play.html">${names.match}</a>`:''}${action('reset',match.slot==='match'?t('新开一场','New match'):t('重打本局','Restart'),'primary')}</div>
-      <nav class="other">${V3.versions}</nav></div>`,'settings');
+      ${V3.versions?`<nav class="other">${V3.versions}</nav>`:''}</div>`,'settings');
     V3.refresh();
+    $('#player-name').value=nickname();
+    window.V3Opponents?.mount();
+  }
+  function localClassic(){
+    try{return localStorage.getItem('gk033_compact_play_'+GK.VERSION)}catch{return null}
+  }
+  function readClassic(text){
+    try{imported=V3Records.rebuild(JSON.parse(text))}
+    catch{return records(t('无法核验。请选择完整的 V3 备份或经典版 1.0 记录。','Select a complete V3 backup or Classic 1.0 record.'))}
+    const old=imported.game;
+    open(names.classic,`<div class="prefs"><h3>${roundLabel(old)} · #${old.seed}</h3>
+      <p>${t('只替换上次导入的副本。原存档和自由对局都会保留。','Only the last imported copy will be replaced. Your original and Free Play saves stay intact.')}</p>
+      <div class="pair-actions">${action('records',t('取消','Cancel'))}${action('confirmImport',t('复制并打开','Copy and open'),'primary')}</div></div>`,'import');
+  }
+  function records(error=''){
+    imported=null;
+    open(recordsLabel,`<div class="prefs records">
+      <form id="custom-deal" class="prefs">
+        <label class="field">${t('种子','Seed')}<input type="number" min="0" max="4294967295" step="1" inputmode="numeric" placeholder="${t('随机','Random')}" id="deal-seed"></label>
+        <label class="field">${t('首局先攻','First attack')}<span class="select-field"><select id="first-player">
+          <option value="">${t('随机','Random')}</option><option value="0">${who(0)}</option><option value="1">${who(1)}</option>
+        </select>${icon('chevron')}</span></label>
+        <p>${t('相同的种子与先攻设置能重现开局。新开局仅替换同局挑战。','Repeat the seed and first attack setting to reproduce a deal. This replaces the shared deal only.')}</p>
+        <button type="submit" class="btn primary">${t('开始同局挑战','Start shared deal')}</button>
+      </form>
+      <h3>${logLabel}</h3>
+      ${action('sample',sampleLabel)}
+      ${action('exportLog',icon('download')+t('导出公开记录','Export public log'))}
+      ${action('backup',t('下载私人备份','Download private backup'))}
+      <p>${t('私人备份包含双方手牌，只供自己换设备时使用。','Private backups include both hands. Keep them to yourself.')}</p>
+      <h3>${names.classic}</h3>
+      <p>${t('可导入 V3 私人备份或经典版 1.0 导出的记录。文件仅在本机读取。','Open a V3 backup or a Classic 1.0 export. Files stay on this device.')}</p>
+      ${error?`<p role="alert">${error}</p>`:''}
+      ${store.get('classic')?`<a class="btn" href="play.html?classic=1&lang=${V3.lang}">${t('继续副本','Resume copy')}</a>`:''}
+      ${localClassic()?action('importLocal',t('复制本机经典版进度','Copy local Classic save')):''}
+      <input type="file" accept=".json,application/json" id="record-file" hidden>
+      ${action('importFile',t('从文件导入','Import from file'))}
+      ${action('settings',setting)}</div>`,'records');
+    $('#custom-deal').onsubmit=e=>{
+      e.preventDefault();
+      const seed=$('#deal-seed').valueAsNumber,first=$('#first-player').value;
+      const url=new URL('play.html',location.href);
+      url.searchParams.set('seed',Number.isNaN(seed)?crypto.getRandomValues(new Uint32Array(1))[0]:seed);
+      if(first)url.searchParams.set('first',first);
+      url.searchParams.set('start','1');url.searchParams.set('lang',V3.lang);
+      location.href=url.href;
+    };
+    $('#record-file').onchange=async e=>{
+      const input=e.target,file=input.files[0];if(!file)return;
+      let text=null;
+      try{if(file.size<=32*1024*1024)text=await file.text()}catch{}
+      if(input.isConnected&&sheet.open)readClassic(text);
+    };
+    if(error)$('#body [role=alert]').scrollIntoView({block:'nearest'});
+  }
+  function download(data,filename){
+    const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+    const link=document.createElement('a');
+    link.download=filename;link.href=URL.createObjectURL(blob);
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
   }
   const actions={
+    records,
+    sample:()=>replay(0,false,V3Records.sample()),
+    autoplay(){
+      if(replayTimer)return stopReview();
+      replay(reviewIndex===reviewEntries.length-1?0:reviewIndex,true,reviewEntries);
+      $('#body [data-action=autoplay]')?.focus({preventScroll:true});
+    },
+    importFile:()=>$('#record-file').click(),
+    importLocal:()=>readClassic(localClassic()),
+    confirmImport(){
+      if(!imported)return;
+      if(!store.set('classic',imported))return records(t('存储空间不足，请腾出空间再试。','Free up storage and retry.'));
+      location.replace('play.html?classic=1&lang='+V3.lang);
+    },
+    exportLog(){download(V3Records.publicLog(match),'3Card-Royale-log.json')},
+    backup(){
+      try{download(V3Records.backup(match),'3Card-Royale-private-'+g.seed+'.json')}
+      catch{records(t('本场早期记录不完整，只能导出公开记录。','Incomplete match history. Only the public log is available.'))}
+    },
     bloom:()=>V3Finale.bloom(),
     report:()=>V3Finale.report(V3Finale.summary(g),open),
     close:()=>sheet.close(),rules,settings,result,reserve:toggleReserve,draw:()=>exchange('deck'),advance,
@@ -905,7 +1016,7 @@
       current?.scrollIntoView({block:'nearest',behavior:'instant'});
       current?.focus({preventScroll:true});
     },
-    prev:()=>replay(reviewIndex-1),next:()=>replay(reviewIndex+1),last:()=>replay(match.history.length-1),
+    prev:()=>replay(reviewIndex-1,false,reviewEntries),next:()=>replay(reviewIndex+1,false,reviewEntries),last:()=>replay(match.history.length-1),
     progress:()=>open(t('对局进度','Match progress'),progressSheet(),'progress'),
     earlier(){
       const first=match.history.length-logLimit;
@@ -960,6 +1071,7 @@
     else if(d.plan!=null)choose(+d.plan);
     else if(d.review!=null)replay(+d.review);
     else if(d.alt!=null){
+      stopReview();
       const on=b.getAttribute('aria-pressed')==='true';
       if(on||$$('[data-alt][aria-pressed=true]').length<5){b.setAttribute('aria-pressed',!on);alternative()}
     }
@@ -969,6 +1081,12 @@
     if(e.key==='sz3.sort'||e.key==='sz3.tips'||e.key===null){cancelDrag();redraw(e.key!=='sz3.tips')}
   });
   document.addEventListener('change',e=>{
+    if(e.target.id==='player-name'){
+      const name=nickname(e.target.value);
+      e.target.value=name;store.set('name',name);redraw();
+    }
+    if(e.target.id==='seek'){stopReview();replay(+e.target.value,false,reviewEntries);$('#seek').focus({preventScroll:true});return}
+    if(e.target.id==='circuit'){store.set('circuit',e.target.checked);circuit(e.target.checked)}
     const k=e.target.dataset.pref;
     if(e.target.id==='tips'){logRevision++;redraw()}
     if(k==='ai'||k==='sort')redraw(k==='sort');
@@ -996,8 +1114,29 @@
     else if(k==='h')actions.hint();
     else if(k==='l')actions.log();
   });
+  // Decorative layer only. The two signal paths sit behind the play surface.
+  function circuit(on){
+    if(!on){$('#circuit-layer')?.remove();return}
+    const tracks=Array.from({length:5},(_,k)=>{
+      const x=20+k*11,y=106+17*k;
+      const path=`M0 ${y} H${x} l27 27 V${y+80} l-16 16 V${334-k*9} l17 17 H${188-k*7}`;
+      return `<path d="${path}"/><circle cx="${188-k*7}" cy="${351-k*9}" r="3"/>`+
+        (k===0||k===3?`<path d="${path}" class="pulse" style="animation-delay:-${k}s"/>`:'');
+    }).join('');
+    const side=`<g>${tracks}</g><g transform="translate(0 720) scale(1 -1)">${tracks}</g>`;
+    $('.felt').insertAdjacentHTML('afterbegin',`<svg id="circuit-layer" aria-hidden="true" viewBox="0 0 480 720" preserveAspectRatio="none">
+      ${side}<g transform="translate(480 0) scale(-1 1)">${side}</g></svg>`);
+  }
+  if(store.get('circuit'))circuit(true);
   // Preview the same straight flush as the design sample, without playing it.
   const flush=V3.query.get('lesson')==='flush'&&V3.query.get('start')==='1';
   step(draft()??(flush?V3.flushHand:null));
   window.TableMotion?.opening(match);
+  if(V3.query.has('version')&&V3.query.get('version')!==GK.VERSION)
+    toast(t('V3 采用标准 1.0，旧规则可在经典版中体验。','V3 uses Standard 1.0. Legacy rules remain in Classic.'));
+  if(V3.query.get('transfer')==='1'){
+    const url=new URL(location.href);
+    url.searchParams.delete('transfer');window.history.replaceState(null,'',url.href);
+    if(localClassic())readClassic(localClassic());else records();
+  }
 })();

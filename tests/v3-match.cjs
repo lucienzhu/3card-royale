@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const GK = require('../gamecore.js');
+const records = require('../v3/records.js');
 const tactics = require('../v3/tactics.js');
 const script = new vm.Script(fs.readFileSync(require.resolve('../v3/match.js'), 'utf8'), { filename: 'match.js' });
 
@@ -26,6 +27,11 @@ function open(search = '', navigation = 'navigate') {
 }
 function reload(match, search = '') {
   assert.ok(match.persist());
+  if(match.history.some(m=>m.swapOrderUnknown))assert.throws(()=>records.backup(match));
+  else{
+    const copy=records.rebuild(records.backup(match));
+    assert.deepEqual(GK.Game.restore(copy.game).snapshot(),match.game.snapshot());
+  }
   const restored = open(search);
   assert.deepEqual(restored.game.save(), match.game.save());
   assert.equal(JSON.stringify(restored.history), JSON.stringify(match.history));
@@ -267,5 +273,6 @@ try{
 const limited=open('?seed=18');
 assert.deepEqual(limited.game.save(),long.game.save());
 assert.equal(limited.history.length,200);
+assert.throws(()=>records.backup(limited));
 assert.equal(JSON.stringify(limited.history),JSON.stringify(long.history.slice(-200)));
 console.log('V3 match passed:', baseline.game, 'games,', free.history.length, 'reviews');

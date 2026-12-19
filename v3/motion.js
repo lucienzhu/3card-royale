@@ -1,6 +1,6 @@
 (function(){
   'use strict';
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce=window.V3Appearance?.motion||matchMedia('(prefers-reduced-motion: reduce)');
   const active=new Map();
   function stop(){
     for(const [a,copy] of active){

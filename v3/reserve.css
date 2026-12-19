@@ -17,5 +17,5 @@
 #you .pc.is-reserved:not(.wild)>.reserve-mark{color:var(--green)}
 @media(hover:hover){#prompt .reserve-link:hover{text-decoration-color:currentColor}}
 @media(max-width:359px){
-  #prompt:lang(en) .reserve-alias:has(+ .reserve-link){display:none}
+  #prompt:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) .reserve-alias:has(+ .reserve-link){display:none}
 }

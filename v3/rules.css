@@ -67,10 +67,10 @@
 #rb-chapters summary:hover { color:var(--accent); }
 .rb-text { padding:0 44px 28px; line-height:1.9; max-width:920px; }
 .rb-text > * + * { margin-top:14px; }
-.rb-text:lang(en) { line-height:var(--reading-leading); }
-.rb-text:lang(en) > :is(p,ul,ol) { max-width:var(--reading-width); text-wrap:pretty; word-break:keep-all; }
-#rb-chapters:lang(en) summary span { text-wrap:balance; }
-#rb-hint:lang(en) { text-wrap:balance; }
+.rb-text:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) { line-height:var(--reading-leading); }
+.rb-text:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) > :is(p,ul,ol) { max-width:var(--reading-width); text-wrap:pretty; word-break:keep-all; }
+#rb-chapters:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) summary span { text-wrap:balance; }
+#rb-hint:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) { text-wrap:balance; }
 .rb-scroll { overflow:auto; border:1px solid var(--line); border-radius:12px; }
 .rb-text table { border-collapse:collapse; width:100%; font-size:14px; text-align:left; line-height:1.6; }
 .rb-text th, .rb-text td { padding:12px 14px; }
@@ -113,8 +113,8 @@
 @media(max-width:520px) {
   .rb-choice select { padding-left:8px; padding-right:24px; }
   .rb-choice .i { right:6px; width:14px; }
-  :lang(en) .rb-choice select { padding-left:4px; padding-right:18px; }
-  :lang(en) .rb-choice .i { right:4px; width:12px; }
+  :is(:lang(en),:lang(ja),:lang(ko),:lang(es)) .rb-choice select { padding-left:4px; padding-right:18px; }
+  :is(:lang(en),:lang(ja),:lang(ko),:lang(es)) .rb-choice .i { right:4px; width:12px; }
   .rb-text th, .rb-text td { padding:8px; }
   .rb-text table:not(.rb-ranks) th { white-space:normal; }
   /* Read each published example without horizontal scrolling on a phone. */
@@ -126,18 +126,18 @@
   .rb-ranks td:first-child { font-weight:600; }
   .rb-ranks td:nth-child(2) { color:var(--leaf); text-align:right; }
   .rb-ranks td:nth-child(2):after { content:' 分'; }
-  :lang(en) .rb-ranks td:nth-child(2):after { content:' pts'; }
-  :lang(en) .rb-ranks tr:nth-last-child(2) td:nth-child(2):after { content:' pt'; }
+  :is(:lang(en),:lang(ja),:lang(ko),:lang(es)) .rb-ranks td:nth-child(2):after { content:' pts'; }
+  :is(:lang(en),:lang(ja),:lang(ko),:lang(es)) .rb-ranks tr:nth-last-child(2) td:nth-child(2):after { content:' pt'; }
   .rb-ranks td:nth-child(n+3) { grid-column:1/-1; }
   .rb-ranks td:nth-child(3) { color:var(--muted); font-size:13px; }
   .rb-example { min-height:44px; }
   .rb-example .face { font-size:14px; }
   .rb-example:after { content:'比牌'; order:1; color:var(--accent); margin-left:auto; font-size:13px; }
-  :lang(en) .rb-example:after { content:'Compare'; }
+  :is(:lang(en),:lang(ja),:lang(ko),:lang(es)) .rb-example:after { content:'Compare'; }
   .rb-example .i { order:2; margin-left:-8px; }
-  :lang(en) .rb-choice { width:calc(100% + 8px); }
+  :is(:lang(en),:lang(ja),:lang(ko),:lang(es)) .rb-choice { width:calc(100% + 8px); }
 }
 @media(max-width:350px) {
-  :lang(en) .rb-choice select { padding-left:3px; padding-right:16px; }
-  :lang(en) .rb-choice .i { right:3px; width:11px; }
+  :is(:lang(en),:lang(ja),:lang(ko),:lang(es)) .rb-choice select { padding-left:3px; padding-right:16px; }
+  :is(:lang(en),:lang(ja),:lang(ko),:lang(es)) .rb-choice .i { right:3px; width:11px; }
 }

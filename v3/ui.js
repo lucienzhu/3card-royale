@@ -6,9 +6,26 @@
     set(k,v){try{localStorage.setItem('sz3.'+k,JSON.stringify(v));return true}catch{return false}}
   };
   const query=new URLSearchParams(location.search), page=document.body.dataset.page;
-  const en=/^en/i.test(query.get('lang')||store.get('lang','zh'));
-  const t=(cn,eng)=>en?eng:cn;
-  const lang=t('zh-CN','en');
+  const locales={'zh-CN':'简体中文',en:'English',ja:'日本語',ko:'한국어',es:'Español'};
+  function language(value){
+    const prefix=String(value||'').toLowerCase().split('-')[0];
+    if(prefix==='zh')return 'zh-CN';
+    if(Object.hasOwn(locales,prefix))return prefix;
+  }
+  function classicLanguage(){
+    try{return language(localStorage.getItem('gk_ui_language'))}catch{}
+  }
+  const lang=language(query.get('lang'))||language(store.get('lang'))||classicLanguage()||'zh-CN';
+  // The international layout and wordmark are shared by all four locales.
+  const en=lang!=='zh-CN';
+  function t(cn,eng){
+    if(!en)return cn;
+    // In English a tie and drawing from the deck share a label.
+    const key=lang!=='en'&&eng==='Draw'&&cn==='平手'?'Tie':eng;
+    return window.V3I18n?.translate(lang,key)??eng;
+  }
+  const languageOptions=Object.entries(locales).map(([code,label])=>
+    `<option lang="${code}" value="${code}"${code===lang?' selected':''}>${label}</option>`).join('');
   document.documentElement.lang=lang;
   const savedLanguage=store.set('lang',lang);
   // Private windows can block storage. Carry the selected language on
@@ -93,7 +110,7 @@
     el.classList.toggle('heart-print',!on);
     el.setAttribute('aria-label',describe(+el.dataset.face)+(on?t(' 花牌',' wild'):''));
   }
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced=window.V3Appearance?.motion||matchMedia('(prefers-reduced-motion: reduce)');
   // Only the printed value changes. The physical ID stays intact for selections,
   // saved turns, card motion and replays. A heart staying a heart never blinks.
   function settleCorner(el,delay=0,duration=150,direction=1){
@@ -169,7 +186,9 @@
       (bySuit?GK.suit(a)-GK.suit(b):0)||GK.rank(b)-GK.rank(a)||a-b);
   }
   const preferences={
-    ai:[t('对手','Opponent'),'standard',[['easy',t('休闲','Easy')],['standard',t('标准','Standard')]]],
+    motion:[t('牌张动画','Card motion'),'system',[['system',t('跟随系统','System')],['on',t('开启','On')],['off',t('关闭','Off')]]],
+    ai:[t('对手','Opponent'),'standard',[['easy',t('休闲','Easy')],['standard',t('标准','Standard')],
+      ['nn','NN AI'],['godlike',t('明牌 AI','Godlike')],['arena',t('竞技场','Arena')]]],
     sort:[t('手牌排序','Sort by'),'suit',[['suit',t('花色','Suit')],['rank',t('点数','Rank')]]],
     speed:[t('对手节奏','Pace'),'normal',[['slow',t('慢速','Slow')],['normal',t('正常','Normal')],['fast',t('快速','Fast')]]],
     theme:[t('外观','Theme'),'light',themes]
@@ -242,7 +261,7 @@
   const brandName=t('深圳花牌','3Card Royale');
   const brandMark=`<img src="petal.svg" alt="" width="26" height="26"><img class="wordmark" src="../assets/wordmark-${t('zh','en')}.svg" alt="${brandName}">`;
   const signature=mode=>(en?'signature-en-':'signature-')+mode;
-  const languages=`<label class="lang"><select data-lang aria-label="${t('语言','Language')}"><option lang="zh-CN" value="zh-CN" ${en?'':'selected'}>简体中文</option><option lang="en" value="en" ${en?'selected':''}>English</option></select>${icon('chevron')}</label>`;
+  const languages=`<label class="lang"><select data-lang aria-label="${t('语言','Language')}">${languageOptions}</select>${icon('chevron')}</label>`;
   const coverHand=Object.freeze([12,38,13]);
   const flushHand=Object.freeze([13,49,48]);
   // Quick rules and the deck can be visited in the middle of a hand. Only
@@ -252,9 +271,10 @@
     const args=new URLSearchParams();
     if(!file.startsWith('play.html'))args.set('from','table');
     if(page==='play'||returning){
-      for(const k of ['lesson','daily','seed','first'])if(query.has(k))args.set(k,query.get(k));
+      for(const k of ['lesson','daily','seed','first','classic','policy'])if(query.has(k))args.set(k,query.get(k));
       if(returning&&file==='play.html'&&!args.size)args.set('resume','1');
     }
+    if((lang!=='en'&&lang!=='zh-CN')||!savedLanguage)args.set('lang',lang);
     return file+(args.toString()?'?'+args.toString():'');
   }
   const homeUrl=returning?tableLink('index.html'):'index.html';
@@ -269,7 +289,7 @@
   ];
   const current=pages.find(x=>x[0]===page);
   const classic=current?.[3]||'about.html',route=current?.[1]||'index.html';
-  const versions=`<a href="../${classic}?lang=${lang}">${t('经典版','Classic')} V1</a><a href="../v2/${page==='deck'?'index.html':route}?lang=${lang}">V2 · Bloom</a><a aria-current="page" href="">V3${icon('check')}</a>`;
+  const versions=window.SZ_STANDALONE?'':`<a href="../${classic}?lang=${lang}">${t('经典版','Classic')} V1</a><a href="../v2/${page==='deck'?'index.html':route}?lang=${lang}">V2 · Bloom</a><a aria-current="page" href="">V3${icon('check')}</a>`;
   const links=pages.map(([id,url,name])=>{
     if(page==='home'&&id==='practice')url='#lesson';
     if(returning&&id!=='practice')url=tableLink(url);
@@ -285,7 +305,7 @@
     <div class="tools row"><button class="ib" data-sound></button><button class="ib" data-theme-btn></button>${languages}
     <details class="mobile-nav"><summary class="ib" aria-label="${t('导航','Menu')}">${icon('menu')}</summary><nav class="popover" aria-label="${t('主导航','Main')}"><a href="${homeUrl}" ${page==='home'?'aria-current="page"':''}>${t('首页','Home')}</a>${links}${languages}</nav></details></div></div>`;
   if($('#foot'))$('#foot').innerHTML=`<div class="wrap foot-in"><a class="brand" href="${homeUrl}"><img class="signature" src="${signature('light')}.svg" alt="${t('深圳花牌 · 3Card Royale',brandName)}"></a>
-    <nav aria-label="${t('相关资源','Resources')}"><details class="versions"><summary>V3 ${icon('chevron')}</summary><div class="popover">${versions}</div></details><a href="${returning?tableLink('design-system.html'):'design-system.html'}#identity">${t('品牌资产','Brand assets')}</a><a href="../arena.html?lang=${lang}">${t('AI 竞技场','AI Arena')} ${icon('upRight')}</a><a href="../probability.html?lang=${lang}">${t('概率研究','Odds')} ${icon('upRight')}</a><a href="https://github.com/lucienzhu/3card-royale">GitHub ${icon('upRight')}</a></nav></div>`;
+    <nav aria-label="${t('相关资源','Resources')}">${versions?`<details class="versions"><summary>V3 ${icon('chevron')}</summary><div class="popover">${versions}</div></details>`:''}<a href="${returning?tableLink('design-system.html'):'design-system.html'}#identity">${t('品牌资产','Brand assets')}</a><a href="arena.html?lang=${lang}">${t('AI 竞技场','AI Arena')} ${icon('upRight')}</a><a href="probability.html?lang=${lang}">${t('概率研究','Odds')} ${icon('upRight')}</a><a href="rl.html?lang=${lang}">${t('强化学习','RL Lab')} ${icon('upRight')}</a><a href="https://github.com/lucienzhu/3card-royale">GitHub ${icon('upRight')}</a></nav></div>`;
   document.addEventListener('change',e=>{
     if(e.target.matches('[data-lang]')){
       const url=new URL(location.href);
@@ -299,6 +319,7 @@
     if(k&&Object.hasOwn(preferences,k)){
       store.set(k,e.target.value);
       if(k==='theme')setTheme(e.target.value);
+      if(k==='motion')window.V3Appearance?.applyMotion();
     }
     if(e.target.id==='auto'||e.target.id==='tips')store.set(e.target.id,e.target.checked);
     if(e.target.matches('[data-theme-select]')){store.set('theme',e.target.value); setTheme(e.target.value)}
@@ -389,5 +410,5 @@
     });
     return `<div class="spread${cards.length>3?' long':''}">${cards.join('')}${'<span class="empty"></span>'.repeat(Math.max(0,3-cards.length))}</div>`;
   }
-  window.V3={t,en,lang,coverHand,flushHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,setGold,setDeclaration,revealWild,previewWild,face,wildAs,store,sound,themePref,themes,sortPref,sorted,tableControls,refresh,brand,brandName,brandMark,signature,pageUrl,tableLink,playLabel,languages,versions,daily,reference};
+  window.V3={t,en,lang,coverHand,flushHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,setGold,setDeclaration,revealWild,previewWild,face,wildAs,store,sound,themePref,themes,sortPref,sorted,tableControls,refresh,brand,brandName,brandMark,signature,pageUrl,tableLink,playLabel,languages,languageOptions,versions,daily,reference};
 })();

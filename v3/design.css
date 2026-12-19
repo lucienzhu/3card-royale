@@ -2,7 +2,7 @@
 .interior>section+section{margin-top:var(--space);border-top:1px solid var(--line);padding-top:clamp(32px,4vw,54px)}
 .spec-note{font-size:15px;line-height:1.75;color:var(--muted);text-wrap:pretty}
 #ds-story,#ds-corners{margin-bottom:22px;max-width:46em}
-:is(#ds-story,#ds-corners,.spec-note):lang(en){max-width:var(--reading-width);line-height:var(--reading-leading)}
+:is(#ds-story,#ds-corners,.spec-note):is(:lang(en),:lang(ja),:lang(ko),:lang(es)){max-width:var(--reading-width);line-height:var(--reading-leading)}
 #ds-assets{display:grid;grid-template-columns:2fr 2fr 1fr 1fr;gap:clamp(12px,1.6vw,20px)}
 #ds-assets a{display:grid;grid-template-columns:1fr auto;gap:12px 4px;align-items:center;font-size:15px}
 #ds-assets span{grid-column:1/-1;height:clamp(134px,16vw,210px);display:grid;place-items:center;border-radius:var(--curve);border:1px solid var(--line)}
@@ -63,9 +63,9 @@
 #ds-type .sample-title{width:min(55%,184px)}
 #ds-type .sample-rank{font:800 24px/1.4 Rank,sans-serif}
 #ds-type small{font-size:13px;color:var(--muted)}
-#ds-type:lang(en){display:grid;gap:18px}
-#ds-type:lang(en)>div{display:grid;justify-content:start;gap:4px;margin:0}
-#ds-type:lang(en) .sample-title{width:min(100%,212px);margin-bottom:3px}
+#ds-type:is(:lang(en),:lang(ja),:lang(ko),:lang(es)){display:grid;gap:18px}
+#ds-type:is(:lang(en),:lang(ja),:lang(ko),:lang(es))>div{display:grid;justify-content:start;gap:4px;margin:0}
+#ds-type:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) .sample-title{width:min(100%,212px);margin-bottom:3px}
 #ds-sound .section-heading{margin-bottom:8px}
 #ds-sound .ib{background:var(--tint)}
 #ds-samples{margin-top:18px}
@@ -100,10 +100,10 @@
   #ds-controls{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
   #ds-controls .btn{padding-inline:3px;grid-column:span 2}
   #ds-controls :is([data-example=deal],[data-example=clear]){grid-column:span 3}
-  :lang(en) #ds-controls .btn{font-size:clamp(12px,3.4vw,14px);white-space:normal;line-height:1.3;text-wrap:balance}
+  :is(:lang(en),:lang(ja),:lang(ko),:lang(es)) #ds-controls .btn{font-size:clamp(12px,3.4vw,14px);white-space:normal;line-height:1.3;text-wrap:balance}
   #ds-index{width:100%;max-width:400px}
   #ds-index .text-link{font-size:clamp(12px,3.5vw,14px)}
-  :lang(en) #ds-index{column-gap:8px}
+  :is(:lang(en),:lang(ja),:lang(ko),:lang(es)) #ds-index{column-gap:8px}
   #ds-eval{font-size:13px;gap:6px 14px;min-height:68px;padding-bottom:16px}
   #ds-eval strong{font-size:15px}
   #ds-eval>.remainder{width:100%;font-size:13px}
@@ -121,7 +121,7 @@
   #ds-index{gap:0 11px}
   #ds-size button{min-width:34px;padding-inline:7px}
   .section-heading h2{font-size:19px}
-  :lang(en) #ds-controls [aria-pressed]{padding-inline:10px}
+  :is(:lang(en),:lang(ja),:lang(ko),:lang(es)) #ds-controls [aria-pressed]{padding-inline:10px}
 }
 
 #ds-settings{display:grid;grid-template-columns:1fr minmax(300px,42%);gap:10%;margin-top:40px;padding-top:30px;border-top:1px solid var(--line)}

@@ -163,7 +163,7 @@
 
   // Reuse the canonical rule text so the table, PDF and web manual stay in sync.
   const source = document.createElement('template');
-  source.innerHTML = window.SZStandardRules[en ? 'en' : 'zh'];
+  source.innerHTML = window.SZStandardRules[lang] || window.SZStandardRules[en ? 'en' : 'zh'];
   const chapters = $('#rb-chapters');
   let content;
   for (const el of Array.from(source.content.children)) {

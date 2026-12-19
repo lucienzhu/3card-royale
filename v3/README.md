@@ -1,5 +1,13 @@
 # 深圳花牌 · V3
 
+## 独立候选版
+
+在仓库根目录运行 `node scripts/v3-standalone.cjs /tmp/3Card-Royale-V3`，目标须为空。将输出目录完整复制到其他位置即可单独使用。Mac 上双击输出目录的 `Start.command`。也可在该目录运行 `node serve.cjs`，访问 <http://127.0.0.1:7333/>。详见[独立版说明](../docs/V3-STANDALONE.md)与[从 V1 切换的提示词](../docs/V1-TO-V3-PROMPT.md)。
+
+源码树中的 V1 继续作为默认入口。V1 介绍页的「体验 V3」可关闭，牌桌设置保留手动入口。V3 自由对局使用五种对手，另有[天梯](arena.html)、[概率](probability.html)和[策略实验室](rl.html)。榜单更新时运行 `node tests/v3-research.cjs --sync`。经典版 1.0 或私人备份通过逐手重放核验后进入单独的导入槽。公开日志不包含这些备份所需的私人信息。
+
+## 在源码目录预览
+
 直接用 Chrome 打开 [首页](index.html)。若在仓库根目录启动静态服务器，访问 `/v3/`。页面共用上层目录的规则引擎、字标、花色和配色，单独复制本目录会缺少这些文件。经典版在根目录，Bloom 版在 `/v2/`。
 
 ## 三片花瓣，一枚红桃
