@@ -143,6 +143,40 @@ async function checkReliefs(p,deck){
   },plates);
 }
 
+// The homepage rehearses the same battle as the live practice table.
+async function practiceHandoff(p){
+  await p.setViewportSize({width:390,height:844});
+  await p.goto(url('index.html?lang=zh-CN'));
+  await p.evaluate(()=>{V3.store.set('auto',false);V3.store.set('speed','fast')});
+  const otherGames=()=>p.evaluate(()=>['daily','match'].map(key=>V3.store.get(key)));
+  const saved=await otherGames();
+  const pick=key=>p.tap('[data-mode="'+key+'"]');
+  for(const [mode,ids,historySize] of [['attack',[12,38,13],1],['wounds',[11,48,49],2]]){
+    await pick(mode);
+    await p.tap('#clear');
+    assert.ok(await p.isDisabled('#try-play'));
+    for(const id of ids)await p.tap('#demo [data-id="'+id+'"]');
+    await pick('defense');
+    await pick(mode);
+    assert.equal(await p.locator('#demo [aria-pressed=true]').count(),3);
+    const preview=await p.locator('.op .side').evaluateAll(nodes=>nodes.map(side=>
+      [...side.querySelectorAll('.pc')].map(el=>Number(el.dataset.face)).sort((a,b)=>a-b)));
+    assert.deepEqual(preview[0],ids.slice().sort((a,b)=>a-b));
+    await p.tap('#try-play');
+    await p.waitForFunction(n=>window.BayMatch?.history.length===n,historySize);
+    const moves=()=>p.evaluate(()=>BayMatch.history.at(-1).moves.map(m=>m.cards.slice().sort((a,b)=>a-b)));
+    assert.deepEqual(await moves(),preview);
+    assert.doesNotMatch(p.url(),/move=|start=/);
+    await p.reload();
+    assert.deepEqual(await moves(),preview);
+    assert.equal(await p.evaluate(()=>BayMatch.history.length),historySize);
+    await p.tap('#home');
+    await p.waitForSelector('#modes');
+    assert.equal(new URL(await p.locator('#free').evaluate(a=>a.href)).searchParams.get('lesson'),mode);
+    assert.deepEqual(await otherGames(),saved);
+  }
+}
+
 async function journey(p){
   await p.setViewportSize({width:390,height:844});
   await p.goto(url('index.html?lang=zh-CN'));
@@ -447,6 +481,8 @@ async function flowerStates(p){
     await flowerStates(page);
     await resumeAndExplore(page);
     await previewSuggestion(page);
+    await practiceHandoff(page);
+    console.log('Home rehearsals, table handoff, wound history and isolated saves passed.');
     console.log('Daily progress, deep links, history, eight hand examples and hint confirmation passed.');
     console.log('Wild states passed for 624 substitutions, 13 unchanged hearts, 156 fifths and both motion preferences.');
     console.log('V3 identity, deck, rules, practice, saved picks and all 13 levels passed.');

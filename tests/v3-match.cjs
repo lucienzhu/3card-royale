@@ -12,12 +12,16 @@ const store = {
   get(key, fallback = null) { return data.has(key) ? JSON.parse(data.get(key)) : fallback; },
   set(key, value) { data.set(key, JSON.stringify(value)); return true; }
 };
-let randomSeed = 42, today = 20261213;
+let randomSeed = 42, today = 20261213, location;
 function open(search = '', navigation = 'navigate') {
-  const window = {performance:{getEntriesByType:()=>[{type:navigation}]}};
-  const V3 = { store, query: new URLSearchParams(search), daily: () => today };
+  location = new URL('file:///v3/play.html' + search);
+  const window = {
+    performance:{getEntriesByType:()=>[{type:navigation}]},
+    history:{replaceState:(_state,_title,href)=>{location.href=href;}}
+  };
+  const V3 = { store, query: new URLSearchParams(location.search), daily: () => today, coverHand:[12,38,13] };
   const crypto = { getRandomValues(array) { return array.fill(randomSeed++); } };
-  script.runInNewContext({ window, GK, V3, crypto });
+  script.runInNewContext({ window, GK, V3, crypto, URL, location });
   return window.BayMatch;
 }
 function reload(match, search = '') {
@@ -57,6 +61,53 @@ aces=reload(aces,acesRoute);
 aces.ai();
 assert.equal(aces.game.lastCombat.moves[0].wild.as,25);
 assert.equal(aces.game.lastCombat.effectiveDelta,2);
+assert.deepEqual(open().game.save(),free.game.save());
+
+// Homepage attacks are optional. Only a fresh handoff may commit a move.
+for (const [name,seed,first,move] of [
+  ['attack',103,0,[12,38,13]],
+  ['wounds',2,1,[11,48,49]]
+]) {
+  const route='?lesson='+name+'&lang=en';
+  const start=route+'&start=1', command='&move='+move.join('.');
+  const expected=new GK.Game(seed,{first,record:false});
+  if(name==='wounds'){
+    expected.aiStep();
+    expected.play(0,[1,19,40]);
+    expected.advance();
+  }
+  const opening=expected.save(), view=expected.view(0);
+  const prior=expected.battleIndex;
+  for(const path of [route,route+command,start,start+'&move=bad',start+'&move=13.13.13',
+    start+'&move=30.31.32',start+'&move='+view.hand.slice(0,4).join('.')]){
+    const initial=open(path);
+    assert.equal(initial.coverOpening,false);
+    assert.deepEqual(initial.game.save(),opening);
+    assert.equal(initial.history.length,prior);
+  }
+  let trial=open(start+command+'#table');
+  assert.equal(location.search+location.hash,route+'#table');
+  expected.play(0,move);
+  assert.deepEqual(trial.game.save(),expected.save());
+  assert.equal(trial.history.length,prior);
+  if(name==='wounds'){
+    assert.deepEqual(trial.history[0].moves[0].cards,[1,19,40]);
+    assert.equal(trial.game.view(0).table[1].pending,true);
+  }
+  trial=reload(trial,route);
+  trial.ai();
+  expected.aiStep();
+  assert.deepEqual(trial.game.save(),expected.save());
+  assert.equal(trial.history.length,prior+1);
+  assert.deepEqual(trial.history[prior].hand,view.hand);
+  assert.deepEqual(trial.history[prior].table,view.table);
+  assert.deepEqual(trial.history[prior].moves[0].cards,move);
+  reload(trial,route+command);
+  trial.begin();
+  assert.deepEqual(trial.game.save(),opening);
+  assert.equal(trial.history.length,prior);
+}
+assert.deepEqual(open(acesRoute).game.save(),store.get('lesson.aces').game);
 assert.deepEqual(open().game.save(),free.game.save());
 
 // Use both real home-page choices. The table must pick up AFTER the chosen defense.
