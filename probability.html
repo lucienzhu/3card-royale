@@ -1,25 +1,28 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<script src="app/i18n.js?v=select-system1"></script>
-<script src="app/locales/catalog.js?v=select-system1"></script>
-<link rel="stylesheet" href="app/i18n.css?v=select-system1">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#184838"><title>深圳花牌 · 牌型概率</title><script>(()=>{let p='system';try{p=localStorage.getItem('sz_visual_theme_v1')||p;}catch{}if(!['system','light','dark'].includes(p))p='system';document.documentElement.dataset.szThemePreference=p;document.documentElement.dataset.szTheme=p==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;})();</script>
-
-<script src="app/probability-locale.js"></script><link rel="icon" type="image/svg+xml" href="brand-mark.svg"><meta property="og:type" content="website"><meta property="og:site_name" content="深圳花牌 · 3Card Royale"><meta property="og:image" content="https://lucienzhu.github.io/3card-royale/social-preview.png?v=sz-v2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://lucienzhu.github.io/3card-royale/social-preview.png?v=sz-v2"><link rel="stylesheet" href="site.css?v=select-system1"><link rel="stylesheet" href="app/probability.css?v=select-system1"><link rel="stylesheet" href="app/section-surfaces.css?v=concise-copy1"><link rel="stylesheet" href="app/controls.css?v=select-system1">
+  <meta charset="utf-8">
+<script src="standalone.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f6">
+  <title>牌型概率 · 深圳花牌</title>
+  <link rel="icon" href="v3/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="v3/apple-touch-icon.png">
+  <script src="v3/appearance.js"></script>
+  <link rel="stylesheet" href="v3/base.css">
+  <link rel="stylesheet" href="v3/research.css">
 </head>
-<body class="site-lab"><a href="#main" class="site-skip" data-sc="skip">跳到正文</a><header class="site-header" data-site-header data-no-i18n><a href="about.html">3Card Royale</a></header><script src="app/site-header.js?v=select-system1"></script><p class="site-lab-note" data-no-i18n data-sc="labNotice">历史三张牌研究；不含四炸、五炸，不代表标准规则平衡。</p>
-<main id="main"><label class="sz-appearance inline" data-no-i18n><span data-sz-theme-label>外观</span><select class="sz-select-control" data-sz-theme-select aria-label="外观"><option value="system">跟随系统</option><option value="light">浅色 · 晴日</option><option value="dark">暗色 · 晚风</option></select></label>
-<section class="hero"><div><div class="eyebrow" data-no-i18n data-sc="labScope">历史三张牌研究 · 0.3.2 / 0.3.1b</div><h1 data-no-i18n data-sc="labTitle">多一张牌，多多少机会？</h1><p data-no-i18n data-sc="labIntro">8–13 张选三；不含四炸、五炸。</p></div><div class="hero-stat" aria-live="polite"><div class="label" id="hero-label"></div><div class="value" id="hero-value"></div><div class="detail" id="hero-detail"></div></div></section>
-<section class="controls" aria-label="概率参数"><div class="control-group"><label for="order-select">牌型顺序</label><select id="order-select" class="sz-select-control"><option value="0.3.2">0.3.2 · 炸弹最高</option><option value="0.3.1b">0.3.1b · 同花顺最高</option></select></div><div class="control-group"><label for="level-select">逢人配</label><select id="level-select" class="sz-select-control"></select></div><div class="control-group"><span class="control-label">可用牌</span><div class="pool-options" id="pool-options" role="group" aria-label="选择可用牌张数"></div></div><p class="controls-note" id="controls-note"></p></section>
-<section class="section section-band" aria-labelledby="highest-title"><div class="section-head"><h2 id="highest-title"><span class="num">01</span>最高能出的牌型</h2><span class="method">精确组合计数</span></div><p class="section-description" data-no-i18n data-sc="bestNote">每行合计 100%。点选查看。</p><div class="legend" id="category-legend"></div><div class="pool-chart" id="highest-chart" role="group" aria-label="八到十三张的最高牌型分布"></div><div class="chart-axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><div class="selected-breakdown" id="selected-breakdown" aria-live="polite"></div><p class="chart-note" data-no-i18n data-sc="pigeonhole">9 张起，至少能组成同花。</p></section>
-<section class="section" aria-labelledby="available-title"><details class="site-disclosure"><summary data-no-i18n data-sc="availableMore">牌型可用率</summary><div class="site-disclosure-body"><div class="section-head"><h2 id="available-title"><span class="num">02</span>能组成，不等于最高只能出</h2><span class="method" id="availability-method"></span></div><p class="section-description">同一组牌可以既有同花，也有炸弹或同花顺。这些概率会重叠，不能相加；同花不包含同花顺。</p><div class="compare-legend"><span><i></i>可以出该牌型</span><span><i class="best"></i>最高是该牌型</span></div><div class="availability" id="availability-chart" aria-live="polite"></div><p class="notice" id="availability-note"></p></div></details></section>
-<section class="section section-band" aria-labelledby="wild-title"><details class="site-disclosure"><summary data-no-i18n data-sc="wildMore">花牌的影响</summary><div class="site-disclosure-body"><div class="section-head"><h2 id="wild-title"><span class="num">03</span>逢人配带来多少提升</h2><span class="method">同花顺概率 · 精确计算</span></div><p class="section-description">普通牌、当前逢人配，以及“已经持有逢人配”的条件是不同口径。曲线表示能组成同花顺的概率；交换炸弹与同花顺的排序不改变这条可用率曲线。</p><div class="trend-layout"><div class="trend"><svg id="trend-svg" role="img" aria-label="不同可用牌数量下的同花顺概率曲线"></svg><div class="trend-legend" id="trend-legend"></div></div><aside class="wild-detail"><h3 id="conditional-title"></h3><div class="value" id="conditional-value"></div><p id="conditional-note"></p><p class="subline" id="wild-presence"></p></aside></div></div></details></section>
-<section class="section" aria-labelledby="table-title"><details class="site-disclosure"><summary data-no-i18n data-sc="tablesMore">数据与方法</summary><div class="site-disclosure-body"><div class="section-head"><h2 id="table-title"><span class="num">04</span>完整概率表</h2><span class="method" id="table-mode"></span></div><div class="table-scroll" role="region" aria-label="最高牌型概率完整表"><table id="highest-table"><caption>最高能出的牌型 · 精确</caption><thead><tr><th scope="col">可用牌</th><th scope="col">组合数</th><th scope="col">同花顺</th><th scope="col">炸弹</th><th scope="col">同花</th><th scope="col">顺子</th><th scope="col">对子</th><th scope="col">高牌</th></tr></thead><tbody></tbody></table></div><div class="table-scroll" role="region" aria-label="牌型可用率完整表"><table id="available-table"><caption>可以出该牌型 · 可同时满足</caption><thead><tr><th scope="col">可用牌</th><th scope="col">同花顺</th><th scope="col">炸弹</th><th scope="col">同花</th><th scope="col">顺子</th><th scope="col">对子</th><th scope="col">高牌</th></tr></thead><tbody></tbody></table></div><p class="table-help" id="table-help"></p><details class="details"><summary>如何计算，以及实战该怎样读这些数字</summary><ul><li>从完整 52 张牌中无放回、均匀抽取 N 张可用牌。逢人配是牌组中的一张，随机持有概率为 N/52。</li><li>“最高牌型”通过组合生成函数和动态规划精确计数；三张组合共享实体牌，不能当作独立事件相乘。</li><li>同花顺、炸弹的可用率精确计算；其余可用率仅提供 2 级与无逢人配模式的 200 万组抽样估计。单项 95% 误差半宽最多约 0.07 个百分点。0.3.2 的最高分布由原精确联合计数重算：同时有炸弹和同花顺的牌组改归炸弹；不把原最高同花顺占比当作新版占比。</li><li>每组三张仍按最高声明评分，不通过主动降低逢人配声明制造弱牌型。花色不比大小；同牌型点数比较不改变这些出现概率。</li><li>这里只计算一次选三的组合上限，不要求同时为第二次出牌留下不重叠的三张。保留手牌、明牌更新、公开对手牌会改变实战条件；这些数字不是胜率或实际出牌频率。</li></ul><p>最高型已计算全部 13 个级数，并用普通三张 22,100 组、普通四张 270,725 组穷举与游戏引擎核对；另以 200 万组随机牌池检查分布。</p><p class="data-label">数据快照：2026-10-13 · SHA-256 a39bdd09b70bcf7f7ac86f27f1f08e97f0beea57b6d17d90997c4c04aad18daa</p></details></div></details></section>
-</main>
-<footer><span>深圳花牌 · 0.3.2 概率基准</span><span>52 张普通牌 · 无大小王 · 可离线查看</span></footer>
-<script src="app/probability-data.js"></script>
-<script src="app/probability.js?v=shared-nav1"></script>
-<script src="app/probability-init.js"></script><script src="app/theme-tokens.js?v=sz-v3.1"></script><script src="app/theme.js?v=sz-v3.1"></script><script>window.SC_COPY={"pageTitle":["深圳花牌 · 牌型研究","3Card Royale · Probability lab"],"labNotice":["历史三张牌研究；不含四炸、五炸，不代表标准规则平衡。","Historical three-card study. Excludes four/five of a kind; not a standard-rules balance estimate."],"labScope":["历史三张牌研究 · 0.3.2 / 0.3.1b","Historical three-card study · 0.3.2 / 0.3.1b"],"labTitle":["多一张牌，多多少机会？","More cards. More chances?"],"labIntro":["8–13 张选三；不含四炸、五炸。","Pick 3 from 8–13. Excludes four/five of a kind."],"bestNote":["每行合计 100%。点选查看。","Each row totals 100%. Select to inspect."],"pigeonhole":["9 张起，至少能组成同花。","With 9+ cards, a flush is guaranteed."],"availableMore":["牌型可用率","Available hands"],"wildMore":["花牌的影响","Wildcard effect"],"tablesMore":["数据与方法","Data & method"]};</script><script src="site.js?v=select-system1"></script><script src="app/site-disclosures.js?v=concise-copy1"></script><script src="app/version-switch.js?v=3rc1" defer></script></body></html>
+<body data-page="probability">
+<header id="nav"></header>
+<main id="main" class="wrap interior study"></main>
+<footer id="foot"></footer>
+<script src="./gamecore.js"></script>
+<script src="./app/theme-tokens.js"></script>
+<script src="./app/card-face.js"></script>
+<script src="v3/i18n.js"></script>
+<script src="v3/ui.js"></script>
+<script src="v3/research.js"></script>
+<script src="./app/probability-data.js"></script>
+<script src="v3/research-odds.js"></script>
+</body>
+</html>

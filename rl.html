@@ -1,7 +1,29 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3Card Royale · AI Arena</title><link rel="canonical" href="https://lucienzhu.github.io/3card-royale/arena.html"><script>
-const destination=new URL('arena.html',location.href);
-destination.search=location.search;
-destination.hash=location.hash||'#research';
-location.replace(destination.href);
-</script></head><body><p><a href="arena.html#research">RL & AI Arena · 环境与策略天梯 →</a></p></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+<script src="standalone.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f6">
+  <title>策略实验室 · 深圳花牌</title>
+  <link rel="icon" href="v3/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="v3/apple-touch-icon.png">
+  <script src="v3/appearance.js"></script>
+  <link rel="stylesheet" href="v3/base.css">
+  <link rel="stylesheet" href="v3/research.css">
+</head>
+<body data-page="rl">
+<header id="nav"></header>
+<main id="main" class="wrap interior study"></main>
+<footer id="foot"></footer>
+<script src="./gamecore.js"></script>
+<script src="./app/theme-tokens.js"></script>
+<script src="./app/card-face.js"></script>
+<script src="v3/i18n.js"></script>
+<script src="v3/ui.js"></script>
+<script src="v3/research.js"></script>
+<script src="./sdk/actions.js"></script>
+<script src="v3/research-data.js"></script>
+<script src="v3/research-rl.js"></script>
+</body>
+</html>

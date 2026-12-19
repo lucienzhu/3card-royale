@@ -5,7 +5,7 @@
   document.title=t('深圳花牌 · 三张牌，打出花。','3Card Royale · A game from Shenzhen');
   const name=t('深圳花牌','3Card Royale');
   $('#name').setAttribute('aria-label',name);
-  $('#name').innerHTML=`<img class="wordmark" src="../assets/wordmark-${en?'en':'zh'}.svg" alt="${name}">`;
+  $('#name').innerHTML=`<img class="wordmark" src="${V3.shared}assets/wordmark-${en?'en':'zh'}.svg" alt="${name}">`;
   const slogan=t('一副牌，两个人，三张牌，打出花。','Two players. Three cards. One wild twist.');
   $('#premise').innerHTML=t('赢下进攻，让对手受伤。守住一手，换来新牌。<br>从 2 一路升到 A，赢下自己的 A 局就开花。','Win an attack to deal wounds. Win on defense to swap cards. Climb from 2 to Ace, then win on your own Ace.');
   function savedGame(key,seed){
@@ -159,7 +159,7 @@
     <div class="coast">${cities.map(id=>{
       const scene=SZLandmarks[id],title=en?scene.en:scene.zh;
       const key=['spade','heart','club','diamond'][GK.suit(id)]+'-'+GK.rankLabel(GK.rank(id));
-      return `<a href="${deckUrl}&amp;card=${key}"><div class="view"><img src="landmarks/${key}.svg" alt="" width="300" height="340" loading="lazy"></div>
+      return `<a href="${deckUrl}&amp;card=${key}"><div class="view"><img src="${V3.media}landmarks/${key}.svg" alt="" width="300" height="340" loading="lazy"></div>
         <span class="location">${face(id)}<span>${title}</span></span></a>`;
     }).join('')}</div>`;
 })();

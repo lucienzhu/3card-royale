@@ -57,7 +57,7 @@
         ${topic.choices.map((label,i)=>`<button data-plan="${i}">${icon(i?'stack':'bolt')}${label}</button>`).join('')}
       </div>
       <div class="learn-links"><a class="text-link" href="${rules}">${t('完整规则','Rules')}${icon('arrow')}</a>
-      <a class="text-link" href="rules-print.${V3.lang}.pdf" download>${t('规则卡','Print rules')} · PDF ${icon('download')}</a></div>`;
+      <a class="text-link" href="${V3.media}rules-print.${V3.lang}.pdf" download>${t('规则卡','Print rules')} · PDF ${icon('download')}</a></div>`;
     const button=id=>`<button data-id="${id}">${card(id,{level:v.flowerLevel})}</button>`;
     const wounds=v.table.length?`<div class="practice-wounds"><span>${t('伤牌','Wounds')}</span>
       ${v.table.map(x=>button(x.card)).join('')}${`<i aria-hidden="true"><svg viewBox="21 10 22 28">${SZBloomAssets.bract}</svg></i>`.repeat(GK.deathThreshold(g.version)-v.table.length)}</div>`:'';

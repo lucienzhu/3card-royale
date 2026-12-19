@@ -7,7 +7,7 @@ const base=process.env.PLAYTEST_URL||'http://127.0.0.1:59167/';
  try{
   for(const lang of ['zh-CN','en'])for(const width of [1440,390]){
    const page=await browser.newPage({viewport:{width,height:900}});page.on('pageerror',e=>errors.push(e.message));
-   await page.goto(base+'rules.html?lang='+lang,{waitUntil:'networkidle'});
+   await page.goto(base+'classic/rules.html?lang='+lang,{waitUntil:'networkidle'});
    const chapters=page.locator('.site-rule-chapter details');assert.equal(await chapters.count(),8);assert.equal(await page.locator('.site-rule-chapter details[open]').count(),0);
    // Chapter copy remains verbatim, including all paragraphs and rows from the canonical source.
    assert(await page.evaluate(()=>{const doc=document.createElement('div');doc.innerHTML=SZStandardRules[document.documentElement.lang.startsWith('en')?'en':'zh'];const norm=s=>s.replace(/\s/g,'');return [...doc.querySelectorAll('p')].filter(p=>!p.querySelector('a')&&!p.closest('.rules-at-a-glance')).every(p=>norm(document.querySelector('#rules-body').textContent).includes(norm(p.textContent)));}));
@@ -16,10 +16,10 @@ const base=process.env.PLAYTEST_URL||'http://127.0.0.1:59167/';
    await page.evaluate(()=>location.hash='s5');await page.waitForFunction(()=>document.querySelector('#s5').closest('details').open);
    const before=await chapters.evaluateAll(ns=>ns.map(n=>n.open));await page.evaluate(()=>dispatchEvent(new Event('beforeprint')));assert.equal(await page.locator('.site-rule-chapter details[open]').count(),8);
    await page.evaluate(()=>dispatchEvent(new Event('afterprint')));assert.deepEqual(await chapters.evaluateAll(ns=>ns.map(n=>n.open)),before);
-   await page.goto(base+'arena.html?lang='+lang,{waitUntil:'networkidle'});assert.equal(await page.locator('#encoding').evaluate(n=>n.open),false);
+   await page.goto(base+'classic/arena.html?lang='+lang,{waitUntil:'networkidle'});assert.equal(await page.locator('#encoding').evaluate(n=>n.open),false);
    await page.locator('a[href="#spaces"]').first().click();await page.locator('.obs-layout').waitFor();assert(await page.locator('#encoding').evaluate(n=>n.open));
-   await page.goto(base+'arena.html?lang='+lang+'#results',{waitUntil:'networkidle'});assert(await page.locator('#structured-results .rl-benchmark').isVisible());assert.equal(await page.locator('details#experiments').count(),0);
-   await page.goto(base+'probability.html?lang='+lang,{waitUntil:'networkidle'});
+   await page.goto(base+'classic/arena.html?lang='+lang+'#results',{waitUntil:'networkidle'});assert(await page.locator('#structured-results .rl-benchmark').isVisible());assert.equal(await page.locator('details#experiments').count(),0);
+   await page.goto(base+'classic/probability.html?lang='+lang,{waitUntil:'networkidle'});
    const disclosures=page.locator('main>.section>.site-disclosure');assert.equal(await disclosures.count(),3);
    for(let i=0;i<3;i++)await disclosures.nth(i).locator(':scope>summary').click();
    await page.waitForFunction(()=>{const svg=document.querySelector('#trend-svg');return Math.abs(svg.viewBox.baseVal.width-Math.max(240,svg.parentElement.clientWidth))<1;});

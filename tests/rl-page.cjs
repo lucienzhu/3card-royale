@@ -2,7 +2,7 @@
 // Every public result must resolve to the retained artifact and its measured cohort.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const json=p=>JSON.parse(read(p)),html=read('arena.html');
+const json=p=>JSON.parse(read(p)),html=read('classic/arena.html');
 const benchmark=json('docs/experiments/complete-baseline/summary.json');
 const comparison=json('docs/experiments/neural-baselines/summary.json');
 const training=json('docs/experiments/nn-policy-v1/training.json');

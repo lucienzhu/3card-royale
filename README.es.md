@@ -8,7 +8,7 @@
 
 3Card Royale, también llamado **Shenzhen Flower Cards**, es un juego de cartas para dos nacido en Shenzhen. Forma combinaciones con tu mano y tus heridas visibles y avanza del 2 al As. Juega con una baraja normal de 52 cartas o desafía a una IA en el navegador.
 
-[**Jugar ↗**](https://lucienzhu.github.io/3card-royale/?lang=es) · [Aprender](https://lucienzhu.github.io/3card-royale/about.html?lang=es) · [Identidad](https://lucienzhu.github.io/3card-royale/brand.html?lang=es) · [Arena de IA](https://lucienzhu.github.io/3card-royale/arena.html?lang=es)
+[**Jugar ↗**](https://lucienzhu.github.io/3card-royale/?lang=es) · [Aprender](https://lucienzhu.github.io/3card-royale/rules.html?lang=es) · [Identidad](https://lucienzhu.github.io/3card-royale/design-system.html?lang=es#identity) · [Arena de IA](https://lucienzhu.github.io/3card-royale/arena.html?lang=es) · [Versión clásica](https://lucienzhu.github.io/3card-royale/classic/?lang=es)
 
 El sitio, la práctica, las reglas y las imágenes para compartir están disponibles en español, inglés, chino, japonés y coreano.
 
@@ -49,7 +49,7 @@ El sitio es estático e incluye el entorno de inferencia.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
-# http://127.0.0.1:8000/about.html?lang=es
+# http://127.0.0.1:8000/?lang=es
 npm ci
 npm test
 ```

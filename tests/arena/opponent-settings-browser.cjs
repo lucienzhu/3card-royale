@@ -10,7 +10,7 @@ const base=process.env.PLAYTEST_URL||'http://127.0.0.1:59167/';
   await ctx.addInitScript(()=>localStorage.setItem('sz-onboarding-v1',JSON.stringify({seen:true,enabled:false})));
   await ctx.route('**/arena/results/leaderboard.json',route=>offline?route.abort():route.fulfill({json:data}));
   const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(base+'?lang='+lang,{waitUntil:'networkidle'});
+  await page.goto(base+'classic/?lang='+lang,{waitUntil:'networkidle'});
   await page.evaluate(()=>gkUseGame(new GK.Game(19,{version:'1.0.0',first:0})));
   await page.locator('#open-settings').click();await page.locator('[data-sz-theme-select]').selectOption(theme);
   return {ctx,page};
@@ -35,7 +35,7 @@ const base=process.env.PLAYTEST_URL||'http://127.0.0.1:59167/';
    await p.screenshot({path:`/tmp/arena-elo-${width}-${lang}-${theme}.png`});
    await p.locator('#settings-language').click();assert.equal(await p.locator('#arena-policy-status').innerText(),lang==='en'?'暂定 · 60 局':'Provisional · 60 games');
    await p.reload({waitUntil:'networkidle'});await p.locator('#open-settings').click();assert.equal(await p.locator('#arena-policy-field').isVisible(),true);assert.equal(await p.locator('#arena-policy-select').inputValue(),'nn-512-v1');
-   await p.goto(base+'design-system.html?lang='+lang+'&theme='+theme,{waitUntil:'networkidle'});await p.locator('#ds-arena-policy').selectOption('1440');assert.equal(await p.locator('#ds-arena-elo').innerText(),'Elo 1440');await p.locator('#ds-opponent').selectOption('code');assert.equal(await p.locator('#ds-arena-field').isVisible(),false);
+   await p.goto(base+'classic/design-system.html?lang='+lang+'&theme='+theme,{waitUntil:'networkidle'});await p.locator('#ds-arena-policy').selectOption('1440');assert.equal(await p.locator('#ds-arena-elo').innerText(),'Elo 1440');await p.locator('#ds-opponent').selectOption('code');assert.equal(await p.locator('#ds-arena-field').isVisible(),false);
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    console.log(`${width}px ${lang} ${theme}: live ratings, nested layout, keyboard, language, persistence and gallery passed`);await ctx.close();
   }

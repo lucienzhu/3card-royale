@@ -1,6 +1,8 @@
 (function(){
   'use strict';
   const $=s=>document.querySelector(s);
+  // The Pages root links to v3/ assets. The portable build keeps them beside the HTML.
+  const media=window.SZ_MEDIA||'',shared=window.SZ_STANDALONE?'':'../';
   const store={
     get(k,fallback=null){try{return JSON.parse(localStorage.getItem('sz3.'+k))??fallback}catch{return fallback}},
     set(k,v){try{localStorage.setItem('sz3.'+k,JSON.stringify(v));return true}catch{return false}}
@@ -73,9 +75,11 @@
   const icon=name=>`<svg class="i" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="${name==='play'?'currentColor':'none'}"><path d="${paths[name]||paths.diamond}"/></svg>`;
   const pip=i=>SZSuit.svg(i).replace('suit-shape','pip');
   const plates=['spade','heart','club','diamond'];
+  // Inline variables can resolve relative to cards.css rather than the page.
+  const plateRoot=media?new URL('landmarks/',document.currentScript.src).href:'landmarks/';
   function relief(id,layer){
     const url=plates[GK.suit(id)]+'-'+GK.rankLabel(GK.rank(id));
-    return `<span class="${layer}" style="--plate:url('landmarks/${url}.svg')"></span>`;
+    return `<span class="${layer}" style="--plate:url('${plateRoot}${url}.svg')"></span>`;
   }
   const describe=id=>{
     const r=GK.rankLabel(GK.rank(id)),s=GK.suit(id);
@@ -228,7 +232,7 @@
   function setTheme(v){
     const theme=window.V3Appearance?.resolve(v)??'light';
     applyPalette(theme);document.documentElement.dataset.theme=theme;
-    document.querySelectorAll('.signature').forEach(el=>el.src=signature(theme)+'.svg');
+    document.querySelectorAll('.signature').forEach(el=>el.src=media+signature(theme)+'.svg');
     document.querySelectorAll('[data-theme-select],[data-pref="theme"]').forEach(el=>el.value=v);
     document.querySelectorAll('[data-theme-btn]').forEach(b=>{
       b.innerHTML=icon(theme==='dark'?'sun':'moon');
@@ -259,7 +263,7 @@
     });
   }
   const brandName=t('深圳花牌','3Card Royale');
-  const brandMark=`<img src="petal.svg" alt="" width="26" height="26"><img class="wordmark" src="../assets/wordmark-${t('zh','en')}.svg" alt="${brandName}">`;
+  const brandMark=`<img src="petal.svg" alt="" width="26" height="26"><img class="wordmark" src="${shared}assets/wordmark-${t('zh','en')}.svg" alt="${brandName}">`;
   const signature=mode=>(en?'signature-en-':'signature-')+mode;
   const languages=`<label class="lang"><select data-lang aria-label="${t('语言','Language')}">${languageOptions}</select>${icon('chevron')}</label>`;
   const coverHand=Object.freeze([12,38,13]);
@@ -289,7 +293,7 @@
   ];
   const current=pages.find(x=>x[0]===page);
   // Source pages sit beside Classic. Only transition builds ship it under the new homepage.
-  const classicRoot=window.SZ_CLASSIC_ROOT||(window.SZ_STANDALONE?'':'../');
+  const classicRoot=window.SZ_CLASSIC_ROOT||(window.SZ_STANDALONE?'':'../classic/');
   const classicPage=current?.[3]||({arena:'arena.html',probability:'probability.html',rl:'arena.html'})[page]||'about.html';
   const classicLink=classicRoot?`<a class="classic-link" href="${classicRoot}${classicPage}?lang=${lang}${page==='rl'?'#research':''}">${t('经典版','Classic')} ${icon('upRight')}</a>`:'';
   const links=pages.map(([id,url,name])=>{
@@ -412,5 +416,5 @@
     });
     return `<div class="spread${cards.length>3?' long':''}">${cards.join('')}${'<span class="empty"></span>'.repeat(Math.max(0,3-cards.length))}</div>`;
   }
-  window.V3={t,en,lang,coverHand,flushHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,setGold,setDeclaration,revealWild,previewWild,face,wildAs,store,sound,themePref,themes,sortPref,sorted,tableControls,refresh,brand,brandName,brandMark,signature,pageUrl,tableLink,playLabel,languages,languageOptions,classicLink,daily,reference};
+  window.V3={media,shared,t,en,lang,coverHand,flushHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,setGold,setDeclaration,revealWild,previewWild,face,wildAs,store,sound,themePref,themes,sortPref,sorted,tableControls,refresh,brand,brandName,brandMark,signature,pageUrl,tableLink,playLabel,languages,languageOptions,classicLink,daily,reference};
 })();

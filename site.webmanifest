@@ -1,0 +1,21 @@
+{
+  "name": "深圳花牌 · 3Card Royale",
+  "short_name": "3Card Royale",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f7f6",
+  "theme_color": "#f7f7f6",
+  "icons": [
+    {
+      "src": "v3/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "v3/app-icon.png",
+      "type": "image/png",
+      "sizes": "1024x1024"
+    }
+  ]
+}

@@ -3,11 +3,12 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('nod
 const {once}=require('node:events'),{pathToFileURL}=require('node:url');
 const build=require('../scripts/v3-standalone.cjs'),serve=require('../scripts/v3-serve.cjs');
 const GK=require('../gamecore.js');
-const site=process.env.V3_TRANSITION||build(fs.mkdtempSync(path.join(os.tmpdir(),'v3-transition-')),{withClassic:true});
+const pages=process.argv.includes('--pages');
+const site=pages?path.resolve(__dirname,'..'):process.env.V3_TRANSITION||build(fs.mkdtempSync(path.join(os.tmpdir(),'v3-transition-')),{withClassic:true});
 const read=name=>fs.readFileSync(path.join(site,name),'utf8');
 const routes={index:'play',about:'index',brand:'design-system',rules:'rules','design-system':'design-system',arena:'arena',probability:'probability'};
 assert.match(read('standalone.js'),/SZ_CLASSIC_ROOT='classic\/'/);
-for(const name of ['.git','tests','training','v3','classic/vendor','classic/policies'])assert.ok(!fs.existsSync(path.join(site,name)),name);
+if(!pages)for(const name of ['.git','tests','training','v3','classic/vendor','classic/policies'])assert.ok(!fs.existsSync(path.join(site,name)),name);
 for(const page of [...Object.keys(routes),'rl']){
   const html=read('classic/'+page+'.html');
   if(page!=='rl')assert.match(html,/data-root-site src="\.\.\/app\/version-switch\.js/);
@@ -35,6 +36,15 @@ async function main(){
       await page.click('a.classic-link');
       await page.waitForURL(base+'classic/about.html?lang=zh-CN');
     }
+    await page.goto(origin+'?lang=zh-CN');
+    assert.equal(await page.getAttribute('body','data-page'),'home');
+    assert.ok(await page.locator('#free').isVisible());
+    await page.goto(origin+'about.html?lang=en#learn');
+    await page.waitForURL(origin+'rules.html?lang=en#rb-pdf');
+    assert.equal(await page.locator('#rb-pdf').evaluate(el=>el.href),origin+(pages?'v3/':'')+'rules-print.en.pdf');
+    await page.goto(origin+'?seed=103&first=0&lang=zh-CN');
+    await page.waitForURL(origin+'play.html?seed=103&first=0&lang=zh-CN');
+    assert.equal(await page.evaluate(()=>BayMatch.game.seed),103);
     const back={index:'about',play:'index',deck:'about','design-system':'design-system',rules:'rules',arena:'arena',probability:'probability',rl:'arena'};
     for(const [file,target] of Object.entries(back)){
       await page.goto(origin+file+'.html?lang=en');

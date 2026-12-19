@@ -6,7 +6,7 @@ const build=require('../scripts/v3-standalone.cjs'),serve=require('../scripts/v3
 const GK=require('../gamecore.js');
 const standalone=process.env.V3_DIST || build(fs.mkdtempSync(path.join(os.tmpdir(),'v3-standalone-')));
 const local=pathToFileURL(standalone+path.sep).href;
-const root=pathToFileURL(path.resolve(__dirname,'..')+path.sep).href;
+const root=pathToFileURL(path.resolve(__dirname,'../classic')+path.sep).href;
 const source=filename=>fs.readFileSync(path.join(standalone,filename),'utf8');
 assert.throws(()=>build(standalone),/non-empty/);
 for(const file of ['index','play','rules','deck','design-system','arena','probability','rl','atlas','proof']){
@@ -34,14 +34,14 @@ async function main(){
       if(process.env.V3_SHOTS)await page.screenshot({path:path.join(process.env.V3_SHOTS,name+'.png')});
     };
     await page.goto(root+'about.html?lang=zh-CN');
-    assert.match(await page.getAttribute('.szv a','href'),/^v3\/index.html/);
+    assert.match(await page.getAttribute('.szv a','href'),/^\.\.\/index.html/);
     await snap('classic');
     await click('.szv-close');await page.reload();
     assert.equal(await page.locator('.szv').count(),0);
     await page.goto(root+'index.html?lang=zh-CN');
     if(await page.locator('dialog[open]').count())await page.keyboard.press('Escape');
     await click('#open-settings');
-    assert.match(await page.getAttribute('#settings-modal .szv a','href'),/^v3\/play.html/);
+    assert.match(await page.getAttribute('#settings-modal .szv a','href'),/^\.\.\/play.html/);
     await snap('classic-settings');
     // Serve the actual coexisting sites to a fresh same-origin browser profile.
     // No extra listener, user browser state or network access is needed.
@@ -58,16 +58,16 @@ async function main(){
       if(fromV1.phase==='resolved')fromV1.advance();else fromV1.aiStep();
     }
     await combined.addInitScript(save=>{
-      if(location.pathname!=='/index.html')return;
+      if(location.pathname!=='/classic/index.html')return;
       localStorage.setItem('gk033_compact_play_1.0.0',JSON.stringify(save));
       localStorage.setItem('sz-onboarding-v1','{"seen":true,"enabled":false}');
       localStorage.setItem('sz-player-name-v1','深圳湾');
     },fromV1.save());
-    await combined.goto('http://classic.test/index.html?lang=zh-CN');
+    await combined.goto('http://classic.test/classic/index.html?lang=zh-CN');
     await combined.click('#open-settings');
     await combined.click('#settings-modal .szv a[href*="transfer=1"]');
     await combined.click('[data-action="confirmImport"]');
-    await combined.waitForURL('**/v3/play.html?classic=1&lang=zh-CN');
+    await combined.waitForURL('http://classic.test/play.html?classic=1&lang=zh-CN');
     assert.deepEqual(await combined.evaluate(()=>BayMatch.game.snapshot()),fromV1.snapshot());
     assert.equal(await combined.evaluate(()=>V3.store.get('name')),'深圳湾');
     await combined.close();

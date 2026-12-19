@@ -2,176 +2,50 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<script src="app/i18n.js?v=select-system1"></script>
-<script src="app/locales/catalog.js?v=select-system1"></script>
-<link rel="stylesheet" href="app/i18n.css?v=select-system1">
-
-<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="description" content="深圳花牌：一副扑克牌的双人攻防游戏。与自动对手试玩，进攻造成伤势，防守争取换牌机会。">
-<meta property="og:title" content="深圳花牌"><meta property="og:description" content="两个人，一副牌，打到 A。"><meta property="og:locale" content="zh_CN">
-<meta name="theme-color" content="#EDF4EF">
-<title>深圳花牌 · 试玩</title><script>(()=>{const q=new URLSearchParams(location.search);let egg=false;try{egg=localStorage.getItem('sz_board_egg_v1')==='1';}catch{}if(q.get('board')!=null)egg=q.get('board')!=='0';if(egg)document.documentElement.dataset.szChips='1';let p='system';try{p=localStorage.getItem('sz_visual_theme_v1')||p;}catch{}if(!['system','light','dark'].includes(p))p='system';document.documentElement.dataset.szThemePreference=p;document.documentElement.dataset.szTheme=p==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;})();</script>
-<script src="app/locale.js?v=result-flower1"></script>
-
-<link rel="icon" type="image/svg+xml" href="brand-mark.svg"><meta property="og:type" content="website"><meta property="og:site_name" content="深圳花牌 · 3Card Royale"><meta property="og:image" content="https://lucienzhu.github.io/3card-royale/social-preview.png?v=sz-v2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://lucienzhu.github.io/3card-royale/social-preview.png?v=sz-v2"><script src="app/mark.js"></script><link rel="stylesheet" href="app/game.css?v=select-system1"><link rel="stylesheet" href="app/experience.css?v=sz-mobile-motion1"><link rel="stylesheet" href="app/bloom.css?v=sz-mobile-motion1">
-<link rel="stylesheet" href="app/layout.css?v=sz-mobile-motion1">
-<link rel="stylesheet" href="app/share-card.css?v=sz-share-rows1">
-<link rel="stylesheet" href="app/typography.css?v=sz-mobile-motion1">
-<link rel="stylesheet" href="app/spacing.css?v=sz-mobile-motion1">
-<link rel="stylesheet" href="app/piles.css?v=sz-mobile-motion1">
-<link rel="stylesheet" href="app/opening.css?v=sz-mobile-motion1">
-<link rel="stylesheet" href="app/pile-back.css?v=sz-mobile-motion1">
-<link rel="stylesheet" href="app/scoring.css?v=sz-mobile-motion1">
-<link rel="stylesheet" href="app/table-guide.css?v=sz-mobile-motion1">
-<link rel="stylesheet" href="app/swap-guide.css?v=sz-mobile-motion1">
-<link rel="stylesheet" href="app/refill-guide.css?v=sz-mobile-motion1">
-<link rel="stylesheet" href="app/focus-guide.css?v=sz-mobile-motion1">
-<link rel="stylesheet" href="app/compact-axis.css?v=sz-progress-spacing2">
-<link rel="stylesheet" href="app/mobile-guide.css?v=sz-mobile-motion1"><link rel="stylesheet" href="app/night-table.css?v=sz-mobile-motion1"><link rel="stylesheet" href="app/quiet-bloom.css?v=select-system1"><script src="app/browser-shell.js?v=sz-mobile-motion1"></script><link rel="stylesheet" href="app/card-motion.css?v=replay-motion1"><link rel="stylesheet" href="app/table-identity.css?ui=sz-swap-choice1"><link rel="stylesheet" href="app/player-profile.css?v=sz-mobile-motion1"><link rel="stylesheet" href="app/rules-shell.css?v=sz-mobile-motion1"><link rel="stylesheet" href="app/replay-player.css?v=select-system1"><link rel="stylesheet" href="app/drawer.css?v=select-system1"><link rel="stylesheet" href="app/guide-layout.css?v=sz-mobile-motion1"><link rel="stylesheet" href="app/responsive.css?v=settings-sections1"><link rel="stylesheet" href="app/guide-motion.css?v=sz-mobile-motion1"><link rel="stylesheet" href="app/motion-preferences.css?v=select-system1"><link rel="stylesheet" href="app/tokens.css?v=select-system1"><link rel="stylesheet" href="app/finale.css?v=6"><link rel="stylesheet" href="app/texture-pcb.css?v=14"><link rel="stylesheet" href="app/onboarding.css?v=guided-damage1">
-<link rel="stylesheet" href="app/settings.css?v=select-system1">
-
-<link rel="stylesheet" href="app/controls.css?v=select-system1">
+<script src="standalone.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>深圳花牌 | 3Card Royale</title>
+<meta name="theme-color" content="#f7f7f6">
+<meta name="description" content="从深圳湾出发，一副扑克牌，两个人，体验花牌的攻与守。在线试牌，挑战 AI，逐手复盘。">
+<link rel="icon" href="v3/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="v3/apple-touch-icon.png">
+<script src="v3/appearance.js"></script>
+<link rel="stylesheet" href="v3/base.css">
+<link rel="preload" href="v3/petal.svg" as="image">
+<link rel="stylesheet" href="v3/home.css">
 </head>
-<body>
-<header class="app-header">
- <a class="brand" href="about.html" data-no-i18n><svg class="brand-symbol" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="深圳花牌标志"><rect x="9" y="3" width="46" height="58" rx="7" fill="#ECCE80" stroke="#A17C35" stroke-width="2" /><g transform="translate(32 32) scale(0.8) translate(-32 -32)"><g><path d="M32.0000 36.0000L29.4019 34.5000C24.8000 32.0000 22.1000 28.0000 23.9000 23.0000C25.7000 19.0000 29.3000 16.0000 32.0000 12.0000C34.7000 16.0000 38.3000 19.0000 40.1000 23.0000C41.9000 28.0000 39.2000 32.0000 34.5981 34.5000L32.0000 36.0000Z" fill="#C5416B" /><path d="M32.0000 28.5300C32.0829 28.5300 32.1732 28.5641 32.2487 28.6107C32.3242 28.6573 32.3927 28.7403 32.4529 28.8096C32.5132 28.8790 32.5582 28.9660 32.6102 29.0269C32.6622 29.0878 32.7049 29.1403 32.7650 29.1750C32.8251 29.2097 32.8919 29.2205 32.9706 29.2350C33.0494 29.2496 33.1472 29.2451 33.2374 29.2626C33.3276 29.2800 33.4337 29.2979 33.5118 29.3400C33.5899 29.3820 33.6646 29.4432 33.7061 29.5150C33.7475 29.5868 33.7631 29.6821 33.7605 29.7708C33.7579 29.8595 33.7203 29.9602 33.6904 30.0471C33.6604 30.1339 33.6075 30.2164 33.5808 30.2919C33.5541 30.3674 33.5300 30.4306 33.5300 30.5000C33.5300 30.5694 33.5541 30.6326 33.5808 30.7081C33.6075 30.7836 33.6604 30.8661 33.6904 30.9529C33.7203 31.0398 33.7579 31.1405 33.7605 31.2292C33.7631 31.3179 33.7475 31.4132 33.7061 31.4850C33.6646 31.5568 33.5899 31.6180 33.5118 31.6600C33.4337 31.7021 33.3276 31.7200 33.2374 31.7374C33.1472 31.7549 33.0494 31.7504 32.9706 31.7650C32.8919 31.7795 32.8251 31.7903 32.7650 31.8250C32.7049 31.8597 32.6622 31.9122 32.6102 31.9731C32.5582 32.0340 32.5132 32.1210 32.4529 32.1904C32.3927 32.2597 32.3242 32.3427 32.2487 32.3893C32.1732 32.4359 32.0829 32.4700 32.0000 32.4700C31.9171 32.4700 31.8268 32.4359 31.7513 32.3893C31.6758 32.3427 31.6073 32.2597 31.5471 32.1904C31.4868 32.1210 31.4418 32.0340 31.3898 31.9731C31.3378 31.9122 31.2951 31.8597 31.2350 31.8250C31.1749 31.7903 31.1081 31.7795 31.0294 31.7650C30.9506 31.7504 30.8528 31.7549 30.7626 31.7374C30.6724 31.7200 30.5663 31.7021 30.4882 31.6600C30.4101 31.6180 30.3354 31.5568 30.2939 31.4850C30.2525 31.4132 30.2369 31.3179 30.2395 31.2292C30.2421 31.1405 30.2797 31.0398 30.3096 30.9529C30.3396 30.8661 30.3925 30.7836 30.4192 30.7081C30.4459 30.6326 30.4700 30.5694 30.4700 30.5000C30.4700 30.4306 30.4459 30.3674 30.4192 30.2919C30.3925 30.2164 30.3396 30.1339 30.3096 30.0471C30.2797 29.9602 30.2421 29.8595 30.2395 29.7708C30.2369 29.6821 30.2525 29.5868 30.2939 29.5150C30.3354 29.4432 30.4101 29.3820 30.4882 29.3400C30.5663 29.2979 30.6724 29.2800 30.7626 29.2626C30.8528 29.2451 30.9506 29.2496 31.0294 29.2350C31.1081 29.2205 31.1749 29.2097 31.2350 29.1750C31.2951 29.1403 31.3378 29.0878 31.3898 29.0269C31.4418 28.9660 31.4868 28.8790 31.5471 28.8096C31.6073 28.7403 31.6758 28.6573 31.7513 28.6107C31.8268 28.5641 31.9171 28.5300 32.0000 28.5300Z" fill="#F2CD5D" transform="translate(32 30.5) scale(1.625) translate(-32 -30.5)" /></g><g transform="rotate(120 32 36)"><path d="M32.0000 36.0000L29.4019 34.5000C24.8000 32.0000 22.1000 28.0000 23.9000 23.0000C25.7000 19.0000 29.3000 16.0000 32.0000 12.0000C34.7000 16.0000 38.3000 19.0000 40.1000 23.0000C41.9000 28.0000 39.2000 32.0000 34.5981 34.5000L32.0000 36.0000Z" fill="#C5416B" /><path d="M32.0000 28.5300C32.0829 28.5300 32.1732 28.5641 32.2487 28.6107C32.3242 28.6573 32.3927 28.7403 32.4529 28.8096C32.5132 28.8790 32.5582 28.9660 32.6102 29.0269C32.6622 29.0878 32.7049 29.1403 32.7650 29.1750C32.8251 29.2097 32.8919 29.2205 32.9706 29.2350C33.0494 29.2496 33.1472 29.2451 33.2374 29.2626C33.3276 29.2800 33.4337 29.2979 33.5118 29.3400C33.5899 29.3820 33.6646 29.4432 33.7061 29.5150C33.7475 29.5868 33.7631 29.6821 33.7605 29.7708C33.7579 29.8595 33.7203 29.9602 33.6904 30.0471C33.6604 30.1339 33.6075 30.2164 33.5808 30.2919C33.5541 30.3674 33.5300 30.4306 33.5300 30.5000C33.5300 30.5694 33.5541 30.6326 33.5808 30.7081C33.6075 30.7836 33.6604 30.8661 33.6904 30.9529C33.7203 31.0398 33.7579 31.1405 33.7605 31.2292C33.7631 31.3179 33.7475 31.4132 33.7061 31.4850C33.6646 31.5568 33.5899 31.6180 33.5118 31.6600C33.4337 31.7021 33.3276 31.7200 33.2374 31.7374C33.1472 31.7549 33.0494 31.7504 32.9706 31.7650C32.8919 31.7795 32.8251 31.7903 32.7650 31.8250C32.7049 31.8597 32.6622 31.9122 32.6102 31.9731C32.5582 32.0340 32.5132 32.1210 32.4529 32.1904C32.3927 32.2597 32.3242 32.3427 32.2487 32.3893C32.1732 32.4359 32.0829 32.4700 32.0000 32.4700C31.9171 32.4700 31.8268 32.4359 31.7513 32.3893C31.6758 32.3427 31.6073 32.2597 31.5471 32.1904C31.4868 32.1210 31.4418 32.0340 31.3898 31.9731C31.3378 31.9122 31.2951 31.8597 31.2350 31.8250C31.1749 31.7903 31.1081 31.7795 31.0294 31.7650C30.9506 31.7504 30.8528 31.7549 30.7626 31.7374C30.6724 31.7200 30.5663 31.7021 30.4882 31.6600C30.4101 31.6180 30.3354 31.5568 30.2939 31.4850C30.2525 31.4132 30.2369 31.3179 30.2395 31.2292C30.2421 31.1405 30.2797 31.0398 30.3096 30.9529C30.3396 30.8661 30.3925 30.7836 30.4192 30.7081C30.4459 30.6326 30.4700 30.5694 30.4700 30.5000C30.4700 30.4306 30.4459 30.3674 30.4192 30.2919C30.3925 30.2164 30.3396 30.1339 30.3096 30.0471C30.2797 29.9602 30.2421 29.8595 30.2395 29.7708C30.2369 29.6821 30.2525 29.5868 30.2939 29.5150C30.3354 29.4432 30.4101 29.3820 30.4882 29.3400C30.5663 29.2979 30.6724 29.2800 30.7626 29.2626C30.8528 29.2451 30.9506 29.2496 31.0294 29.2350C31.1081 29.2205 31.1749 29.2097 31.2350 29.1750C31.2951 29.1403 31.3378 29.0878 31.3898 29.0269C31.4418 28.9660 31.4868 28.8790 31.5471 28.8096C31.6073 28.7403 31.6758 28.6573 31.7513 28.6107C31.8268 28.5641 31.9171 28.5300 32.0000 28.5300Z" fill="#F2CD5D" transform="translate(32 30.5) scale(1.625) translate(-32 -30.5)" /></g><g transform="rotate(240 32 36)"><path d="M32.0000 36.0000L29.4019 34.5000C24.8000 32.0000 22.1000 28.0000 23.9000 23.0000C25.7000 19.0000 29.3000 16.0000 32.0000 12.0000C34.7000 16.0000 38.3000 19.0000 40.1000 23.0000C41.9000 28.0000 39.2000 32.0000 34.5981 34.5000L32.0000 36.0000Z" fill="#C5416B" /><path d="M32.0000 28.5300C32.0829 28.5300 32.1732 28.5641 32.2487 28.6107C32.3242 28.6573 32.3927 28.7403 32.4529 28.8096C32.5132 28.8790 32.5582 28.9660 32.6102 29.0269C32.6622 29.0878 32.7049 29.1403 32.7650 29.1750C32.8251 29.2097 32.8919 29.2205 32.9706 29.2350C33.0494 29.2496 33.1472 29.2451 33.2374 29.2626C33.3276 29.2800 33.4337 29.2979 33.5118 29.3400C33.5899 29.3820 33.6646 29.4432 33.7061 29.5150C33.7475 29.5868 33.7631 29.6821 33.7605 29.7708C33.7579 29.8595 33.7203 29.9602 33.6904 30.0471C33.6604 30.1339 33.6075 30.2164 33.5808 30.2919C33.5541 30.3674 33.5300 30.4306 33.5300 30.5000C33.5300 30.5694 33.5541 30.6326 33.5808 30.7081C33.6075 30.7836 33.6604 30.8661 33.6904 30.9529C33.7203 31.0398 33.7579 31.1405 33.7605 31.2292C33.7631 31.3179 33.7475 31.4132 33.7061 31.4850C33.6646 31.5568 33.5899 31.6180 33.5118 31.6600C33.4337 31.7021 33.3276 31.7200 33.2374 31.7374C33.1472 31.7549 33.0494 31.7504 32.9706 31.7650C32.8919 31.7795 32.8251 31.7903 32.7650 31.8250C32.7049 31.8597 32.6622 31.9122 32.6102 31.9731C32.5582 32.0340 32.5132 32.1210 32.4529 32.1904C32.3927 32.2597 32.3242 32.3427 32.2487 32.3893C32.1732 32.4359 32.0829 32.4700 32.0000 32.4700C31.9171 32.4700 31.8268 32.4359 31.7513 32.3893C31.6758 32.3427 31.6073 32.2597 31.5471 32.1904C31.4868 32.1210 31.4418 32.0340 31.3898 31.9731C31.3378 31.9122 31.2951 31.8597 31.2350 31.8250C31.1749 31.7903 31.1081 31.7795 31.0294 31.7650C30.9506 31.7504 30.8528 31.7549 30.7626 31.7374C30.6724 31.7200 30.5663 31.7021 30.4882 31.6600C30.4101 31.6180 30.3354 31.5568 30.2939 31.4850C30.2525 31.4132 30.2369 31.3179 30.2395 31.2292C30.2421 31.1405 30.2797 31.0398 30.3096 30.9529C30.3396 30.8661 30.3925 30.7836 30.4192 30.7081C30.4459 30.6326 30.4700 30.5694 30.4700 30.5000C30.4700 30.4306 30.4459 30.3674 30.4192 30.2919C30.3925 30.2164 30.3396 30.1339 30.3096 30.0471C30.2797 29.9602 30.2421 29.8595 30.2395 29.7708C30.2369 29.6821 30.2525 29.5868 30.2939 29.5150C30.3354 29.4432 30.4101 29.3820 30.4882 29.3400C30.5663 29.2979 30.6724 29.2800 30.7626 29.2626C30.8528 29.2451 30.9506 29.2496 31.0294 29.2350C31.1081 29.2205 31.1749 29.2097 31.2350 29.1750C31.2951 29.1403 31.3378 29.0878 31.3898 29.0269C31.4418 28.9660 31.4868 28.8790 31.5471 28.8096C31.6073 28.7403 31.6758 28.6573 31.7513 28.6107C31.8268 28.5641 31.9171 28.5300 32.0000 28.5300Z" fill="#F2CD5D" transform="translate(32 30.5) scale(1.625) translate(-32 -30.5)" /></g></g></svg><div class="brand-copy"><h1>深圳花牌</h1><span class="brand-sub" data-brand-caption>3CARD ROYALE</span></div></a>
- <div class="header-controls"><button id="open-rules"><span class="header-label">规则</span></button><button id="open-settings" aria-label="菜单：新开局、版本与记录"><span class="header-label">菜单</span><svg class="header-menu-icon" aria-hidden="true" viewBox="0 0 16 16"><circle cx="2" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="14" cy="8" r="1.5"/></svg></button></div>
- <span id="version-badge" hidden></span>
- <section class="match-goal" aria-label="整场升级目标">
-  <div class="goal-heading"><div class="goal-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0V3Zm0 2H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4M12 13v5m-4 3h8m-7-3h6"/></svg><div><span>整场目标</span><h2 id="goal-title">赢下自己的 A 局</h2></div></div><div class="goal-legend"><span id="goal-own" class="goal-own"></span><span id="goal-opp" class="goal-opp"></span><strong id="goal-status" hidden></strong></div></div>
-  <div class="race-track" id="level-track" aria-label="双方升级进度"></div>
- </section>
-</header>
-<main class="app-main">
- <section class="replay-controls" id="replay-controls" data-no-i18n hidden aria-label="回放控制">
- <div class="replay-chapter"><select class="sz-select-control" id="replay-jump" aria-label="跳到局或轮"></select></div>
- <span id="replay-source" class="replay-source">示例回放</span>
- <div class="replay-transport">
-  <button id="prev-step" type="button" aria-label="上一步" title="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M18 6l-9 6 9 6Z"/></svg></button>
-  <button id="auto-replay" type="button" aria-label="播放" title="播放" aria-pressed="false"><svg class="replay-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg><svg class="replay-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12"/></svg></button>
-  <button id="next-step" type="button" aria-label="下一步" title="下一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12M6 6l9 6-9 6Z"/></svg></button>
- </div>
- <input class="range" id="replay-range" type="range" min="0" value="0" aria-label="回放进度">
- <output class="replay-step" id="replay-step" for="replay-range"></output>
- <p class="replay-note" id="replay-note" hidden></p>
-</section>
-
- <section class="play-area" id="play-area">
-  <div class="table" aria-label="牌桌">
-   <div class="topline"><nav class="tabs" aria-label="页面模式"><button data-tab="play" role="tab" aria-selected="true">对局</button><button data-tab="replay" role="tab" aria-selected="false">回放</button></nav><div class="meta" id="match-meta"></div></div>
-   <section class="player-zone opponent-zone">
-    <div class="player-head"><div class="player-title"><span id="opp-name">对手</span><span class="level" id="opp-level"></span><span class="hand-total" id="opp-hand-count"></span></div><div class="damage" id="opp-damage"></div></div>
-    <div class="opponent-hand-group hand-group"><div class="rack-label"><span id="opp-hand-label">手牌</span></div><div class="cards hidden-hand" id="opp-hand" aria-label="对手手牌"></div></div>
-     <div class="wound-group opponent-wound-group"><div class="rack-label"><span id="opp-table-label">伤牌</span></div><div class="cards wound-cards" id="opp-table" aria-label="对手伤牌区"></div></div>
-   </section>
-   <section class="battle"><aside id="hr-reference" data-no-i18n><button type="button" id="hr-toggle" aria-expanded="false" aria-controls="hr-panel">牌型</button><div id="hr-panel" role="region" hidden></div></aside>
-    <div class="battle-top"><span id="battle-round"></span><span id="battle-status"></span></div>
-    <div class="combat-sides"><div><p class="combat-title" id="attack-label">进攻</p><div class="combat-cards" id="attack-cards"></div></div><aside class="pile-indicator" id="deck-count" role="img" aria-label="牌堆情况"><div class="pile stock-pile" id="stock-pile" aria-hidden="true"><span class="pile-label">牌堆</span><span class="pile-stack"><span class="pile-back" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><g><path d="M32.0000 36.0000L29.4019 34.5000C24.8000 32.0000 22.1000 28.0000 23.9000 23.0000C25.7000 19.0000 29.3000 16.0000 32.0000 12.0000C34.7000 16.0000 38.3000 19.0000 40.1000 23.0000C41.9000 28.0000 39.2000 32.0000 34.5981 34.5000L32.0000 36.0000Z" fill="var(--sz-logo-petal,#C5416B)"/><path d="M32.0000 28.5300C32.0829 28.5300 32.1732 28.5641 32.2487 28.6107C32.3242 28.6573 32.3927 28.7403 32.4529 28.8096C32.5132 28.8790 32.5582 28.9660 32.6102 29.0269C32.6622 29.0878 32.7049 29.1403 32.7650 29.1750C32.8251 29.2097 32.8919 29.2205 32.9706 29.2350C33.0494 29.2496 33.1472 29.2451 33.2374 29.2626C33.3276 29.2800 33.4337 29.2979 33.5118 29.3400C33.5899 29.3820 33.6646 29.4432 33.7061 29.5150C33.7475 29.5868 33.7631 29.6821 33.7605 29.7708C33.7579 29.8595 33.7203 29.9602 33.6904 30.0471C33.6604 30.1339 33.6075 30.2164 33.5808 30.2919C33.5541 30.3674 33.5300 30.4306 33.5300 30.5000C33.5300 30.5694 33.5541 30.6326 33.5808 30.7081C33.6075 30.7836 33.6604 30.8661 33.6904 30.9529C33.7203 31.0398 33.7579 31.1405 33.7605 31.2292C33.7631 31.3179 33.7475 31.4132 33.7061 31.4850C33.6646 31.5568 33.5899 31.6180 33.5118 31.6600C33.4337 31.7021 33.3276 31.7200 33.2374 31.7374C33.1472 31.7549 33.0494 31.7504 32.9706 31.7650C32.8919 31.7795 32.8251 31.7903 32.7650 31.8250C32.7049 31.8597 32.6622 31.9122 32.6102 31.9731C32.5582 32.0340 32.5132 32.1210 32.4529 32.1904C32.3927 32.2597 32.3242 32.3427 32.2487 32.3893C32.1732 32.4359 32.0829 32.4700 32.0000 32.4700C31.9171 32.4700 31.8268 32.4359 31.7513 32.3893C31.6758 32.3427 31.6073 32.2597 31.5471 32.1904C31.4868 32.1210 31.4418 32.0340 31.3898 31.9731C31.3378 31.9122 31.2951 31.8597 31.2350 31.8250C31.1749 31.7903 31.1081 31.7795 31.0294 31.7650C30.9506 31.7504 30.8528 31.7549 30.7626 31.7374C30.6724 31.7200 30.5663 31.7021 30.4882 31.6600C30.4101 31.6180 30.3354 31.5568 30.2939 31.4850C30.2525 31.4132 30.2369 31.3179 30.2395 31.2292C30.2421 31.1405 30.2797 31.0398 30.3096 30.9529C30.3396 30.8661 30.3925 30.7836 30.4192 30.7081C30.4459 30.6326 30.4700 30.5694 30.4700 30.5000C30.4700 30.4306 30.4459 30.3674 30.4192 30.2919C30.3925 30.2164 30.3396 30.1339 30.3096 30.0471C30.2797 29.9602 30.2421 29.8595 30.2395 29.7708C30.2369 29.6821 30.2525 29.5868 30.2939 29.5150C30.3354 29.4432 30.4101 29.3820 30.4882 29.3400C30.5663 29.2979 30.6724 29.2800 30.7626 29.2626C30.8528 29.2451 30.9506 29.2496 31.0294 29.2350C31.1081 29.2205 31.1749 29.2097 31.2350 29.1750C31.2951 29.1403 31.3378 29.0878 31.3898 29.0269C31.4418 28.9660 31.4868 28.8790 31.5471 28.8096C31.6073 28.7403 31.6758 28.6573 31.7513 28.6107C31.8268 28.5641 31.9171 28.5300 32.0000 28.5300Z" fill="var(--sz-logo-center,#F2CD5D)"/></g><g transform="rotate(120 32 36)"><path d="M32.0000 36.0000L29.4019 34.5000C24.8000 32.0000 22.1000 28.0000 23.9000 23.0000C25.7000 19.0000 29.3000 16.0000 32.0000 12.0000C34.7000 16.0000 38.3000 19.0000 40.1000 23.0000C41.9000 28.0000 39.2000 32.0000 34.5981 34.5000L32.0000 36.0000Z" fill="var(--sz-logo-petal,#C5416B)"/><path d="M32.0000 28.5300C32.0829 28.5300 32.1732 28.5641 32.2487 28.6107C32.3242 28.6573 32.3927 28.7403 32.4529 28.8096C32.5132 28.8790 32.5582 28.9660 32.6102 29.0269C32.6622 29.0878 32.7049 29.1403 32.7650 29.1750C32.8251 29.2097 32.8919 29.2205 32.9706 29.2350C33.0494 29.2496 33.1472 29.2451 33.2374 29.2626C33.3276 29.2800 33.4337 29.2979 33.5118 29.3400C33.5899 29.3820 33.6646 29.4432 33.7061 29.5150C33.7475 29.5868 33.7631 29.6821 33.7605 29.7708C33.7579 29.8595 33.7203 29.9602 33.6904 30.0471C33.6604 30.1339 33.6075 30.2164 33.5808 30.2919C33.5541 30.3674 33.5300 30.4306 33.5300 30.5000C33.5300 30.5694 33.5541 30.6326 33.5808 30.7081C33.6075 30.7836 33.6604 30.8661 33.6904 30.9529C33.7203 31.0398 33.7579 31.1405 33.7605 31.2292C33.7631 31.3179 33.7475 31.4132 33.7061 31.4850C33.6646 31.5568 33.5899 31.6180 33.5118 31.6600C33.4337 31.7021 33.3276 31.7200 33.2374 31.7374C33.1472 31.7549 33.0494 31.7504 32.9706 31.7650C32.8919 31.7795 32.8251 31.7903 32.7650 31.8250C32.7049 31.8597 32.6622 31.9122 32.6102 31.9731C32.5582 32.0340 32.5132 32.1210 32.4529 32.1904C32.3927 32.2597 32.3242 32.3427 32.2487 32.3893C32.1732 32.4359 32.0829 32.4700 32.0000 32.4700C31.9171 32.4700 31.8268 32.4359 31.7513 32.3893C31.6758 32.3427 31.6073 32.2597 31.5471 32.1904C31.4868 32.1210 31.4418 32.0340 31.3898 31.9731C31.3378 31.9122 31.2951 31.8597 31.2350 31.8250C31.1749 31.7903 31.1081 31.7795 31.0294 31.7650C30.9506 31.7504 30.8528 31.7549 30.7626 31.7374C30.6724 31.7200 30.5663 31.7021 30.4882 31.6600C30.4101 31.6180 30.3354 31.5568 30.2939 31.4850C30.2525 31.4132 30.2369 31.3179 30.2395 31.2292C30.2421 31.1405 30.2797 31.0398 30.3096 30.9529C30.3396 30.8661 30.3925 30.7836 30.4192 30.7081C30.4459 30.6326 30.4700 30.5694 30.4700 30.5000C30.4700 30.4306 30.4459 30.3674 30.4192 30.2919C30.3925 30.2164 30.3396 30.1339 30.3096 30.0471C30.2797 29.9602 30.2421 29.8595 30.2395 29.7708C30.2369 29.6821 30.2525 29.5868 30.2939 29.5150C30.3354 29.4432 30.4101 29.3820 30.4882 29.3400C30.5663 29.2979 30.6724 29.2800 30.7626 29.2626C30.8528 29.2451 30.9506 29.2496 31.0294 29.2350C31.1081 29.2205 31.1749 29.2097 31.2350 29.1750C31.2951 29.1403 31.3378 29.0878 31.3898 29.0269C31.4418 28.9660 31.4868 28.8790 31.5471 28.8096C31.6073 28.7403 31.6758 28.6573 31.7513 28.6107C31.8268 28.5641 31.9171 28.5300 32.0000 28.5300Z" fill="var(--sz-logo-center,#F2CD5D)"/></g><g transform="rotate(240 32 36)"><path d="M32.0000 36.0000L29.4019 34.5000C24.8000 32.0000 22.1000 28.0000 23.9000 23.0000C25.7000 19.0000 29.3000 16.0000 32.0000 12.0000C34.7000 16.0000 38.3000 19.0000 40.1000 23.0000C41.9000 28.0000 39.2000 32.0000 34.5981 34.5000L32.0000 36.0000Z" fill="var(--sz-logo-petal,#C5416B)"/><path d="M32.0000 28.5300C32.0829 28.5300 32.1732 28.5641 32.2487 28.6107C32.3242 28.6573 32.3927 28.7403 32.4529 28.8096C32.5132 28.8790 32.5582 28.9660 32.6102 29.0269C32.6622 29.0878 32.7049 29.1403 32.7650 29.1750C32.8251 29.2097 32.8919 29.2205 32.9706 29.2350C33.0494 29.2496 33.1472 29.2451 33.2374 29.2626C33.3276 29.2800 33.4337 29.2979 33.5118 29.3400C33.5899 29.3820 33.6646 29.4432 33.7061 29.5150C33.7475 29.5868 33.7631 29.6821 33.7605 29.7708C33.7579 29.8595 33.7203 29.9602 33.6904 30.0471C33.6604 30.1339 33.6075 30.2164 33.5808 30.2919C33.5541 30.3674 33.5300 30.4306 33.5300 30.5000C33.5300 30.5694 33.5541 30.6326 33.5808 30.7081C33.6075 30.7836 33.6604 30.8661 33.6904 30.9529C33.7203 31.0398 33.7579 31.1405 33.7605 31.2292C33.7631 31.3179 33.7475 31.4132 33.7061 31.4850C33.6646 31.5568 33.5899 31.6180 33.5118 31.6600C33.4337 31.7021 33.3276 31.7200 33.2374 31.7374C33.1472 31.7549 33.0494 31.7504 32.9706 31.7650C32.8919 31.7795 32.8251 31.7903 32.7650 31.8250C32.7049 31.8597 32.6622 31.9122 32.6102 31.9731C32.5582 32.0340 32.5132 32.1210 32.4529 32.1904C32.3927 32.2597 32.3242 32.3427 32.2487 32.3893C32.1732 32.4359 32.0829 32.4700 32.0000 32.4700C31.9171 32.4700 31.8268 32.4359 31.7513 32.3893C31.6758 32.3427 31.6073 32.2597 31.5471 32.1904C31.4868 32.1210 31.4418 32.0340 31.3898 31.9731C31.3378 31.9122 31.2951 31.8597 31.2350 31.8250C31.1749 31.7903 31.1081 31.7795 31.0294 31.7650C30.9506 31.7504 30.8528 31.7549 30.7626 31.7374C30.6724 31.7200 30.5663 31.7021 30.4882 31.6600C30.4101 31.6180 30.3354 31.5568 30.2939 31.4850C30.2525 31.4132 30.2369 31.3179 30.2395 31.2292C30.2421 31.1405 30.2797 31.0398 30.3096 30.9529C30.3396 30.8661 30.3925 30.7836 30.4192 30.7081C30.4459 30.6326 30.4700 30.5694 30.4700 30.5000C30.4700 30.4306 30.4459 30.3674 30.4192 30.2919C30.3925 30.2164 30.3396 30.1339 30.3096 30.0471C30.2797 29.9602 30.2421 29.8595 30.2395 29.7708C30.2369 29.6821 30.2525 29.5868 30.2939 29.5150C30.3354 29.4432 30.4101 29.3820 30.4882 29.3400C30.5663 29.2979 30.6724 29.2800 30.7626 29.2626C30.8528 29.2451 30.9506 29.2496 31.0294 29.2350C31.1081 29.2205 31.1749 29.2097 31.2350 29.1750C31.2951 29.1403 31.3378 29.0878 31.3898 29.0269C31.4418 28.9660 31.4868 28.8790 31.5471 28.8096C31.6073 28.7403 31.6758 28.6573 31.7513 28.6107C31.8268 28.5641 31.9171 28.5300 32.0000 28.5300Z" fill="var(--sz-logo-center,#F2CD5D)"/></g></svg></span><b id="stock-count"></b></span></div><span class="pile-recycle" id="pile-recycle" aria-hidden="true" hidden>↻</span><div class="pile discard-pile" id="discard-pile" aria-hidden="true"><span class="pile-label">弃牌</span><span class="pile-stack"><b id="discard-count"></b></span></div></aside><div><p class="combat-title" id="defend-label">防守</p><div class="combat-cards" id="defend-cards"></div></div></div>
-    <div class="formula" id="formula"></div>
-    <section class="actionbar" id="action-panel" aria-label="当前操作"><h2 id="action-title"></h2><p id="action-description"></p><div class="preview-score" id="selection-preview" hidden></div><div class="action-buttons" id="action-buttons"></div><p class="field-error" id="error" role="alert"></p><p class="notice action-note" id="action-note"></p></section>
-   </section>
-   <section class="player-zone own-zone">
-    <div class="wound-group own-wound-group"><div class="rack-label"><span id="own-table-label">伤牌</span><span id="own-wound-note" hidden></span></div><div class="cards wound-cards" id="own-table" aria-label="你的伤牌区"></div></div>
-    <div class="own-hand-group hand-group"><div class="rack-label"><span id="hand-label"></span></div><div class="cards hand-cards" id="own-hand" aria-label="你的手牌"></div></div>
-    <div class="player-head"><div class="player-title"><span id="own-name">你</span><span class="level" id="own-level"></span><span class="hand-total" id="own-hand-count"></span></div><div class="damage" id="own-damage"></div></div>
-   </section>
-  </div>
- </section>
-</main>
-<dialog class="modal rule-page" id="rule-page" aria-labelledby="rules-heading" hidden>
- <div class="modal-head"><h2 id="rules-heading" data-no-i18n>一分钟开局</h2><button id="close-rules" autofocus>回到牌桌</button></div>
- <div class="rg-toolbar" data-no-i18n><div id="rg-switch" data-no-i18n role="group" aria-label="Rules view"><button type="button" data-rg-view="visual" aria-pressed="true">图解一轮</button><button type="button" data-rg-view="text" aria-pressed="false">完整文字</button></div><div class="rg-progress" id="rg-progress" role="group"></div></div><div class="modal-body"><div id="rg-guide" data-no-i18n></div><div id="rg-text" hidden>
-  <p class="intro-lead" id="quick-intro">进攻打的是掉血，防守打的是机会。每次选三张，与自动对手交替攻防。</p>
-  <div class="intro-badges"><span>52 张 · 去掉大小王</span><span>手牌 8 张</span><span id="quick-death"></span></div>
-  <div class="quick-steps">
-   <article class="quick-step"><b id="quick-play-title">① 选满三张</b><p id="quick-flower-text">点自己的手牌或明伤牌，可混用。看过牌型，再点“进攻”或“防守”。★ 是你当前级数的红桃牌，可作任意牌。</p></article>
-   <article class="quick-step"><b>② 进攻胜出 → 掉血</b><p id="quick-attack"></p></article>
-   <article class="quick-step"><b id="quick-defense-title"></b><p id="quick-defense"></p></article>
-   <article class="quick-step"><b>④ 交换攻防 → 轮末补牌</b><p>两人各进攻一次才算一轮。中间不补手牌；轮末保留剩余牌，补到 8 张。伤牌打出会原位补牌，伤势不变。</p></article>
-  </div>
-  <div class="rule-example" id="quick-example"></div>
-  <div class="rule-basics"><h3>记住这几件事</h3>
-  <p id="quick-ranking"></p><p id="quick-wounds"></p><p id="quick-tie"></p>
-  <p id="quick-upgrade">双方手牌保密，明伤牌公开。级数从 2 开始，你的 ♥2 起初是逢人配。赢局按双方伤势差升级；升到 A 后，再以 A 开局赢一局，才赢得整场。</p></div>
-  <details class="full-rules"><summary>完整规则与边界</summary>
-   <h3 id="rule-title"></h3><p id="variant-rules"></p><p id="rule-start-text">两人共用一副 52 张扑克牌，移出大小王。各发 8 张手牌，伤牌区为空，级数从 2 开始。首局随机先攻，之后每局败者先攻；每轮交换先攻。</p>
-   <h3>每轮怎么打</h3><ol><li id="rule-play-step">进攻者先选三张公开，防守者看过后选三张。可以混用手牌和自己的正面伤牌，也可以全用明牌。</li><li>双方用牌弃置，使用的桌面明牌逐张补回正面新牌，进攻者先补。新牌不影响本次牌型，从下一次出牌起可用。</li><li id="rule-resolution-step"></li><li>交换攻防再打一次，中间不补手牌。一轮结束保留所有余牌，补到 8 张。</li></ol>
-   <p id="four-rule-note" hidden>四张出牌只限同点四炸，可用自己的逢人配；三张与四炸互相可接。四炸之间比点数，天然与逢人配不分优先级。四炸6分对三炸5分只差1；四炸对高牌差6，完整伤害计入升级。</p>
-   <h3>进攻分 − 防守分 = Δ</h3><table><thead><tr><th>结果</th><th>效果</th></tr></thead><tbody><tr><td>Δ &gt; 0</td><td id="rule-damage-effect"></td></tr><tr><td>Δ = 0</td><td id="tie-rule"></td></tr><tr><td>Δ &lt; 0</td><td id="rule-defense-effect"></td></tr></tbody></table><p id="rule-opportunity-text"></p><div id="refresh-rules" hidden><h3>换牌目标与次数</h3><p id="refresh-rule-text">自己手牌、双方伤牌可指定；对方手牌不查看、随机抽一张。弃旧牌，从公共牌堆原位补一张，手牌保密、伤牌公开。每次消耗一次机会，可以跨区域分配，也能再次换同一位置的新牌。用牌弃置与桌面补位完成后才换，新牌从下一次攻防开始可用。</p></div>
-   <h3 id="flower-heading">牌型与花牌</h3><p><span id="rule-score-list"></span>；<span id="ranking-rule"></span><span id="flower-boundary"></span></p>
-   <h3>赢局与升级</h3><p id="rule-upgrade-text"></p><h3>怎么补手牌</h3><p id="rule-refill-text"></p>
-   <p class="footnote"><span id="rule-fingerprint"></span> · 试玩与回放共用引擎。自动对手使用启发式策略，程序对局与真人试玩分别记录。</p>
-  </details>
- </div></div>
-<div class="rg-navigation" id="rg-navigation" data-no-i18n></div></dialog>
-<dialog class="modal settings-modal" id="settings-modal" aria-labelledby="settings-heading">
- <div class="modal-head"><h2 id="settings-heading">设置</h2><button id="close-settings" autofocus>回到牌桌</button></div>
- <div class="modal-body">
- <section class="settings-section" id="settings-preferences" aria-labelledby="settings-preferences-heading">
-  <h3 id="settings-preferences-heading" data-settings-heading="preferences" data-no-i18n>偏好</h3>
-  <div class="menu-preferences"><label class="language-field">语言<select class="sz-select-control" id="language-select" data-language-select aria-label="语言"><option value="zh-CN" data-no-i18n>简体中文</option><option value="en" data-no-i18n>English</option></select></label><label class="sz-appearance" data-no-i18n><span data-sz-theme-label>外观</span><select class="sz-select-control" data-sz-theme-select aria-label="外观"><option value="system">跟随系统</option><option value="light">浅色 · 绿牌</option><option value="dark">深色 · 主板</option></select></label>
-  <div class="policy-field" data-no-i18n><label id="policy-label" for="policy-select">AI 对手</label><select class="sz-select-control" id="policy-select" aria-labelledby="policy-label"><option value="easy">简单 · Easy AI</option><option value="nn">NN AI</option><option value="code">困难 · Code AI</option><option value="godlike">超凡 · Godlike AI（明牌）</option><option value="arena">竞技场 AI · 天梯策略</option></select><small id="policy-status" role="status" hidden></small>
-   <div class="sz-control-child" id="arena-policy-field" role="group" aria-labelledby="arena-policy-label" hidden><div class="sz-control-child-head"><label id="arena-policy-label" for="arena-policy-select">天梯策略</label><span class="sz-control-child-rating" id="arena-policy-elo" role="status">Elo —</span></div><select class="sz-select-control" id="arena-policy-select" aria-labelledby="arena-policy-label" aria-describedby="arena-policy-elo"><option>…</option></select><div class="sz-control-child-foot"><small id="arena-policy-status" role="status"></small><a id="arena-link" href="arena.html">查看天梯 ↗</a></div></div>
-  </div>
-  <label class="sz-egg" data-no-i18n><span class="sz-egg-text"><span data-sz-egg-label>电路板</span><small data-sz-egg-hint>彩蛋：牌桌变成一块会动的电路板</small></span><input type="checkbox" role="switch" data-sz-egg-toggle aria-label="电路板彩蛋"></label>
-  </div>
- </section>
- <section class="settings-section" id="settings-match" aria-labelledby="settings-match-heading">
-  <h3 id="settings-match-heading" data-settings-heading="match" data-no-i18n>开局</h3>
-  <section class="settings" id="settings">
-   <p id="settings-storage-note" class="notice" data-no-i18n hidden></p>
-   <div class="settings-body">
-    <label class="settings-field">首局先攻<select class="sz-select-control" id="first-input"><option value="random">随机先攻</option><option value="0">你先攻</option><option value="1">对手先攻</option></select></label>
-    <details class="menu-detail" id="settings-seeds"><summary data-settings-copy="advanced" data-no-i18n>高级 · 种子</summary>
-     <label class="settings-field seed-mode-field">种子方式<select class="sz-select-control" id="seed-mode"><option value="random">随机种子（默认）</option><option value="fixed">固定种子</option></select></label>
-     <div class="seed-fixed-row"><label id="seed-value-label" hidden>整场固定种子<input id="seed-input" type="number" min="0" max="4294967295" step="1" placeholder="0–4294967295" disabled></label><button type="button" id="reuse-seed">填入当前整场种子</button></div>
-     <p class="seed-help" data-settings-copy="seeds" data-no-i18n>同种子、同先攻、同操作，可重现对局。</p>
-    </details>
-   </div>
-   <div class="settings-start"><p class="notice" data-settings-copy="replace" data-no-i18n>新开局会替换当前存档。</p><button id="new-match" class="primary">开新一场</button></div>
+<body data-page="home">
+<header id="nav"></header>
+<main>
+  <section class="hero" aria-labelledby="name">
+    <div id="shore" aria-hidden="true"></div>
+    <div class="hero-inner wrap">
+      <div class="title-lock"><h1 id="name"></h1><p id="tagline"></p><p id="premise"></p></div>
+      <div id="art">
+        <button class="fan turn" aria-pressed="false" aria-describedby="flip-label"></button>
+        <div id="flip-label" role="status"></div>
+      </div>
+      <div class="hero-actions" id="start"></div>
+    </div>
   </section>
- </section>
- <section class="settings-section" id="settings-records" aria-labelledby="settings-records-heading">
-  <h3 id="settings-records-heading" data-settings-heading="records" data-no-i18n>记录</h3>
-  <div class="settings-record-actions"><button id="export-match">导出记录</button></div>
-  <details class="menu-detail"><summary>最近结算</summary><div class="log" id="event-log"></div><p class="budget" id="budget"></p></details>
-  <details class="menu-detail"><summary>对局信息</summary><p id="card-check"></p><div class="seed-readout" aria-label="当前对局种子"><div><span>整场种子</span><output id="current-match-seed"></output></div><div><span>本小局种子</span><output id="current-game-seed"></output></div></div></details>
-  <details class="menu-detail" id="settings-research"><summary data-settings-copy="research" data-no-i18n>研究与历史</summary>
-  <label class="version-field">规则版本<select class="sz-select-control" id="version-select" aria-label="规则版本"><option value="1.0.0">1.0 · 标准规则</option><option value="0.3.8">0.3.8 · 共用花牌</option><option value="0.3.7">0.3.7 · 血牌反击</option><option value="0.3.6">0.3.6 · 防守反击</option><option value="0.3.5">0.3.5 · 胜者先攻</option><option value="0.3.4">0.3.4 · 四炸6分试验</option><option value="0.3.3">0.3.3 · 换牌</option><option value="0.3.2">0.3.2 · 翻牌</option><option value="0.3.1b">0.3.1b · 比大小</option><option value="0.3.1a">0.3.1a · 同分伤 1</option><option value="0.3">0.3 · 原版</option></select></label>
-  <p id="version-note"></p><p id="replay-detail" hidden></p>
-  <details class="menu-detail"><summary>牌型速查</summary><p id="score-list"></p><p id="menu-flower-text">本局花牌：双方共用的红桃级牌，可代任意牌。</p></details>
-  <details class="trial-comparison"><summary>四炸 · 新旧各100场对照</summary><div id="four-study-content"></div></details>
-  <details class="trial-comparison"><summary>历史20种子对照</summary><div class="comparison-scroll"><table><thead><tr><th>版本</th><th>单局中位数</th><th>最长单局</th><th>无效果攻防</th></tr></thead><tbody id="comparison-rows"></tbody></table></div><p>旧五版各20场，采用可见信息启发式。相同种子只保证首局发牌相同；后续会分叉。程序结果不代表真人体验。</p></details>
-  <div class="identity-note"><span>深圳花牌 · 开放的双人扑克玩法</span><a href="about.html">玩法介绍</a><a href="brand.html">标志与视觉</a><a href="https://github.com/lucienzhu/3card-royale" target="_blank" rel="noopener">规则与源码 ↗</a></div>
-  <p><a href="probability.html">查看三张花样概率（不含四炸、五炸）↗</a></p>
-  </details>
- </section>
- </div>
-</dialog>
-<dialog class="modal result-modal" id="result-modal" aria-labelledby="result-title" aria-describedby="result-subtitle result-hint">
- <div class="result-confetti" id="result-confetti" aria-hidden="true"></div>
- <div class="result-sheet">
-  <div class="result-head"><span id="result-kicker"></span><button id="close-result" aria-label="关闭结算，查看牌桌">×</button></div>
-  <div class="result-content">
-   <div class="result-title-row"><svg id="result-winner-flower" class="player-flower" viewBox="0 0 64 72" aria-hidden="true" focusable="false"></svg><h2 id="result-title"></h2></div><p id="result-subtitle"></p>
-   <div class="result-upgrade" id="result-upgrade"><span id="result-from"></span><span class="result-arrow" aria-hidden="true">→</span><strong id="result-to" role="img" data-no-i18n></strong><p id="result-upgrade-note"></p></div>
-   <div class="result-damage" aria-label="本局终局伤势"><div id="result-own"><span>你</span><strong id="result-own-damage"></strong><small>伤</small></div><div id="result-opp"><span>对手</span><strong id="result-opp-damage"></strong><small>伤</small></div></div>
-   <div id="result-attempts"></div><p class="result-net" id="result-net"></p><p class="result-hint" id="result-hint"></p>
-  </div>
-  <div id="bloom-result" data-no-i18n hidden></div>
-  <div class="result-actions"><button class="primary" id="result-primary" autofocus></button><button type="button" id="result-share" data-no-i18n>分享卡片</button><button id="result-review">查看牌桌</button></div>
- </div>
-</dialog>
-<script src="gamecore.js?ui=sz-swap-choice1"></script>
-<script src="app/replays.js"></script>
-<script src="app/player-profile.js?ui=sz-copy2"></script><script src="app/bloom-assets.js?ui=sz-system-sync1-cards"></script><script src="app/finale.js?v=9"></script><script src="app/bloom.js?v=sz-progress-spacing2"></script>
-<script src="app/share-assets.js?v=sz-share1"></script><script src="app/share-card.js?ui=3card-address1"></script>
-<script src="app/motion-preferences.js?v=select-system1"></script><script src="app/card-face.js?v=sz-v2.2"></script><script src="app/card-motion.js?v=replay-motion1"></script>
-<script src="sdk/index.js"></script><script src="sdk/policy.js"></script><script src="sdk/easy-policy.js?v=difficulty2-64"></script><script src="sdk/godlike-policy.js?v=godlike1"></script><script src="app/godlike-ai.js?v=godlike1"></script><script src="app/arena-ai.js?v=arena-elo1"></script><script src="app/policy-ai.js?v=policy-baselines1"></script>
-<script src="app/table-interaction.js?v=guided-flow1"></script>
-<script src="app/onboarding.js?v=onboarding-action1"></script>
-<script src="app/table.js?v=select-system1"></script>
-<script src="app/standard-rules.js?ui=sz-swap-choice1"></script>
-<script src="app/locales/rules.js"></script><script src="app/rule-cases.js?v=sz-guide4"></script><script src="app/swap-cases.js?v=sz-guide7"></script>
-<script src="app/focus-cases.js?v=sz-guide9"></script>
-<script src="app/guide-motion.js?v=sz-mobile-motion1"></script><script src="app/rules.js?v=select-system1"></script><script src="app/hand-reference.js?v=sz-v2.4"></script><script src="app/theme-tokens.js?v=sz-v3.1"></script><script src="app/theme.js?v=sz-v3.1"></script><script src="app/experience.js?v=sz-v2.9"></script><script src="app/rack-hints.js?v=sz-hints1"></script><script src="app/table-identity.js?v=sz-mobile-motion1"></script><script src="app/menu-v2.js?v=settings-sections1"></script><script src="app/table-v2.js?v=sz-v2.8"></script><script src="app/texture-chips.js?v=38"></script><script src="app/board.js?ui=sz-copy2"></script><script src="app/drawer.js?v=select-system1"></script><script src="app/version-switch.js?v=3rc1" defer></script></body></html>
+  <div class="wrap hero-foot"></div>
+  <section id="lesson" class="wrap" aria-labelledby="trial-title">
+    <div class="lesson-copy"><div id="modes" class="segment" role="group"></div><div id="intro"></div></div>
+    <div class="demo" id="demo"></div>
+  </section>
+  <section id="explore" class="wrap" aria-labelledby="city-title"></section>
+</main>
+<footer id="foot"></footer>
+<script src="./gamecore.js"></script>
+<script src="./app/theme-tokens.js"></script>
+<script src="./app/card-face.js"></script>
+<script src="./app/bloom-assets.js"></script>
+<script src="v3/i18n.js"></script>
+<script src="v3/ui.js"></script>
+<script src="v3/tactics.js"></script>
+<script src="v3/landmarks.js"></script>
+<script src="v3/shore.js"></script>
+<script src="v3/home.js"></script>
+<script src="v3/practice.js"></script>
+</body>
+</html>

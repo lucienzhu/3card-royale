@@ -28,7 +28,7 @@
     [V3.signature('dark'),t('深底组合','On dark')],
     ['petal',t('标志','Mark')],
     ['app-icon',t('应用图标','App icon')]
-  ].map(([file,name])=>`<a ${local?'target="_blank" rel="noopener"':'download'} href="${file}.svg"><span><img src="${file}.svg" alt=""></span>${name} <small>SVG ${icon(local?'upRight':'download')}</small></a>`).join('');
+  ].map(([file,name])=>`<a ${local?'target="_blank" rel="noopener"':'download'} href="${V3.media}${file}.svg"><span><img src="${V3.media}${file}.svg" alt=""></span>${name} <small>SVG ${icon(local?'upRight':'download')}</small></a>`).join('');
   byId('usage').textContent=t('三片苞片代表一手三张牌，花心沿用牌上的红桃轮廓。牌桌顶栏用无底花标搭配当前语言的字标，浏览器标签页单用花标，手机主屏用金底方形图标。小图标用纯金色 #F2CD5D，放大后加一层浅金高光。',
     'Three petals stand for three cards. The center echoes the heart suit. Pair the flower with the wordmark in the header. Use the flower alone in browser tabs and on a gold tile for the app icon. Use solid gold (#F2CD5D) for the heart at small sizes and a soft highlight at larger sizes.');
   byId('formats').innerHTML=[
@@ -36,7 +36,7 @@
     ['favicon.svg',t('标签页 SVG','Favicon SVG')],
     ['apple-touch-icon.png','180 × 180 PNG'],
     ['app-icon.png','1024 × 1024 PNG']
-  ].map(([file,name])=>`<a class="text-link" ${local?'target="_blank" rel="noopener"':'download'} href="${file}">${name} ${icon(local?'upRight':'download')}</a>`).join('');
+  ].map(([file,name])=>`<a class="text-link" ${local?'target="_blank" rel="noopener"':'download'} href="${V3.media}${file}">${name} ${icon(local?'upRight':'download')}</a>`).join('');
   // This straight flush is one of the two opening defenses in the live lesson.
   const demo=byId('wild');
   const flush=GK.evaluate(V3.flushHand,2);
@@ -220,7 +220,7 @@
   });
   evaluate();
 
-  byId('type').innerHTML=`<div><img class="wordmark sample-title" src="../assets/wordmark-${t('zh','en')}.svg" alt="${V3.brandName}"><small>${t('思源黑体 Bold','Archivo · Wordmark')}</small></div>
+  byId('type').innerHTML=`<div><img class="wordmark sample-title" src="${V3.shared}assets/wordmark-${t('zh','en')}.svg" alt="${V3.brandName}"><small>${t('思源黑体 Bold','Archivo · Wordmark')}</small></div>
     <div><span class="sample-rank">2 3 4 5 6 7 8 9 10 J Q K A</span><small>${t('Archivo','Archivo · Card ranks')}</small></div>
     <div><span>${t('一副牌，两个人。','One deck, two players.')}</span><small>${t('System UI','System UI · Body text')}</small></div>`;
   byId('sound-title').textContent=t('出牌音效','Table sounds');
