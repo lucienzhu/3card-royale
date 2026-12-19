@@ -15,9 +15,9 @@
 .bloom-stage.playing{position:fixed;inset:0;overflow:hidden;z-index:3;visibility:visible;isolation:isolate}
 #sheet:has(.bloom-stage.playing) :is(.sheet-head,.finale-cover>.ib){z-index:4;pointer-events:none}
 .playing .finale-art{position:absolute;overflow:visible;pointer-events:none}
-.bloom-stage>.pc{position:absolute;top:0;left:0;translate:-50% -50%;overflow:hidden;--depth:var(--lift)}
+.bloom-stage>.pc{position:absolute;top:-.7em;left:-.5em;overflow:hidden;--depth:var(--lift)}
 #body .bloom-title{
-  position:absolute;top:16%;left:50%;translate:-50% -50%;white-space:nowrap;
+  position:absolute;top:16%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;
   font-size:clamp(21px,min(6vw,4.4vh),38px);font-weight:600;line-height:1.25;letter-spacing:-.04em;
 }
 .bloom-title span{display:inline-block;font-weight:750;font-size:1.7em;color:var(--accent)}
@@ -85,4 +85,4 @@
  .report .pair-actions{align-self:end;margin:0}
  .report .text-link{align-self:start}
 }
-@media(prefers-reduced-motion:reduce){.finale-cover [data-action=bloom]{display:none}}
+:root[data-card-motion=off] .finale-cover [data-action=bloom]{display:none}

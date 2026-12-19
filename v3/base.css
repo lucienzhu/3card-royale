@@ -185,8 +185,20 @@ main[tabindex="-1"]:focus{outline:none}
 }
 @media(max-width:360px){.brand{font-size:15px}#nav .tools .ib{width:40px}.segment button{padding-inline:7px}}
 @media(max-height:560px) and (orientation:landscape){:root{--nav:46px}}
+/* Older WebKit cannot interpolate the radius of the gold reveal. */
+.simple-gold .pc.convertible .gilt{mask-image:none;transition:opacity .35s var(--ease)}
+.simple-gold .pc.convertible:not(.wild) .gilt{opacity:0}
+@supports not (translate: 1px){
+ .pc .watermark{transform:translate(50%,50%)}
+}
+/* In System mode the media query updates before the JS change event. */
+:root[data-motion-mode=off] *,:root[data-motion-mode=off] *::before,:root[data-motion-mode=off] *::after{
+ animation:none!important;transition:none!important;scroll-behavior:auto!important
+}
 @media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:0s!important;transition-delay:0s!important;scroll-behavior:auto!important}
+ :root:not([data-motion-mode=on]) *,:root:not([data-motion-mode=on]) *::before,:root:not([data-motion-mode=on]) *::after{
+  animation:none!important;transition:none!important;scroll-behavior:auto!important
+ }
 }
 
 .field{display:flex;align-items:center;gap:10px}

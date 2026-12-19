@@ -59,7 +59,7 @@
   }
   let gesture=null,played=false,ignoreTap=false;
   const art=$('#art');
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced=V3Appearance.motion;
   function reset(){
     gesture=null;art.classList.remove('pull','ready');
     art.style.removeProperty('--lift-hand');art.style.removeProperty('--gleam');
@@ -151,6 +151,15 @@
     if(!e.key||['sz3.match','sz3.daily','sz3.sort'].includes(e.key))refreshDeals();
   });
   showFlower(draft?.open===true);
+  // Commit the closed pose even in WebViews without CSS @starting-style.
+  function fanOut(){
+    if(reduced.matches||fan.getAttribute('aria-pressed')==='true')return;
+    fan.classList.add('dealing');
+    void fan.offsetWidth;
+    fan.classList.remove('dealing');
+  }
+  if(document.hidden)document.addEventListener('visibilitychange',fanOut,{once:true});
+  else fanOut();
   const cities=[4,25,26,40];
   const deckUrl=returning?V3.tableLink('deck.html')+'&view=all':'deck.html?view=all';
   $('#explore').innerHTML=`<div class="section-heading"><h2 id="city-title">${t('牌上的深圳','Shenzhen in the cards')}</h2>

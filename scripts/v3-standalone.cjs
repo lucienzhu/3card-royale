@@ -1,6 +1,7 @@
 'use strict';
 // Build the independent site, optionally keeping Classic under classic/ for migration.
 const fs=require('node:fs'),path=require('node:path');
+const {createHash}=require('node:crypto');
 const root=path.resolve(__dirname,'..');
 const from=p=>path.join(root,p);
 const shared=[
@@ -52,7 +53,13 @@ function entries(write,withClassic,media){
       .replace(/\b(src|href)="\.\.\//g,'$1="./')
       .replace(/\b(src|href)="(?=[\w.-]+\.(?:js|css|svg|png|pdf)")/g,'$1="'+media)
       .replace(/<meta charset="utf-8">/i,'$&\n<script src="standalone.js"></script>');
-    write(page,html);
+    // Embedded browsers can keep individual scripts from the previous release.
+    // Version Pages assets by content, leaving the portable file:// build alone.
+    const versioned=media?html.replace(/\b(src|href)="(v3\/[\w.-]+\.(?:js|css))"/g,(_,attr,file)=>{
+      const revision=createHash('sha256').update(fs.readFileSync(from(file))).digest('hex').slice(0,12);
+      return attr+'="'+file+'?v='+revision+'"';
+    }):html;
+    write(page,versioned);
   }
   write('standalone.js',[
     "'use strict';",

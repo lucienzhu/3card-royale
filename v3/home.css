@@ -50,12 +50,8 @@ body{--today:clamp(80px,9svh,94px);--sky:#f5f8f5;--sea:#e7f0ec;--skyline:#7fa294
 .fan[aria-pressed=true]>.pc:first-child{transform:translate(-127%,-48%) rotate(-9deg)}
 .fan[aria-pressed=true]>.pc:nth-child(2){transform:translate(-56%,-50%) rotate(-.5deg)}
 .fan[aria-pressed=true] .leaf{transform:translate(16%,-52%) rotate(8deg)}
-@media(prefers-reduced-motion:no-preference){
- @starting-style{
-   .fan[aria-pressed=false]>.pc:first-child{transform:translate(-83%,-47%) rotate(-10deg)}
-   .fan[aria-pressed=false]>.leaf{transform:translate(-26%,-50%) rotate(7deg)}
- }
-}
+.fan.dealing>.pc:first-child{transform:translate(-83%,-47%) rotate(-10deg)}
+.fan.dealing>.leaf{transform:translate(-26%,-50%) rotate(7deg)}
 #art.pull .fan{transition:none}
 #art.ready .leaf{transform:translate(6%,-54%) rotate(4deg)}
 .lift-caption{display:none;position:absolute;inset:100% 0 auto;text-align:center;color:var(--leaf);font-weight:600}

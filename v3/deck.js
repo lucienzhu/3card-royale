@@ -19,7 +19,7 @@
   const full=t('全副 52 张','All 52 cards'),single=t('按点数看','By rank');
   const rankLabel=t('选择点数','Choose a rank');
   const viewer=$('viewer'),gallery=$('gallery'),detail=$('detail-card');
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const motion=V3Appearance.motion;
   const query=V3.query;
   let rank=ranks.find(r=>rankName(r)===query.get('rank'))||14;
   let all=query.get('view')==='all',reverse=query.get('side')==='back';

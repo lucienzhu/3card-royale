@@ -118,12 +118,12 @@
   // Only the printed value changes. The physical ID stays intact for selections,
   // saved turns, card motion and replays. A heart staying a heart never blinks.
   function settleCorner(el,delay=0,duration=150,direction=1){
-    if(reduced.matches||document.hidden||!el.animate)return;
+    if(reduced.matches||document.hidden)return;
     const target=+el.dataset.as;
     const sameSuit=Number.isFinite(target)&&GK.suit(+el.dataset.face)===GK.suit(target);
     const parts=el.querySelectorAll(sameSuit?'.idx .rank':'.idx > *');
     for(const part of parts){
-      part.animate([
+      V3Appearance.animate(part,[
         {translate:'0 '+(.19*direction)+'em',opacity:.18,scale:'1 .78'},
         {translate:'0 0',opacity:1,scale:'1 1'}
       ],{duration,delay,easing:'cubic-bezier(.2,.72,.22,1)',fill:'backwards'});
@@ -198,6 +198,7 @@
     theme:[t('外观','Theme'),'light',themes]
   };
   function preference(key){
+    if(key==='motion')return V3Appearance.motion.mode;
     const [,fallback,choices]=preferences[key],saved=store.get(key);
     return choices.some(([value])=>value===saved)?saved:fallback;
   }
@@ -240,7 +241,7 @@
       b.setAttribute('aria-label',b.title);
     });
   }
-  system?.addEventListener('change',()=>{if(themePref()==='system')setTheme('system')});
+  if(system)V3Appearance.watch(system,()=>{if(themePref()==='system')setTheme('system')});
   let audio;
   function sound(key='tap'){
     if(!store.get('sound',false))return;
@@ -325,7 +326,7 @@
     if(k&&Object.hasOwn(preferences,k)){
       store.set(k,e.target.value);
       if(k==='theme')setTheme(e.target.value);
-      if(k==='motion')window.V3Appearance?.applyMotion();
+      if(k==='motion')V3Appearance.applyMotion(e.target.value);
     }
     if(e.target.id==='auto'||e.target.id==='tips')store.set(e.target.id,e.target.checked);
     if(e.target.matches('[data-theme-select]')){store.set('theme',e.target.value); setTheme(e.target.value)}
