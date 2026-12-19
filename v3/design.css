@@ -84,7 +84,7 @@
   #ds-hand button{min-width:0;flex-shrink:1;width:var(--cw)}
   #ds-hand button:last-child{flex:none}
   /* Match the exposed corner of a fanned phone hand at the table. */
-  #ds-hand .pc.wild .watermark{width:34%;right:76%;bottom:var(--seal-bottom,24%)}
+  #ds-hand .pc.wild .watermark{width:34%;right:76%;bottom:24%}
   #ds-hand .pc.wild .imprint{--clear:28% 25% at 24% 70%}
   #ds-controls [data-example=deal]{margin-left:0}
   #ds-controls .btn{font-size:14px;padding-inline:16px}

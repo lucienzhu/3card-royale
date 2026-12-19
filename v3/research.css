@@ -41,7 +41,6 @@
 .draw{--cw:min(88px,100cqi / var(--count) * 1.42);padding-top:16px}
 .draw>span{width:min(calc((100cqi - var(--cw)) / (var(--count) - 1)),calc(var(--cw) + 6px))}
 .draw>span:last-child{width:var(--cw)}
-.draw .held>.pc,.position .held{transform:translateY(-14%);--depth:var(--raised)}
 .draw-caption{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 24px;margin-top:22px}
 #draw-result{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;font-size:17px}
 #draw-result strong{color:var(--leaf)}
@@ -73,7 +72,7 @@
 .zone{text-align:center;font-size:13px;color:var(--muted)}
 .zone-cards{--cw:clamp(34px,13cqi,57px);margin-top:12px;gap:min(1.2cqi,5px)}
 .zone-cards .pc+.pc{margin-left:min(0px,calc(12cqi - var(--cw) - 1cqi))}
-.zone-cards .blind{transform:translateY(-7%)}
+.zone-cards .blind{transform:translateY(-7%);--depth:var(--raised)}
 .move-picker .select-field,.move-picker select{width:100%}
 .tokens,.mask-grid,#bits{display:grid;gap:5px;margin-block:17px}
 .tokens{grid-template-columns:repeat(6,1fr);gap:4px}

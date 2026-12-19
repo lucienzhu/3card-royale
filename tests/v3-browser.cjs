@@ -32,6 +32,10 @@ async function lift(page,selector,offsets,end='touchEnd') {
   try{
     await send('touchStart',start);
     for(const dy of offsets)await send('touchMove',{x:start.x,y:start.y-dy});
+    if(await page.locator('#you.release').count()){
+      assert.ok(await page.locator('#you.release [aria-pressed=true]>.pc').evaluateAll(cards=>
+        cards.length>0&&cards.every(card=>getComputedStyle(card).outlineStyle==='none')));
+    }
     await send(end);
   }finally{await touch.detach()}
 }

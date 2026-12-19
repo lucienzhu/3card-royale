@@ -188,7 +188,7 @@ body{--today:clamp(80px,9svh,94px);--sky:#f5f8f5;--sea:#e7f0ec;--skyline:#7fa294
 .practice-wounds>span{font-size:14px;margin-right:auto;color:var(--muted)}
 .practice-wounds button,.practice-wounds i{display:grid;place-items:center;width:var(--cw);aspect-ratio:5/7}
 .practice-wounds button{transition:transform .17s var(--ease)}
-.practice-wounds button[aria-pressed=true]{transform:translateY(-11%);--depth:var(--raised)}
+.practice-wounds button[aria-pressed=true]{transform:translateY(-13%)}
 .practice-wounds i{background:color-mix(in srgb,var(--ink) 2.6%,transparent);border-radius:4px}
 .practice-wounds svg{width:22%}.practice-wounds path{fill:var(--slot-edge)}
 .practice-wounds .pc .idx{--index:clamp(.355em,.19em + 9px,.49em)}

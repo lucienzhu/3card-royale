@@ -24,7 +24,7 @@ body{--bar:66px;--pad:clamp(12px,1.75vw,26px);--edge:var(--line);--dock:94px;bac
 #actions .hint.active{background:var(--green-tint);color:var(--leaf);border-color:transparent}
 .vacant{visibility:hidden}
 /* Draw above the gold sheet as well as the white relief. */
-.pick.suggested .pc:before,.pick[data-target] .pc:before{content:"";position:absolute;inset:0;z-index:2;border:2px solid var(--green);border-radius:inherit;pointer-events:none}
+.pick.suggested .pc:before,.pick[data-target] .pc:before{content:"";position:absolute;inset:0;z-index:2;border:1.5px solid color-mix(in srgb,var(--spade) 52%,transparent);border-radius:inherit;pointer-events:none}
 .pick.suggested .pc:before{border-style:dashed}
 #battle:has(+ #you .suggested) .preview .lane-label{color:var(--leaf)}
 #you .rack .pick.suggested{transform:translateY(calc(-.11 * var(--cw)))}
@@ -34,7 +34,7 @@ body{--bar:66px;--pad:clamp(12px,1.75vw,26px);--edge:var(--line);--dock:94px;bac
 .countdown:after{content:"";position:absolute;inset:auto 0 0;height:4px;background:#ffffffad;transform-origin:left;animation:remaining var(--wait) linear forwards}
 @keyframes remaining{to{transform:scaleX(0)}}
 button.backs{position:relative;isolation:isolate}
-button.backs:before,button.pile:before{content:"";position:absolute;inset:-6px -9px;outline:2px solid var(--leaf);border-radius:10px;background:var(--green-tint);z-index:-1}
+button.backs:before,button.pile:before{content:"";position:absolute;inset:-6px -9px;outline:1.5px solid var(--muted);border-radius:10px;background:var(--tint);z-index:-1}
 button.pile:before{inset:0;outline-width:1.5px}
 @media(hover:hover){button.backs:hover:before,button.pile:hover:before{outline-width:3px}.pick[data-target]:hover .pc:before{border-width:3px}}
 
@@ -413,7 +413,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  .felt{border-radius:16px}
  .player>div{gap:7px}
  .player .emblem{width:18px;margin-right:-5px}
- .rack .pc.wild:not(.declared) .watermark{width:34%;right:76%;bottom:var(--seal-bottom,24%)}
+ .rack .pc.wild:not(.declared) .watermark{width:34%;right:76%;bottom:24%}
  .rack .pc.wild:not(.declared) .imprint{--clear:28% 25% at 24% 70%}
  .lane:has(.key-rank) .hand-score{display:none}
  .lane strong .key-rank{display:inline}
@@ -457,7 +457,8 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
    #rival .backs .back+.back{margin-left:calc(var(--step) - var(--cw))}
    button.backs:before{inset:-5px;outline-width:1.5px}
    #you .rack>*{--arc:0px;rotate:none}
-   .pick[data-target] .pc:before{border-width:1.5px}
+   /* Leave the wound slots clear when the hand uses all available height. */
+   #you .rack .pick[aria-pressed=true]{transform:translateY(-14%)}
 
    /* The two role labels sit beside their own plays, even on a counterattack. */
    #battle{
@@ -576,7 +577,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
 #battle:before,#battle:after{background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent)}
 #you .pick[aria-pressed=true]{touch-action:none}
 #you.raise .pick[aria-pressed=true]{translate:0 var(--throw);z-index:2}
-#you.release .pick[aria-pressed=true] .pc{outline:2px solid var(--leaf);outline-offset:-2px}
+#you.release .pick[aria-pressed=true] .pc{--depth:0 .16em .24em -.06em #0004}
 #actions{position:relative}
 #release-note{position:absolute;inset:0 0 0 auto;display:grid;place-items:center;border-radius:32px;min-width:100%;background:var(--ink);color:var(--bg);pointer-events:none}
 @media(prefers-reduced-motion:reduce){#you.raise .pick[aria-pressed=true]{translate:none}}

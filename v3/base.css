@@ -7,13 +7,13 @@
   --card-shadow:0 1px 1px #28241a11,0 3px 5px -2px #28241912;
   --shadow:0 2px 5px #17221a0c,0 8px 24px #17221a12;
   --lift:0 1px 2px #10231b18,0 5px 10px -4px #10231b2a;
-  --raised:0 3px 6px #1b2d201a,0 12px 18px -6px #1128163b;
+  --raised:0 .024em .05em #0002,0 .115em .16em -.052em #0004;
   --slot-edge:color-mix(in srgb,var(--muted) 43%,transparent);
   --curve:20px;--space:clamp(48px,6vw,82px);
 }
 :root[data-theme=dark]{
   color-scheme:dark;--bg:#111514;--ink:#f6f6f4;--shadow:0 2px 3px #0003,0 7px 24px #0004;--lift:0 2px 3px #0004,0 7px 14px #0005;
-  --raised:0 4px 8px #0005,0 12px 16px -6px #0006;
+  --raised:0 .024em .05em #0005,0 .115em .16em -.052em #0007;
 }
 /* Latin headings, reading text and the compact table have different measures.
    Keep the outlined Archivo wordmark and the rank font independent of UI type. */

@@ -1,4 +1,4 @@
-# 深圳花牌 · 3Card Royale V3 RC2
+# 深圳花牌 · 3Card Royale V3 RC3
 
 **Mac 完整体验**　双击 `Start.command`，会在 Chrome 打开完整的本地站点。需要 Node.js 或 Python 3。使用时保留终端窗口，结束时按 Control+C。
 

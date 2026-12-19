@@ -15,8 +15,9 @@
   color:var(--spade);width:clamp(8px,.17em,16px);height:auto
 }
 #you .pc.is-reserved:not(.wild)>.reserve-mark{color:var(--green)}
-/* The check temporarily takes the place of the reserve symbol. */
-#you .pick[aria-pressed=true] .is-reserved>.reserve-mark{visibility:hidden}
+/* The reserve symbol belongs only to a resting card in your hand. */
+#you .pick[aria-pressed=true] .is-reserved>.reserve-mark,
+.pc[data-flight]>.reserve-mark{visibility:hidden}
 @media(hover:hover){#prompt .reserve-link:hover{text-decoration-color:currentColor}}
 @media(max-width:359px){
   #prompt:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) .reserve-alias:has(+ .reserve-link){display:none}
