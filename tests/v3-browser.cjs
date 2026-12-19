@@ -1,6 +1,7 @@
 // Optional integration test. Uses Chrome and the same Playwright override as playtest-browser.cjs.
 'use strict';
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const checkSelection = require('./v3-selection.cjs');
 const assert = require('node:assert/strict');
 const {pathToFileURL} = require('node:url');
 const path = require('node:path');
@@ -179,11 +180,13 @@ async function run() {
     assert.deepEqual(await rack(),[13,49,48,19,28,1,14,40]);
     await swipe(p,'touchCancel');
     assert.equal(await selected(),0);
+    await checkSelection(p,'.rack [data-card]>.pc',0);
     await swipe(p,'touchEnd');
     assert.equal(await selected(),3);
     await p.keyboard.press('s');
     assert.deepEqual(await rack(),bySuit);
     assert.deepEqual(await hand(),[13,48,49]);
+    await checkSelection(p,'.rack [data-card]>.pc',3);
     assert.match(await p.innerText('#prompt'),/同花顺/);
     assert.equal(await p.innerText('#battle .alias .rank'),'K');
     assert.equal(await p.locator('.rack .alias').count(),0);
@@ -391,6 +394,7 @@ async function run() {
     for(const [width,height,minDeck] of [[1024,550,29],[1366,868,40],[568,320,25],[320,540,25],[375,667,28],[390,844,31]]){
       await p.setViewportSize({width,height});
       await p.waitForFunction(([w,h])=>innerWidth===w && innerHeight===h && document.body.offsetHeight===h,[width,height]);
+      await checkSelection(p,'#you [data-card]>.pc',1);
       const issues=await p.evaluate(minWidth=>{
         const rect=selector=>document.querySelector(selector).getBoundingClientRect(),errors=[];
         const deck=document.querySelector('.pile[data-target=deck]'),target=deck.getBoundingClientRect();
@@ -474,7 +478,9 @@ async function run() {
     assert.ok(await wounds.locator('.pick').evaluateAll(row=>row.every(el=>el.offsetWidth>=44&&el.offsetHeight>=44)));
     await swipe(p,'touchEnd','#you .wounds .pick');
     assert.equal(await wounds.locator('[aria-pressed=true]').count(),3);
+    await checkSelection(p,'#you .wounds [data-card]>.pc',3);
     await p.keyboard.press('Escape');
+    await checkSelection(p,'#you .wounds [data-card]>.pc',0);
     for(const id of [11,49,14])await p.tap(`#you [data-card="${id}"]`);
     assert.equal(await wounds.locator('[aria-pressed=true]').count(),1);
     const played=await p.evaluate(()=>{

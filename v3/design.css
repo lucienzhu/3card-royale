@@ -47,7 +47,6 @@
 #ds-settings-note a{color:var(--accent);display:inline-block;padding-block:6px;white-space:nowrap}
 #ds-settings-note a .i{width:14px}
 #ds-settings-note a:hover,.spec-story p a:hover{text-decoration:underline;text-underline-offset:4px}
-#ds-hand button:focus-visible{z-index:1}
 #ds-wild [data-stage]:hover{color:var(--accent)}
 .spec-story p a{color:var(--accent);white-space:nowrap}
 .spec-story p a .i{width:14px}
@@ -85,7 +84,7 @@
   #ds-hand button{min-width:0;flex-shrink:1;width:var(--cw)}
   #ds-hand button:last-child{flex:none}
   /* Match the exposed corner of a fanned phone hand at the table. */
-  #ds-hand .pc.wild .watermark{width:34%;right:76%;bottom:24%}
+  #ds-hand .pc.wild .watermark{width:34%;right:76%;bottom:var(--seal-bottom,24%)}
   #ds-hand .pc.wild .imprint{--clear:28% 25% at 24% 70%}
   #ds-controls [data-example=deal]{margin-left:0}
   #ds-controls .btn{font-size:14px;padding-inline:16px}

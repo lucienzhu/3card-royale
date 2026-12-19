@@ -198,7 +198,7 @@
     evaluate();
   });
   function deal(){
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(V3Appearance.motion.matches)return;
     [...hand.children].forEach((b,i)=>{
       b.getAnimations?.().forEach(a=>a.cancel());
       b.animate?.([{opacity:0,transform:'translate(-42%, -16%) rotate(-7deg)'},{opacity:1,transform:'none'}],
@@ -208,12 +208,15 @@
   byId('controls').addEventListener('click',e=>{
     const action=e.target.closest('[data-example]')?.dataset.example;
     if(!action)return;
+    if(action==='deal'){
+      TableMotion.clearBlooms();
+      deal();sound('deal');return;
+    }
     selected=new Set(examples[action]||[]);
     const value=evaluate();
     if(value)TableMotion.preview(hand.closest('.spec-board'),hand,value.kind);
     else TableMotion.clearBlooms();
-    if(action==='deal')deal();
-    sound(action==='deal'?'deal':action==='clear'?'undo':'play');
+    sound(action==='clear'?'undo':'play');
   });
   evaluate();
 

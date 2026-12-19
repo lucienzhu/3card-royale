@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   if (window.self !== window.top) return;
+  const v3 = document.currentScript?.hasAttribute('data-root-site') ? '../' : 'v3/';
   const file = location.pathname.split('/').pop() || 'index.html';
   const table = file === 'index.html';
   const routes = {'index.html':'play.html', 'about.html':'index.html', 'brand.html':'design-system.html',
@@ -35,9 +36,9 @@
       const language = document.documentElement.lang || 'zh-CN';
       const lang = /^zh/i.test(language) ? 'zh-CN' : Object.hasOwn(copy,language.split('-')[0]) ? language.split('-')[0] : 'en';
       const [go,info,close,bring] = copy[lang];
-      const href = 'v3/' + (routes[file] || 'index.html') + '?lang=' + lang + (file === 'brand.html' ? '#identity' : '');
+      const href = v3 + (routes[file] || 'index.html') + '?lang=' + lang + (file === 'brand.html' ? '#identity' : '');
       note.setAttribute('aria-label', go);
-      note.innerHTML = '<img src="v3/petal.svg" alt="">' + (!read(key) ? '<span>'+info+'</span>' : '') +
+      note.innerHTML = '<img src="'+v3+'petal.svg" alt="">' + (!read(key) ? '<span>'+info+'</span>' : '') +
         '<a href="'+href+'">'+go+' ↗</a>' +
         (table && read('gk033_compact_play_1.0.0') ? '<a href="'+href+'&amp;transfer=1">'+bring+'</a>' : '') +
         (!read(key) ? '<button class="szv-close" type="button" aria-label="'+close+'" title="'+close+'">×</button>' : '');

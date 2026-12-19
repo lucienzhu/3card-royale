@@ -288,8 +288,10 @@
     ['design','design-system.html',t('设计系统','Design'),'design-system.html']
   ];
   const current=pages.find(x=>x[0]===page);
-  const classic=current?.[3]||'about.html',route=current?.[1]||'index.html';
-  const versions=window.SZ_STANDALONE?'':`<a href="../${classic}?lang=${lang}">${t('经典版','Classic')} V1</a><a href="../v2/${page==='deck'?'index.html':route}?lang=${lang}">V2 · Bloom</a><a aria-current="page" href="">V3${icon('check')}</a>`;
+  // Source pages sit beside Classic. Only transition builds ship it under the new homepage.
+  const classicRoot=window.SZ_CLASSIC_ROOT||(window.SZ_STANDALONE?'':'../');
+  const classicPage=current?.[3]||({arena:'arena.html',probability:'probability.html',rl:'arena.html'})[page]||'about.html';
+  const classicLink=classicRoot?`<a class="classic-link" href="${classicRoot}${classicPage}?lang=${lang}${page==='rl'?'#research':''}">${t('经典版','Classic')} ${icon('upRight')}</a>`:'';
   const links=pages.map(([id,url,name])=>{
     if(page==='home'&&id==='practice')url='#lesson';
     if(returning&&id!=='practice')url=tableLink(url);
@@ -304,8 +306,8 @@
     <a class="skip-link" href="#${main?.id}">${t('跳到正文','Skip to content')}</a>${brand}<nav class="navlinks" aria-label="${t('主导航','Main')}">${links}</nav>
     <div class="tools row"><button class="ib" data-sound></button><button class="ib" data-theme-btn></button>${languages}
     <details class="mobile-nav"><summary class="ib" aria-label="${t('导航','Menu')}">${icon('menu')}</summary><nav class="popover" aria-label="${t('主导航','Main')}"><a href="${homeUrl}" ${page==='home'?'aria-current="page"':''}>${t('首页','Home')}</a>${links}${languages}</nav></details></div></div>`;
-  if($('#foot'))$('#foot').innerHTML=`<div class="wrap foot-in"><a class="brand" href="${homeUrl}"><img class="signature" src="${signature('light')}.svg" alt="${t('深圳花牌 · 3Card Royale',brandName)}"></a>
-    <nav aria-label="${t('相关资源','Resources')}">${versions?`<details class="versions"><summary>V3 ${icon('chevron')}</summary><div class="popover">${versions}</div></details>`:''}<a href="${returning?tableLink('design-system.html'):'design-system.html'}#identity">${t('品牌资产','Brand assets')}</a><a href="arena.html?lang=${lang}">${t('AI 竞技场','AI Arena')} ${icon('upRight')}</a><a href="probability.html?lang=${lang}">${t('概率研究','Odds')} ${icon('upRight')}</a><a href="rl.html?lang=${lang}">${t('强化学习','RL Lab')} ${icon('upRight')}</a><a href="https://github.com/lucienzhu/3card-royale">GitHub ${icon('upRight')}</a></nav></div>`;
+  if($('#foot'))$('#foot').innerHTML=`<div class="wrap foot-in"><a class="brand" href="${homeUrl}"><img class="signature" alt="${t('深圳花牌 · 3Card Royale',brandName)}"></a>
+    <nav aria-label="${t('相关资源','Resources')}">${classicLink}<a href="${returning?tableLink('design-system.html'):'design-system.html'}#identity">${t('品牌资产','Brand assets')}</a><a href="arena.html?lang=${lang}">${t('AI 竞技场','AI Arena')} ${icon('upRight')}</a><a href="probability.html?lang=${lang}">${t('概率研究','Odds')} ${icon('upRight')}</a><a href="rl.html?lang=${lang}">${t('强化学习','RL Lab')} ${icon('upRight')}</a><a href="https://github.com/lucienzhu/3card-royale">GitHub ${icon('upRight')}</a></nav></div>`;
   document.addEventListener('change',e=>{
     if(e.target.matches('[data-lang]')){
       const url=new URL(location.href);
@@ -324,7 +326,7 @@
     if(e.target.id==='auto'||e.target.id==='tips')store.set(e.target.id,e.target.checked);
     if(e.target.matches('[data-theme-select]')){store.set('theme',e.target.value); setTheme(e.target.value)}
   });
-  const disclosures='details.versions[open],.mobile-nav[open]';
+  const disclosures='.mobile-nav[open]';
   document.addEventListener('click',e=>{
     document.querySelectorAll(disclosures).forEach(el=>{if(!el.contains(e.target)||e.target.closest('a'))el.open=false});
     if(e.target.closest('[data-theme-btn]')){
@@ -410,5 +412,5 @@
     });
     return `<div class="spread${cards.length>3?' long':''}">${cards.join('')}${'<span class="empty"></span>'.repeat(Math.max(0,3-cards.length))}</div>`;
   }
-  window.V3={t,en,lang,coverHand,flushHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,setGold,setDeclaration,revealWild,previewWild,face,wildAs,store,sound,themePref,themes,sortPref,sorted,tableControls,refresh,brand,brandName,brandMark,signature,pageUrl,tableLink,playLabel,languages,languageOptions,versions,daily,reference};
+  window.V3={t,en,lang,coverHand,flushHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,setGold,setDeclaration,revealWild,previewWild,face,wildAs,store,sound,themePref,themes,sortPref,sorted,tableControls,refresh,brand,brandName,brandMark,signature,pageUrl,tableLink,playLabel,languages,languageOptions,classicLink,daily,reference};
 })();

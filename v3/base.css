@@ -62,7 +62,7 @@ main[tabindex="-1"]:focus{outline:none}
 [aria-checked=true] .switch,input:checked+.switch{background:var(--primary)}
 [aria-checked=true] .switch:after,input:checked+.switch:after{transform:translateX(16px)}
 @media(hover:hover){
- .btn:not(:disabled):hover,.ib:hover,.versions summary:hover{background:var(--tint)}
+ .btn:not(:disabled):hover,.ib:hover{background:var(--tint)}
  .btn.primary:not(:disabled):hover{background:color-mix(in srgb,var(--primary) 93%,#000)}
  nav a:hover,#foot a:hover,.lang:hover,.segment button:hover{color:var(--accent)}
  .text-link:hover{text-decoration:underline;text-underline-offset:4px}
@@ -70,7 +70,7 @@ main[tabindex="-1"]:focus{outline:none}
 .btn:not(:disabled):active,.ib:active{transform:scale(.97)}
 #nav{position:relative;z-index:20}
 .nav-in,.foot-in{display:flex;align-items:center;justify-content:space-between;min-height:var(--nav);gap:16px}
-.nav-in,.versions,.lang,.navlinks a{position:relative}
+.nav-in,.lang,.navlinks a{position:relative}
 .brand{font:600 17px/1.2 "Helvetica Neue",var(--ui);letter-spacing:-.025em;white-space:nowrap}
 .brand img{width:26px;height:26px}
 #nav .brand{gap:8px;min-height:44px}
@@ -79,8 +79,7 @@ main[tabindex="-1"]:focus{outline:none}
 .brand:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) .wordmark{width:var(--brand-width);margin-top:2px}
 #nav:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) .brand,#home:is(:lang(en),:lang(ja),:lang(ko),:lang(es)){gap:var(--brand-gap)}
 #nav:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) .brand img:first-child{margin-top:0}
-.versions summary{display:flex;align-items:center;gap:3px;font-size:13px;font-weight:550;min-height:36px;color:var(--muted);padding:0 4px}
-.versions summary .i,.lang .i{width:14px;height:14px}
+.lang .i{width:14px;height:14px}
 .navlinks,.foot-in nav{display:flex;align-items:center;gap:clamp(18px,2.65vw,40px);font:500 13px/1.45 var(--ui)}
 .navlinks:is(:lang(en),:lang(ja),:lang(ko),:lang(es)),.foot-in:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) nav{font-size:14px}
 .navlinks a{padding:14px 0;transition:color .2s}
@@ -90,7 +89,7 @@ main[tabindex="-1"]:focus{outline:none}
 .lang{position:relative;font-size:13px;gap:0;white-space:nowrap;border-radius:9px}
 .lang select{border:0;background:transparent;appearance:none;min-height:42px;font-weight:500;padding:0 23px 0 9px;border-radius:inherit}
 .lang .i{position:absolute;right:1px;pointer-events:none;transition:transform .2s var(--ease)}
-.lang:has(select:open) .i,.select-field:has(select:open) .i,.versions[open] summary .i{transform:rotate(180deg)}
+.lang:has(select:open) .i,.select-field:has(select:open) .i{transform:rotate(180deg)}
 .tools>.lang:before{content:"";height:18px;width:1px;background:var(--line);margin-inline:6px}
 @supports (appearance:base-select){
  @media (hover:hover) and (pointer:fine){
@@ -122,10 +121,9 @@ main[tabindex="-1"]:focus{outline:none}
 .popover a[aria-current],.popover a:hover{background:var(--tint);color:var(--accent)}
 #foot{border-top:1px solid var(--line);color:var(--muted)}
 .foot-in{padding-block:32px}
-.foot-in nav{font-weight:450}
+.foot-in nav{font-weight:450;flex-wrap:wrap;row-gap:10px}
 .foot-in .brand .signature{width:145px;height:auto}
 .foot-in:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) .brand .signature{width:calc(26px + var(--brand-gap) + var(--brand-width))}
-#foot .popover{top:auto;bottom:100%;z-index:3}
 .wordmark{display:inline-block;vertical-align:middle;height:auto;filter:brightness(0) invert(11%)}
 [data-theme=dark] .wordmark{filter:brightness(0) invert(96%)}
 .interior{padding-block:clamp(38px,4vw,68px) var(--space)}
@@ -171,8 +169,6 @@ main[tabindex="-1"]:focus{outline:none}
  :root{--curve:16px}
  :root:is(:lang(en),:lang(ja),:lang(ko),:lang(es)){--brand-width:clamp(98px,calc(34px + 20vw),112px);--brand-gap:6px}
  .foot-in{position:relative;gap:18px}
- .foot-in .versions{position:absolute;top:24px;right:0}
- #foot .popover{left:auto;right:0}
  .foot-in nav{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:0 16px}
  .foot-in nav>a{display:flex;min-height:42px;align-items:center;gap:5px}
  .nav-in,.nav-in>.row{gap:6px}.tools.row{gap:0}

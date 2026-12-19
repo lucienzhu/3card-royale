@@ -1,6 +1,7 @@
 // Follow real V3 links and compare rendered components, including file://.
 'use strict';
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const checkSelection=require('./v3-selection.cjs');
 const {pathToFileURL}=require('node:url');
 const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict');
 const dir=path.resolve(__dirname,'../v3');
@@ -158,7 +159,7 @@ async function practiceHandoff(p){
     for(const id of ids)await p.tap('#demo [data-id="'+id+'"]');
     await pick('defense');
     await pick(mode);
-    assert.equal(await p.locator('#demo [aria-pressed=true]').count(),3);
+    await checkSelection(p,'#demo [data-id]>.pc',3);
     const preview=await p.locator('.op .side').evaluateAll(nodes=>nodes.map(side=>
       [...side.querySelectorAll('.pc')].map(el=>Number(el.dataset.face)).sort((a,b)=>a-b)));
     assert.deepEqual(preview[0],ids.slice().sort((a,b)=>a-b));
@@ -231,13 +232,17 @@ async function journey(p){
   assert.equal(await p.inputValue('#ds-theme'),'dark');
   for(const [key,count] of [['power',5],['reserve',4],['aces',3]]){
     await p.click('[data-example="'+key+'"]');
-    assert.equal(await p.locator('#ds-hand [aria-pressed=true]').count(),count);
+    await checkSelection(p,'#ds-hand button>.pc',count);
+    const selection=()=>p.locator('#ds-hand [aria-pressed=true]').evaluateAll(nodes=>nodes.map(b=>b.dataset.card));
+    const before=await selection();
+    await p.click('[data-example="deal"]');
+    assert.deepEqual(await selection(),before);
+    await checkSelection(p,'#ds-hand button>.pc',count);
     assert.ok(await p.locator('#ds-hand').evaluate(row=>{
       const rest=row.querySelector('[aria-pressed=false] .pc').getBoundingClientRect().top;
       return [...row.querySelectorAll('[aria-pressed=true] .pc')].every(card=>
-        card.getBoundingClientRect().top<rest-4 &&
-        ['::before','::after'].every(part=>getComputedStyle(card,part).content==='none'));
-    }),'Selected cards must rise without a border or tab');
+        card.getBoundingClientRect().top<rest-4);
+    }),'Selected cards must stay raised after dealing');
     assert.match(await p.innerText('#ds-eval'),/炸/);
   }
   const order=()=>p.locator('#ds-hand button').evaluateAll(nodes=>nodes.map(b=>+b.dataset.card));
@@ -376,15 +381,18 @@ async function previewSuggestion(p){
   assert.deepEqual(await p.evaluate(()=>[BayMatch.game.phase,BayMatch.history.length]),['defend',0]);
   const picked=()=>p.locator('#you .pick[aria-pressed=true]').evaluateAll(els=>els.map(el=>+el.dataset.card).sort((a,b)=>a-b));
   assert.deepEqual(await picked(),[13,48,49]);
+  await checkSelection(p,'#you [data-card]>.pc',3);
   await p.click('[data-action=hint]');
   assert.equal(await p.locator('#battle .preview .pc').count(),4);
   assert.equal(await p.locator('#you .pick.suggested').count(),4);
+  await checkSelection(p,'#you [data-card]>.pc',0);
   assert.equal(await p.locator('[data-action=play]').count(),0);
   await p.keyboard.press('Escape');
   assert.deepEqual(await picked(),[13,48,49]);
   await p.keyboard.press('h');
   await p.keyboard.press('Enter');
   assert.deepEqual(await picked(),[1,13,14,40]);
+  await checkSelection(p,'#you [data-card]>.pc',4);
   assert.equal(await p.evaluate(()=>BayMatch.game.phase),'defend');
 }
 

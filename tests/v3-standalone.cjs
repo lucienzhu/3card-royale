@@ -1,4 +1,5 @@
 'use strict';
+const checkSelection=require('./v3-selection.cjs');
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url'),{once}=require('node:events');
 const build=require('../scripts/v3-standalone.cjs'),serve=require('../scripts/v3-serve.cjs');
@@ -118,6 +119,9 @@ async function main(){
     const snapshot=await page.evaluate(()=>BayMatch.game.snapshot());
     await act('records');await act('sample');await act('next');
     assert.equal(await page.inputValue('#seek'),'1');
+    await checkSelection(page,'.picker [data-alt]>.pc');
+    await page.locator('.picker [aria-pressed=true]').first().click();
+    await checkSelection(page,'.picker [data-alt]>.pc');
     assert.deepEqual(await page.evaluate(()=>BayMatch.game.snapshot()),snapshot);
     const classic=new GK.Game(18,{first:0});
     for(let i=0;i<12||classic.currentActor()!==0;i++){

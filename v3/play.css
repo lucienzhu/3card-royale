@@ -320,7 +320,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
 .rule-wild{display:flex;align-items:center;gap:20px;background:var(--mat);padding:18px;border-radius:var(--curve);--cw:70px}
 .rule-wild h3{margin-bottom:5px}
 .other{justify-content:space-around;margin-top:6px}
-.other [aria-current]{color:var(--accent)}
+.classic-link{display:inline-flex;align-items:center;gap:4px;min-height:44px}
 .key-guide{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px;color:var(--muted)}
 .key-guide span{display:flex;align-items:center;gap:6px}
 .key-guide kbd{font:500 12px/1.65 var(--ui);color:var(--ink);background:var(--bg);min-width:25px;text-align:center;border:1px solid var(--line);border-radius:5px;padding-inline:5px}
@@ -413,7 +413,7 @@ dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
  .felt{border-radius:16px}
  .player>div{gap:7px}
  .player .emblem{width:18px;margin-right:-5px}
- .rack .pc.wild:not(.declared) .watermark{width:34%;right:76%;bottom:24%}
+ .rack .pc.wild:not(.declared) .watermark{width:34%;right:76%;bottom:var(--seal-bottom,24%)}
  .rack .pc.wild:not(.declared) .imprint{--clear:28% 25% at 24% 70%}
  .lane:has(.key-rank) .hand-score{display:none}
  .lane strong .key-rank{display:inline}

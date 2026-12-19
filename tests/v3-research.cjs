@@ -1,4 +1,5 @@
 'use strict';
+const checkSelection=require('./v3-selection.cjs');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'..');
@@ -76,6 +77,7 @@ async function browserCheck(){
             await page.locator('#size button').nth(size-8).click();
             await page.locator('#shuffle').click();
             assert.equal(await page.locator('.draw .pc').count(),size);
+            await checkSelection(page,'.draw .pc');
             const five=naturalQuads(size-1,12,51)/choose(52,size);
             assert.equal(await page.locator('[data-kind="7"] b').last().textContent(),(five*100).toFixed(2)+'%');
             await page.selectOption('#level','0');
@@ -95,6 +97,7 @@ async function browserCheck(){
             await page.locator('#examples button').nth(i).click();
             assert.equal(await page.locator('#action option').count(),[62,56,74][i]);
             await page.selectOption('#action','0');
+            await checkSelection(page,'.position .pc');
             assert.equal(await page.locator('#mask .mask-grid>span').count(),65);
             await page.locator('#step').selectOption({index:(await page.locator('#step option').count())-1});
             assert.equal(await page.locator('#mask .allowed').count(),0);

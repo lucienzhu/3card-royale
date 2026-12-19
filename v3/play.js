@@ -915,7 +915,7 @@
       <p>${names[match.slot]} · #${g.seed}</p>
       ${action('share',icon('share')+t('复制同局开局链接','Copy opening link'))}
       <div class="pair-actions">${match.slot!=='match'?`<a class="btn" href="play.html">${names.match}</a>`:''}${action('reset',match.slot==='match'?t('新开一场','New match'):t('重打本局','Restart'),'primary')}</div>
-      ${V3.versions?`<nav class="other">${V3.versions}</nav>`:''}</div>`,'settings');
+      ${V3.classicLink?`<nav class="other">${V3.classicLink}</nav>`:''}</div>`,'settings');
     V3.refresh();
     $('#player-name').value=nickname();
     window.V3Opponents?.mount();
