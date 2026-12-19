@@ -62,6 +62,7 @@ async function main(){
       localStorage.setItem('gk033_compact_play_1.0.0',JSON.stringify(save));
       localStorage.setItem('sz-onboarding-v1','{"seen":true,"enabled":false}');
       localStorage.setItem('sz-player-name-v1','深圳湾');
+      localStorage.setItem('sz-card-motion','off');
     },fromV1.save());
     await combined.goto('http://classic.test/classic/index.html?lang=zh-CN');
     await combined.click('#open-settings');
@@ -70,6 +71,7 @@ async function main(){
     await combined.waitForURL('http://classic.test/play.html?classic=1&lang=zh-CN');
     assert.deepEqual(await combined.evaluate(()=>BayMatch.game.snapshot()),fromV1.snapshot());
     assert.equal(await combined.evaluate(()=>V3.store.get('name')),'深圳湾');
+    assert.equal(await combined.evaluate(()=>V3Appearance.motion.mode),'off');
     await combined.close();
     page.on('response',r=>{if(r.status()>=400)errors.push(r.url()+' '+r.status())});
     page.on('request',r=>{
@@ -108,7 +110,7 @@ async function main(){
     assert.equal(await page.evaluate(()=>V3.query.has('policy')),false);
     await page.fill('#player-name','小朱 <b>');await page.locator('#player-name').blur();
     assert.equal(await page.locator('#you .identity b').first().textContent(),'小朱 <b>');
-    await page.selectOption('[data-pref=motion]','on');
+    assert.equal(await page.inputValue('[data-pref=motion]'),'on');
     assert.equal(await page.evaluate(()=>V3Appearance.motion.matches),false);
     await page.selectOption('[data-pref=motion]','off');
     assert.equal(await page.evaluate(()=>V3Appearance.motion.matches),true);

@@ -27,7 +27,9 @@ async function check(browser,site,mode){
     await page.addInitScript(mode=>{
       if(mode==='fallback')Element.prototype.animate=undefined;
       if(mode==='override')Element.prototype.animate=()=>{throw Error('Unavailable')};
-      if(mode!=='native')localStorage.setItem('sz3.motion','"on"');
+      // Both native and fallback start without a saved preference. The latter
+      // also simulates an embedded browser reporting reduced system motion.
+      if(mode==='override'&&localStorage.getItem('sz3.motion')===null)localStorage.setItem('sz3.motion','"on"');
       if(mode==='fallback'&&location.search.includes('preload')){
         Object.defineProperty(document,'hidden',{configurable:true,value:true});
       }
@@ -46,6 +48,7 @@ async function check(browser,site,mode){
     },mode);
     const deal='play.html?seed=17&first=0&lang=zh-CN';
     await go(deal+'&preload=1');
+    assert.equal(await page.getAttribute('html','data-motion-mode'),'on');
     assert.deepEqual(await page.evaluate(()=>[beforeReveal,initial,afterResize]),[mode==='fallback'?0:8,8,8]);
     await page.waitForFunction(()=>!inFlight());
     assert.equal(await page.evaluate(()=>{
@@ -115,12 +118,22 @@ async function check(browser,site,mode){
     }));
     await go(deal+'&start=1');
     await page.locator('[data-action=settings]').tap();
-    await page.selectOption('[data-pref=motion]',mode==='native'?'off':'system');
+    const setting=page.locator('[data-pref=motion]');
+    assert.equal(await setting.inputValue(),'on');
+    const choice=mode==='native'?'off':'system';
+    await setting.selectOption(choice);
     assert.deepEqual(await page.evaluate(()=>{
       act('reset');act('restart');
       const pick=document.querySelector('.rack .pick');pick.click();
       return [V3Appearance.motion.matches,inFlight(),getComputedStyle(pick).transitionDuration];
     }),[true,0,'0s']);
+    await page.reload({waitUntil:'domcontentloaded'});
+    assert.deepEqual(await page.evaluate(()=>[V3Appearance.motion.mode,V3Appearance.motion.matches,initial]),[choice,true,0]);
+    await page.locator('[data-action=settings]').tap();
+    assert.equal(await setting.inputValue(),choice);
+    await setting.selectOption('on');
+    await page.reload({waitUntil:'domcontentloaded'});
+    assert.deepEqual(await page.evaluate(()=>[V3Appearance.motion.mode,initial]),['on',8]);
     assert.deepEqual(problems,[]);
     console.log(browser.browserType().name(),mode,'passed');
   }finally{await page.close()}

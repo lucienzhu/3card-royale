@@ -190,7 +190,7 @@
       (bySuit?GK.suit(a)-GK.suit(b):0)||GK.rank(b)-GK.rank(a)||a-b);
   }
   const preferences={
-    motion:[t('牌张动画','Card motion'),'system',[['system',t('跟随系统','System')],['on',t('开启','On')],['off',t('关闭','Off')]]],
+    motion:[t('牌张动画','Card motion'),'on',[['on',t('开启','On')],['off',t('关闭','Off')],['system',t('跟随系统','System')]]],
     ai:[t('对手','Opponent'),'standard',[['easy',t('休闲','Easy')],['standard',t('标准','Standard')],
       ['nn','NN AI'],['godlike',t('明牌 AI','Godlike')],['arena',t('竞技场','Arena')]]],
     sort:[t('手牌排序','Sort by'),'suit',[['suit',t('花色','Suit')],['rank',t('点数','Rank')]]],
