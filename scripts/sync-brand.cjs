@@ -20,9 +20,9 @@ function sync(check=false){
  assets.cardSuits=[0,1,2,3].map(i=>ctx.window.SZSuit.svg(i));
  assets.cardFlower=ctx.window.SZFlowerMark.replace(/var\(--sz-logo-petal,[^)]+\)/g,tokens.brand.red).replace(/var\(--sz-logo-center,[^)]+\)/g,tokens.brand.gold);
  update('app/bloom-assets.js',raw.replace(match[0],'window.SZBloomAssets='+JSON.stringify(assets)+';'));
- const html=read('index.html'),header=/<svg class="brand-symbol"[\s\S]*?<\/svg>/;
+ const html=read('classic/index.html'),header=/<svg class="brand-symbol"[\s\S]*?<\/svg>/;
  if(!header.test(html))throw new Error('Missing header brand');
- update('index.html',html.replace(header,mark.replace('<svg ','<svg class="brand-symbol" aria-hidden="true" ')));
+ update('classic/index.html',html.replace(header,mark.replace('<svg ','<svg class="brand-symbol" aria-hidden="true" ')));
  const lockup=/<svg\b[^>]*aria-label="深圳花牌标志"[^>]*>[\s\S]*?<\/svg>/g;
  const replaceLockup=html=>html.replace(lockup,old=>{const cls=old.match(/ class="[^"]*"/);return mark.replace('<svg ','<svg'+(cls?cls[0]:'')+' ');});
  const nav=read('app/site-header.js'),template=nav.match(/const markup=("(?:[^"\\]|\\.)*");/);
@@ -31,10 +31,10 @@ function sync(check=false){
  if(!markup.includes('aria-label="深圳花牌标志"'))throw new Error('Missing shared navigation brand');
  update('app/site-header.js',nav.replace(template[0],'const markup='+JSON.stringify(replaceLockup(markup))+';'));
  for(const page of ['brand.html','about.html','probability.html','arena.html','rules.html']){
-  const html=read(page);
+  const html=read('classic/'+page);
   if(!html.includes('data-site-header')||!html.includes('app/site-header.js'))throw new Error('Missing shared navigation: '+page);
   // Identity also has a large inline lockup; all navigation logos live in the shared template.
-  update(page,replaceLockup(html).replace(/(<span class="site-card-flower"[^>]*>)<svg[\s\S]*?<\/svg>/g,'$1<svg viewBox="8 12 48 48">'+flower+'</svg>'));
+  update('classic/'+page,replaceLockup(html).replace(/(<span class="site-card-flower"[^>]*>)<svg[\s\S]*?<\/svg>/g,'$1<svg viewBox="8 12 48 48">'+flower+'</svg>'));
  }
  update('assets/brand-mark-dark.svg',read('brand-mark.svg'));
  if(stale.length)throw new Error('Brand copies are stale: '+stale.join(', ')+'. Run node scripts/sync-brand.cjs.');

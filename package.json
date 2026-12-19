@@ -6,6 +6,10 @@
   "license": "MIT",
   "scripts": {
     "test": "node scripts/check.cjs && node tests/scoring-actions.mjs && node tests/arena/contracts.mjs && node tests/arena/rating.mjs && node tests/arena/reference.mjs && node tests/arena/release.mjs",
+    "build:pages": "node scripts/v3-standalone.cjs --pages",
+    "build:v3": "node scripts/v3-standalone.cjs",
+    "test:v3": "node scripts/v3-standalone.cjs --pages --check && node tests/v3-transition.cjs --pages && node tests/v3-match.cjs && node tests/v3-tactics.cjs && node tests/v3-compare.cjs && node tests/v3-reserve.cjs && node tests/v3-records.cjs && node tests/v3-research.cjs && node tests/v3-standalone.cjs && node tests/v3-transition.cjs && node scripts/plates.cjs --check && node scripts/v3-identity.cjs --check && node scripts/v3-landmarks.cjs --check",
+    "test:v3:browser": "node tests/v3-browser.cjs && node tests/v3-system.cjs && node tests/v3-standalone.cjs --browser && node tests/v3-transition.cjs --browser && node tests/v3-transition.cjs --browser --pages && node tests/v3-opponents.cjs && node tests/v3-languages.cjs && node tests/v3-research.cjs --browser",
     "test:core": "python3 -m unittest discover -s tests -p 'test_core.py'",
     "test:gym": "python3 -m unittest discover -s tests -p 'test_*.py'",
     "test:conformance": "python3 tests/conformance.py --rust rust/target/debug/royale-json",

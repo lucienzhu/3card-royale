@@ -1,0 +1,141 @@
+/* All card views use this face. Only the scale and position belong to a page. */
+.pc{
+  position:relative;display:inline-block;vertical-align:middle;flex:none;isolation:isolate;
+  width:var(--cw,62px);aspect-ratio:5/7;font-size:var(--cw,62px);line-height:1;
+  user-select:none;-webkit-user-select:none;border-radius:clamp(3px,.071em,36px);
+  color:var(--spade);background:linear-gradient(130deg,var(--face) 12%,#f7f7f5 95%);
+  --edge-color:#1e2a1526;
+  box-shadow:inset 0 0 0 max(.003em,.7px) var(--edge-color),var(--depth,var(--card-shadow));
+}
+.pc .idx{
+  --index:clamp(.274em,calc(.207em + 11px),.355em);
+  font:800 var(--index)/1 Rank,Arial,sans-serif;font-variant-numeric:tabular-nums;
+  display:flex;align-items:center;flex-direction:column;
+  position:absolute;left:.15em;top:.23em;z-index:1;
+}
+.pc .rank{white-space:nowrap;width:1em;letter-spacing:-.05em;text-align:center}
+.pc .ten{letter-spacing:-.12em;transform:scaleX(.82)}
+.pip{display:block;width:1em;height:1em}
+.idx .pip{width:.69em;height:.69em;margin-top:.08em}
+.pc.red{color:var(--heart)}
+.pc .engraving,.pc .imprint{
+  position:absolute;inset:19.0476% 0 0;pointer-events:none;
+  border-bottom-left-radius:inherit;border-bottom-right-radius:inherit;
+  background:var(--plate) center bottom/100% 100% no-repeat;
+  opacity:.87;
+}
+.pc.wild,.pc.back,.pc.convertible,.stock .pile-art{
+  --stock:linear-gradient(128deg,#fff4d9 2%,#f1d597 54%,#f9e6b9 81%,#edcf89 103%);
+  color:var(--heart);
+}
+.pc.back,.pc.wild{--edge-color:#98702b47}
+.pc.back,.stock .pile-art{background:url(petal.svg) center/46% auto no-repeat,var(--stock)}
+/* A single sheet of gold. Both engravings use the same die as the white faces. */
+.pc .gilt{
+  position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;
+  background:var(--stock);isolation:isolate;box-shadow:inset 0 0 0 max(.003em,.7px) #98702b38;
+}
+.pc .imprint{
+  mix-blend-mode:multiply;opacity:.54;filter:sepia(.23) saturate(1.32) contrast(1.25);
+  /* Let the relief fade into the stock just before it meets the petals. */
+  --fade-end:71%;--clear:32% 24% at 55% 27%;
+  mask-image:linear-gradient(to top,#000 10%,transparent var(--fade-end)),
+    radial-gradient(ellipse var(--clear),transparent 62%,#000);
+  mask-composite:intersect;
+}
+.pc .imprint.cast{
+  --fade-end:78%;--clear:29% 19% at 55% 20%;opacity:0;
+}
+/* The gold originates at the printed heart, never over the corner itself. */
+@property --gold-radius{syntax:"<percentage>";inherits:false;initial-value:0%}
+.pc.convertible .gilt{
+  --gold-radius:128%;
+  mask-image:radial-gradient(circle farthest-corner at 19% 33%,
+    #000 calc(var(--gold-radius) - 28%),transparent var(--gold-radius));
+  transition:--gold-radius .51s cubic-bezier(.28,.1,.29,1);
+}
+.pc.convertible:not(.wild) .gilt{--gold-radius:0%}
+.pc.convertible:not(.wild) .watermark{opacity:0;scale:.72}
+.pc.convertible:not([data-as]) .watermark{transition:opacity .25s,scale .35s var(--ease)}
+.pc.convertible.wild:not([data-as]) .watermark{transition-delay:.1s}
+.pc .watermark{
+  position:absolute;pointer-events:none;right:41%;bottom:51%;width:48%;aspect-ratio:1;
+  translate:50% 50%;background:url(petal.svg) center/100% no-repeat;
+}
+.pc .alias.black{color:var(--spade)}
+/* The original and substitute share one corner. Keep the flower as the visual
+   cue that this is a gold card even after it takes a new rank and suit. */
+.pc[data-as]{--beat:210ms;--wait:0ms}
+.pc[data-as] .watermark{
+  transition:width var(--beat) var(--ease) var(--wait),right var(--beat) var(--ease) var(--wait),
+    bottom var(--beat) var(--ease) var(--wait),opacity .18s,scale .32s var(--ease);
+}
+.pc[data-as] .imprint{transition:opacity calc(var(--beat)*.8) ease var(--wait)}
+.pc.declared:not(.setting) .imprint.original:has(+.cast){opacity:0}
+.pc.declared:not(.setting) .imprint.cast{opacity:.76}
+.pc.declared:not(.setting) .watermark{right:41%;bottom:56%;width:40%}
+.pc.setting *{transition:none!important}
+/* The face scales optically. A fanned, finger-sized card needs a larger corner. */
+.pc{container:card / inline-size}
+@container card (min-width:115px){
+  .pc .idx{top:.34em;left:.22em}
+  .pc .watermark{right:45%;bottom:58.5%;width:47%}
+  .pc.declared:not(.setting) .watermark{right:45%;bottom:64%;width:39%}
+}
+@container card (width < 115px){
+  /* Keep the full elevation at every size. The index clears its skyline. */
+  .pc .idx{top:.16em}
+  .pc .engraving{opacity:.79}
+  .pc .imprint.original{opacity:.4;--clear:32% 26% at 59% 35%}
+  .pc .imprint.cast{--clear:30% 24% at 59% 29%}
+  .pc.declared:not(.setting) .imprint.cast{opacity:.57}
+}
+@container card (max-width:48px){
+  .pc .idx{left:.08em}
+}
+.spread{display:flex;align-items:center;justify-content:center;min-height:calc(var(--cw)*1.4);gap:var(--gap,5px)}
+.spread.long{gap:0}
+.spread.long .pc+.pc{margin-left:calc(var(--cw)*-.39)}
+.empty{display:block;width:var(--cw);aspect-ratio:5/7;border:1px dashed var(--slot-edge);border-radius:calc(.071*var(--cw))}
+.winner .decisive{transform:translateY(-.06em);--depth:var(--lift)}
+.score{font:650 clamp(15px,2.2vw,26px) var(--ui);color:var(--muted);white-space:nowrap}
+.score.compare{position:relative;font:800 clamp(15px,2.2vw,26px)/1.25 Rank,Arial,sans-serif;color:var(--ink)}
+.compare b{display:flex;justify-content:center;align-items:center;gap:.28em}
+.compare .sign{color:var(--muted);font:450 .95em/1.2 var(--ui)}
+.score.compare small{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);color:var(--muted);font:450 12px/1.25 var(--ui)}
+/* Keep the printed face intact. A choice lifts clear of the row and casts
+   a short contact shadow, even on the smallest wound card. */
+:is(.pick,.trial-hand button,.practice-wounds button,#ds-hand button,.picker button) .pc,
+.draw .pc,.position .pc{
+  transition:box-shadow .17s var(--ease),transform .17s var(--ease),filter .17s var(--ease)
+}
+:is(button:is([data-card],[data-id],[data-alt])[aria-pressed=true]>.pc,
+    .draw .held>.pc,.position .pc.held){
+  --depth:var(--raised);
+}
+.rack .pick[aria-pressed=true],.trial-hand button[aria-pressed=true],
+#ds-hand button[aria-pressed=true] .pc,.draw .held>.pc,.position .pc.held{
+  transform:translateY(-16%)
+}
+/* Soften the light only on neighbours in the same row. */
+:where(.rack,.wounds,.trial-hand,.practice-wounds,#ds-hand,.picker):has(>button[aria-pressed=true])>button[aria-pressed=false]:not([data-target])>.pc,
+.draw:has(>.held)>:not(.held)>.pc,
+.zone-cards:has(>.held)>.pc:not(.held){
+  filter:brightness(.95)
+}
+/* Keyboard focus follows the exposed index even in a tightly stacked hand. */
+:is(.pick,.trial-hand button,.practice-wounds button,#ds-hand button,.picker button):focus-visible{outline:none}
+:is(.pick,.trial-hand button,.practice-wounds button,#ds-hand button,.picker button):focus-visible .idx{
+  outline:2px solid var(--spade);outline-offset:1px;border-radius:4px
+}
+
+/* A bloom stays on the felt, behind the cards, score and hit targets. */
+.petal-flight{position:absolute;z-index:-1;pointer-events:none;display:block;width:0;height:0;--petal:var(--primary)}
+.petal-flight.gilded{--petal:var(--rival)}
+.petal-flight>span,.petal-flight>i{position:absolute;display:block;left:0;top:0;translate:-50% -50%;color:var(--petal)}
+.petal-flight>i{border:1.5px solid;border-radius:50%}
+.petal-flight>span:nth-child(3n){color:color-mix(in srgb,var(--petal) 68%,white)}
+.petal-flight svg{width:100%;height:auto;display:block}
+.petal-flight .blossom{aspect-ratio:1;background:url(petal.svg) center/contain no-repeat}
+.petal-flight.gilded .blossom{background-image:url(petal-gold.svg)}
+.petal-flight .pollen{aspect-ratio:1;background:var(--gold-center);border-radius:50%}

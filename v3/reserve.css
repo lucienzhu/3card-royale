@@ -1,0 +1,24 @@
+/* The same bract connects the optional action to physical cards in either zone. */
+.reserve-mark{display:inline-block;vertical-align:middle;pointer-events:none;width:.86em;height:1.08em}
+.reserve-mark path{fill:currentColor}
+#prompt .reserve-link{
+  position:relative;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+  vertical-align:baseline;color:var(--leaf);line-height:1.15;font-weight:600;
+  text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 50%,transparent);
+  text-underline-offset:3px
+}
+#prompt .reserve-link:after{content:"";position:absolute;inset:-8px -2px}
+#prompt .reserve-link[aria-pressed=true]{text-decoration:none}
+#prompt .reserve-link[aria-pressed=false] path{fill:none;stroke:currentColor;stroke-width:2px}
+#you .pc.is-reserved>.reserve-mark{
+  position:absolute;left:.24em;bottom:10%;transform:translateX(-50%);
+  color:var(--spade);width:clamp(8px,.17em,16px);height:auto
+}
+#you .pc.is-reserved:not(.wild)>.reserve-mark{color:var(--green)}
+/* The reserve symbol belongs only to a resting card in your hand. */
+#you .pick[aria-pressed=true] .is-reserved>.reserve-mark,
+.pc[data-flight]>.reserve-mark{visibility:hidden}
+@media(hover:hover){#prompt .reserve-link:hover{text-decoration-color:currentColor}}
+@media(max-width:359px){
+  #prompt:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) .reserve-alias:has(+ .reserve-link){display:none}
+}

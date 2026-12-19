@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script src="standalone.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深圳花牌 · 牌面样张 / 3Card Royale · V3</title>
+<link rel="icon" href="v3/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="v3/apple-touch-icon.png">
+<link rel="stylesheet" href="v3/base.css">
+<style>
+ @page{size:A4;margin:0}
+ body{background:var(--day);color:var(--spade);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ main{margin:auto;width:210mm;height:296mm;padding:10mm 7.5mm;background:white}
+ header,footer,.scale,figcaption{display:flex;align-items:center;justify-content:space-between}
+ header{border-bottom:.25mm solid var(--spade);padding-bottom:5mm}
+ header>div{display:flex;align-items:center;gap:2mm}header img{width:12mm;margin-left:-1.3mm}
+ h1{font-size:19pt;line-height:1.2}
+ p{margin:0;font-size:9pt;line-height:1.65}
+ header p{text-align:right}
+ #cards{display:grid;grid-template-columns:repeat(3,63mm);gap:6mm 3mm;margin:7mm 0 8mm;--cw:63mm}
+ figure{display:flex;flex-direction:column;gap:2.5mm}
+ .pc{height:88mm;border:.23mm solid var(--edge-color,var(--card-edge));box-shadow:none}
+ .proof-row{display:contents}
+ .pc{border-radius:3.3mm;overflow:hidden}
+ figcaption{font-size:9pt;line-height:1.3}
+ figcaption span{font-size:8.5pt}
+ #swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:2mm}
+ #swatches div{font:8pt/1.6 var(--ui)}
+ #swatches i{display:block;height:4mm;margin-bottom:1.5mm}
+ #swatches code{display:block;font:8pt/1.5 Menlo,monospace}
+ footer{margin-top:6.5mm;padding-top:4mm;border-top:.2mm solid var(--card-edge)}
+ footer p{font-size:8pt}
+ .scale{position:relative;justify-content:center;font:8pt Menlo,monospace;width:50mm;border-inline:.2mm solid var(--spade);height:2.6mm}
+ .scale:before{content:"";position:absolute;left:0;right:0;height:.2mm;background:currentColor}
+ .scale span{position:relative;background:white;padding:0 2mm}
+ @media print{body{background:white}}
+</style>
+</head>
+<body data-page="proof">
+<main>
+  <header>
+    <div><img src="v3/petal.svg" alt=""><h1>深圳花牌</h1></div>
+    <p><b>牌面样张　63 × 88 mm</b><br>3Card Royale　/　V3</p>
+  </header>
+  <section id="cards"></section>
+  <div id="swatches"></div>
+  <footer>
+    <p>数字牌面比例样张，仅供检查尺寸与识别度。用 A4 纸按实际大小打印。<br>Screen design study. Print at 100% on A4 and check the scale at right.</p>
+    <div class="scale"><span>50 mm</span></div>
+  </footer>
+</main>
+<script src="./gamecore.js"></script>
+<script src="./app/theme-tokens.js"></script>
+<script src="./app/card-face.js"></script>
+<script src="v3/i18n.js"></script>
+<script src="v3/ui.js"></script>
+<script>
+  const cover=[
+    [12,'黑桃 · 福田','Futian'],[38,'梅花 · 后海','Houhai'],[13,'红桃 2 · 花牌','Wild card']
+  ];
+  const states=[
+    [25,'红桃 · 宝安','Bao’an'],[51,'方块 · 深圳湾','Shenzhen Bay'],[13,'花牌 · 代红桃 A','Wild as an ace']
+  ];
+  function row(cards,art){
+    return '<div class="proof-row'+(art?' cover':'')+'">'+cards.map(([id,zh,en])=>
+      '<figure>'+V3.card(id,{level:2,back:id===null,move:art?null:GK.evaluate(V3.coverHand,2)})+'<figcaption><b>'+zh+'</b><span>'+en+'</span></figcaption></figure>'
+    ).join('')+'</div>';
+  }
+  document.getElementById('cards').innerHTML=row(cover,true)+row(states,false);
+  const tokens=getComputedStyle(document.documentElement);
+  const swatches=[['红花','primary'],['浅色','day'],['深色','night'],['金牌','gold-base'],['对手金','rival'],['留牌绿','green']]
+    .map(([name,token])=>[name,tokens.getPropertyValue('--'+token).trim().toUpperCase()]);
+  document.getElementById('swatches').innerHTML=swatches.map(([label,hex])=>'<div><i style="background:'+hex+'"></i>'+label+'<code>'+hex+'</code></div>').join('');
+</script>
+</body></html>

@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="xMidYMax meet">
+<title>深圳图书馆北馆</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#ebe9e2"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c5c3bd"/><stop offset="1" stop-color="#dcdad3"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#9e9c96"/><stop offset="1" stop-color="#bfbcb5"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f4f3f0"/><stop offset="1" stop-color="#e8e6e1"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".22"><stop offset="0" stop-color="#c2c3bd"/><stop offset="0.5" stop-color="#f2f1ec"/><stop offset="1" stop-color="#aaaaa3"/></linearGradient>
+</defs>
+<defs>
+<linearGradient id="ground" x2="0" y2="1">
+<stop stop-color="#d1cfc9"/>
+<stop offset="0.12" stop-color="#f0efea"/>
+<stop offset="1" stop-color="#faf9f6"/>
+</linearGradient>
+</defs>
+<g id="profile" stroke-linejoin="round" stroke-linecap="round">
+<rect x="12" y="212" width="27" height="69" fill="url(#mist)"/>
+<rect x="36" y="212" width="3" height="69" fill="url(#side)"/>
+<rect x="25" y="198" width="12" height="83" fill="url(#mist)"/>
+<rect x="34" y="198" width="3" height="83" fill="url(#side)"/>
+<rect x="249" y="186" width="23" height="95" fill="url(#mist)"/>
+<rect x="269" y="186" width="3" height="95" fill="url(#side)"/>
+<rect x="276" y="205" width="10" height="76" fill="url(#mist)"/>
+<rect x="283" y="205" width="3" height="76" fill="url(#side)"/>
+<rect x="46" y="202" width="208" height="79" fill="url(#shade)"/>
+<path d="M54 202v78.25M62 202v78.25M70 202v78.25M78 202v78.25M86 202v78.25M94 202v78.25M102 202v78.25M110 202v78.25M118 202v78.25M126 202v78.25M134 202v78.25M142 202v78.25M150 202v78.25M158 202v78.25M166 202v78.25M174 202v78.25M182 202v78.25M190 202v78.25M198 202v78.25M206 202v78.25M214 202v78.25M222 202v78.25M230 202v78.25M238 202v78.25M246 202v78.25" fill="none" stroke="#f8f7f5" stroke-width="1.5"/>
+<path d="M48 272L110 235H120L58 272ZM159 272L221 235H231L169 272Z" fill="url(#glass)"/>
+<rect x="45" y="254" width="211" height="3" fill="url(#paper)"/>
+<defs>
+<g transform="scale(1.28 1.06)" id="libraryUnit">
+<path d="M0 -10Q7 -7 10 0L0 10L-10 0Z" fill="url(#glass)"/>
+<path d="M-10 0L0 -10Q-2 -4 10 0Q-2 4 -10 0Z" fill="#ffffff"/>
+<path d="M-10 0Q-2 4 10 0L0 10Q2 5 -10 0Z" fill="url(#shade)"/>
+</g>
+</defs>
+<defs>
+<clipPath id="library">
+<path d="M35 155h230v85h-230Z" fill="#ffffff"/>
+</clipPath>
+</defs>
+<g clip-path="url(#library)">
+<rect x="35" y="155" width="230" height="85" fill="url(#side)"/>
+<use href="#libraryUnit" x="35" y="155"/>
+<use href="#libraryUnit" x="60.56" y="155"/>
+<use href="#libraryUnit" x="86.11" y="155"/>
+<use href="#libraryUnit" x="111.67" y="155"/>
+<use href="#libraryUnit" x="137.22" y="155"/>
+<use href="#libraryUnit" x="162.78" y="155"/>
+<use href="#libraryUnit" x="188.33" y="155"/>
+<use href="#libraryUnit" x="213.89" y="155"/>
+<use href="#libraryUnit" x="239.44" y="155"/>
+<use href="#libraryUnit" x="265" y="155"/>
+<use href="#libraryUnit" x="47.78" y="165.63"/>
+<use href="#libraryUnit" x="73.33" y="165.63"/>
+<use href="#libraryUnit" x="98.89" y="165.63"/>
+<use href="#libraryUnit" x="124.44" y="165.63"/>
+<use href="#libraryUnit" x="150" y="165.63"/>
+<use href="#libraryUnit" x="175.56" y="165.63"/>
+<use href="#libraryUnit" x="201.11" y="165.63"/>
+<use href="#libraryUnit" x="226.67" y="165.63"/>
+<use href="#libraryUnit" x="252.22" y="165.63"/>
+<use href="#libraryUnit" x="277.78" y="165.63"/>
+<use href="#libraryUnit" x="35" y="176.25"/>
+<use href="#libraryUnit" x="60.56" y="176.25"/>
+<use href="#libraryUnit" x="86.11" y="176.25"/>
+<use href="#libraryUnit" x="111.67" y="176.25"/>
+<use href="#libraryUnit" x="137.22" y="176.25"/>
+<use href="#libraryUnit" x="162.78" y="176.25"/>
+<use href="#libraryUnit" x="188.33" y="176.25"/>
+<use href="#libraryUnit" x="213.89" y="176.25"/>
+<use href="#libraryUnit" x="239.44" y="176.25"/>
+<use href="#libraryUnit" x="265" y="176.25"/>
+<use href="#libraryUnit" x="47.78" y="186.88"/>
+<use href="#libraryUnit" x="73.33" y="186.88"/>
+<use href="#libraryUnit" x="98.89" y="186.88"/>
+<use href="#libraryUnit" x="124.44" y="186.88"/>
+<use href="#libraryUnit" x="150" y="186.88"/>
+<use href="#libraryUnit" x="175.56" y="186.88"/>
+<use href="#libraryUnit" x="201.11" y="186.88"/>
+<use href="#libraryUnit" x="226.67" y="186.88"/>
+<use href="#libraryUnit" x="252.22" y="186.88"/>
+<use href="#libraryUnit" x="277.78" y="186.88"/>
+<use href="#libraryUnit" x="35" y="197.5"/>
+<use href="#libraryUnit" x="60.56" y="197.5"/>
+<use href="#libraryUnit" x="86.11" y="197.5"/>
+<use href="#libraryUnit" x="111.67" y="197.5"/>
+<use href="#libraryUnit" x="137.22" y="197.5"/>
+<use href="#libraryUnit" x="162.78" y="197.5"/>
+<use href="#libraryUnit" x="188.33" y="197.5"/>
+<use href="#libraryUnit" x="213.89" y="197.5"/>
+<use href="#libraryUnit" x="239.44" y="197.5"/>
+<use href="#libraryUnit" x="265" y="197.5"/>
+<use href="#libraryUnit" x="47.78" y="208.13"/>
+<use href="#libraryUnit" x="73.33" y="208.13"/>
+<use href="#libraryUnit" x="98.89" y="208.13"/>
+<use href="#libraryUnit" x="124.44" y="208.13"/>
+<use href="#libraryUnit" x="150" y="208.13"/>
+<use href="#libraryUnit" x="175.56" y="208.13"/>
+<use href="#libraryUnit" x="201.11" y="208.13"/>
+<use href="#libraryUnit" x="226.67" y="208.13"/>
+<use href="#libraryUnit" x="252.22" y="208.13"/>
+<use href="#libraryUnit" x="277.78" y="208.13"/>
+<use href="#libraryUnit" x="35" y="218.75"/>
+<use href="#libraryUnit" x="60.56" y="218.75"/>
+<use href="#libraryUnit" x="86.11" y="218.75"/>
+<use href="#libraryUnit" x="111.67" y="218.75"/>
+<use href="#libraryUnit" x="137.22" y="218.75"/>
+<use href="#libraryUnit" x="162.78" y="218.75"/>
+<use href="#libraryUnit" x="188.33" y="218.75"/>
+<use href="#libraryUnit" x="213.89" y="218.75"/>
+<use href="#libraryUnit" x="239.44" y="218.75"/>
+<use href="#libraryUnit" x="265" y="218.75"/>
+<use href="#libraryUnit" x="47.78" y="229.38"/>
+<use href="#libraryUnit" x="73.33" y="229.38"/>
+<use href="#libraryUnit" x="98.89" y="229.38"/>
+<use href="#libraryUnit" x="124.44" y="229.38"/>
+<use href="#libraryUnit" x="150" y="229.38"/>
+<use href="#libraryUnit" x="175.56" y="229.38"/>
+<use href="#libraryUnit" x="201.11" y="229.38"/>
+<use href="#libraryUnit" x="226.67" y="229.38"/>
+<use href="#libraryUnit" x="252.22" y="229.38"/>
+<use href="#libraryUnit" x="277.78" y="229.38"/>
+<use href="#libraryUnit" x="35" y="240"/>
+<use href="#libraryUnit" x="60.56" y="240"/>
+<use href="#libraryUnit" x="86.11" y="240"/>
+<use href="#libraryUnit" x="111.67" y="240"/>
+<use href="#libraryUnit" x="137.22" y="240"/>
+<use href="#libraryUnit" x="162.78" y="240"/>
+<use href="#libraryUnit" x="188.33" y="240"/>
+<use href="#libraryUnit" x="213.89" y="240"/>
+<use href="#libraryUnit" x="239.44" y="240"/>
+<use href="#libraryUnit" x="265" y="240"/>
+</g>
+<rect x="35" y="154" width="230" height="3" fill="url(#paper)"/>
+<rect x="35" y="240" width="230" height="4" fill="url(#side)"/>
+<rect x="45" y="244" width="210" height="4" fill="url(#shade)"/>
+<rect x="91" y="259" width="118" height="4" fill="#ffffff"/>
+<rect x="95" y="263" width="110" height="18" fill="url(#glass)"/>
+<path d="M110.71 263v17M126.43 263v17M142.14 263v17M157.86 263v17M173.57 263v17M189.29 263v17" fill="none" stroke="#ffffff" stroke-width="2"/>
+<g transform="translate(15 262) scale(1.1)">
+<path d="M-10 0Q-12 -6 -5 -7Q-2 -13 4 -9Q10 -9 10 -3Q14 2 8 6Q5 9 0 7Q-7 10 -8 5Q-13 4 -10 0Z" fill="url(#mist)"/>
+<path d="M-9 5Q7 6 8 -8Q11 -6 10 -3Q14 2 8 6Q4 9 0 7Q-6 9 -9 5Z" fill="url(#side)"/>
+</g>
+<path d="M15 265V280" fill="none" stroke="#afaea7" stroke-width="1.5"/>
+<g transform="translate(34 267) scale(0.8)">
+<path d="M-10 0Q-12 -6 -5 -7Q-2 -13 4 -9Q10 -9 10 -3Q14 2 8 6Q5 9 0 7Q-7 10 -8 5Q-13 4 -10 0Z" fill="url(#mist)"/>
+<path d="M-9 5Q7 6 8 -8Q11 -6 10 -3Q14 2 8 6Q4 9 0 7Q-6 9 -9 5Z" fill="url(#side)"/>
+</g>
+<path d="M34 270V280" fill="none" stroke="#afaea7" stroke-width="1.5"/>
+<g transform="translate(266 266) scale(0.9)">
+<path d="M-10 0Q-12 -6 -5 -7Q-2 -13 4 -9Q10 -9 10 -3Q14 2 8 6Q5 9 0 7Q-7 10 -8 5Q-13 4 -10 0Z" fill="url(#mist)"/>
+<path d="M-9 5Q7 6 8 -8Q11 -6 10 -3Q14 2 8 6Q4 9 0 7Q-6 9 -9 5Z" fill="url(#side)"/>
+</g>
+<path d="M266 269V280" fill="none" stroke="#afaea7" stroke-width="1.5"/>
+<g transform="translate(287 261) scale(1.1)">
+<path d="M-10 0Q-12 -6 -5 -7Q-2 -13 4 -9Q10 -9 10 -3Q14 2 8 6Q5 9 0 7Q-7 10 -8 5Q-13 4 -10 0Z" fill="url(#mist)"/>
+<path d="M-9 5Q7 6 8 -8Q11 -6 10 -3Q14 2 8 6Q4 9 0 7Q-6 9 -9 5Z" fill="url(#side)"/>
+</g>
+<path d="M287 264V280" fill="none" stroke="#afaea7" stroke-width="1.5"/>
+</g>
+<rect x="0" y="281" width="300" height="59" fill="url(#ground)"/>
+<path d="M0 282H300" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+<path d="M0 287H300" fill="none" stroke="#ffffff" stroke-width="0.9" opacity=".65"/>
+<path d="M0 281H300" fill="none" stroke="#afaea7" stroke-width="1.25" opacity=".68"/>
+</svg>

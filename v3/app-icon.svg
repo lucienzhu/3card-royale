@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="深圳花牌 · 3Card Royale">
+<defs>
+  <linearGradient id="paper" x1=".13" y1="0" x2=".85" y2="1">
+    <stop stop-color="#fff1cf"/><stop offset=".58" stop-color="#f5e1b2"/><stop offset="1" stop-color="#ECCE80"/>
+  </linearGradient>
+</defs>
+<rect width="160" height="160" fill="url(#paper)"/>
+<g transform="translate(20 22)"><defs>
+  <linearGradient id="heart-gold" x1=".08" y1=".09" x2=".89" y2=".95">
+    <stop stop-color="#edb748"/><stop offset=".38" stop-color="#ffe49a"/>
+    <stop offset=".64" stop-color="#F2CD5D"/><stop offset="1" stop-color="#da9e37"/>
+  </linearGradient>
+</defs><path class="petals" fill="#C5416B" d="M60 3C76 21 100 38 84.25 55C106.85 49.86 109.57 79.14 117.16 102C93.57 106.86 66.85 119.14 60 97C53.15 119.14 26.43 106.86 2.84 102C10.43 79.14 13.15 49.86 35.75 55C20 38 44 21 60 3Z"/>
+<path fill="url(#heart-gold)" d="M60 85.24C58.38 84.03 40.2 71.91 40.2 58.78C40.2 52.11 45.05 46.86 51.11 46.86C54.95 46.86 57.98 49.08 60 52.11C62.02 49.08 65.05 46.86 68.89 46.86C74.95 46.86 79.8 52.11 79.8 58.78C79.8 71.91 61.62 84.03 60 85.24Z"/></g>
+</svg>

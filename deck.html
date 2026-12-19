@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+<script src="standalone.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f7f7f6">
+  <title>牌面图鉴 · 深圳花牌</title>
+  <link rel="icon" href="v3/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="v3/apple-touch-icon.png">
+  <script src="v3/appearance.js"></script>
+  <link rel="stylesheet" href="v3/base.css">
+  <link rel="stylesheet" href="v3/deck.css">
+</head>
+<body data-page="deck">
+<header id="nav"></header>
+<main id="collection" class="wrap interior">
+  <header class="page-heading">
+    <div><h1 id="deck-title"></h1><p id="deck-note"></p></div>
+    <div class="page-actions">
+      <button class="text-link" id="find-place" aria-haspopup="dialog" aria-controls="finder" aria-keyshortcuts="/"></button>
+      <button class="text-link" id="turn-set"></button>
+      <button class="text-link" id="layout" aria-controls="gallery"></button>
+    </div>
+  </header>
+  <section id="gallery" aria-labelledby="deck-title"></section>
+  <div class="deck-bottom">
+    <div id="rank-list" class="rank-list" role="group"></div>
+    <button id="heart" class="dk-link" role="switch"></button>
+  </div>
+  <div class="atlas-actions"><a class="text-link" id="atlas" href="v3/atlas.pdf" target="_blank" rel="noopener"></a></div>
+  <div role="status" id="deck-live" class="deck-live"></div>
+</main>
+<footer id="foot"></footer>
+<dialog id="viewer" aria-labelledby="detail-title">
+  <div class="detail-inner">
+    <header class="detail-head">
+      <span id="detail-index"></span>
+      <button class="ib" id="exit" autofocus></button>
+    </header>
+    <div class="detail-stage">
+      <button class="ib" id="prev"></button>
+      <button id="detail-card"></button>
+      <button class="ib" id="next"></button>
+    </div>
+    <section class="detail-copy">
+      <div id="suit-list" role="group"></div>
+      <div class="detail-title" aria-live="polite" aria-atomic="true">
+        <h2 id="detail-title"></h2>
+        <p id="detail-note"></p>
+      </div>
+      <div class="detail-tools">
+        <button class="dk-link" id="turn-one"></button>
+        <button class="dk-link" id="zoom"></button>
+        <button class="dk-link" id="wild-one"></button>
+      </div>
+      <div id="detail-ranks" class="rank-list" role="group"></div>
+    </section>
+  </div>
+</dialog>
+<dialog id="finder" aria-labelledby="find-place">
+  <div class="finder-bar">
+    <input id="place-input" type="search" autocomplete="off" autofocus spellcheck="false" enterkeyhint="go"
+      role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="place-list">
+    <button type="button" class="ib" id="find-close"></button>
+  </div>
+  <div id="place-list" role="listbox"></div>
+  <p id="no-place" hidden></p>
+  <span id="find-live" class="deck-live" role="status"></span>
+</dialog>
+<script src="./gamecore.js"></script>
+<script src="./app/theme-tokens.js"></script>
+<script src="./app/card-face.js"></script>
+<script src="v3/i18n.js"></script>
+<script src="v3/ui.js"></script>
+<script src="v3/landmarks.js"></script>
+<script src="v3/deck.js"></script>
+</body>
+</html>

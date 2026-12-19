@@ -19,7 +19,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
   }));
   for(const lang of ['zh-CN','en'])for(const width of [390,1440]){
    await page.setViewportSize({width,height:1000});
-   await page.goto(`${base}/arena.html?lang=${lang}#spaces`);
+   await page.goto(`${base}/classic/arena.html?lang=${lang}#spaces`);
    await page.waitForSelector('.obs-example-tab');
    assert.equal(await page.locator('.obs-example-tab').count(),3);
    const choose=async i=>page.locator(`[data-example="${i}"]`).click();

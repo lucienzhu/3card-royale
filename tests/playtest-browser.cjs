@@ -14,7 +14,7 @@ async function swipe(page,selector,count=3,cancel=false,vertical=false){
  const browser=await chromium.launch({headless:true,channel:'chrome'}),errors=[];
  try{
  const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));
- await page.goto(base+'?lang=zh-CN',{waitUntil:'networkidle'});await page.waitForSelector('#onboarding-modal[open]');await page.waitForTimeout(300);
+ await page.goto(base+'classic/?lang=zh-CN',{waitUntil:'networkidle'});await page.waitForSelector('#onboarding-modal[open]');await page.waitForTimeout(300);
  const saved=await page.evaluate(()=>JSON.stringify(gkGame.save()));
  assert.equal(await page.locator('.intro-rack button').count(),8);assert.equal(await page.locator('.intro-damage .wound-bract').count(),10);assert.equal(await page.locator('.intro-damage .filled').count(),0);assert(!(await page.locator('#onboarding-modal').innerText()).includes('伤牌'));
  await swipe(page,'.intro-rack button');assert.equal(await page.locator('.intro-selected').count(),3);assert((await page.locator('.intro-selected').first().evaluate(n=>new DOMMatrix(getComputedStyle(n).transform).m42))<0);
@@ -47,7 +47,7 @@ async function swipe(page,selector,count=3,cancel=false,vertical=false){
  await ctx.close();
  for(const [width,height,lang,theme] of [[320,568,'zh-CN','light'],[390,844,'en','dark'],[1440,900,'en','light'],[844,390,'zh-CN','dark']]){
   const c=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'}),p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));
-  await p.goto(base+`?lang=${lang}`,{waitUntil:'networkidle'});await p.evaluate(theme=>document.documentElement.dataset.szTheme=theme,theme);await p.waitForSelector('#onboarding-modal[open]');
+  await p.goto(base+`classic/?lang=${lang}`,{waitUntil:'networkidle'});await p.evaluate(theme=>document.documentElement.dataset.szTheme=theme,theme);await p.waitForSelector('#onboarding-modal[open]');
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   assert.equal(await p.locator('#onboarding-modal').evaluate(n=>n.scrollWidth>n.clientWidth),false);
   for(const id of [12,25,38])await p.locator(`.intro-rack [data-card="${id}"]`).click();await p.locator('#onboarding-start').click();await p.waitForSelector('[data-lesson-stage="defend"]');

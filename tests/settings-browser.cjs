@@ -7,7 +7,7 @@ const base=process.env.PLAYTEST_URL||'http://127.0.0.1:59157/';
  try{
  for(const [width,height,lang,theme] of [[1440,1000,'en','light'],[768,1024,'zh-CN','dark'],[390,844,'zh-CN','light'],[320,568,'en','dark'],[844,390,'en','light']]){
   const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});await ctx.addInitScript(()=>{if(!localStorage.getItem('sz-onboarding-v1'))localStorage.setItem('sz-onboarding-v1',JSON.stringify({seen:true,enabled:false}));});
-  const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'?lang='+lang,{waitUntil:'networkidle'});
+  const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'classic/?lang='+lang,{waitUntil:'networkidle'});
   await page.evaluate(()=>gkUseGame(new GK.Game(19,{version:'1.0.0',first:0})));await page.locator('#open-settings').click();await page.waitForSelector('#settings-modal[open]');
   await page.locator('#settings-research > summary').focus();await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),'settings-language');await page.keyboard.press('Shift+Tab');assert.equal(await page.evaluate(()=>document.activeElement.parentElement.id),'settings-research');
   const saved=await page.evaluate(()=>JSON.stringify(gkGame.save()));

@@ -8,7 +8,7 @@
 
 3Card Royale, aka **Shenzhen Flower Cards**, is a two-player card game from Shenzhen. Build hands, turn wounds into playable options, and race from 2 to Ace. Play with a standard 52-card deck or challenge an AI in your browser.
 
-[**Play ↗**](https://lucienzhu.github.io/3card-royale/?lang=en) · [Learn](https://lucienzhu.github.io/3card-royale/about.html?lang=en) · [Identity](https://lucienzhu.github.io/3card-royale/brand.html?lang=en) · [AI Arena](https://lucienzhu.github.io/3card-royale/arena.html?lang=en)
+[**Play ↗**](https://lucienzhu.github.io/3card-royale/?lang=en) · [Learn](https://lucienzhu.github.io/3card-royale/rules.html?lang=en) · [Identity](https://lucienzhu.github.io/3card-royale/design-system.html?lang=en#identity) · [AI Arena](https://lucienzhu.github.io/3card-royale/arena.html?lang=en) · [Classic](https://lucienzhu.github.io/3card-royale/classic/?lang=en)
 
 Play in [English](https://lucienzhu.github.io/3card-royale/?lang=en), [简体中文](https://lucienzhu.github.io/3card-royale/?lang=zh-CN), [日本語](https://lucienzhu.github.io/3card-royale/?lang=ja), [한국어](https://lucienzhu.github.io/3card-royale/?lang=ko) or [Español](https://lucienzhu.github.io/3card-royale/?lang=es). The site, in-game guide, full rules and share cards follow your language.
 
@@ -50,7 +50,7 @@ The site is static; the inference runtime is vendored.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
-# Open http://127.0.0.1:8000/about.html?lang=en
+# Open http://127.0.0.1:8000/?lang=en
 npm ci
 npm test
 ```

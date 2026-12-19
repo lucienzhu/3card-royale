@@ -8,7 +8,7 @@
 
 3Card Royale（別名 **Shenzhen Flower Cards**）は深圳生まれの2人用カードゲームです。手札と公開ダメージカードで役を作り、2からAへ。普通のトランプ52枚で遊ぶことも、ブラウザーでAIに挑むこともできます。
 
-[**プレイ ↗**](https://lucienzhu.github.io/3card-royale/?lang=ja) · [遊び方](https://lucienzhu.github.io/3card-royale/about.html?lang=ja) · [ビジュアル](https://lucienzhu.github.io/3card-royale/brand.html?lang=ja) · [AIアリーナ](https://lucienzhu.github.io/3card-royale/arena.html?lang=ja)
+[**プレイ ↗**](https://lucienzhu.github.io/3card-royale/?lang=ja) · [遊び方](https://lucienzhu.github.io/3card-royale/rules.html?lang=ja) · [ビジュアル](https://lucienzhu.github.io/3card-royale/design-system.html?lang=ja#identity) · [AIアリーナ](https://lucienzhu.github.io/3card-royale/arena.html?lang=ja) · [クラシック版](https://lucienzhu.github.io/3card-royale/classic/?lang=ja)
 
 サイト、練習、ルール、共有画像は、日本語・英語・中国語・韓国語・スペイン語に対応しています。
 
@@ -49,7 +49,7 @@
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
-# http://127.0.0.1:8000/about.html?lang=ja
+# http://127.0.0.1:8000/?lang=ja
 npm ci
 npm test
 ```

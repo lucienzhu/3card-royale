@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>深圳花牌 | 3Card Royale</title>
+<meta name="theme-color" content="#f7f7f6">
+<meta name="description" content="从深圳湾出发，一副扑克牌，两个人，体验花牌的攻与守。在线试牌，挑战 AI，逐手复盘。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<script src="appearance.js"></script>
+<link rel="stylesheet" href="base.css">
+<link rel="preload" href="petal.svg" as="image">
+<link rel="stylesheet" href="home.css">
+</head>
+<body data-page="home">
+<header id="nav"></header>
+<main>
+  <section class="hero" aria-labelledby="name">
+    <div id="shore" aria-hidden="true"></div>
+    <div class="hero-inner wrap">
+      <div class="title-lock"><h1 id="name"></h1><p id="tagline"></p><p id="premise"></p></div>
+      <div id="art">
+        <button class="fan turn" aria-pressed="false" aria-describedby="flip-label"></button>
+        <div id="flip-label" role="status"></div>
+      </div>
+      <div class="hero-actions" id="start"></div>
+    </div>
+  </section>
+  <div class="wrap hero-foot"></div>
+  <section id="lesson" class="wrap" aria-labelledby="trial-title">
+    <div class="lesson-copy"><div id="modes" class="segment" role="group"></div><div id="intro"></div></div>
+    <div class="demo" id="demo"></div>
+  </section>
+  <section id="explore" class="wrap" aria-labelledby="city-title"></section>
+</main>
+<footer id="foot"></footer>
+<script src="../gamecore.js"></script>
+<script src="../app/theme-tokens.js"></script>
+<script src="../app/card-face.js"></script>
+<script src="../app/bloom-assets.js"></script>
+<script src="i18n.js"></script>
+<script src="ui.js"></script>
+<script src="tactics.js"></script>
+<script src="landmarks.js"></script>
+<script src="shore.js"></script>
+<script src="home.js"></script>
+<script src="practice.js"></script>
+</body>
+</html>

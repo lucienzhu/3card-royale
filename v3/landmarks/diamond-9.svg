@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="xMidYMax meet">
+<title>光明虹桥公园</title>
+<defs>
+<linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#ebe9e2"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c5c3bd"/><stop offset="1" stop-color="#dcdad3"/></linearGradient>
+<linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#9e9c96"/><stop offset="1" stop-color="#bfbcb5"/></linearGradient>
+<linearGradient id="mist" x2="1" y2=".22"><stop offset="0" stop-color="#f4f3f0"/><stop offset="1" stop-color="#e8e6e1"/></linearGradient>
+</defs>
+<defs>
+<linearGradient id="ground" x2="0" y2="1">
+<stop stop-color="#d1cfc9"/>
+<stop offset="0.12" stop-color="#f0efea"/>
+<stop offset="1" stop-color="#faf9f6"/>
+</linearGradient>
+</defs>
+<g id="profile" stroke-linejoin="round" stroke-linecap="round">
+<path d="M0 223L35 204Q59 195 78 193T133 205Q151 201 182 183Q242 151 300 184 V281H0Z" fill="url(#mist)"/>
+<g transform="translate(12 265) scale(0.94)">
+<path d="M-3 0L-2-29-22-46-2-34 1-57 3-29 21-47 4-24 4 0Z" fill="url(#shade)"/>
+<path d="M-34-47Q-42-58-25-64Q-21-80-8-75Q2-86 12-74Q24-78 26-65Q42-61 37-50Q38-36 21-37Q15-31 4-39Q-4-34-12-39Q-31-34-34-47Z" fill="url(#side)"/>
+<path d="M-35-48Q-43-59-25-65Q-22-81-8-76Q1-86 12-75Q17-75 21-73Q6-71 9-64Q-1-67-8-55Q-26-62-35-48Z" fill="url(#paper)"/>
+<path d="M-23-42Q-13-49-7-44Q-1-54 10-49Q22-61 36-56Q40-31 18-40L5-38Q-3-43-23-42Z" fill="url(#shade)"/>
+</g>
+<g transform="translate(58 271) scale(1.12)">
+<path d="M-3 0L-2-29-22-46-2-34 1-57 3-29 21-47 4-24 4 0Z" fill="url(#shade)"/>
+<path d="M-34-47Q-42-58-25-64Q-21-80-8-75Q2-86 12-74Q24-78 26-65Q42-61 37-50Q38-36 21-37Q15-31 4-39Q-4-34-12-39Q-31-34-34-47Z" fill="url(#side)"/>
+<path d="M-35-48Q-43-59-25-65Q-22-81-8-76Q1-86 12-75Q17-75 21-73Q6-71 9-64Q-1-67-8-55Q-26-62-35-48Z" fill="url(#paper)"/>
+<path d="M-23-42Q-13-49-7-44Q-1-54 10-49Q22-61 36-56Q40-31 18-40L5-38Q-3-43-23-42Z" fill="url(#shade)"/>
+</g>
+<g transform="translate(94 269) scale(1.03)">
+<path d="M-3 0L-2-29-22-46-2-34 1-57 3-29 21-47 4-24 4 0Z" fill="url(#shade)"/>
+<path d="M-34-47Q-42-58-25-64Q-21-80-8-75Q2-86 12-74Q24-78 26-65Q42-61 37-50Q38-36 21-37Q15-31 4-39Q-4-34-12-39Q-31-34-34-47Z" fill="url(#side)"/>
+<path d="M-35-48Q-43-59-25-65Q-22-81-8-76Q1-86 12-75Q17-75 21-73Q6-71 9-64Q-1-67-8-55Q-26-62-35-48Z" fill="url(#paper)"/>
+<path d="M-23-42Q-13-49-7-44Q-1-54 10-49Q22-61 36-56Q40-31 18-40L5-38Q-3-43-23-42Z" fill="url(#shade)"/>
+</g>
+<g transform="translate(130 267) scale(1.1)">
+<path d="M-3 0L-2-29-22-46-2-34 1-57 3-29 21-47 4-24 4 0Z" fill="url(#shade)"/>
+<path d="M-34-47Q-42-58-25-64Q-21-80-8-75Q2-86 12-74Q24-78 26-65Q42-61 37-50Q38-36 21-37Q15-31 4-39Q-4-34-12-39Q-31-34-34-47Z" fill="url(#side)"/>
+<path d="M-35-48Q-43-59-25-65Q-22-81-8-76Q1-86 12-75Q17-75 21-73Q6-71 9-64Q-1-67-8-55Q-26-62-35-48Z" fill="url(#paper)"/>
+<path d="M-23-42Q-13-49-7-44Q-1-54 10-49Q22-61 36-56Q40-31 18-40L5-38Q-3-43-23-42Z" fill="url(#shade)"/>
+</g>
+<g transform="translate(265 263) scale(0.97)">
+<path d="M-3 0L-2-29-22-46-2-34 1-57 3-29 21-47 4-24 4 0Z" fill="url(#shade)"/>
+<path d="M-34-47Q-42-58-25-64Q-21-80-8-75Q2-86 12-74Q24-78 26-65Q42-61 37-50Q38-36 21-37Q15-31 4-39Q-4-34-12-39Q-31-34-34-47Z" fill="url(#side)"/>
+<path d="M-35-48Q-43-59-25-65Q-22-81-8-76Q1-86 12-75Q17-75 21-73Q6-71 9-64Q-1-67-8-55Q-26-62-35-48Z" fill="url(#paper)"/>
+<path d="M-23-42Q-13-49-7-44Q-1-54 10-49Q22-61 36-56Q40-31 18-40L5-38Q-3-43-23-42Z" fill="url(#shade)"/>
+</g>
+<g transform="translate(300 241) scale(0.72)">
+<path d="M-3 0L-2-29-22-46-2-34 1-57 3-29 21-47 4-24 4 0Z" fill="url(#shade)"/>
+<path d="M-34-47Q-42-58-25-64Q-21-80-8-75Q2-86 12-74Q24-78 26-65Q42-61 37-50Q38-36 21-37Q15-31 4-39Q-4-34-12-39Q-31-34-34-47Z" fill="url(#side)"/>
+<path d="M-35-48Q-43-59-25-65Q-22-81-8-76Q1-86 12-75Q17-75 21-73Q6-71 9-64Q-1-67-8-55Q-26-62-35-48Z" fill="url(#paper)"/>
+<path d="M-23-42Q-13-49-7-44Q-1-54 10-49Q22-61 36-56Q40-31 18-40L5-38Q-3-43-23-42Z" fill="url(#shade)"/>
+</g>
+<rect x="157" y="132" width="64" height="127" fill="url(#side)"/>
+<g transform="translate(155 239) scale(1)">
+<rect x="0" y="-25" width="68" height="24" fill="url(#shade)"/>
+<path d="M8-4L44-24H59L25-4Z" fill="url(#paper)"/>
+<rect x="-4" y="-5" width="76" height="6" fill="url(#paper)"/>
+<rect x="-3" y="-14" width="74" height="2" fill="url(#side)"/>
+<rect x="-3" y="-12" width="74" height="1.5" fill="#ffffff"/>
+<rect x="-3" y="-14" width="2" height="9" fill="url(#shade)"/>
+<rect x="1.8" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="6.6" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="11.4" y="-14" width="2" height="9" fill="url(#shade)"/>
+<rect x="16.2" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="21" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="25.8" y="-14" width="2" height="9" fill="url(#shade)"/>
+<rect x="30.6" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="35.4" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="40.2" y="-14" width="2" height="9" fill="url(#shade)"/>
+<rect x="45" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="49.8" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="54.6" y="-14" width="2" height="9" fill="url(#shade)"/>
+<rect x="59.4" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="64.2" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="69" y="-14" width="2" height="9" fill="url(#shade)"/>
+</g>
+<g transform="translate(155 210) scale(1)">
+<rect x="0" y="-25" width="68" height="24" fill="url(#shade)"/>
+<path d="M8-24H26L61-4H44Z" fill="url(#paper)"/>
+<rect x="-4" y="-5" width="76" height="6" fill="url(#paper)"/>
+<rect x="-3" y="-14" width="74" height="2" fill="url(#side)"/>
+<rect x="-3" y="-12" width="74" height="1.5" fill="#ffffff"/>
+<rect x="-3" y="-14" width="2" height="9" fill="url(#shade)"/>
+<rect x="1.8" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="6.6" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="11.4" y="-14" width="2" height="9" fill="url(#shade)"/>
+<rect x="16.2" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="21" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="25.8" y="-14" width="2" height="9" fill="url(#shade)"/>
+<rect x="30.6" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="35.4" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="40.2" y="-14" width="2" height="9" fill="url(#shade)"/>
+<rect x="45" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="49.8" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="54.6" y="-14" width="2" height="9" fill="url(#shade)"/>
+<rect x="59.4" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="64.2" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="69" y="-14" width="2" height="9" fill="url(#shade)"/>
+</g>
+<g transform="translate(155 181) scale(1)">
+<rect x="0" y="-25" width="68" height="24" fill="url(#shade)"/>
+<path d="M8-4L44-24H59L25-4Z" fill="url(#paper)"/>
+<rect x="-4" y="-5" width="76" height="6" fill="url(#paper)"/>
+<rect x="-3" y="-14" width="74" height="2" fill="url(#side)"/>
+<rect x="-3" y="-12" width="74" height="1.5" fill="#ffffff"/>
+<rect x="-3" y="-14" width="2" height="9" fill="url(#shade)"/>
+<rect x="1.8" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="6.6" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="11.4" y="-14" width="2" height="9" fill="url(#shade)"/>
+<rect x="16.2" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="21" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="25.8" y="-14" width="2" height="9" fill="url(#shade)"/>
+<rect x="30.6" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="35.4" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="40.2" y="-14" width="2" height="9" fill="url(#shade)"/>
+<rect x="45" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="49.8" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="54.6" y="-14" width="2" height="9" fill="url(#shade)"/>
+<rect x="59.4" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="64.2" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="69" y="-14" width="2" height="9" fill="url(#shade)"/>
+</g>
+<g transform="translate(155 152) scale(1)">
+<rect x="0" y="-25" width="68" height="24" fill="url(#shade)"/>
+<path d="M8-24H26L61-4H44Z" fill="url(#paper)"/>
+<rect x="-4" y="-5" width="76" height="6" fill="url(#paper)"/>
+<rect x="-3" y="-14" width="74" height="2" fill="url(#side)"/>
+<rect x="-3" y="-12" width="74" height="1.5" fill="#ffffff"/>
+<rect x="-3" y="-14" width="2" height="9" fill="url(#shade)"/>
+<rect x="1.8" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="6.6" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="11.4" y="-14" width="2" height="9" fill="url(#shade)"/>
+<rect x="16.2" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="21" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="25.8" y="-14" width="2" height="9" fill="url(#shade)"/>
+<rect x="30.6" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="35.4" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="40.2" y="-14" width="2" height="9" fill="url(#shade)"/>
+<rect x="45" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="49.8" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="54.6" y="-14" width="2" height="9" fill="url(#shade)"/>
+<rect x="59.4" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="64.2" y="-14" width="2" height="9" fill="url(#side)"/>
+<rect x="69" y="-14" width="2" height="9" fill="url(#shade)"/>
+</g>
+<rect x="157" y="118" width="4" height="129" fill="url(#paper)"/>
+<rect x="187" y="118" width="4" height="129" fill="url(#paper)"/>
+<rect x="217" y="118" width="4" height="129" fill="url(#paper)"/>
+<rect x="150" y="116" width="78" height="5" fill="url(#shade)"/>
+<rect x="150" y="114" width="78" height="3" fill="url(#paper)"/>
+<rect x="151" y="102" width="76" height="2" fill="url(#side)"/>
+<rect x="151" y="104" width="76" height="1.5" fill="#ffffff"/>
+<rect x="151" y="102" width="2" height="13" fill="url(#shade)"/>
+<rect x="155.63" y="102" width="2" height="13" fill="url(#side)"/>
+<rect x="160.25" y="102" width="2" height="13" fill="url(#side)"/>
+<rect x="164.88" y="102" width="2" height="13" fill="url(#shade)"/>
+<rect x="169.5" y="102" width="2" height="13" fill="url(#side)"/>
+<rect x="174.13" y="102" width="2" height="13" fill="url(#side)"/>
+<rect x="178.75" y="102" width="2" height="13" fill="url(#shade)"/>
+<rect x="183.38" y="102" width="2" height="13" fill="url(#side)"/>
+<rect x="188" y="102" width="2" height="13" fill="url(#side)"/>
+<rect x="192.63" y="102" width="2" height="13" fill="url(#shade)"/>
+<rect x="197.25" y="102" width="2" height="13" fill="url(#side)"/>
+<rect x="201.88" y="102" width="2" height="13" fill="url(#side)"/>
+<rect x="206.5" y="102" width="2" height="13" fill="url(#shade)"/>
+<rect x="211.13" y="102" width="2" height="13" fill="url(#side)"/>
+<rect x="215.75" y="102" width="2" height="13" fill="url(#side)"/>
+<rect x="220.38" y="102" width="2" height="13" fill="url(#shade)"/>
+<rect x="225" y="102" width="2" height="13" fill="url(#side)"/>
+<rect x="3" y="207" width="5" height="70" fill="url(#shade)"/>
+<rect x="3" y="207" width="2" height="70" fill="#ffffff"/>
+<rect x="40" y="207" width="5" height="70" fill="url(#shade)"/>
+<rect x="40" y="207" width="2" height="70" fill="#ffffff"/>
+<rect x="77" y="207" width="5" height="70" fill="url(#shade)"/>
+<rect x="77" y="207" width="2" height="70" fill="#ffffff"/>
+<rect x="114" y="207" width="5" height="70" fill="url(#shade)"/>
+<rect x="114" y="207" width="2" height="70" fill="#ffffff"/>
+<rect x="151" y="207" width="5" height="70" fill="url(#shade)"/>
+<rect x="151" y="207" width="2" height="70" fill="#ffffff"/>
+<path d="M0 182Q62 193 142 195H171V216Q61 215 0 202Z" fill="url(#shade)"/>
+<path d="M0 181Q62 194 142 194H171V207Q67 205 0 193Z" fill="url(#paper)"/>
+<rect x="0" y="181" width="2" height="12" fill="url(#side)"/>
+<rect x="5" y="181.75" width="2" height="12" fill="url(#side)"/>
+<rect x="10" y="182.48" width="2" height="12" fill="url(#side)"/>
+<rect x="15" y="183.19" width="2" height="12" fill="url(#side)"/>
+<rect x="20" y="183.88" width="2" height="12" fill="url(#side)"/>
+<rect x="25" y="184.54" width="2" height="12" fill="url(#side)"/>
+<rect x="30" y="185.18" width="2" height="12" fill="url(#side)"/>
+<rect x="35" y="185.8" width="2" height="12" fill="url(#side)"/>
+<rect x="40" y="186.4" width="2" height="12" fill="url(#side)"/>
+<rect x="45" y="186.97" width="2" height="12" fill="url(#side)"/>
+<rect x="50" y="187.52" width="2" height="12" fill="url(#side)"/>
+<rect x="55" y="188.05" width="2" height="12" fill="url(#side)"/>
+<rect x="60" y="188.56" width="2" height="12" fill="url(#side)"/>
+<rect x="65" y="189.04" width="2" height="12" fill="url(#side)"/>
+<rect x="70" y="189.5" width="2" height="12" fill="url(#side)"/>
+<rect x="75" y="189.94" width="2" height="12" fill="url(#side)"/>
+<rect x="80" y="190.36" width="2" height="12" fill="url(#side)"/>
+<rect x="85" y="190.75" width="2" height="12" fill="url(#side)"/>
+<rect x="90" y="191.12" width="2" height="12" fill="url(#side)"/>
+<rect x="95" y="191.47" width="2" height="12" fill="url(#side)"/>
+<rect x="100" y="191.8" width="2" height="12" fill="url(#side)"/>
+<rect x="105" y="192.1" width="2" height="12" fill="url(#side)"/>
+<rect x="110" y="192.38" width="2" height="12" fill="url(#side)"/>
+<rect x="115" y="192.64" width="2" height="12" fill="url(#side)"/>
+<rect x="120" y="192.88" width="2" height="12" fill="url(#side)"/>
+<rect x="125" y="193.09" width="2" height="12" fill="url(#side)"/>
+<rect x="130" y="193.28" width="2" height="12" fill="url(#side)"/>
+<rect x="135" y="193.45" width="2" height="12" fill="url(#side)"/>
+<rect x="140" y="193.6" width="2" height="12" fill="url(#side)"/>
+<rect x="145" y="193.72" width="2" height="12" fill="url(#side)"/>
+<rect x="150" y="193.82" width="2" height="12" fill="url(#side)"/>
+<rect x="155" y="193.9" width="2" height="12" fill="url(#side)"/>
+<rect x="160" y="193.96" width="2" height="12" fill="url(#side)"/>
+<rect x="165" y="193.99" width="2" height="12" fill="url(#side)"/>
+<path d="M0 181Q68 195 171 194M0 196Q70 207 171 208" fill="none" stroke="#afaea7" stroke-width="2"/>
+<g transform="translate(91 281) scale(1.17)">
+<path d="M-34 0V-13Q-34-22-24-23Q-19-36-4-31Q4-46 19-38Q27-35 26-26Q39-26 41-15L45-15V0Z" fill="url(#mist)"/>
+<path d="M-34 0V-9Q-29-17-22-15Q-20-25-11-22Q-4-32 5-24Q15-26 17-18Q35-22 38 0Z" fill="url(#side)"/>
+<path d="M-34 0Q-32-9-20-8Q-17-20-2-16Q-12-9-8 0Z" fill="url(#paper)"/>
+</g>
+<g transform="translate(20 281) scale(1.11)">
+<path d="M-34 0V-13Q-34-22-24-23Q-19-36-4-31Q4-46 19-38Q27-35 26-26Q39-26 41-15L45-15V0Z" fill="url(#mist)"/>
+<path d="M-34 0V-9Q-29-17-22-15Q-20-25-11-22Q-4-32 5-24Q15-26 17-18Q35-22 38 0Z" fill="url(#side)"/>
+<path d="M-34 0Q-32-9-20-8Q-17-20-2-16Q-12-9-8 0Z" fill="url(#paper)"/>
+</g>
+<g transform="translate(63 281) scale(0.9)">
+<path d="M-34 0V-13Q-34-22-24-23Q-19-36-4-31Q4-46 19-38Q27-35 26-26Q39-26 41-15L45-15V0Z" fill="url(#mist)"/>
+<path d="M-34 0V-9Q-29-17-22-15Q-20-25-11-22Q-4-32 5-24Q15-26 17-18Q35-22 38 0Z" fill="url(#side)"/>
+<path d="M-34 0Q-32-9-20-8Q-17-20-2-16Q-12-9-8 0Z" fill="url(#paper)"/>
+</g>
+<g transform="translate(146 281) scale(1.06)">
+<path d="M-34 0V-13Q-34-22-24-23Q-19-36-4-31Q4-46 19-38Q27-35 26-26Q39-26 41-15L45-15V0Z" fill="url(#mist)"/>
+<path d="M-34 0V-9Q-29-17-22-15Q-20-25-11-22Q-4-32 5-24Q15-26 17-18Q35-22 38 0Z" fill="url(#side)"/>
+<path d="M-34 0Q-32-9-20-8Q-17-20-2-16Q-12-9-8 0Z" fill="url(#paper)"/>
+</g>
+<g transform="translate(203 281) scale(1.38)">
+<path d="M-34 0V-13Q-34-22-24-23Q-19-36-4-31Q4-46 19-38Q27-35 26-26Q39-26 41-15L45-15V0Z" fill="url(#mist)"/>
+<path d="M-34 0V-9Q-29-17-22-15Q-20-25-11-22Q-4-32 5-24Q15-26 17-18Q35-22 38 0Z" fill="url(#side)"/>
+<path d="M-34 0Q-32-9-20-8Q-17-20-2-16Q-12-9-8 0Z" fill="url(#paper)"/>
+</g>
+<g transform="translate(243 281) scale(1.09)">
+<path d="M-34 0V-13Q-34-22-24-23Q-19-36-4-31Q4-46 19-38Q27-35 26-26Q39-26 41-15L45-15V0Z" fill="url(#mist)"/>
+<path d="M-34 0V-9Q-29-17-22-15Q-20-25-11-22Q-4-32 5-24Q15-26 17-18Q35-22 38 0Z" fill="url(#side)"/>
+<path d="M-34 0Q-32-9-20-8Q-17-20-2-16Q-12-9-8 0Z" fill="url(#paper)"/>
+</g>
+<g transform="translate(279 281) scale(1.96)">
+<path d="M-34 0V-13Q-34-22-24-23Q-19-36-4-31Q4-46 19-38Q27-35 26-26Q39-26 41-15L45-15V0Z" fill="url(#mist)"/>
+<path d="M-34 0V-9Q-29-17-22-15Q-20-25-11-22Q-4-32 5-24Q15-26 17-18Q35-22 38 0Z" fill="url(#side)"/>
+<path d="M-34 0Q-32-9-20-8Q-17-20-2-16Q-12-9-8 0Z" fill="url(#paper)"/>
+</g>
+</g>
+<rect x="0" y="281" width="300" height="59" fill="url(#ground)"/>
+<path d="M0 282H300" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+<path d="M0 287H300" fill="none" stroke="#ffffff" stroke-width="0.9" opacity=".65"/>
+<path d="M0 281H300" fill="none" stroke="#afaea7" stroke-width="1.25" opacity=".68"/>
+</svg>

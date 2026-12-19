@@ -1,0 +1,12 @@
+/* The panorama is a cover print. Playing cards always use their regular indices. */
+.panorama .pc:not(.wild){overflow:hidden}
+.panorama .pc:not(.wild):before{
+ content:"";position:absolute;inset:0 0 -.6px;
+ background:var(--bay) left bottom / 300% 85% no-repeat;
+}
+.panorama .pc:nth-child(2):before,.panorama>:nth-child(2)>.pc:before{background-position:center bottom}
+.panorama .pc.back:before{background-position:right bottom}
+.panorama .pc.back:after{display:none}
+.panorama .pc.back>svg{width:79%;height:auto;left:10.5%;top:6%}
+.panorama .pc:not(.wild) .watermark{opacity:0}
+.panorama .pc:not(.wild) .idx{left:.28em;top:.29em;font-size:.264em}

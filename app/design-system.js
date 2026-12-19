@@ -19,7 +19,7 @@ function render(){
  document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=t(...copy[el.dataset.i]);});
  $('ds-opponent').querySelector('[value=arena]').textContent=t('竞技场 AI','Arena AI');
  $('ds-theme').options[0].textContent=t('日间','Light');$('ds-theme').options[1].textContent=t('夜间','Dark');
- $('ds-theme').value=theme;$('ds-spec').href='docs/DESIGN'+(lang!=='zh-CN'?'':'.zh-CN')+'.md';
+ $('ds-theme').value=theme;$('ds-spec').href='../docs/DESIGN'+(lang!=='zh-CN'?'':'.zh-CN')+'.md';
  document.querySelectorAll('a[href^="index.html"],a[href^="brand.html"],a[href^="arena.html"]').forEach(a=>{a.href=a.pathname.split('/').pop()+'?lang='+lang;});
  const cs=getComputedStyle(document.documentElement),swatches=[['paper','页面','Page'],['section-tint','交替分区','Alternating section'],['table','牌桌','Table'],['panel','浮层','Panel'],['red','红花','Red flower'],['gold-base','金牌','Gold card'],['gold','对手金','Rival gold']];
  $('ds-swatches').innerHTML=swatches.map(([key,zh,en])=>{const v=cs.getPropertyValue('--'+key).trim();return `<div class="ds-swatch"><i style="background:${v}"></i><b>${t(zh,en)}</b><code>${v}</code></div>`;}).join('');

@@ -9,7 +9,7 @@ const base=process.env.PLAYTEST_URL||'http://127.0.0.1:59157/';
   const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});
   await ctx.addInitScript(()=>localStorage.setItem('sz-onboarding-v1',JSON.stringify({seen:true,enabled:false})));
   const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(base+'arena.html?lang='+lang,{waitUntil:'networkidle'});
+  await page.goto(base+'classic/arena.html?lang='+lang,{waitUntil:'networkidle'});
   await page.waitForSelector('#arena-rows .arena-author');
   const authors=await page.locator('.arena-author').evaluateAll(nodes=>nodes.map(n=>({text:n.textContent,href:n.href})));
   const registry=await (await page.request.get(base+'policies/registry.json')).json();
@@ -24,7 +24,7 @@ const base=process.env.PLAYTEST_URL||'http://127.0.0.1:59157/';
    await page.waitForFunction(()=>document.querySelector('#arena-policy-select')?.value==='nn-512-v1');
    assert.equal(await page.locator('#arena-policy-select').inputValue(),'nn-512-v1');
    const result=await page.evaluate(async()=>{
-    const {sdk,code}=await import('./policies/dependencies.mjs');
+    const {sdk,code}=await import('../policies/dependencies.mjs');
     const phases=new Set();let decisions=0;
     for(let seed=1;seed<=4;seed++){
      const game=new sdk.Game(seed,seed%2);let steps=0;

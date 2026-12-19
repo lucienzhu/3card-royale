@@ -1,0 +1,599 @@
+body{--bar:66px;--pad:clamp(12px,1.75vw,26px);--edge:var(--line);--dock:94px;background:var(--bg);height:100vh;height:100dvh;min-height:540px;display:flex;flex-direction:column;user-select:none}
+.bar,#home,#tools,#info,#info button,#info>span,.dock,#actions,.rack,.backs,.wounds,.player>div,.spread,.sheet-head,.pair-actions,.field,.other,.picker{display:flex;align-items:center}
+.bar{height:var(--bar);flex:none;border-bottom:1px solid var(--line);padding:0 var(--pad);position:relative;justify-content:space-between}
+#home{gap:9px;min-height:44px}
+#home:lang(zh) .wordmark{width:80px}
+#info{position:absolute;left:50%;transform:translateX(-50%);gap:18px;font-size:15px;white-space:nowrap}
+#info button{gap:6px;font-weight:550;min-height:38px}#info button .i{width:15px}
+#info .wild-level{display:flex;align-items:center;margin-left:10px;gap:6px;padding:4px 11px;background:var(--gold-base);color:var(--spade);border-radius:8px;font-size:13px;font-weight:600}
+#info .face{color:var(--heart);font-size:16px}
+.seat-role{display:none}
+.forecast-verb{display:none}
+.mine{--side:var(--accent);--dot:var(--primary)}
+.theirs{--side:var(--gold);--dot:var(--rival)}
+.turn-name{display:inline-flex;align-items:center;gap:7px;color:var(--side,var(--muted));font-weight:600;font-size:14px;min-width:5em}
+.turn-name:before,.log-move:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--dot,currentColor)}
+#tools{gap:4px}
+.compact{display:none}
+.game{width:min(1620px,100%);min-height:0;flex:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(296px,23vw,350px);gap:var(--pad);padding:var(--pad) var(--pad) 0;margin:0 auto}
+.left{display:grid;grid-template-rows:minmax(0,1fr) var(--dock);min-width:0;min-height:0}
+.felt{position:relative;container-type:size;isolation:isolate;background:var(--mat);border-radius:var(--curve);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:33% 31% 36%;overflow:hidden}
+.rack{--depth:var(--lift)}
+.lane.preview .pc{opacity:.94}
+#battle .empty{opacity:.68}
+#actions .hint.active{background:var(--green-tint);color:var(--leaf);border-color:transparent}
+.vacant{visibility:hidden}
+/* Draw above the gold sheet as well as the white relief. */
+.pick.suggested .pc:before,.pick[data-target] .pc:before{content:"";position:absolute;inset:0;z-index:2;border:1.5px solid color-mix(in srgb,var(--spade) 52%,transparent);border-radius:inherit;pointer-events:none}
+.pick.suggested .pc:before{border-style:dashed}
+#battle:has(+ #you .suggested) .preview .lane-label{color:var(--leaf)}
+#you .rack .pick.suggested{transform:translateY(calc(-.11 * var(--cw)))}
+.compare-plans{display:inline-flex;align-items:center;font:500 13px var(--ui);color:var(--leaf);min-height:30px}
+.compare-plans .i{width:14px;margin-left:2px}
+#actions .countdown{position:relative;overflow:hidden}
+.countdown:after{content:"";position:absolute;inset:auto 0 0;height:4px;background:#ffffffad;transform-origin:left;animation:remaining var(--wait) linear forwards}
+@keyframes remaining{to{transform:scaleX(0)}}
+button.backs{position:relative;isolation:isolate}
+button.backs:before,button.pile:before{content:"";position:absolute;inset:-6px -9px;outline:1.5px solid var(--muted);border-radius:10px;background:var(--tint);z-index:-1}
+button.pile:before{inset:0;outline-width:1.5px}
+@media(hover:hover){button.backs:hover:before,button.pile:hover:before{outline-width:3px}.pick[data-target]:hover .pc:before{border-width:3px}}
+
+.seat{position:relative;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;min-height:0}
+.player,.sort{position:absolute;z-index:3}
+.sort{right:3.1%;top:9%;font-size:13px;color:var(--muted);line-height:1.65}
+/* Keep the draw target fixed as the verdict appears above and below it. */
+.table-center{display:grid;align-self:stretch;place-items:center;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr)}
+.table-center .score{grid-area:1/1/-1;display:grid;grid-template-rows:subgrid;align-self:stretch;place-items:center}
+.supplies{grid-area:2/1;z-index:1;--tile:clamp(29px,min(4.25cqw,6.3cqh),46px)}
+.felt:has(.petal-flight) .supplies{background:var(--mat);box-shadow:0 0 6px 4px var(--mat)}
+.pile{position:relative;isolation:isolate;display:grid;place-items:center;
+  min-width:44px;min-height:44px;padding:4px 7px 8px}
+/* Keep the back still across 10 → 9 and place both changing digits in one cell. */
+.stock{
+  display:grid;grid-template-columns:var(--tile) 2ch;align-items:center;column-gap:clamp(6px,.25 * var(--tile),10px);
+  color:var(--muted);font:550 clamp(13px,.46 * var(--tile),18px)/1 var(--ui);font-variant-numeric:tabular-nums
+}
+.stock .pile-art{
+  grid-area:1/1;width:var(--tile);aspect-ratio:5/7;border-radius:10% / 7%;
+  box-shadow:inset 0 0 0 1px #916e242e,0 1px #fff3d7,0 2px #ab915872,0 3px #f7edd9,0 4px #a78e5466,0 5px 6px #1023191a
+}
+.pile-count{grid-area:1/2;margin-top:4px;text-align:left}
+.stock[data-count="0"] .pile-art{background:none;box-shadow:none;outline:1px dashed var(--slot-edge)}
+#battle:has([data-flight=collect]) .pile-count{background:var(--mat);box-shadow:0 0 4px 3px var(--mat)}
+.sort button{font-size:13px;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 9px;border-radius:10px}
+.sort button .i{width:16px;height:16px}
+.player{left:3.1%;top:9%;font-size:16px}
+.player>div{gap:10px}
+.player b{color:var(--accent)}.player.enemy b{color:var(--gold)}
+.player .emblem{display:block;flex:none;width:24px;aspect-ratio:1;margin-right:-7px}
+.emblem,.banner:before{background:url(petal.svg) center/80% no-repeat}
+.enemy .emblem,.banner.enemy:before{background-image:url(petal-gold.svg)}
+.enemy{--sz-logo-petal:var(--rival);--sz-logo-center:var(--primary)}
+#rival{padding-top:1.2cqh}
+#you{padding-bottom:2.4cqh;justify-content:space-between;padding-top:.6cqh}
+#you .player{top:7%}
+/* Keep the wound slots and their touch targets fixed. */
+#you .wounds .pick[aria-pressed=true] .pc{transform:translateY(-11%)}
+.rack,.backs,.wounds,.spread{justify-content:center;max-width:100%;--cw:min(10cqw,13.5cqh,112px);--gap:min(.56cqw,6px);gap:var(--gap)}
+.backs{--cw:min(8cqw,11.6cqh,93px);--gap:0px}
+.backs .back+.back{margin-left:calc(var(--cw)*-.44)}
+.backs .back{
+ --offset:calc(var(--n) - (var(--count) - 1) / 2);
+ --depth:-1px 1px 3px #13271321,0 4px 8px -4px #1327134a;
+ transform:rotate(calc(var(--offset)*1.1deg));
+}
+
+.wounds{--cw:min(6.4cqw,8.1cqh,72px);min-height:calc(var(--cw)*1.4);position:relative}
+.wounds small{position:absolute;right:calc(100% + 10px);font-size:12px;white-space:nowrap;color:var(--muted)}
+.wounds.many{--cw:min(55cqw / var(--count),8.1cqh,72px)}
+.wounds .unhurt,.wounds .empty{
+  display:grid;place-items:center;width:var(--cw);aspect-ratio:5/7;flex:none;
+  background:color-mix(in srgb,var(--ink) 3.6%,transparent);border-radius:clamp(3px,.071 * var(--cw),6px)
+}
+.wounds .unhurt svg{width:clamp(7px,.24 * var(--cw),13px)}
+.wounds .unhurt path{fill:var(--slot-edge)}
+.wounds .empty{
+  color:var(--accent);background:color-mix(in srgb,currentColor 9%,transparent);
+  border:1px solid color-mix(in srgb,currentColor 32%,transparent);
+  font-size:clamp(10px,.33 * var(--cw),14px);font-weight:600;line-height:1.2;white-space:nowrap
+}
+:where(#rival) .wounds .empty{color:var(--gold)}
+.pick{display:flex;touch-action:pan-y;flex-shrink:0;position:relative;transition:transform .17s var(--ease);border-radius:8px;line-height:1}
+/* Only the exposed part of each card occupies a slot. Leave the last card
+   whole and keep the corners in the same order when a choice rises. */
+.rack{--cw:min(13.2cqw,13.15cqh,112px);gap:0;width:max-content;max-width:94%;min-width:0}
+.rack>*{
+ --arc:calc((var(--off) * var(--off) * .007 - .053) * var(--cw));
+ display:flex;width:calc(.77 * var(--cw));min-width:0;flex-shrink:1;
+ transform-origin:calc(.5 * var(--cw)) center;
+ rotate:calc(var(--off) * 1.25deg);
+ transform:translateY(var(--arc));
+ transition:transform .17s var(--ease),rotate .17s var(--ease)
+}
+.rack>:last-child{width:var(--cw);flex:none}
+.rack .suit-start{margin-left:calc(.14 * var(--cw))}
+.rack .pick:is([aria-pressed=true],.suggested){rotate:0deg}
+@media(hover:hover) and (min-height:541px){
+ .rack .pick[aria-pressed=false]:not(.suggested):hover{rotate:calc(var(--off) * .85deg);transform:translateY(calc(var(--arc) - .055 * var(--cw)))}
+}
+#battle{display:grid;z-index:4;grid-template-columns:1fr min(19cqw,210px) 1fr;align-items:center;justify-items:center;position:relative;align-self:center;justify-self:center;width:94%;height:98%;border-radius:16px;background:none}
+#battle:before,#battle:after{content:"";position:absolute;inset:0 3% auto;height:1px;background:var(--line);opacity:.55}
+#battle:after{top:auto;bottom:0}
+.lane{display:grid;justify-items:center;gap:clamp(3px,.88cqh,10px);--cw:min(9cqw,13.1cqh,108px);font-size:clamp(12px,2.16cqh,18px);color:var(--muted)}
+.lane-label{font-size:.91em;font-weight:500}
+.felt:has(.petal-flight) :is(.lane-label,.lane strong,.score b,.score small,.wounds small){
+ background:var(--mat);box-shadow:0 0 5px 3px var(--mat)
+}
+.lane strong{color:var(--ink);font-weight:600}
+.lane.active .lane-label,.lane.active strong{color:var(--accent)}
+.spread{--cw:inherit}
+.spread.long .pc+.pc{margin-left:calc(var(--cw)*-.27)}
+.score{font:800 clamp(16px,2cqw,24px)/1.2 Rank,Arial,sans-serif;color:var(--muted)}
+.lane strong .key-rank{display:none}
+.lane.winner strong{color:var(--leaf)}
+#battle:has(.verdict.lost) .lane.winner strong{color:var(--ink)}
+.lane.winner .pc{--depth:var(--lift)}
+#battle .verdict{white-space:nowrap;color:var(--ink);font:600 clamp(14px,min(2cqw,3.1cqh),22px)/1.2 var(--ui)}
+.verdict small{display:flex;align-items:center;gap:.35em;font:500 clamp(12px,min(1.45cqw,2.2cqh),16px)/1.2 var(--ui);color:var(--muted)}
+.verdict .i{width:1.1em;height:1.1em}
+.verdict.left-side .i{rotate:180deg}
+.verdict b{grid-row:3;display:flex;gap:.27em;align-items:baseline;font-weight:650}
+.verdict em{font:800 1.36em/1 Rank,Arial,sans-serif}
+.verdict.won b,.verdict.won .i{color:var(--leaf)}
+.verdict.lost b,.verdict.lost .i{color:var(--accent)}
+.review>.compare{font-size:20px;display:flex;align-items:center;justify-content:center;gap:12px}
+.review>.compare small{position:static;transform:none}
+
+.dock{justify-content:space-between;gap:12px;padding:0 8px}
+#prompt strong{font-size:clamp(17px,1.45vw,22px);font-variant-numeric:tabular-nums}
+#prompt>div,.advice p,.note p,.plan small,#body p,.other{color:var(--muted);font-size:14px}
+#prompt>div{margin-top:4px}
+#prompt>div:has(.point-tip){display:flex;flex-wrap:wrap;column-gap:.3em}
+.swap-count{display:inline-flex;align-items:center;gap:5px;margin-left:10px;vertical-align:middle}
+.swap-count i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.swap-count .used{background:var(--line)}
+.pick-count{font-size:.85em;font-weight:500;margin-left:-5px}
+#actions{gap:10px;flex-shrink:0}
+#prompt{line-height:1.36;min-width:0;text-wrap:pretty}
+#actions .btn.primary{min-width:142px;min-height:50px;font-size:17px;border-radius:32px}
+#actions .ib{border:1px solid var(--line);width:44px;height:44px}
+.rail{display:flex;flex-direction:column;min-height:0;overflow:hidden;margin-bottom:var(--pad);border-left:1px solid var(--line);padding-left:clamp(13px,1.6vw,24px)}
+#progress{padding:4px 0 21px;flex:none}
+.p-title,.plan-label,.progress-head{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600}
+.p-title>span,.progress-head>span{font-weight:450;font-size:13px;color:var(--muted)}
+.level-line{display:block;width:100%;margin-block:14px;font-variant-numeric:tabular-nums;text-align:start;container-type:inline-size}
+button.level-line{min-height:44px;margin-block:3px}
+/* One shared axis. Keep room for the Ace attempts even before either
+   player reaches Ace, so a step always covers 1/12 of the same line. */
+.track{
+  --diameter:12px;--axis:8px;--label:19px;
+  display:grid;grid-template-columns:repeat(13,minmax(0,1fr));position:relative;
+  margin-right:30px;height:34px;isolation:isolate;clip-path:inset(-3px -30px -3px calc(50% / 13 - 7px));
+  color:var(--muted);font:500 clamp(13px,4.3cqi,15px)/1 Rank,sans-serif
+}
+.track:before,.level-key:before{content:"";position:absolute;height:2px;top:calc(var(--axis) - 1px);pointer-events:none}
+.track:before{inset-inline:calc(50% / 13);background:var(--line);z-index:-2}
+.tick{position:relative;text-align:center}
+.tick:not(.mine,.theirs):before{
+  content:"";position:absolute;left:50%;top:var(--axis);translate:-50% -50%;
+  width:4px;height:4px;border-radius:50%;background:var(--slot-edge)
+}
+.tick>b{display:block;margin-top:var(--label);color:var(--side,var(--muted));font-weight:inherit}
+.tick.mine.theirs>b{color:var(--ink)}
+.level-key{position:absolute;inset:0;pointer-events:none}
+.level-key:before{right:50%;width:calc(var(--trail) * 100%);background:linear-gradient(to left,var(--dot),transparent);z-index:-1}
+.level-dot{display:block;flex:none;width:8px;aspect-ratio:1;border-radius:50%;background:var(--dot)}
+.level-key .level-dot{
+  position:absolute;top:var(--axis);left:50%;translate:-50% -50%;width:var(--diameter);
+  box-shadow:0 0 0 2px var(--bg);pointer-events:auto;z-index:1
+}
+/* Ties form a single dot, matching the two seats on the table. */
+.tick.mine.theirs{--diameter:14px}
+.level-key.theirs{--half:inset(0 0 50% 0)}
+.level-key.mine{--half:inset(50% 0 0 0)}
+.tick.mine.theirs .level-dot{clip-path:var(--half)}
+.wound-total,.wound-total>span{display:flex;align-items:center;gap:6px}
+.wound-total{flex-wrap:wrap;column-gap:14px}
+.wound-total>span{white-space:nowrap;color:var(--side)}
+.match-progress .track{font-size:clamp(11px,3.7cqi,13px)}
+.match-progress .tick:is(.mine,.theirs)>b{font-size:1.15em}
+.ace-lights{display:inline-flex;align-items:center;gap:3px;flex:none}
+:is(.ace-lights,.ace-legend) i{width:6px;height:6px;border-radius:50%;background:var(--slot-edge)}
+.tick .ace-lights{position:absolute;top:var(--axis);left:calc(50% + 13px);translate:0 -50%;gap:4px}
+.tick .ace-lights i{width:5px;height:5px}
+.tick.mine.theirs .theirs .ace-lights{margin-top:-5px}
+.tick.mine.theirs .mine .ace-lights{margin-top:5px}
+/* Keep each attempt centered in its slot, even on the two-row Ace marker. */
+:is(.ace-lights,.ace-legend) .miss{
+  border-radius:0;scale:1.2;
+  clip-path:polygon(0 18%,18% 0,50% 32%,82% 0,100% 18%,68% 50%,100% 82%,82% 100%,50% 68%,18% 100%,0 82%,32% 50%)
+}
+.tick .ace-lights .miss{scale:1.4}
+.ace-lights .miss{background:var(--dot)}
+.ace-legend .miss{background:linear-gradient(var(--rival) 50%,var(--primary) 50%)}
+:is(.ace-lights,.ace-legend) .current{background:none;box-shadow:0 0 0 1.5px var(--dot,currentColor)}
+:is(.ace-lights,.ace-legend) .won{background:var(--green)}
+.ace-event{display:flex;gap:10px;align-items:center}
+.ace-event .ace-lights{gap:5px}
+.ace-event .ace-lights i{width:8px;height:8px}
+.match-progress .ace-event{font-size:12px;color:var(--muted);padding-bottom:10px}
+.result .ace-event{justify-content:center;font-size:14px}
+.match-progress .ace-rule{margin-top:8px}
+.ace-legend{display:flex;flex-wrap:wrap;gap:5px min(4vw,20px);margin-top:8px;font-size:12px;color:var(--muted)}
+.ace-legend span{display:flex;align-items:center;gap:6px}
+.round-steps{font-size:13px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:4px}
+.round-steps .i{opacity:.55;width:14px}
+.round-steps [aria-current]{font-weight:650;color:var(--ink)}
+.match-progress .round-steps{margin:12px 0 20px}
+@media(max-width:380px){
+ .progress-head,.progress-head>span,#body .past-games h3{font-size:12px}
+ .progress-head{gap:8px}
+}
+.past-games{margin:20px 0 7px}
+.match-progress ol{list-style:none;padding:0}
+.match-progress li{border-top:1px solid var(--line)}
+.result-row{display:grid;width:100%;grid-template-columns:1fr .9fr 1.5fr .95fr 14px;gap:4px;align-items:center;min-height:46px;font-size:14px;text-align:left}
+.result-row>:nth-child(3){text-align:center}
+.result-row>:nth-child(4){text-align:right;white-space:nowrap}
+.result-row b{color:var(--side)}
+.result-row .i{width:14px;color:var(--muted)}
+.result-row.result-columns{min-height:33px;font-size:12px;color:var(--muted)}
+@media(hover:hover){button.result-row:hover{color:var(--accent)}}
+@media(max-width:380px){
+ .result-row{font-size:12px}
+ .result-row.result-columns{font-size:11px}
+}
+#tabs{display:grid;grid-template-columns:1fr 1fr;flex:none}
+#tabs button{min-height:36px}
+#panel{min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#panel button:focus-visible{outline-offset:-2px;border-radius:10px}
+#panel>:not(.logs){padding:18px 0}
+#panel>.advice{padding-top:0}
+.advice,.note,.plan{display:grid;gap:12px}
+.plan{width:100%;gap:8px;border-bottom:1px solid var(--line);padding:19px 4px 21px;text-align:left;position:relative}
+.advice{gap:0}.advice>p{margin-top:18px}
+.plan[aria-pressed=true] .plan-label{color:var(--accent)}
+.plan[aria-pressed=true]:after{content:"";position:absolute;width:24%;height:2px;background:var(--primary);left:0;bottom:-1px}
+.plan[aria-pressed=false] .i{opacity:.5}
+
+.plan-label{color:var(--muted);font-size:13px}
+.plan-label .i{width:16px}
+.plan-row{font-size:23px;word-spacing:10px;line-height:1.5}
+.plan strong,.note h3{font-size:16px;font-weight:600}
+.plan small,.advice p{font-size:13px}
+.logs{container-type:inline-size}
+.log-round,.log-result,.log-move,.log-event,.log-round span,.log-cards{display:flex;align-items:center}
+.log-round{justify-content:space-between;gap:8px;padding:19px 2px 9px;font-size:13px}
+.log-round span{color:var(--muted);font-size:12px;gap:5px}
+.log-round .face{font-size:14px}
+.log-event{padding:10px 2px;color:var(--muted);font-size:13px}
+.logs [data-review],.log-live{display:grid;width:100%;gap:12px;padding:14px 12px;border-radius:14px;text-align:left}
+.logs:not(:has(.log-live))>[data-review]:first-of-type,.log-live{background:var(--panel)}
+.logs>[data-review]{position:relative}
+.logs>[data-review]+[data-review]{border-top:1px solid var(--line)}
+.log-move{gap:9px;font-size:13px}
+.log-move:before{align-self:flex-start;margin-top:7px}
+.log-move>span:first-child{display:grid;line-height:1.5}
+.log-move b{font-weight:600;color:var(--side)}
+.log-move>span:first-child>span{color:var(--muted)}
+.log-cards{margin-left:auto;gap:4px;--cw:clamp(21px,8.6cqw,27px);--depth:none}
+.log-cards .pc{border-radius:4px;background:var(--face);box-shadow:inset 0 0 0 1px #1e2a1526}
+.log-cards .pc.wild{background:var(--stock)}
+.log-cards .pc :is(.engraving,.gilt,.watermark){display:none}
+.log-cards .pc .idx{inset:0;justify-content:center;font-size:.51em}
+.log-result{font-size:14px;font-weight:600;justify-content:space-between;gap:8px;padding-top:9px;border-top:1px solid var(--line)}
+.log-result .i{height:15px;width:15px;color:var(--muted)}
+.logs small{color:var(--muted);font-size:13px;margin-top:-7px}
+.logs .earlier{display:flex;margin:16px auto;font-size:13px}
+#body .logs:not(:has(.log-live))>[data-review]:first-of-type,#body .log-live{background:var(--bg)}
+.logs .empty-log{font-size:14px;line-height:1.7;color:var(--muted);padding:8px 2px}
+@container (width < 300px){
+ .logs [data-review],.log-live{padding:11px 9px}
+ .log-move{font-size:12px;gap:6px}
+ .log-cards{gap:3px}
+ .log-result{font-size:13px}
+}
+#toast{pointer-events:none;position:fixed;left:50%;top:calc(var(--bar) + 16px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:16px;font-size:14px;box-shadow:var(--shadow);width:max-content;max-width:calc(100vw - 24px);text-align:center;text-wrap:balance;z-index:20}
+dialog{color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:0;box-shadow:var(--shadow);border-radius:16px;width:min(480px,95vw);max-width:95vw;max-height:92dvh;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:appear .19s var(--ease)}
+dialog::backdrop{background:#10231b80;backdrop-filter:blur(6px)}
+@keyframes appear{from{opacity:.5;transform:translateY(12px)}}
+.sheet-head{padding:10px 14px 10px 22px;justify-content:space-between;border-bottom:1px solid var(--line)}
+.sheet-head h2{font-size:18px}
+.sheet-head:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) h2{letter-spacing:var(--heading-tracking);font-weight:650}
+#body:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) p{line-height:1.5;text-wrap:pretty}
+.progress-head:is(:lang(en),:lang(ja),:lang(ko),:lang(es)){gap:6px 12px;flex-wrap:wrap}
+.progress-head:is(:lang(en),:lang(ja),:lang(ko),:lang(es))>span,.round-steps:is(:lang(en),:lang(ja),:lang(ko),:lang(es))>span{white-space:nowrap}
+.result-row:is(:lang(en),:lang(ja),:lang(ko),:lang(es)),.progress-head:is(:lang(en),:lang(ja),:lang(ko),:lang(es)),.log-round:is(:lang(en),:lang(ja),:lang(ko),:lang(es)){font-variant-numeric:tabular-nums}
+.result-row:is(:lang(en),:lang(ja),:lang(ko),:lang(es)){grid-template-columns:1.15fr 1fr 1.45fr .88fr 14px}
+.log-move:is(:lang(en),:lang(ja),:lang(ko),:lang(es))>span:first-child{min-width:0;text-wrap:pretty}
+#body{padding:20px 22px 24px;overflow:auto;display:flex;flex-direction:column;gap:16px;overscroll-behavior:contain}
+#body>*{flex-shrink:0}
+#body h3{font-size:16px}
+.pair-actions{justify-content:center;gap:10px;flex-wrap:wrap}
+.picker{flex-wrap:wrap;gap:12px 8px;--cw:clamp(38px,11vw,52px);padding:8px 0}
+.picker button{display:flex}
+.picker button[aria-pressed=true] .pc{transform:translateY(-11%)}
+.prefs,.result,.review,.what{display:grid;gap:16px}
+.table-home{border-bottom:1px solid var(--line);padding-bottom:8px}
+.copy{user-select:all;-webkit-user-select:all;cursor:text;width:100%;font-family:var(--ui);border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--bg);font-size:14px}
+.rule-wild{display:flex;align-items:center;gap:20px;background:var(--mat);padding:18px;border-radius:var(--curve);--cw:70px}
+.rule-wild h3{margin-bottom:5px}
+.other{justify-content:space-around;margin-top:6px}
+.classic-link{display:inline-flex;align-items:center;gap:4px;min-height:44px}
+.key-guide{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px;color:var(--muted)}
+.key-guide span{display:flex;align-items:center;gap:6px}
+.key-guide kbd{font:500 12px/1.65 var(--ui);color:var(--ink);background:var(--bg);min-width:25px;text-align:center;border:1px solid var(--line);border-radius:5px;padding-inline:5px}
+@media(max-width:380px){.key-guide{grid-template-columns:repeat(2,1fr)}}
+.touch-guide{display:none;text-wrap:balance}
+@media(pointer:coarse){
+ .key-guide{display:none}
+ .touch-guide{display:block}
+}
+.review,.result{text-align:center}
+.replay-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}
+.replay-pair .spread{--cw:min(8.8vw,46px);margin:10px auto}
+.what{gap:10px;text-align:left;padding-top:16px;border-top:1px solid var(--line)}
+#alternative{color:var(--gold);font-size:14px;min-height:44px}
+.banner{padding:0}
+.banner:before{content:"";display:block;width:62px;height:62px;margin:auto}
+#body .banner h3{font:650 26px/1.5 var(--ui)}
+@media(hover:hover){.plan:hover .plan-label{color:var(--accent)}.logs [data-review]:hover{background:var(--tint)}.logs [data-review]:hover .log-result{color:var(--accent)}.wounds .pick[aria-pressed=false]:hover .pc{transform:translateY(-3%)}.sort button:hover{color:var(--gold)}}
+@media(max-width:990px),(max-height:570px){
+ .large{display:none}.compact{display:inline-flex}
+ /* When the rail folds away, its level line stays above the hands. */
+ .game{grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr);padding-top:0;row-gap:2px}
+ .rail{display:contents}
+ #tabs,#panel,#progress :is(.p-title,.round-steps){display:none}
+ #progress{grid-row:1;padding:0}
+ #progress .level-line{width:min(90vw,540px);margin:0 auto;padding-bottom:4px}
+ body{--bar:56px;--pad:12px;--dock:84px}
+}
+@media(min-width:721px) and (max-width:850px){
+ #info{font-size:13px;gap:10px}
+ #info .turn-name{font-size:13px}
+ #home .wordmark{width:92px}
+ #home:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) .wordmark{width:110px}
+}
+@media(max-width:720px),(max-height:540px) and (min-aspect-ratio:6/5){
+ /* Give the wild the space between the localized wordmark and the tools.
+    The rank and suit stay legible without the gold backing used on cards. */
+ #home{gap:6px}
+ #home img:first-child{width:24px;height:24px;margin-top:1px}
+ #home:lang(zh) .wordmark{width:clamp(62px,18vw,68px)}
+ #home:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) img:first-child{width:clamp(22px,6.25vw,24px);height:auto;margin-top:0}
+ /* Balance the padding before the first tool's visible glyph. */
+ #info{position:relative;left:auto;transform:none;margin-left:12px}
+ #info button{min-width:56px;min-height:44px;justify-content:center;gap:4px}
+ #info:is(:lang(en),:lang(ja),:lang(ko),:lang(es)){margin-left:6px}
+ #info:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) button{min-width:48px}
+ #info button .i{width:12px;height:12px;order:1;color:var(--muted)}
+ #info .full-round,#info .wild-level>span{display:none}
+ #info .turn-name{position:absolute;clip-path:inset(50%);pointer-events:none}
+ #info .wild-level{margin:0;padding:0;background:none}
+ #info .face{gap:2px;color:var(--muted);font:600 14px/1 var(--ui);font-variant-numeric:tabular-nums}
+ #info .pip{width:11px;height:11px;color:var(--accent)}
+ #tools{gap:0}
+ #tools .ib{color:var(--muted);width:clamp(36px,11.25vw,44px);height:44px}
+ #tools .i{width:18px;height:18px}
+ .sort,.swap-count,.pick-count{display:none}
+ /* A wound is the same physical card as in the hand. Keep its relief
+    visible and leave a clear gap between the small corner and gold seal. */
+ .wounds .pc .idx{--index:clamp(.355em,.19em + 9px,.49em)}
+ .wounds .pc .engraving{opacity:.7}
+ .wounds .pc .watermark{width:41%;right:31%;bottom:52%}
+ .wounds .unhurt{background:color-mix(in srgb,var(--ink) 2.6%,transparent)}
+ .wounds .unhurt svg{width:clamp(6px,.22 * var(--cw),10px);opacity:.85}
+ .seat .wounds .empty{
+   border:1px dashed var(--slot-edge);background:color-mix(in srgb,var(--panel) 50%,transparent);
+   color:var(--muted);font-size:clamp(10px,.3 * var(--cw),13px);font-weight:500
+ }
+ /* Use the space between cards for touch without moving the five slots
+    when buttons turn into loose cards, trade targets or pending refills. */
+ .wounds .pick{
+   --pad-x:calc(var(--gap) / 2 - .25px);
+   --pad-y:clamp(0px,22px - .7 * var(--cw),.7cqh);
+   padding:var(--pad-y) var(--pad-x);margin:calc(-1 * var(--pad-y)) calc(-1 * var(--pad-x))
+ }
+ /* Only a finished game can exceed five wounds. Overlap the lower
+    artwork on long rows while keeping each corner in view. */
+ .seat .wounds.many{
+   --span:56cqw;--gap:0px;
+   --cw:min(var(--wound-size),var(--span) / (1 + .66 * (var(--count) - 1)))
+ }
+ .wounds.many .pc+.pc{margin-left:min(2px,(var(--span) - var(--cw) * var(--count)) / (var(--count) - 1))}
+}
+@media(max-width:720px){
+ body{--pad:6px;--bar:48px;--dock:calc(80px + env(safe-area-inset-bottom))}
+ #body:has(.rule-wild){gap:12px}
+ .rule-wild{--cw:60px;gap:14px;padding:14px}
+ #body .rule-wild p,#body .rule-wild+p{font-size:13px;line-height:1.45}
+ .bar{padding-left:4.7vw;padding-right:2.4vw;border:0}
+ .rack .suit-start{margin-left:min(1.35cqw,6px)}
+ .felt{border-radius:16px}
+ .player>div{gap:7px}
+ .player .emblem{width:18px;margin-right:-5px}
+ .rack .pc.wild:not(.declared) .watermark{width:34%;right:76%;bottom:24%}
+ .rack .pc.wild:not(.declared) .imprint{--clear:28% 25% at 24% 70%}
+ .lane:has(.key-rank) .hand-score{display:none}
+ .lane strong .key-rank{display:inline}
+
+ /* Each half reads from the outside in: hand, wound slots, play.
+    Wounds have a permanent home between the hand and the played cards. */
+ @media (height>540px) or (aspect-ratio<6/5){
+   /* Reserve the draw button's entire tap area even on a 540px screen. */
+   .felt{--hand-row:21%;grid-template-rows:var(--hand-row) 10% minmax(0,1fr) max(46px,10%) minmax(0,1fr) 10% var(--hand-row)}
+   #rival,#you{
+     display:grid;grid-template-columns:24% 52% 24%;grid-template-rows:subgrid;
+     padding:0;justify-items:center;--play:3;--outer:1
+   }
+   #rival{grid-area:1/1/4/2}
+   #you{grid-area:5/1/8/2;--play:1;--outer:3}
+   .seat .player{position:static;grid-area:var(--play)/1;text-align:center;font-size:clamp(13px,3.5cqw,16px)}
+   .seat-role{display:block;font-weight:550}
+   /* An English seat always has a name and a role, on the same axis as Wounds. */
+   .seat-role:is(:lang(en),:lang(ja),:lang(ko),:lang(es)){display:grid;gap:2px;line-height:1.21;font-size:clamp(13px,3.65cqw,16px);font-weight:650}
+   .seat-role:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) span{font-size:clamp(12px,3.2cqw,14px);font-weight:450;color:var(--muted)}
+   .player .identity{display:none}
+
+   .seat .wounds{
+     grid-area:2/1/3/-1;width:100%;--gap:clamp(4px,11.9cqw - var(--cw),11px);
+     --wound-size:min(10.65cqw,5.95cqh,48px);--cw:var(--wound-size)
+   }
+   .seat .wounds small{left:3%;right:auto;width:17%;text-align:center;font-size:clamp(12px,3.25cqw,14px)}
+   .seat .wounds:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) small{left:0;width:24%}
+
+   /* The two hands have the same card size. Center each mark on the
+      exposed part of its back, including the narrower slots in a full hand. */
+   #rival .backs,#you .rack{
+     grid-row:var(--outer);grid-column:1/-1;max-width:92%;--cw:min(20.5cqw,11.45cqh,90px)
+   }
+   #rival .backs{--step:min(.77 * var(--cw),(92cqw - var(--cw)) / max(1,var(--count) - 1))}
+   #rival .backs .back{
+     transform:none;--depth:var(--card-shadow);
+     background:linear-gradient(#ffebc44d,#ffebc44d),url(petal.svg) center/30% auto no-repeat,var(--stock)
+   }
+   #rival .backs .back:not(:last-child){background-position:center,calc(.5 * var(--step) - .15 * var(--cw)) center,center}
+   #rival .backs .back+.back{margin-left:calc(var(--step) - var(--cw))}
+   button.backs:before{inset:-5px;outline-width:1.5px}
+   #you .rack>*{--arc:0px;rotate:none}
+   /* Leave the wound slots clear when the hand uses all available height. */
+   #you .rack .pick[aria-pressed=true]{transform:translateY(-14%)}
+
+   /* The two role labels sit beside their own plays, even on a counterattack. */
+   #battle{
+     grid-area:3/1/6/2;width:100%;height:100%;pointer-events:none;
+     grid-template-columns:100%;grid-template-rows:1fr max(46px,10cqh) 1fr
+   }
+   #battle:before{inset:50% 6% auto;opacity:.8}
+   #battle:after,.lane-label{display:none}
+   .lane .spread,.supplies{pointer-events:auto}
+   .lane{
+     grid-area:1/1;width:100%;grid-template-columns:24% 52% 24%;align-items:center;
+     --cw:min(15cqw,9cqh,78px);gap:0;text-align:center;
+     font-size:clamp(12px,3.8cqw,16px);line-height:1.3
+   }
+   .lane[data-owner="0"]{grid-row:3}
+   .lane strong{grid-area:1/3;font-weight:550;max-width:96%;text-wrap:balance}
+   .lane[data-kind=""] strong{visibility:hidden}
+   .lane:is(:lang(en),:lang(ja),:lang(ko),:lang(es)){font-size:clamp(12px,3.3cqw,15px)}
+   .lane:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) strong{max-width:92%;line-height:1.2;font-weight:600}
+   .lane:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) .score-divider{display:none}
+   .lane:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) :is(.hand-score,.key-rank){display:block;margin-top:3px;white-space:nowrap;font-weight:500;font-variant-numeric:tabular-nums}
+   .lane:is(:lang(en),:lang(ja),:lang(ko),:lang(es)):has(.key-rank) .hand-score{display:none}
+   #battle .spread{grid-area:1/2;gap:clamp(4px,1.3cqw,7px)}
+   #battle .spread .empty{border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+   #battle .spread.long{gap:0}
+   #battle .spread.long .pc+.pc{margin-left:calc(-.48 * var(--cw))}
+   .table-center{display:contents}
+   /* The prompt already announces the outcome on phones. */
+   #battle .score{display:none}
+   .supplies{background:var(--mat);padding-inline:12px;--tile:clamp(25px,min(8.4cqw,5.6cqh),37px)}
+   #battle:has([data-flight=collect]) .supplies{background:transparent}
+   .pile{padding:3px 7px 7px}
+   #actions .btn[data-action=skip]{border:0;background:none;color:var(--muted)}
+   @media(max-height:680px){
+     .felt{--hand-row:20%}
+     body{--bar:44px;--dock:calc(78px + env(safe-area-inset-bottom))}
+     #progress .level-line{min-height:38px;padding-bottom:2px}
+   }
+ }
+ .dock{padding:4px 2vw calc(4px + env(safe-area-inset-bottom)) 4vw;gap:4px}
+ #prompt strong{font-size:15px}#prompt>div{font-size:12px;line-height:1.42;margin-top:3px}
+ #actions{gap:5px}#actions .ib{width:40px;height:40px;border:none}
+ #actions .btn,#actions .btn.primary{min-width:0;min-height:45px;padding-inline:14px;font-size:15px}
+ #actions .btn.primary{min-width:78px}
+ .picker{column-gap:7px}
+ .pair-actions{gap:6px}.pair-actions .btn{padding-inline:10px}
+ #body{padding:16px}
+ #prompt:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) strong{font-size:clamp(14px,3.9vw,16px);font-weight:640;letter-spacing:-.01em;line-height:1.22}
+ #prompt:is(:lang(en),:lang(ja),:lang(ko),:lang(es))>div{font-size:clamp(12px,3.4vw,14px);line-height:1.35;text-wrap:balance}
+ #actions:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) .btn{font-size:14px;padding-inline:12px}
+ @media(max-width:450px) and (orientation:portrait){
+   .forecast-hand:is(:lang(en),:lang(ja),:lang(ko),:lang(es)){display:none}
+   .forecast-verb{display:inline}
+ }
+}
+@media(max-width:400px){
+ #prompt strong{font-size:14px}#actions{gap:2px}
+ #actions .btn,#actions .btn.primary{min-width:0;font-size:14px;padding-inline:13px}
+ #actions .btn.primary{min-width:74px}
+}
+@media(max-width:359px){
+ #actions .btn,#actions .btn.primary{padding-inline:9px;font-size:13px}#actions .ib{width:34px}
+ #prompt{line-height:1.27}
+ .replay-pair{font-size:12px}
+ #body{padding-inline:12px}
+}
+@media(max-height:540px) and (min-aspect-ratio: 6/5){
+ body{min-height:320px;--bar:40px;--dock:58px;--pad:4px}
+ .bar{padding-inline:12px}.bar .ib,#tools .ib{height:36px}
+ #progress .level-line{min-height:28px;width:min(80vw,440px);padding-bottom:1px}
+ #progress .track{--axis:6px;--diameter:10px;--label:14px;height:26px;font-size:11px}
+ #progress .tick.mine.theirs{--diameter:12px}
+ #home,#info button{min-height:var(--bar)}
+ #battle .score{display:none}
+ .supplies{--tile:clamp(25px,10.25cqh,32px)}
+ .pile{padding:3px 7px 7px}
+ @media(width<640px){
+   .player .emblem{display:none}
+ }
+ #info{font-size:12px}
+ .rack .suit-start{margin-left:4px}
+ .felt{grid-template-rows:33% 34% 33%;border-radius:8px}
+ #rival,#you{display:flex;justify-content:center;padding:0}
+ #rival .backs .back{transform:none}
+ #rival .backs{margin-left:0}
+ .backs .back:not(:last-child){background:var(--stock)}
+ #battle .spread.long .pc+.pc{margin-left:calc(-.46 * var(--cw))}
+ .lane.winner .decisive{transform:none}
+ .lane:has(.key-rank) .hand-score{display:none}
+ .lane strong .key-rank{display:inline}
+
+ #rival .player,#you .player{left:3%;top:50%;transform:translateY(-50%);font-size:12px}
+ .backs,.rack{--cw:min(5.9cqw,18cqh);gap:2px;padding:0;margin:0}
+ .rack{max-width:48cqw}
+ .rack>*{width:var(--cw);rotate:none;transform:none}
+ .backs{--cw:min(5.7cqw,16cqh)}
+ .seat .wounds{--wound-size:min(4.1cqw,13cqh);--cw:var(--wound-size);position:absolute;right:3%;top:50%;transform:translateY(-50%);margin:0;--gap:1.5px}
+ .wounds small{display:none}
+ .seat .wounds.many{--span:21.5cqw}
+ .lane{--cw:min(6.7cqw,18cqh);display:flex;align-items:center;gap:1.2cqw;font-size:12px}
+ .lane-label{font-size:11px}#battle{width:99%;grid-template-columns:1fr 15cqw 1fr}
+ .lane:is(:lang(en),:lang(ja),:lang(ko),:lang(es)){justify-content:center;text-align:center;line-height:1.22}
+ .lane:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) strong{font-size:11px;text-wrap:balance}
+ .lane:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) .score-divider{display:none}
+ .lane:is(:lang(en),:lang(ja),:lang(ko),:lang(es)) :is(.hand-score,.key-rank){display:block;white-space:nowrap;margin-top:2px}
+ .lane:is(:lang(en),:lang(ja),:lang(ko),:lang(es)):has(.key-rank) .hand-score{display:none}
+ .score{font-size:14px}.spread{gap:2px}.spread.long .pc+.pc{margin-left:calc(-.43 * var(--cw))}
+ #actions .btn.primary,#actions .btn{font-size:14px;min-height:38px}
+ #prompt strong{font-size:14px}#prompt>div{font-size:12px;margin:0}
+ .dock{padding:0 10px}
+}
+
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+
+/* A quiet surface keeps each corner visible during motion. */
+#battle:before,#battle:after{background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent)}
+#you .pick[aria-pressed=true]{touch-action:none}
+#you.raise .pick[aria-pressed=true]{translate:0 var(--throw);z-index:2}
+#you.release .pick[aria-pressed=true] .pc{--depth:0 .16em .24em -.06em #0004}
+#actions{position:relative}
+#release-note{position:absolute;inset:0 0 0 auto;display:grid;place-items:center;border-radius:32px;min-width:100%;background:var(--ink);color:var(--bg);pointer-events:none}
+@media(prefers-reduced-motion:reduce){#you.raise .pick[aria-pressed=true]{translate:none}}
+
+/* Record actions and transport stay in the sheet, outside the card area. */
+#deal-seed,#player-name{box-sizing:border-box;width:140px;border-radius:11px;background:var(--panel);color:var(--ink);border:1px solid var(--line);font:500 16px/1.35 var(--ui);padding:9px 12px}
+.wound-total bdi,.player .identity b{display:block;max-width:9em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.records h3{padding-top:18px;border-top:1px solid var(--line)}
+.records [role=alert]{color:var(--accent)}
+.review-track{display:flex;align-items:center;gap:12px;font-size:13px;font-variant-numeric:tabular-nums}
+.review-track .btn{padding:0 15px;min-height:38px;font-size:14px}
+.review-track input{flex:1;accent-color:var(--accent);min-width:36px;height:36px;cursor:pointer}
+#circuit-layer{inset:0;position:absolute;width:100%;height:100%;pointer-events:none;z-index:-1;stroke:var(--green);fill:none;stroke-linejoin:round;stroke-linecap:round}
+#circuit-layer :is(path,circle){vector-effect:non-scaling-stroke;opacity:.13}
+#circuit-layer .pulse{stroke:var(--primary);stroke-width:1.5;opacity:.45;stroke-dasharray:8 680}
+@media(prefers-reduced-motion:no-preference){
+  :root:not([data-card-motion=off]) #circuit-layer .pulse{animation:trace-flow 6s linear infinite}
+}
+@keyframes trace-flow{to{stroke-dashoffset:-688}}
