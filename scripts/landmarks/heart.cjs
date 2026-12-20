@@ -72,9 +72,9 @@ module.exports = ({path,rect,circle,ellipse,group,repeat,line}) => {
     line('M2 '+(h-flare)+'Q'+(w*.2)+' '+h+' '+(w*.5)+' '+h+'T'+(w-2)+' '+(h-flare),'light',1.7));
   return [
     {
-      rank:'A', zh:'湾区之光', en:'Bay Glory', area:'宝安', district:'Bao’an',
-      note:'海边的低楼之上，鱼鳍形支架托起一圈 28 个观景舱。',
-      detail:'A fin-shaped support carries a ring of 28 observation cabins above the waterfront pavilions.',
+      rank:'A', zh:'欢乐港湾·湾区之光', en:'Bay Glory at OH Bay', area:'宝安', district:'Bao’an',
+      note:'从欢乐港湾的滨海步道看摩天轮，鱼鳍形支架托起一圈 28 个观景舱。',
+      detail:'From the promenade at OH Bay, look for the fin-shaped support beneath the Ferris wheel’s 28 cabins.',
       art:
         background([[27,238,32],[52,219,14],[72,230,26],[213,227,32],[249,204,18],[268,245,18]])+
         at(150,204,

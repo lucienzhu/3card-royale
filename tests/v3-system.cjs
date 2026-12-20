@@ -345,6 +345,16 @@ async function resumeAndExplore(p){
   assert.match(await p.innerText('#detail-title'),/深圳湾大桥/);
   await p.click('#exit');
   await p.keyboard.press('/');
+  // Search both the place on the map and the building pictured on the card.
+  for(const [term,title] of [['BYD','比亚迪六角大楼'],['腾云中心','腾讯企鹅岛'],['DJI','大疆天空之城'],
+    ['华强北','华强北·赛格广场'],['摩天轮','欢乐港湾·湾区之光'],['古代艺术馆','深圳博物馆同心路馆'],
+    ['Jiaochangwei','较场尾'],['春笋','华润大厦'],['深圳美术馆','深圳文化新两馆'],
+    ['图书馆北馆','深圳文化新两馆'],['侗寨鼓楼','锦绣中华民俗村']]){
+    await p.fill('#place-input',term);
+    assert.deepEqual(await p.locator('#place-list [role=option] > span:last-of-type').allTextContents(),[title],term);
+  }
+  await p.fill('#place-input','产业');
+  assert.equal(await p.locator('#place-list [role=option]').count(),4);
   await p.fill('#place-input','东门');
   await p.keyboard.press('Enter');
   await p.waitForURL(/card=heart-2/);

@@ -48,6 +48,13 @@ function build(dir,{withClassic=false}={}){
 // The static host serves main directly. Only HTML, entry settings and the
 // small shared flower mark are needed at its root, with one copy of the art.
 function entries(write,withClassic,media){
+  // A saved game loads the SVGs directly and never needs the atlas captions.
+  // Keep its cached faces in sync with the gallery, even when a rank is reused.
+  const plates=createHash('sha256');
+  if(media)for(const file of fs.readdirSync(from('v3/landmarks')).filter(f=>f.endsWith('.svg')).sort()){
+    plates.update(file).update(fs.readFileSync(from('v3/landmarks/'+file)));
+  }
+  const plateRevision=plates.digest('hex').slice(0,12);
   for(const page of fs.readdirSync(from('v3')).filter(p=>p.endsWith('.html'))){
     const html=fs.readFileSync(from('v3/'+page),'utf8')
       .replace(/\b(src|href)="\.\.\//g,'$1="./')
@@ -55,9 +62,10 @@ function entries(write,withClassic,media){
       .replace(/<meta charset="utf-8">/i,'$&\n<script src="standalone.js"></script>');
     // Embedded browsers can keep individual scripts from the previous release.
     // Version Pages assets by content, leaving the portable file:// build alone.
-    const versioned=media?html.replace(/\b(src|href)="(v3\/[\w.-]+\.(?:js|css))"/g,(_,attr,file)=>{
+    const versioned=media?html.replace(/\b(src|href)="(v3\/[\w.-]+\.(?:js|css|pdf))"/g,(_,attr,file)=>{
       const revision=createHash('sha256').update(fs.readFileSync(from(file))).digest('hex').slice(0,12);
-      return attr+'="'+file+'?v='+revision+'"';
+      const extra=file==='v3/ui.js'?' data-plates="'+plateRevision+'"':'';
+      return attr+'="'+file+'?v='+revision+'"'+extra;
     }):html;
     write(page,versioned);
   }
