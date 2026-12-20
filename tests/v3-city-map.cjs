@@ -107,16 +107,10 @@ async function check(browser,site){
     await page.tap('#map-photo-exit');
     await page.tap('#map-all');
   }
-  await page.locator('#map-list [data-place="51"]').tap();
-  assert.match(await page.textContent('.map-reference'),/白鹭坡书吧/);
-  assert.equal(await page.isVisible('.map-photo img'),false);
-  await page.tap('.map-alternate summary');
-  assert.match(await page.getAttribute('.map-photo img','alt'),/日出剧场/);
-  assert.ok(await page.isVisible('.map-photo img'));
-  await page.tap('#map-all');
   const report=await page.evaluate(async()=>{
     const ids=[...document.querySelectorAll('#map-list button')].map(b=>+b.dataset.place);
     const routes=new Set(),bad=[],images=new Set();
+    const scenes={15:'甘坑碉楼',21:'深圳墙',22:'欢乐谷正门',45:'西湾红树林',49:'西涌沙滩',51:'灯塔纪念台地'};
     for(const id of ids){
       // Each visit changes history twice. Stay below WebKit's rate limit.
       await new Promise(done=>setTimeout(done,225));
@@ -130,7 +124,10 @@ async function check(browser,site){
       const credits=id===48?
         source.href==='https://unsplash.com/photos/zY3FLmjA6Tg'&&license.href==='https://unsplash.com/license':
         source.href.startsWith('https://commons.wikimedia.org/wiki/File:')&&license.href.startsWith('https://creativecommons.org/');
-      if(!image.src.includes('/photos/'+key+'.')||!image.naturalWidth||!credits)bad.push(id);
+      if(!image.src.includes('/photos/'+key+'.')||!image.naturalWidth||!credits||
+         !image.getClientRects().length||image.closest('details')||
+         (scenes[id]&&!image.alt.includes(scenes[id])))bad.push(id);
+      if(id===49&&license.href!=='https://creativecommons.org/publicdomain/mark/1.0/')bad.push(id);
       images.add(image.src);
       const url=new URL(link.href),p=SZCityPlaces[id],to=url.searchParams.get('to');
       routes.add(to);
@@ -147,6 +144,11 @@ async function check(browser,site){
   for(const lang of ['en','ja','es','ko']){
     await page.setViewportSize({width:320,height:568});
     await open('lang='+lang+'&map=club-Q');
+    if(lang!=='en'){
+      const missing=await page.evaluate(locale=>SZCityPhotos.filter(p=>p.caption&&
+        V3I18n.translate(locale,p.caption[1])===p.caption[1]).map(p=>p.title),lang);
+      assert.deepEqual(missing,[],lang+' photo captions');
+    }
     await page.evaluate(()=>{V3.store.set('theme','dark');V3.refresh()});
     const overflow=await page.evaluate(()=>[...document.querySelectorAll('#city-map,.map-header,.map-panel,.map-actions,.map-actions a')]
       .filter(n=>n.scrollWidth>n.clientWidth+2).map(n=>n.className));

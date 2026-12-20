@@ -10,23 +10,21 @@
 //    https://depositphotos.com/br/editorial/shenzhen-china-july-2018-dong-men-pedestrian-street-old-shenzhen-210499018.html
 // 3  https://wtl.sz.gov.cn/gkmlpt/content/12/12977/post_12977370.html
 //    https://hmo.sz.gov.cn/zx/gqdt/content/post_1535744.html
-// 4  https://swj.sz.gov.cn/ztzl/swhjs/swllx/content/post_12328546.html
-//    https://www.kkday.com/zh-hk/product/145246
+// 4  https://commons.wikimedia.org/wiki/File:Gankeng_Historic_Hakka_Town_(Shenzhen)_08.jpg
 // 5  https://tzb.sz.gov.cn/xwzx/gzdt/gqgz/content/post_1964205.html
-//    https://divisare.com/projects/337634-urbanus-dafen-art-museum
+//    https://commons.wikimedia.org/wiki/File:Dafen_art_museum,_Shenzhen,_China.jpg
 // 6  https://www.szlhq.gov.cn/gkmlpt/content/11/11418/post_11418979.html
-//    https://ilonghua.sznews.com/content/2023-09/12/content_30469176.htm
-//    https://au.trip.com/moments/detail/shenzhen-26-119408826/
+//    https://commons.wikimedia.org/wiki/File:深圳观澜版画村.jpg
 // 7  https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf#page=97
 //    https://site.baoanone.com/content127982.html
 // 8  https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf#page=94
 //    https://shenzhenshopper.com/3187-dapeng-fortress.html
 // 9  https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf#page=103
-//    https://www.sznews.com/news/content/2022-02/24/content_24953299.htm
-// 10 https://zjj.sz.gov.cn/xxgk/gzdt/content/post_13037560.html
-//    https://www.dailynewspot.com/%E6%B7%B1%E5%9C%B3%E5%A5%BD%E5%8E%BB%E8%99%95-%E7%89%B9%E8%89%B2%E7%BE%8E%E9%A3%9F-330763.html
+//    https://commons.wikimedia.org/wiki/File:大万世居_1.jpg
+// 10 https://commons.wikimedia.org/wiki/File:OCT_LOFT,_SHENZHEN_(24).jpg
+//    https://www.sohu.com/a/761204803_121124668
 // J  https://www.sz.gov.cn/en_szgov/travel/cultural/content/post_1352121.html
-//    https://themeparkreview.com/parks/p_398_3540_happy_valley_shenzhen_snow_mountain_flying_dragon
+//    https://commons.wikimedia.org/wiki/File:深圳欢乐谷—正门.jpg
 // Q  https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf#page=81
 // K  https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf#page=86
 //    https://commons.wikimedia.org/wiki/File%3AMinghua_ship_at_Shekou_Seaworld_2018-10-12_2.jpg
@@ -164,78 +162,93 @@ module.exports = ({path,rect,circle,ellipse,group,repeat,line}) => {
     },
     {
       rank:'4', zh:'甘坑古镇', en:'Gankeng Ancient Town', area:'龙岗', district:'Longgang',
-      note:'南香楼门前，玻璃尖顶罩住一座木门楼，能看见两道不同的屋脊。',
-      detail:'At Nanxiang Lou, a glass peak rises over a timber gate, framing two very different rooflines.',
+      note:'甘坑碉楼高处开着两扇窄窗。石阶另一侧，木楼的檐下挂着一排灯笼。',
+      detail:'Narrow windows punctuate Gankeng’s watchtower. Across the steps, lanterns hang from the eaves of a timber balcony.',
       art:
-        mirror(rect(18,204,72,77,'paper')+rect(22,198,69,9,'side')+
-          rect(20,196,70,4,'paper')+
-          stone(19,208,68,72,12,6)+
-          row(3,29,220,20,pane(11,15))+row(3,29,251,20,pane(11,20)))+
-        path('M55 281V213L150 137L245 213V281Z','glass')+
-        path('M150 137L245 213V281H150Z','side')+
-        repeat(6,i=>mirror(rect(64+i*15,209-i*12,2,72+i*12,'paper')))+
-        repeat(4,i=>rect(132-i*22,155+i*18,36+i*44,2,'paper'))+
-        line('M54 279V212L150 136L246 212V279','edge',4)+
-        line('M58 279V214L150 140L242 214V279M150 141V204','light',2.6)+
-        rect(99,213,102,68,'shade')+
-        row(4,104,217,29,rect(0,0,5,64,'glass')+rect(-1,56,7,8,'side'))+
-        rect(115,221,70,37,'side')+rect(122,224,56,56,'shade')+
-        rect(128,232,44,49,'glass')+rect(149,233,2,48,'side')+
-        roof(75,192,150,25,9)+
-        rect(130,207,40,16,'paper')+rect(132,209,36,12,'shade')+
-        row(2,95,222,110,lantern(0,0))+
-        crown(35,281,19)+crown(249,281,13)+crown(265,281,21)
+        background([[69,187,28],[112,162,39],[146,171,36],[236,172,27],[259,167,21]])+
+        crown(99,229,28)+crown(149,231,33)+crown(255,231,27)+
+        rect(125,196,29,51,'side')+rect(129,199,20,26,'paper')+at(132,201,pane(12,19))+
+        roof(117,182,43,10,8)+
+        rect(42,217,94,27,'glass')+row(5,47,219,18,pane(14,17))+roof(35,201,106,11,8)+
+        rect(11,226,137,55,'side')+
+        row(6,17,230,21,rect(0,0,16,46,'paper')+pane(12,19)+at(1,28,pane(11,21,'glass')))+
+        row(6,20,228,21,group('scale(.72)',lantern(0,0)+ellipse(0,7,3.5,5,'shade')))+
+        at(11,243,balustrade(137,28))+row(7,10,242,22,rect(0,0,3,9,'shade'))+
+        band(8,252,142)+row(5,19,253,25,group('scale(.76)',lantern(0,0)))+
+        roof(3,213,152,13,10)+
+        rect(151,225,34,56,'glass')+path('M150 281L159 250H168L181 281Z','shade')+
+        repeat(7,i=>rect(158-i*1.4,254+i*4,12+2.9*i,1.6,'paper'))+
+        // Paired slits at the top, stacked windows below.
+        path('M175 134L184 105V281H175Z','shade')+
+        rect(184,105,68,176,'side')+rect(185,112,65,168,'paper')+
+        rect(185,105,67,6,'glass')+line('M184 105H252','edge',1.8)+
+        row(2,201,135,27,pane(5,9))+repeat(2,i=>at(210,171+i*37,
+          rect(0,0,13,15,'side')+rect(2,1,8,12,'shade')+rect(2,1,2,12,'lead')+
+          rect(-1,14,15,2,'light')))+
+        rect(184,236,68,45,'mist')+stone(185,237,66,43,15,7)+
+        rect(204,242,24,39,'paper')+rect(207,245,18,36,'shade')+
+        line('M216 246V280','side',1.6)+line('M216 105V74','edge',1.6)+
+        path('M215 75C212 84 204 89 200 97L204 104L215 94Z','side')+
+        path('M215 75L211 91L204 104L215 94Z','shade')+
+        rect(249,232,42,49,'paper')+rect(249,216,43,16,'glass')+band(247,231,46)+
+        rect(278,249,12,32,'side')+crown(24,281,12)+crown(45,281,9)
     },
     {
       rank:'5', zh:'大芬油画村', en:'Dafen Oil Painting Village', area:'龙岗', district:'Longgang',
-      note:'大芬美术馆的混凝土墙上，倾斜的方窗和壁画错落相间。',
-      detail:'Tilted square windows and murals alternate across the concrete shell of the Dafen Art Museum.',
+      note:'大芬美术馆的长窗旁挂着两列展览海报。清水混凝土墙上的箭头指向右方。',
+      detail:'Two columns of exhibition posters hang beside the long window at Dafen Art Museum. An arrow on the concrete wall points right.',
       art:
-        background([[16,202,46],[53,176,30],[76,190,37],[212,154,30],[244,185,33]])+
-        rect(47,233,205,48,'side')+
-        row(17,49,243,12,pane(11,35,'glass'))+
-        path('M24 183H269V244H24Z','side')+
-        path('M24 181H269V232H24Z')+
-        rect(108,167,133,15,'paper')+
-        line('M108 167H241V181','side',2)+
-        [[52,201,-17],[83,216,12],[109,199,23],[144,210,-11],[171,198,20],[194,216,-18],[219,198,15],[244,213,-7]].map(([x,y,a],i)=>
-          group('translate('+x+' '+y+') rotate('+a+')',
-            rect(-11,-11,22,22,'shade')+rect(-9,-8,20,19,i%3===1?'paper':'glass')+
-            (i%3===1?path('M-8 6L0 -4 5 1 11 -2V11H-8Z','side')+circle(6,-3,3,'shade'):'')+
-            line('M-10 11H11V-9','light',1.6))).join('')+
-        rect(140,236,42,45,'shade')+rect(143,239,38,42,'glass')+
-        repeat(5,i=>rect(144+i*8,240,1.5,41,'paper'))+
-        path('M13 279L144 256V269L70 281H13Z','side')+
-        line('M13 277L144 254','light',3)+
-        repeat(6,i=>at(137-i*3,257+i*4,rect(0,0,51+6*i,4,'mist')+rect(0,2,51+6*i,2,'side')))+
-        crown(31,281,18)+crown(266,281,14)
+        background([[76,139,64],[142,105,48],[199,111,41],[246,151,32]])+
+        [[76,139,5],[142,105,8],[199,111,8],[246,151,5]].map(([x,y,n])=>at(x,y,
+          rect(0,0,15,n*13,'side')+rect(15,0,15,n*13,'paper')+
+          repeat(n,i=>rect(0,4+i*13,15,3,'paper')+rect(2,1+i*13,4,11,'mist')))).join('')+
+        crown(266,253,34)+
+        path('M16 180L51 164L80 170V190H16ZM83 189L111 178L172 188V209H83Z','mist')+
+        path('M16 180L51 164V189H16ZM83 189L111 178V207H83Z','side')+
+        path('M8 177L256 203V275H8Z','side')+
+        group('translate(8 177) skewY(6)',
+          rect(0,0,248,62,'paper')+rect(0,17,103,43,'shade')+rect(0,29,100,31,'glass')+
+          rect(49,27,21,33,'mist')+row(5,4,28,23,rect(0,0,1.4,31,'light'))+
+          rect(102,0,34,60,'shade')+rect(137,0,34,60,'glass')+
+          rect(102,34,34,26,'side')+rect(137,24,34,17,'shade')+
+          path('M137 24L148 9L171 24Z','side')+
+          row(2,105,5,16,rect(0,0,10,2,'paper'))+
+          repeat(4,i=>rect(106,12+i*3,14,1,'paper'))+
+          line('M183 18H218M183 22H209M224 12L235 18L224 24','edge',2.5))+
+        rect(16,253,251,28,'shade')+row(16,18,258,16,pane(14,23,'glass'))+
+        path('M8 236L293 267V281H207L8 258Z','mist')+
+        line('M8 236L293 267','light',5)+line('M8 258L207 280','side',2)+
+        crown(256,278,21)+crown(280,281,14)
     },
     {
       rank:'6', zh:'观澜版画村', en:'Guanlan Printmaking Village', area:'龙华', district:'Longhua',
-      note:'石板路旁是一排灰瓦客家老屋，碉楼的窄窗从屋脊上方露出来。',
-      detail:'A watchtower with narrow windows rises behind a row of tiled Hakka houses along the stone path.',
+      note:'观澜版画村的石坪边，青砖老屋的山墙与门楼交错排开。左边的屋脊后露出一座碉楼。',
+      detail:'Brick gables alternate with tiled entrances along the stone courtyard at Guanlan Printmaking Village. A watchtower peeks above the roofs on the left.',
       art:
-        path('M13 224Q39 219 48 207T94 204Q135 178 169 193T217 178Q238 171 286 193V281H13Z','mist')+
-        crown(55,281,30)+crown(135,281,22)+crown(262,281,23)+
-        rect(157,130,58,151,'glass')+
-        rect(157,130,47,151,'paper')+
-        rect(156,128,60,5,'shade')+
-        rect(154,109,64,19,'side')+
-        rect(152,106,68,4,'paper')+
-        row(6,155,100,11,rect(0,0,7,7,'mist'))+
-        row(5,159,114,12,pane(6,8))+
-        repeat(3,i=>at(166,144+i*27,row(3,0,0,16,pane(7,12))+
-          rect(-9,16,58,2,'mist')))+
-        row(5,28,0,47,
-          rect(0,229,48,52)+rect(0,235,48,5,'side')+
-          rect(1,231,2,50,'side')+
-          path('M-2 235L4 214H43L49 235Z','side')+
-          row(9,5,216,4.5,rect(0,0,1.5,17,'mist'))+
-          rect(3,212,41,3,'shade')+rect(-2,232,51,3,'paper')+
-          rect(16,248,18,33,'shade')+rect(19,251,15,30,'side')+
-          rect(24,251,1.4,30,'edge')+rect(12,246,25,3,'paper')+
-          at(6,250,pane(6,9))+at(38,250,pane(6,9))+lantern(8,235))+
-        crown(26,281,14)+crown(268,281,19)
+        path('M8 210Q37 178 62 206T127 207Q183 173 225 181T292 143V281H8Z','mist')+
+        crown(26,249,29)+crown(239,217,23)+crown(272,203,28)+
+        rect(52,158,38,90,'glass')+rect(52,158,25,90,'paper')+
+        row(3,54,171,8,pane(4,15,'side'))+at(81,176,pane(5,11,'shade'))+
+        path('M51 162V154H61Q66 146 72 154H77Q82 142 87 154H91V162Z','side')+
+        line('M51 160H91M54 155V150M88 155V149','edge',1.6)+
+        // Successive pairs of tiled entrance and gable grow closer to the right.
+        [[10,.49],[44,.61],[86,.77],[139,.98],[207,1.24]].map(([x,s],i)=>
+          group('translate('+x+' 281) scale('+s+')',
+            rect(0,-56,70,56,'paper')+stone(1,-52,68,51,12,6)+
+            rect(0,-7,70,7,'side')+rect(1,-50,3,50,'side')+
+            rect(10,-47,20,47,'mist')+rect(13,-40,15,40,'shade')+
+            rect(15,-38,12,35,'side')+line('M21 -37V-3','edge',1.5)+band(9,-43,22)+
+            path('M-3 -52L4 -69H53L39 -51Z','side')+
+            repeat(9,j=>line('M'+(6+4*j)+' -67l-6 15','paper',1.3))+
+            line('M-3 -52H40M3 -69H54','edge',2)+
+            path('M37 0V-54L53 -68L70 -54V0Z','mist')+
+            line('M38 0V-54L53 -68L69 -54V0','side',2.5)+
+            line('M35 -54L53 -71L72 -54','shade',4)+
+            line('M35 -52L53 -69L72 -52','paper',1.8)+
+            (i===3?at(48,-38,pane(10,13))+lantern(5,-50):
+              rect(44,-42,19,42,'paper')+rect(47,-38,13,38,'shade')+band(45,-42,17)))).join('')+
+        at(52,281,path('M-10 -16H10L7 0H-7Z','shade')+
+          path('M0 -15Q-17 -25 -14 -39Q-2 -36 0 -15Q-8 -40 0 -48Q10 -33 0 -15Q1 -32 15 -35Q16 -22 0 -15Z','side'))
     },
     {
       rank:'7', zh:'南头古城', en:'Nantou Ancient City', area:'南山', district:'Nanshan',
@@ -288,75 +301,105 @@ module.exports = ({path,rect,circle,ellipse,group,repeat,line}) => {
     },
     {
       rank:'9', zh:'大万世居', en:'Dawan Residence', area:'坪山', district:'Pingshan',
-      note:'池塘对岸，大万世居两端的角楼守着长墙。三道门里，正门的瓦脊最高。',
-      detail:'Two corner towers flank the long wall across the pond. Of the three entrances, the middle one has the tallest ridge.',
+      note:'沿着大万世居的外墙望去，正门上方的两层翘檐从长墙的轮廓中探出。',
+      detail:'Looking along the outer wall of Dawan Residence, two tiers of upturned eaves mark the main gate.',
       art:
-        background([[53,179,25],[82,157,18],[104,179,23],[175,173,42],[220,149,19]])+
-        crown(39,264,26)+crown(264,267,22)+
-        rect(63,209,174,30,'mist')+
-        mirror(path('M52 220L61 210H107L117 220Z','side')+
-          row(10,61,211,5,rect(0,0,1.3,9,'light'))+rect(59,207,52,3,'shade'))+
-        rect(31,230,238,51,'paper')+rect(31,260,238,21,'mist')+
-        stone(32,262,236,19,14,6)+
-        mirror(
-          rect(42,219,81,12,'side')+band(41,232,81)+
-          row(5,54,241,14,pane(4,7))+
-          rect(16,193,35,88,'paper')+rect(16,263,35,18,'side')+
-          rect(16,183,35,11,'mist')+band(15,193,37)+
-          rect(14,180,39,3,'shade')+rect(19,177,29,3,'side')+
-          row(3,20,203,10,pane(6,9))+row(2,23,232,16,pane(4,7))+
-          rect(79,240,22,41,'side')+band(77,238,26)+rect(83,251,14,30,'shade')+
-          rect(85,252,12,29,'glass')+rect(85,244,10,4,'paper'))+
-        rect(121,219,58,62,'mist')+roof(110,194,80,25,6)+band(120,224,60)+
-        rect(132,237,36,44,'paper')+rect(136,241,28,40,'shade')+
-        row(2,138,243,13,rect(0,0,12,38,'glass')+circle(6,17,1.6,'paper'))+
-        rect(137,227,26,8,'side')+row(2,127,234,46,lantern(0,0))
+        background([[10,211,31],[44,201,34],[80,185,23]])+
+        crown(19,281,19)+
+        path('M30 238L291 130V281H30Z','side')+
+        path('M30 246L291 163V281H30Z','paper')+
+        path('M30 272L291 246V281H30Z','mist')+
+        line('M30 237L291 129','shade',4)+line('M30 240L291 132','light',1.7)+
+        line('M30 249L291 168','side',2)+
+        [[42,4],[62,5],[127,6],[159,7],[205,9],[263,11]].map(([x,w])=>
+          at(x,256-x*.31,rect(0,-w,w,w,'shade')+rect(-1,-w-1,w+2,2,'paper')+
+            path('M0 0h'+w+'l-2 4H0Z','side'))).join('')+
+        rect(48,255,10,26,'side')+rect(51,259,5,22,'shade')+band(47,254,12)+
+        // Double roof above the recessed gateway, left of the long wall.
+        rect(76,199,42,82,'side')+rect(78,204,35,77,'paper')+
+        roof(70,176,53,18,10)+roof(66,191,60,16,10)+band(75,211,42)+
+        row(2,79,213,29,rect(0,0,4,68,'glass')+rect(-1,56,6,12,'side'))+
+        rect(86,217,19,11,'side')+rect(88,219,15,7,'shade')+
+        path('M87 281V243A9 12 0 0 1 105 243V281Z','side')+
+        rect(89,245,14,36,'shade')+line('M96 246V280','side',1.6)+
+        row(2,83,242,23,rect(0,0,2,29,'shade'))
     },
     {
       rank:'10', zh:'华侨城创意文化园', en:'OCT-LOFT', area:'南山', district:'Nanshan',
-      note:'华侨城创意文化园的旧厂房之间，一座白色外梯在 E6 楼前折返。',
-      detail:'At OCT-LOFT, a white staircase doubles back across the face of the old E6 factory.',
+      note:'2025 年春，华侨城创意文化园南区的旧厂房外墙上，像素拼成的「深圳」嵌在两段拼音之间。',
+      detail:'In spring 2025, the old factory wall at OCT-LOFT spelled out 深圳 in pixels, flanked by SHEN and ZHEN.',
       art:
-        rect(115,141,41,24,'mist')+crown(262,272,24)+
-        rect(23,153,169,128,'mist')+band(22,153,171)+
-        repeat(4,i=>at(30,165+i*30,
-          row(5,0,0,33,rect(0,0,24,19,'glass')+row(3,2,2,7,pane(6,15,'shade'))+
-            rect(0,7,24,1.5,'mist'))+rect(-7,21,169,3,'paper')))+
-        rect(63,155,79,126,'side')+
-        repeat(4,i=>row(2,69,165+30*i,44,pane(17,24,'glass')))+
-        repeat(3,i=>group('translate('+(i%2?149:56)+' '+(273-i*30)+') scale('+(i%2?-1:1)+' 1)',
-          path('M0 0H16L77 -30H93V-21H78L17 8H0Z','shade')+
-          line('M0 -11H16L77 -41H93','paper',1.6)+
-          repeat(10,j=>rect(16+j*6.75,-11-j*3.32,1.5,11,'paper'))+
-          path('M0 -2H16L77 -32H93V-26H78L17 4H0Z','paper')))+
-        row(2,56,178,90,rect(0,0,3,103,'light'))+
-        rect(192,178,78,103,'paper')+band(191,178,80)+
-        line('M223 191H208V212H223M208 201H220M243 191H230V212H243V201H230','shade',3.4)+
-        path('M192 251L219 223H253L227 251Z','mist')+
-        path('M192 251L219 223V251Z','side')+
-        rect(201,252,60,29,'shade')+row(5,205,255,11,pane(9,26,'glass'))+
-        crown(26,281,14)+crown(267,281,19)+crown(252,281,13)
+        background([[19,179,21],[41,171,25],[259,104,25]])+
+        line('M19 179L37 176L41 178V171H66','side',1.4)+
+        rect(7,239,88,42,'side')+row(5,9,245,17,pane(14,33,'glass'))+
+        crown(49,273,41)+crown(18,271,27)+crown(76,269,30)+
+        // The gable and the long eave seen from the tree-lined approach.
+        path('M77 281V212L123 151L294 110V281Z','paper')+
+        path('M77 281V212L123 151L139 152L91 216V281Z','side')+
+        path('M125 152L294 111V126L137 162L91 216L76 212Z','shade')+
+        line('M76 212L123 151L294 110','light',3)+
+        line('M92 216L138 162L294 126','side',2)+
+        line('M91 216V281M136 164V281M181 153V281M239 139V281','side',1,'opacity=".58"')+
+        repeat(6,i=>line('M'+(133+28*i)+' '+(151-6.8*i)+'l8 9','side',1.2))+
+        // Block lettering is drawn as paths so the relief needs no fonts.
+        group('translate(104 229) skewY(-10)',line(
+          'M6 0H0V5H6V10H0M10 0V10M10 5H16M16 0V10M26 0H20V10H26M20 5H25M30 10V0L36 10V0',
+          'shade',2.2,'stroke-linecap="square"'))+
+        group('translate(149 206) skewY(-9)',
+          path('M0 4H3V7H6V11H3V8H0ZM0 14H3V17H6V21H3V18H0ZM0 37V28H3V24H6V31H3V37Z','shade')+
+          path('M8 4H27V12H24V8H11V12H8ZM13 11H16V15H13V18H9V15H13ZM19 11H22V15H26V18H22V15H19Z','shade')+
+          path('M9 21H16V17H20V21H27V25H21V28H24V31H27V36H24V33H21V30H20V40H16V30H15V33H12V36H9V31H12V28H15V25H9Z','shade')+
+          path('M32 11H36V5H40V11H44V15H40V28H44V32H32V28H36V15H32ZM47 2H51V29H48V35H45V39H41V35H44V30H47ZM54 4H58V35H54ZM61 0H65V41H61Z','shade')+
+          rect(13,4,4,4,'side')+rect(16,21,4,4,'side')+rect(36,11,4,4,'side'))+
+        group('translate(224 208) skewY(-10) scale(1.36 1.6)',line(
+          'M0 0H6V3H4V5H2V7H0V10H6M10 0V10M10 5H16M16 0V10M26 0H20V10H26M20 5H25M30 10V0L36 10V0',
+          'shade',2.2,'stroke-linecap="square"'))+
+        rect(90,276,204,5,'side')+row(4,107,273,51,rect(0,0,5,4,'shade'))+
+        crown(12,281,9)+crown(73,281,12)
     },
     {
       rank:'J', zh:'深圳欢乐谷', en:'Shenzhen Happy Valley', area:'南山', district:'Nanshan',
-      note:'雪山飞龙的轨道攀上高坡，再从林梢上方翻转，车厢悬在轨道下。',
-      detail:'The suspended Flying Dragon climbs the lift hill and twists above the treetops, its cars hanging below the rails.',
+      note:'深圳欢乐谷正门的三个大字下，三组雨棚沿着弧形支架向上翘起。',
+      detail:'Three curved canopies sweep up from the entrance to Happy Valley, one beneath each character of its Chinese name.',
       art:
-        path('M10 248Q64 199 85 215Q136 177 164 201T229 195Q248 185 290 210V281H8Z','mist')+
-        [[52,248],[85,224],[120,197],[154,171],[187,145],[213,138],[241,159],[261,208]].map(([x,y])=>
-          rect(x-3,y,6,281-y,'side')+rect(x-2,y,2,281-y,'paper')).join('')+
-        line('M21 276L195 141Q225 119 242 160C260 207 262 257 286 272','side',10)+
-        line('M21 276L195 141Q225 119 242 160C260 207 262 257 286 272','paper',6,'stroke-dasharray="1.8 3.5"')+
-        line('M21 267L189 136','edge',1.8)+
-        group('translate(152 175) rotate(-38)',
-          row(4,0,0,11,rect(0,0,8,13,'shade')+rect(1,2,3,7,'glass')))+
-        [[28,210],[46,169],[78,162],[105,193],[140,237],[171,207],[201,193],[231,220],[268,250]].map(([x,y])=>
-          rect(x-3,y,6,281-y,'glass')+rect(x+2,y,1.5,281-y,'shade')).join('')+
-        ((rail)=>line(rail,'shade',10)+line(rail,'paper',6.5)+
-          line(rail,'edge',5.5,'stroke-dasharray="1.7 4"'))(
-          'M15 272C62 258 113 256 106 198C99 141 23 145 27 205C32 276 120 277 166 213Q208 163 235 229Q244 251 285 254')+
-        [[25,13],[39,13],[57,17],[74,17],[92,10],[107,12],[124,15],[144,10],[163,13],[190,19],[215,12],[236,18],[256,14],[272,15],[280,9]]
-          .map(([x,r])=>crown(x,281,r)).join('')
+        background([[82,211,43],[126,184,20],[183,171,33],[200,195,23]])+
+        // The two turrets frame the signs above the entrance.
+        rect(17,202,111,79,'mist')+
+        path('M11 199L25 177L39 199Z','side')+rect(14,199,22,33,'paper')+
+        row(3,16,201,7,pane(4,9))+band(12,199,26)+
+        rect(14,214,112,9,'side')+row(6,19,226,18,rect(0,0,14,41,'glass','rx="7"'))+
+        path('M188 212L221 182L252 212V281H188Z','paper')+
+        rect(239,180,40,101,'mist')+rect(267,180,12,101,'side')+
+        path('M235 180L258 166L283 180Z','glass')+
+        line('M258 159V166','edge',1.6)+band(237,180,44)+
+        row(3,243,184,12,pane(7,12))+band(237,198,44)+
+        row(3,246,210,12,circle(0,0,4,'shade')+circle(1,0,3,'glass'))+
+        rect(237,233,45,48,'paper')+band(234,234,51)+
+        row(3,241,239,14,pane(10,42,'side'))+
+        // Sign letters and flags descend gently toward the right.
+        repeat(3,i=>at(78+58*i,152+i*5,
+          rect(-2,14,5,86-i*5,'shade')+rect(-.6,14,1.4,82-i*5,'light')+
+          line('M0 -21V-12M0 11V14M-12 13H12','edge',1.4)+path('M0 -20L-10 -13H0Z','side')+
+          group('skewX(-9)',line([
+            'M-12 -7H-4Q-5 3 -12 9M-12 -2L-4 7M3 -10L0 -1M2 -6H12L10 -1M5 -3Q5 6 -2 10M5 0Q7 8 12 10',
+            'M8 -10L-8 -7L-10 0H11M1 -5V10H-3M-5 4L-10 9M6 4L11 9',
+            'M-5 -10L-10 -6M5 -10L10 -6M-12 2L0 -5L12 2M-7 3H7V10H-7Z'
+          ][i],'lead',3.2))))+
+        rect(28,243,190,38,'shade')+
+        row(3,32,250,60,rect(0,0,40,31,'side')+row(3,2,3,12,pane(10,14,'glass'))+
+          rect(0,18,40,3,'paper'))+
+        // Each roof has a pair of upturned fins and a curved truss.
+        repeat(3,i=>at(142-i*60,0,
+          line('M24 216Q65 216 97 279','shade',9)+
+          line('M24 216Q65 216 97 279','paper',5)+
+          line('M24 216Q65 216 97 279','edge',4.5,'stroke-dasharray="2 4"')+
+          group('translate(0 '+(i-1)*2+')',
+            path('M-7 242H20Q55 242 85 204H102Q69 249 26 249H-7Z','shade')+
+            line('M18 242Q55 242 85 204H102','light',2.5)+
+            path('M-7 242Q29 242 61 203H78Q41 250 -7 250Z','glass')+
+            line('M-7 242Q29 242 61 203H102','paper',3.5))+
+          rect(89,273,16,8,'side')))+
+        crown(13,281,11)+crown(284,281,10)
     },
     {
       rank:'Q', zh:'世界之窗', en:'Window of the World', area:'南山', district:'Nanshan',

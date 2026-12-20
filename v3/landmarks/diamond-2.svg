@@ -72,6 +72,60 @@
 <path d="M-35-48Q-43-59-25-65Q-22-81-8-76Q1-86 12-75Q17-75 21-73Q6-71 9-64Q-1-67-8-55Q-26-62-35-48Z" fill="url(#paper)"/>
 <path d="M-23-42Q-13-49-7-44Q-1-54 10-49Q22-61 36-56Q40-31 18-40L5-38Q-3-43-23-42Z" fill="url(#shade)"/>
 </g>
+<g transform="translate(245 245) scale(0.48)">
+<path d="M-3 0Q-7-54 0-105L4-105Q-2-45 3 0Z" fill="url(#shade)"/>
+<path d="M-2 0Q-6-60 1-105Q-2-45 1 0Z" fill="url(#paper)"/>
+<g transform="translate(1 -100)">
+<g transform="scale(-1 1)">
+<path d="M0 1Q9-37 38-26L24-20 20-22 19-17 12-14Z" fill="url(#side)"/>
+<path d="M0 1Q27-15 45 12L33 7 27 1 28 7 18 5 11 1 10 5Z" fill="url(#shade)"/>
+<path d="M0 0Q30 5 20 32L14 21 12 14 10 18Z" fill="url(#side)"/>
+<path d="M0 0Q18-7 41 9" fill="none" stroke="#f8f7f5" stroke-width="2"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M0 1Q9-37 38-26L24-20 20-22 19-17 12-14Z" fill="url(#side)"/>
+<path d="M0 1Q27-15 45 12L33 7 27 1 28 7 18 5 11 1 10 5Z" fill="url(#shade)"/>
+<path d="M0 0Q30 5 20 32L14 21 12 14 10 18Z" fill="url(#side)"/>
+<path d="M0 0Q18-7 41 9" fill="none" stroke="#f8f7f5" stroke-width="2"/>
+</g>
+</g>
+</g>
+<g transform="translate(270 245) scale(0.63)">
+<path d="M-3 0Q-7-54 0-105L4-105Q-2-45 3 0Z" fill="url(#shade)"/>
+<path d="M-2 0Q-6-60 1-105Q-2-45 1 0Z" fill="url(#paper)"/>
+<g transform="translate(1 -100)">
+<g transform="scale(-1 1)">
+<path d="M0 1Q9-37 38-26L24-20 20-22 19-17 12-14Z" fill="url(#side)"/>
+<path d="M0 1Q27-15 45 12L33 7 27 1 28 7 18 5 11 1 10 5Z" fill="url(#shade)"/>
+<path d="M0 0Q30 5 20 32L14 21 12 14 10 18Z" fill="url(#side)"/>
+<path d="M0 0Q18-7 41 9" fill="none" stroke="#f8f7f5" stroke-width="2"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M0 1Q9-37 38-26L24-20 20-22 19-17 12-14Z" fill="url(#side)"/>
+<path d="M0 1Q27-15 45 12L33 7 27 1 28 7 18 5 11 1 10 5Z" fill="url(#shade)"/>
+<path d="M0 0Q30 5 20 32L14 21 12 14 10 18Z" fill="url(#side)"/>
+<path d="M0 0Q18-7 41 9" fill="none" stroke="#f8f7f5" stroke-width="2"/>
+</g>
+</g>
+</g>
+<g transform="translate(294 245) scale(0.54)">
+<path d="M-3 0Q-7-54 0-105L4-105Q-2-45 3 0Z" fill="url(#shade)"/>
+<path d="M-2 0Q-6-60 1-105Q-2-45 1 0Z" fill="url(#paper)"/>
+<g transform="translate(1 -100)">
+<g transform="scale(-1 1)">
+<path d="M0 1Q9-37 38-26L24-20 20-22 19-17 12-14Z" fill="url(#side)"/>
+<path d="M0 1Q27-15 45 12L33 7 27 1 28 7 18 5 11 1 10 5Z" fill="url(#shade)"/>
+<path d="M0 0Q30 5 20 32L14 21 12 14 10 18Z" fill="url(#side)"/>
+<path d="M0 0Q18-7 41 9" fill="none" stroke="#f8f7f5" stroke-width="2"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M0 1Q9-37 38-26L24-20 20-22 19-17 12-14Z" fill="url(#side)"/>
+<path d="M0 1Q27-15 45 12L33 7 27 1 28 7 18 5 11 1 10 5Z" fill="url(#shade)"/>
+<path d="M0 0Q30 5 20 32L14 21 12 14 10 18Z" fill="url(#side)"/>
+<path d="M0 0Q18-7 41 9" fill="none" stroke="#f8f7f5" stroke-width="2"/>
+</g>
+</g>
+</g>
 <g transform="translate(117 248) scale(0.64)">
 <path d="M-34 0V-13Q-34-22-24-23Q-19-36-4-31Q4-46 19-38Q27-35 26-26Q39-26 41-15L45-15V0Z" fill="url(#mist)"/>
 <path d="M-34 0V-9Q-29-17-22-15Q-20-25-11-22Q-4-32 5-24Q15-26 17-18Q35-22 38 0Z" fill="url(#side)"/>

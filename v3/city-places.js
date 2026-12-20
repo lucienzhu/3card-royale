@@ -1,7 +1,7 @@
 // One entry per physical face, in SZLandmarks order. Keep the destination
 // (GCJ-02 for Amap) separate from the pin (WGS84 for the local map).
 // Source keys after each record: Amap place ID or OpenStreetMap way/node.
-// The second key identifies a distinct landmark when routing to an entrance.
+// Second keys identify a separate landmark or a geotagged Commons photo.
 window.SZCityPlaces = [
   {lng:113.908482,lat:22.471806,to:[113.913338,22.468754],zh:"蛇口国际邮轮母港",en:"Shekou Cruise Homeport"}, // 0 · B0J2OUIRB6
   {lng:114.278378,lat:22.570246,to:[114.278706,22.585298],zh:"盐田海鲜食街",en:"Yantian Seafood Street"}, // 1 · BZ7KPF006O / B02F38I837
@@ -18,13 +18,13 @@ window.SZCityPlaces = [
   {lng:114.049834,lat:22.537112,to:[114.054944,22.534389],zh:"平安金融中心云际观光层入口",en:"Free Sky Observation Deck Entrance"}, // 12 · B0JRHUCRK2
   {lng:114.113906,lat:22.547880,to:[114.119005,22.545190],zh:"东门商业步行街",en:"Dongmen Pedestrian Street"}, // 13 · B02F37UMEK
   {lng:114.226904,lat:22.548407,to:[114.231745,22.545548],zh:"中英街关口",en:"Chung Ying Street checkpoint"}, // 14 · B0FFFFATW2
-  {lng:114.097188,lat:22.662630,to:[114.102316,22.659965],zh:"华侨城甘坑古镇北门",en:"Gankeng Ancient Town · North Gate"}, // 15 · B0FFK9ULEZ
+  {lng:114.099381,lat:22.659100,to:[114.102316,22.659965],zh:"华侨城甘坑古镇北门",en:"Gankeng Ancient Town · North Gate"}, // 15 · B0FFK9ULEZ / Gankeng Historic Hakka Town (Shenzhen) 08.jpg
   {lng:114.131673,lat:22.610854,to:[114.136742,22.608150],zh:"大芬油画村1号门",en:"Dafen Oil Painting Village · Gate 1"}, // 16 · B02F37VM2E
   {lng:114.085668,lat:22.744566,to:[114.094559,22.745812],zh:"观澜版画村东1门",en:"Guanlan Printmaking Village · East Gate 1"}, // 17 · B0HRV7ZLK9 / B0FFJRT1JM
   {lng:113.915635,lat:22.544838,to:[113.920495,22.541792],zh:"南头古城南门",en:"Nantou Ancient City · South Gate"}, // 18 · B02F38NJKL
   {lng:114.508882,lat:22.596958,to:[114.513543,22.594059],zh:"大鹏所城南门",en:"Dapeng Fortress · South Gate"}, // 19 · B02F37VP4B
   {lng:114.337904,lat:22.683948,to:[114.342815,22.681227],zh:"大万世居",en:"Dawan Residence"}, // 20 · B02F37VFYL
-  {lng:113.988499,lat:22.540236,to:[113.993477,22.537349],zh:"华侨城创意文化园",en:"OCT-LOFT"}, // 21 · B02F37UD4F
+  {lng:113.988525,lat:22.539753,to:[113.993477,22.537349],zh:"华侨城创意文化园",en:"OCT-LOFT"}, // 21 · B02F37UD4F / OCT LOFT, SHENZHEN (24).jpg
   {lng:113.973920,lat:22.541596,to:[113.978862,22.538666],zh:"深圳欢乐谷大门",en:"Happy Valley · Main Gate"}, // 22 · B02F37U8KO
   {lng:113.970359,lat:22.538452,to:[113.975293,22.535511],zh:"世界之窗入口",en:"Window of the World · Entrance"}, // 23 · B0FFK8V4VO
   {lng:113.912042,lat:22.486521,to:[113.916898,22.483471],zh:"海上世界明华轮",en:"Minghua at Sea World"}, // 24 · B02F38M9ME
@@ -44,16 +44,16 @@ window.SZCityPlaces = [
   {lng:113.941608,lat:22.517882,to:[113.946487,22.514871],zh:"中国华润大厦",en:"China Resources Tower"}, // 38 · B0FFHUMTDA
   {lng:114.054793,lat:22.552135,to:[114.055768,22.548946],zh:"莲花山公园南门",en:"Lianhua Hill Park South Gate"}, // 39 · B02F37UEYX / B02F38OXYB
   {lng:114.095935,lat:22.546325,to:[114.101056,22.543644],zh:"荔枝公园西门",en:"Lizhi Park West Gate"}, // 40 · B02F37UD1K
-  {lng:114.115295,lat:22.568501,to:[114.120735,22.562873],zh:"洪湖公园东门",en:"Honghu Park East Gate"}, // 41 · B02F37VHRI / B02F300190
+  {lng:114.113808,lat:22.563033,to:[114.120735,22.562873],zh:"洪湖公园东门",en:"Honghu Park East Gate"}, // 41 · B02F37VHRI / HONGHU PARK, SHENZHEN (89).jpg
   {lng:113.946433,lat:22.513280,to:[113.946065,22.511633],zh:"深圳人才公园西门",en:"Shenzhen Talent Park West Gate"}, // 42 · B0FFITA9XG / W736632011
-  {lng:114.169865,lat:22.579250,to:[114.168404,22.568352],zh:"仙湖植物园总站",en:"Fairy Lake Botanical Garden Bus Terminal"}, // 43 · BV10405156 / B02F37T4NJ
+  {lng:114.165550,lat:22.578639,to:[114.168404,22.568352],zh:"仙湖植物园总站",en:"Fairy Lake Botanical Garden Bus Terminal"}, // 43 · BV10405156 / Lake Xian in Shenzhen.jpg
   {lng:114.188793,lat:22.570999,to:[114.195839,22.589735],zh:"梧桐山风景名胜区北门",en:"Wutong Mountain North Gate"}, // 44 · B02F37VMLK / W275168893
-  {lng:114.034560,lat:22.512030,to:[114.039199,22.515098],zh:"福田红树林生态公园西北门",en:"Futian Mangrove Ecological Park NW Gate"}, // 45 · B0FFKV2FCP / B0FFGJP58W
-  {lng:113.966112,lat:22.748597,to:[113.954259,22.747402],zh:"光明虹桥公园北门",en:"Hongqiao Park North Gate"}, // 46 · B0LBS5O1ZZ / B0KRKL7VYZ
+  {lng:113.828999,lat:22.596485,to:[113.833999,22.593516],zh:"宝安西湾红树林公园",en:"Bao’an Xiwan Mangrove Park"}, // 45 · B0FFG7LLXC
+  {lng:113.952016,lat:22.748357,to:[113.954259,22.747402],zh:"光明虹桥公园北门",en:"Hongqiao Park North Gate"}, // 46 · B0LBS5O1ZZ / Hongqiao Park, Guangming District, Shenzhen - 20251213 - 5.jpg
   {lng:114.303971,lat:22.597554,to:[114.308826,22.594753],zh:"大梅沙海滨公园西北门",en:"Dameisha Beach Park NW Gate"}, // 47 · B0HBGZDS9L
   {lng:114.605219,lat:22.543689,to:[114.571177,22.544965],zh:"杨梅坑",en:"Yangmeikeng",
     approach:["先到杨梅坑，再前往鹿嘴山庄美人鱼洞","From Yangmeikeng, continue to Mermaid Cave at Luzui Resort."]}, // 48 · B0FFFRCZ8O / N12891857676
-  {lng:114.505004,lat:22.591066,to:[114.509678,22.588178],zh:"较场尾",en:"Jiaochangwei"}, // 49 · B02F37U4MG
+  {lng:114.529662,lat:22.475539,to:[114.534248,22.472576],zh:"西涌沙滩",en:"Xichong Beach"}, // 49 · B0H0A6QG8V
   {lng:114.543836,lat:22.525044,to:[114.531016,22.528997],zh:"深圳大鹏半岛国家地质公园博物馆",en:"Dapeng Peninsula Geopark Museum"}, // 50 · B02F38J2NO / 117851225.html
-  {lng:113.967040,lat:22.521839,to:[113.971965,22.518888],zh:"深圳湾公园白鹭坡书吧",en:"Bailupo Book Bar, Shenzhen Bay Park"}, // 51 · B0J0XZH780
+  {lng:113.928055,lat:22.480606,to:[113.932914,22.477566],zh:"深圳湾公园灯塔纪念台地",en:"Lighthouse Terrace, Shenzhen Bay Park"}, // 51 · B0FFL3F47C
 ];
