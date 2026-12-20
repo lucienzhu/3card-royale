@@ -239,25 +239,7 @@ window.SZCityMap=function(options){
     const figure=document.createElement('figure');
     figure.className='map-photo';
     const label=photo.caption?t(...photo.caption):name(place);
-    // Where an exact view is available only on the original site, identify
-    // it first. Never present a nearby attraction as the scene on the card.
-    let parent=selection;
-    if(photo.reference){
-      const ref=photo.reference;
-      const link=photoLink(ref.url,t('牌面取景','Card scene')+' · '+t(...ref.scene));
-      link.className='text-link map-reference';
-      link.insertAdjacentHTML('beforeend',icon('upRight'));
-      selection.append(link);
-      if(ref.alternate){
-        parent=document.createElement('details');
-        parent.className='map-alternate';
-        const summary=document.createElement('summary');
-        summary.textContent=t('另一个视角','Another view')+' · '+label;
-        parent.append(summary);
-        selection.append(parent);
-      }
-    }
-    parent.append(figure);
+    selection.append(figure);
     function fallback(url,label){
       const link=photoLink(url,label);
       link.className='text-link';
@@ -269,6 +251,7 @@ window.SZCityMap=function(options){
       'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(photo.title.replaceAll(' ','_'));
     const [,type,version]=photo.license.split(' ');
     const license=unsplash?'https://unsplash.com/license':
+      photo.license==='Public domain'?'https://creativecommons.org/publicdomain/mark/1.0/':
       'https://creativecommons.org/'+(type?'licenses/'+type.toLowerCase()+'/'+version+'/':'publicdomain/zero/1.0/');
     const caption=document.createElement('figcaption');
     const credit=photoLink(source,photo.author);
@@ -276,7 +259,7 @@ window.SZCityMap=function(options){
     caption.append(credit,' · ',photoLink(license,photo.license));
     // Name the precise viewpoint when it differs from the card (e.g. the
     // Geopark Museum at the foot of Mount Qiniang).
-    if(photo.caption&&!photo.reference?.alternate){
+    if(photo.caption){
       const scene=document.createElement('span');
       scene.textContent=label;
       caption.prepend(scene);

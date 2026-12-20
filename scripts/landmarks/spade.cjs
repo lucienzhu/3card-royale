@@ -112,23 +112,37 @@ module.exports=({path,rect,circle,group,repeat,line})=>{
       rect(68,270,109,11,'shade')+rect(72,268,101,3,'paper')+bars(75,273,96,7,17)+
       district([[180,252,25,-3],[206,243,12],[242,231,27,-6],[270,257,30]],.92)+
       grove(0,6,.94)+grove(175,11,1.24)+grove(286,3,.8)),
-    place('2','蛇口邮轮母港','Shekou Cruise Homeport','南山','候船楼的屋面像船首推开的水波，沿码头一层层展开。','The overlapping roofs of the terminal spread along the quay like a bow wave.',
-      ridge('M0 211Q23 203 43 215L75 198L88 205L118 190L175 215L238 201L300 222')+
-      district([[155,185,20,5],[181,194,14],[220,167,21],[242,184,13],[263,198,16],[289,188,11]],.42)+
-      // Ship in profile behind the pier.
-      path('M0 253H124L161 235L143 274H0Z','shade')+
-      path('M0 187H70L78 196H100L115 222L137 233L131 250H0Z','paper')+
-      path('M22 187L17 165H36L43 187Z','side')+rect(17,165,20,5,'shade')+
-      line('M73 195V164M68 172H78M65 178H81M73 165L91 195','edge',1.3)+circle(53,182,6,'glass')+
-      repeat(5,i=>rect(0,199+i*8,95+i*4,3.4,'side')+bars(6,198+i*8,85+i*4,5,10,'light',1.5))+
-      // Staggered stainless roof edges and triangulated glazing.
-      path('M84 251Q133 189 206 200Q260 208 300 228V276H84Z','glass')+
-      repeat(11,i=>line(`M${91+i*20} 271l10 -43 10 43`,'paper',1.6))+
-      path('M71 254Q122 187 197 196T300 218V233Q193 185 71 264Z','side')+
-      path('M71 254Q129 173 217 200T300 218V223Q169 167 71 257Z','paper')+
-      path('M113 270Q180 203 244 228L300 243V250Q202 222 113 274Z','shade')+
-      path('M108 271Q183 193 259 228L300 243V247Q208 206 108 273Z','paper')+
-      line('M84 264H300','light',2)+rect(66,274,234,7,'side')+rect(63,272,237,3,'light')),
+    place('2','蛇口邮轮母港','Shekou Cruise Homeport','南山','从海上望去，候船楼的玻璃幕墙沿码头缓缓升起，在最高处折出一道斜脊。','Seen from the water, the glass facade rises in a long curve and folds into a sharp ridge above the quay.',
+      // The quay seen from the ferry, with the tall fold just right of centre.
+      // https://commons.wikimedia.org/wiki/File:Shekou_Cruise_Center_15.jpg
+      district([[0,186,16,-8],[16,204,16,-7],[32,187,22,-9],[54,217,13],[68,202,20],[90,225,19],[219,229,14],[239,211,9],[253,208,13]],.52)+
+      line('M48 187V178M39 180L76 175M68 203V196M64 198L90 194','side',1.1)+
+      // The screen follows the same fold as the glazing. Compress its cells
+      // on the receding face and let the long low wing cut across it.
+      '<defs><pattern id="quay" patternUnits="userSpaceOnUse" width="25" height="22">'+
+        line('M0 5L7 0L15 3L19 0M0 17L7 22L11 14L5 10L0 12M7 0L5 10M15 3L11 14L20 15L25 17M20 15L19 8L25 5M19 8L15 3M19 8L25 12M19 22L20 15','paper',1.7)+
+      '</pattern><pattern id="return" href="#quay" patternTransform="translate(158 190) skewY(25) scale(.62 1)"/></defs>'+
+      path('M29 260C47 239 56 247 82 233S118 226 141 210Q155 201 163 199L202 251V274H29Z','alloy')+
+      path('M163 199C179 215 176 221 188 229L204 251V272H161Z','shade')+
+      path('M29 260C47 239 56 247 82 233S118 226 141 210Q155 201 163 199L161 268H29Z','url(#quay)')+
+      path('M163 199C179 215 176 221 188 229L204 251V272H161Z','url(#return)')+
+      line('M29 260C47 239 56 247 82 233S118 226 141 210Q155 201 163 199C179 215 176 221 188 229L204 251','edge',1.6)+
+      line('M163 201L161 264','paper',1.4)+
+      rect(174,264,113,10,'mist')+
+      repeat(8,i=>rect(177+15*i,265,5,10,'shade'))+
+      path('M180 246L286 239V266H180Z','side')+
+      path('M188 249L286 244V247L188 252ZM197 258L286 254V257L197 261Z','shade')+
+      path('M174 266V254Q197 243 222 252L271 264Z','glass')+
+      path('M174 266V254Q197 243 222 252L271 264Z','url(#quay)')+
+      line('M174 266H286','paper',1.8)+
+      path('M0 263L156 257V274H0Z','side')+bars(4,263,150,10,21,'paper',1.4)+
+      line('M0 262L156 256M181 245L287 238','paper',2.2)+
+      repeat(2,i=>at(56+61*i,275,
+        rect(0,-14,35,4,'paper')+rect(0,-10,35,2,'shade')+
+        rect(1,-19,4,19,'paper')+rect(31,-19,4,19,'paper')+
+        line('M2 0L8 -10L17 -1L26 -10L33 0M3 -18L13 -14M33 -18L25 -14','light',1.3)))+
+      rect(0,274,300,7,'side')+line('M0 274H300','light',2)+
+      repeat(16,i=>rect(5+19*i,275,4,6,'shade'))),
     place('3','盐田港','Yantian Port','盐田','群山和货轮之间，岸桥的悬臂沿着码头平行伸出。','A line of crane booms reaches over the ship, with the hills of Yantian behind.',
       ridge('M0 190L31 181L43 187L79 163L105 171L149 150L198 175L231 164L260 155L300 182')+
       quiet(path('M0 218L54 185L88 196L142 180L170 198L202 177L300 203V277H0Z','side'),.48)+
@@ -164,35 +178,41 @@ module.exports=({path,rect,circle,group,repeat,line})=>{
       line(t3.edge(45),'light',2)+
       rect(56,258,189,23,'side')+bars(60,259,180,21,15)+
       rect(43,255,215,6,'paper')+line('M43 261H258','shade',1.4)),
-    place('5','比亚迪六角大楼','BYD Hexagon','坪山','坪山的比亚迪总部高六层。从上方看，环绕中庭的楼体像一枚六角螺帽。','In Pingshan, six floors wrap around the courtyard at BYD headquarters. Seen from above, the building takes the shape of a hex nut.',
-      ridge('M0 188Q22 168 54 182L89 168L136 191L187 165L214 171L239 159L272 173L300 160')+
-      district([[0,203,33],[30,192,12],[241,182,28,-5],[273,196,27]],.52)+
-      // A shallow parallel projection reveals the six sides and open court.
-      path('M14 205L82 166H218L286 205L218 245H82Z','side')+
-      path('M32 205L91 171H209L268 205V214L209 248H91L32 214Z','shade')+
-      path('M32 199L91 165H209L268 199V205L209 239H91L32 205Z','alloy')+
-      path('M32 199L91 165H209L268 199L209 233H91Z','paper')+
-      line('M32 199L91 233H209L268 199M91 165L119 188M209 165L181 188','light',2.2)+
-      path('M67 205L109 182H191L233 205L191 228H109Z','shade')+
-      line('M67 205L109 182H191L233 205M71 209L109 187H191L229 209','paper',1.7)+
-      bars(110,184,80,22,12,'side',1.5)+
-      path('M76 212L113 196H187L224 212L188 228H112Z','mist')+
-      path('M89 211L119 201H181L211 211L181 221H119Z','paper')+
-      path('M89 211L119 221H181L211 211V216L181 227H119L89 216Z','side')+
-      path('M126 207A24 18 0 0 1 174 207Q150 212 126 207Z','alloy')+
-      path('M129 205Q131 191 149 190Q137 194 136 205Z','light')+
-      line('M126 207Q150 212 174 207M150 210V221','edge',1.3)+
+    place('5','比亚迪六角大楼','BYD Hexagon','坪山','沿宽阔的石阶抬头看，两根圆柱托起门廊，微翘的檐角衬着整面玻璃幕墙。','Broad steps lead to a pair of round columns at the entrance to BYD’s Hexagon. The eaves turn up gently against a wall of glass.',
+      // Front elevation from the forecourt, with the canopy projecting
+      // beyond the glass and a second flight of steps between the plinths.
+      // https://commons.wikimedia.org/wiki/File:BYD_Company_Limited_headquarters_02.png
+      rect(0,159,300,117,'glass')+bands(0,160,300,100,9,'paper',1.2)+
       repeat(2,i=>group(i?'translate(300 0) scale(-1 1)':'',
-        path('M13 205L82 245V278L13 239Z','alloy')+
-        repeat(6,j=>line(`M13 ${205+j*5.7}l69 40`,'paper',2))+
-        repeat(7,j=>line(`M${17+j*9.8} ${208+j*5.7}v31`,'paper',1.1))+
-        path('M12 205L82 164H150V167H82L19 205L84 242L82 246Z','light')+
-        line('M84 167L108 181M84 244L108 228M18 205H66','light',2.2)))+
-      rect(82,243,136,36,'glass')+bands(82,244,136,29,6,'light',2.2)+
-      bars(83,243,134,35,17,'paper',1.8)+
-      rect(115,260,70,20,'shade')+bars(119,261,62,19,7)+
-      path('M120 258H180L199 268H101Z','paper')+rect(101,268,98,3,'side')+
-      grove(1,9,1.24)+grove(216,9,1.15)+palm(50,37)+palm(244,42)),
+        path('M9 159H22L16 263H2Z','side')+
+        repeat(17,j=>line('M'+(5+j*8.8)+' 159l'+(j*.5-8)+' 106','paper',1.35))))+
+      line('M0 159H300','edge',1.6)+
+      rect(61,202,178,56,'alloy')+bars(67,202,166,50,15,'paper',1.25)+
+      line('M62 222H238','side',1.8)+rect(95,230,110,25,'shade')+
+      rect(99,235,102,20,'glass')+rect(135,235,30,18,'alloy')+bars(102,235,96,18,7,'paper',1.6)+
+      path('M30 183H270L232 204H68Z','shade')+
+      path('M54 180H246L224 194H76Z','alloy')+
+      // A shallow bow across the fascia, with stepped returns at each end.
+      path('M30 176Q62 175 67 169V165Q150 174 233 165V169Q238 175 270 176V185Q232 185 230 177Q150 186 70 177Q68 185 30 185Z','paper')+
+      quiet(repeat(15,i=>line('M'+(73+11*i)+' '+(170-.08*(i-7)**2)+'v8','side',.9)),.65)+
+      line('M30 184Q68 183 68 175Q150 183 232 175Q232 183 270 184','edge',1.55)+
+      line('M67 165Q150 174 233 165','light',1.8)+
+      repeat(2,i=>group(i?'translate(300 0) scale(-1 1)':'',
+        line('M67 168V175Q66 182 31 183','light',1.5)+
+        path('M81 188H92L90 254H78Z','flank')+line('M83 190L80 253','paper',1.5)+
+        rect(80,187,13,3,'shade','rx="1.5"')+rect(77,250,14,5,'shade')+
+        path('M0 251Q13 241 35 247Q62 243 81 255V281H0Z','mist')+
+        path('M0 260L38 252L69 255V273L0 281Z','side')+
+        path('M0 256Q29 247 73 253L64 259L0 266Z','paper')+
+        at(31,244,rect(-1,-17,2,25,'shade')+
+          path('M-15 -5Q-22 -13 -13 -21Q-11 -33 -1 -32Q13 -33 13 -23Q23 -18 16 -7Q13 3 4 1Q-8 4 -15 -5Z','side')+
+          path('M-15 -5Q-22 -13 -13 -21Q-11 -33 -1 -32Q13 -33 13 -23Q0 -23 -3 -13Q-14 -15 -15 -5Z','paper'))+
+        rect(70,252,18,7,'side')+rect(69,251,20,2,'paper')+
+        path('M74 250V244Q73 237 78 237Q84 237 83 244L86 250Z','alloy')))+
+      path('M96 253H204L215 263H251L269 281H31L49 263H85Z','side')+
+      repeat(4,i=>line('M'+(96-i*3)+' '+(253+i*3)+'H'+(204+i*3),'paper',1.45))+
+      repeat(6,i=>line('M'+(49-i*3.5)+' '+(264+i*3)+'H'+(251+i*3.5),'paper',1.5))+
+      line('M31 280L48 263H84L95 253M205 253L216 263H252L269 280','light',2.4)),
     place('6','深圳湾大桥','Shenzhen Bay Bridge','南山','海平线上，倾斜的独塔把两组拉索撑成一面风帆。','The leaning pylon and two fans of cables describe a sail above the bay.',
       ridge('M0 228L31 215L55 220L93 196L120 199L178 223L201 202L218 210L260 193L289 206L300 205')+
       district([[0,235,30],[36,225,12],[51,223,12],[78,231,40],[150,239,62],[231,213,14],[247,221,10],[279,232,20]],.48)+

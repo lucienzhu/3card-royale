@@ -348,7 +348,8 @@ async function resumeAndExplore(p){
   // Search both the place on the map and the building pictured on the card.
   for(const [term,title] of [['BYD','比亚迪六角大楼'],['腾云中心','腾讯企鹅岛'],['DJI','大疆天空之城'],
     ['华强北','华强北·赛格广场'],['摩天轮','欢乐港湾·湾区之光'],['古代艺术馆','深圳博物馆同心路馆'],
-    ['Jiaochangwei','较场尾'],['春笋','华润大厦'],['深圳美术馆','深圳文化新两馆'],
+    ['Xichong Beach','西涌沙滩'],['灯塔纪念台地','深圳湾公园'],['深圳墙','华侨城创意文化园'],
+    ['甘坑碉楼','甘坑古镇'],['观海栈桥','西湾红树林公园'],['欢乐谷正门','深圳欢乐谷'],['春笋','华润大厦'],['深圳美术馆','深圳文化新两馆'],
     ['图书馆北馆','深圳文化新两馆'],['侗寨鼓楼','锦绣中华民俗村']]){
     await p.fill('#place-input',term);
     assert.deepEqual(await p.locator('#place-list [role=option] > span:last-of-type').allTextContents(),[title],term);
