@@ -37,7 +37,7 @@ window.SZCityPlaces = [
   {lng:114.017599,lat:22.627052,to:[114.022655,22.624262],zh:"深圳图书馆北馆",en:"Shenzhen Library North"}, // 31 · B0FFMCOHYV
   {lng:113.981825,lat:22.535895,to:[113.986786,22.532987],zh:"锦绣中华民俗村(北门)",en:"Splendid China North Gate"}, // 32 · B02F38SN3R
   {lng:114.096110,lat:22.545290,to:[114.101231,22.542609],zh:"深圳博物馆同心路馆(古代艺术馆)",en:"Shenzhen Museum, Tongxin Road"}, // 33 · B0FFHGNSHO
-  {lng:114.341014,lat:22.708388,to:[114.345931,22.705678],zh:"坪山大剧院(公交站)",en:"Pingshan Theater Bus Stop"}, // 34 · BV11463334
+  {lng:113.933960,lat:22.519410,to:[113.938915,22.516344],zh:"深圳保利剧院",en:"Shenzhen Poly Theater"}, // 34 · B02F37U61I / W235150407
   {lng:114.554828,lat:22.482734,to:[114.551217,22.483071],zh:"西涌旅游度假区P7停车场",en:"Xichong P7 · Observatory Shuttle"}, // 35 · B0FFMB8W4D / B0FFH20CCU
   {lng:113.938976,lat:22.773760,to:[113.943868,22.770793],zh:"深圳科学技术馆(南门)",en:"Shenzhen Science & Technology Museum · South Gate"}, // 36 · B0LBGC60M8
   {lng:114.054494,lat:22.544239,to:[114.059610,22.541525],zh:"市民广场",en:"Civic Square"}, // 37 · B02F37UAJD
@@ -51,7 +51,8 @@ window.SZCityPlaces = [
   {lng:114.034560,lat:22.512030,to:[114.039199,22.515098],zh:"福田红树林生态公园西北门",en:"Futian Mangrove Ecological Park NW Gate"}, // 45 · B0FFKV2FCP / B0FFGJP58W
   {lng:113.966112,lat:22.748597,to:[113.954259,22.747402],zh:"光明虹桥公园北门",en:"Hongqiao Park North Gate"}, // 46 · B0LBS5O1ZZ / B0KRKL7VYZ
   {lng:114.303971,lat:22.597554,to:[114.308826,22.594753],zh:"大梅沙海滨公园西北门",en:"Dameisha Beach Park NW Gate"}, // 47 · B0HBGZDS9L
-  {lng:114.605219,lat:22.543689,to:[114.571177,22.544965],zh:"杨梅坑",en:"Yangmeikeng"}, // 48 · B0FFFRCZ8O / N12891857676
+  {lng:114.605219,lat:22.543689,to:[114.571177,22.544965],zh:"杨梅坑",en:"Yangmeikeng",
+    approach:["先到杨梅坑，再前往鹿嘴山庄美人鱼洞","From Yangmeikeng, continue to Mermaid Cave at Luzui Resort."]}, // 48 · B0FFFRCZ8O / N12891857676
   {lng:114.505004,lat:22.591066,to:[114.509678,22.588178],zh:"较场尾",en:"Jiaochangwei"}, // 49 · B02F37U4MG
   {lng:114.543836,lat:22.525044,to:[114.531016,22.528997],zh:"深圳大鹏半岛国家地质公园博物馆",en:"Dapeng Peninsula Geopark Museum"}, // 50 · B02F38J2NO / 117851225.html
   {lng:113.967040,lat:22.521839,to:[113.971965,22.518888],zh:"深圳湾公园白鹭坡书吧",en:"Bailupo Book Bar, Shenzhen Bay Park"}, // 51 · B0J0XZH780

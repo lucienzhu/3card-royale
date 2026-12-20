@@ -24,8 +24,8 @@
 // 8  https://www.szjxzh.com.cn/minsufengqing/minsucunzhai/index.html?type=268
 // 9  https://www.shenzhenmuseum.com/exhibition
 //    https://commons.wikimedia.org/wiki/File:Shenzhen_Museum1.JPG
-// 10 https://www.eyeshenzhen.com/content/2024-12/18/content_31397717.htm
-//    https://www.trueart.com/news/384573.html
+// 10 https://www.szns.gov.cn/english/living/recreation/culturalvenues/content/post_12936591.html
+//    https://commons.wikimedia.org/wiki/File:Poly_Theatre,_Shenzhen.jpg
 // J  https://www.cenbaike.com/changshi/aL8VYagjdy.html
 //    https://weather.sz.gov.cn/qixiangfuwu/kepufuwu/kepujidi/shenzhenshitianwentai/content/post_3562614.html
 // Q  https://hypebeast.com/zh/2025/5/zaha-hadid-architects-shenzhen-science-and-technology-museum-opening-announcement
@@ -58,6 +58,7 @@ module.exports = ({path, rect, group, repeat, line}) => {
   const cocoon='M16 256C17 207 72 188 150 188S283 207 284 256L272 270H28Z';
   const crystal='M16 235L37 206L48 214L79 180L98 192L123 168L150 187L177 168L202 192L221 180L252 214L263 206L284 235L267 267H33Z';
   const shell='M22 210L112 159Q151 171 189 176L246 167L286 210L252 267H61Z';
+  const foyer='M0 228C60 129 240 129 300 228V275H0Z';
   const strings='M43 189L76 170L108 182L144 160L170 183L211 157L251 198V267H43Z';
   const screen=(name,x,y,w,h,rows,cols,closed=false)=>{
     // Longhua's two cultural buildings share a woven spindle-shaped stone screen.
@@ -311,28 +312,33 @@ module.exports = ({path, rect, group, repeat, line}) => {
         rect(0,263,88,3,'mist')+rect(212,263,88,3,'mist')
     },
     {
-      rank:'10', zh:'坪山大剧院', en:'Pingshan Theater', area:'坪山', district:'Pingshan',
-      note:'在水平折板的下方，宽阔台阶通向玻璃门厅，侧面坡道沿绿地折返。',
-      detail:'Broad steps reach the glass lobby beneath folded horizontal screens. A switchback path climbs the garden beside it.',
+      rank:'10', zh:'深圳保利剧院', en:'Shenzhen Poly Theater', area:'南山', district:'Nanshan',
+      note:'弧形金属屋檐环抱玻璃幕墙，正门上方的雨棚从弧线下平伸出来。',
+      detail:'A broad metal arch frames the glass facade. A flat canopy projects over the main entrance.',
       art:
-        path('M5 281V249Q67 220 126 249H183Q249 213 295 228V281Z','mist')+
-        rect(54,155,80,67,'mist')+rect(137,143,57,39,'side')+
-        courses(137,146,57,4,7,'light',1.5)+
-        band(49,208,204,73,19,'glass','paper',2)+
-        rect(57,229,191,7,'shade')+
-        rect(28,171,143,67,'side')+rect(171,171,101,48,'mist')+
-        courses(28,171,244,6,8,'light',2.5)+courses(28,174,244,6,8,'edge',1.3)+
-        courses(28,219,143,6,4,'light',2.5)+rect(28,238,143,4,'shade')+
-        rect(171,219,101,4,'side')+
-        rect(213,203,40,9,'shade')+band(214,203,38,8,5,'side')+
-        band(71,242,83,15,8,'shade','paper',1.5)+
-        rect(45,241,10,33,'paper')+rect(161,242,9,26,'paper')+
-        treads(52,257,116,8)+
-        path('M164 281Q184 239 227 235T294 222V281Z','side')+
-        path('M182 281L260 255L209 246L278 224L291 224L226 245L277 254L196 281Z','paper')+
-        line('M181 278L248 256M205 245L270 224M237 244L276 251','edge',1.4)+
-        line('M195 280L277 254L227 245L290 224','light',1.5)+
-        trees([14,259,11],[34,266,9],[275,264,12],[289,270,8])
+        path('M0 165Q150 103 300 165V275H0Z','mist')+
+        path('M0 178Q150 104 300 178V235H0Z','side')+
+        path('M0 195C76 121 224 121 300 195V239H0Z','shade')+
+        line('M0 178Q150 104 300 178M0 195C76 121 224 121 300 195','paper',1.4)+
+        inside('polyGlass',foyer,
+          path(foyer,'glass')+
+          path('M0 265L88 139H116L48 276H0ZM219 147L300 239V275H274Z','side')+
+          path('M79 266L125 143H159L141 266ZM181 145L221 260H240L191 145Z','mist')+
+          line('M0 254L85 148M0 206L48 273M27 186L82 266M300 254L215 148M300 206L252 273M273 186L218 266','edge',2)+
+          courses(0,158,300,10,12,'paper',1.2)+
+          line(repeat(19,i=>'M'+(15+i*15)+' 142V275'),'paper',1.4))+
+        line('M0 228C60 129 240 129 300 228','light',2.5)+
+        rect(73,225,154,50,'shade')+
+        band(78,232,144,17,8,'glass','paper',1.6)+
+        band(78,250,144,25,6,'flank','paper',2)+
+        line(repeat(6,i=>'M'+(90+i*24)+' 251v24'),'side',1)+
+        line('M77 250H223M77 259H223','mist',1.5)+
+        rect(67,225,7,50,'paper')+rect(74,225,3,50,'edge')+
+        rect(223,225,3,50,'edge')+rect(226,225,7,50,'paper')+
+        path('M59 219H241L228 231H72Z','shade')+
+        rect(59,215,182,6,'paper')+
+        line(repeat(10,i=>'M'+(76+i*16)+' 226h4'),'light',1.6)+
+        treads(0,275,300,2)
     },
     {
       rank:'J', zh:'深圳市天文台', en:'Shenzhen Observatory', area:'大鹏新区', district:'Dapeng',
