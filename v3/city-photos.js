@@ -1,11 +1,11 @@
-// Local previews from Wikimedia Commons and Unsplash. See photos/README.md for attribution.
+// See photos/README.md for credits. Alternate URLs must show the same photograph.
 // Optional object-position, zoom and transform origin for the 4:3 preview. Zooming the viewer shows the complete photo.
 window.SZCityPhotos=[
   {"title":"南山 大疆天空之城.jpg","author":"Liuxingy","license":"CC BY-SA 4.0"}, // spade-2
-  {"title":"深圳腾讯总部园区 3.jpg","author":"Lhzss8","license":"CC BY-SA 4.0","caption":["企鹅岛 · 腾云中心侧景","Penguin Island · Side view of Tengyun Center"],"panorama":"https://www.i-mad.com/articles/ma-yansong-tencent-a-corporate-campus-opens-to-the-all"}, // spade-3
+  {"title":"Tengyun Center","author":"MAD Architects","source":"https://www.i-mad.com/articles/ma-yansong-tencent-a-corporate-campus-opens-to-the-all","src":"https://cdn.sanity.io/images/2d8zs6ec/production/e835332eacafa526356a653b72d6c61e85866928-879x881.jpg","alternate":"https://www.i-mad.com/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F2d8zs6ec%2Fproduction%2Fe835332eacafa526356a653b72d6c61e85866928-879x881.jpg%3Fw%3D2000&w=1920&q=75","caption":["企鹅岛 · 腾云中心全景","Penguin Island · Tengyun Center"]}, // spade-3
   {"title":"Shenzhen Stock Exchange 1-2014.jpg","author":"Jay Sterling Austin","license":"CC BY 2.0"}, // spade-4
   {"title":"Shenzhen Bay Bridge2.jpg","author":"岭南浪人","license":"CC BY-SA 3.0","position":"50% 22%"}, // spade-5
-  {"ext":"png","title":"BYD Company Limited headquarters 02.png","author":"iMoD Official","license":"CC BY 3.0","caption":["比亚迪坪山总部正门","Main entrance to BYD’s Pingshan headquarters"],"press":{"src":"https://s3-eu-west-2.amazonaws.com/byd.epresspacks.com/epa/ed43cbf42a677638/images/preview/1-5.jpg","source":"https://bydukmedia.com/en/galleries/people-offices-facilities/byd-head-offices.html","author":"BYD UK Media","caption":["比亚迪六角大楼俯瞰","Aerial view of BYD Hexagon"]},"aerial":{"Bilibili":"https://www.bilibili.com/video/BV1by4y1r7j7/?t=131","YouTube":"https://www.youtube.com/watch?v=dfyyf9oPeBA&t=131s"}}, // spade-6
+  {"title":"BYD Global Headquarters: Shenzhen, Guangdong, China","author":"BYD UK Media","source":"https://bydukmedia.com/en/galleries/people-offices-facilities/byd-head-offices.html","license":"Editorial use only","alternate":"https://s3-eu-west-2.amazonaws.com/byd.epresspacks.com/epa/ed43cbf42a677638/images/preview/1-5.jpg","caption":["比亚迪六角大楼俯瞰","Aerial view of BYD Hexagon"],"aerial":{"Bilibili":"https://www.bilibili.com/video/BV1by4y1r7j7/?t=131","YouTube":"https://www.youtube.com/watch?v=dfyyf9oPeBA&t=131s"}}, // spade-6
   {"title":"盐田 盐田港之东北侧停靠的船只 01.jpg","author":"Liuxingy","license":"CC BY-SA 4.0"}, // spade-7
   {"title":"Shenzhen Bao'an International Airport Terminal 20140516.JPG","author":"颐园新居","license":"CC BY-SA 3.0","position":"58% 50%"}, // spade-8
   {"title":"Shekou cruise center 01.jpg","author":"Lhzss8","license":"CC BY-SA 4.0"}, // spade-9
