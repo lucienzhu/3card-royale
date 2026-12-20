@@ -18,10 +18,12 @@
 //    https://www.szlhq.gov.cn/english/news/content/post_11076981.html
 //    https://www.ksp-engel.com/media/pages/projekte/shenzhen-art-museum/f848e177d2-1726668263/kspengel_focus_szam.pdf#page=1
 //    https://www.sznews.com/news/content/mb/2023-12/28/content_30672628.htm
-// 8  https://www.szlhq.gov.cn/english/explore_longhua/facilities/content/post_11019366.html
+//    https://www.jzda001.com/index/index/details?id=13628&type=1
+// 7  https://www.szlhq.gov.cn/english/explore_longhua/facilities/content/post_11019366.html
 //    https://sz.people.com.cn/n2/2023/1107/c202846-40631141.html
-// 9  https://divisare.com/projects/386009-maki-and-associates-gd-lighting-design-shekou-sea-world-culture-and-arts-center
-//    https://en.capol.cn/projectdetail.aspx?NodeCode=&id=100000167449692
+// 8  https://www.szjxzh.com.cn/minsufengqing/minsucunzhai/index.html?type=268
+// 9  https://www.shenzhenmuseum.com/exhibition
+//    https://commons.wikimedia.org/wiki/File:Shenzhen_Museum1.JPG
 // 10 https://www.eyeshenzhen.com/content/2024-12/18/content_31397717.htm
 //    https://www.trueart.com/news/384573.html
 // J  https://www.cenbaike.com/changshi/aL8VYagjdy.html
@@ -72,6 +74,13 @@ module.exports = ({path, rect, group, repeat, line}) => {
           return `<use href="#${tile}" x="${dx}" y="${dy}"/>`;
         })));
   };
+  const drumRoof=(y,w,rise)=>group(`translate(0 ${y}) scale(${w/50} 1)`,
+    rect(-29,-rise,58,rise+14,'shade')+
+    path(`M-29 -${rise}H0V15H-29Z`,'side')+
+    line('M-20 4V12M0 5V12M20 4V12','paper',2)+
+    path(`M-50 -4Q-38 1 -24 -${rise}H24Q38 1 50 -4L40 3L0 6L-40 3Z`,'alloy')+
+    path(`M0 -${rise}L0 4L-43 1L-50 -4Q-31 1 -24 -${rise}Z`,'mist')+
+    line('M-50 -4L-44 1L0 4L44 1L50 -4','light',1.8));
   const dome=(x,y,r)=>group(`translate(${x} ${y}) scale(${r/24})`,
     rect(-22,0,44,22,'glass')+
     path('M-24 0A24 24 0 0 1 24 0Z','paper')+
@@ -236,63 +245,70 @@ module.exports = ({path, rect, group, repeat, line}) => {
         trees([21,261,13],[275,260,14])
     },
     {
-      rank:'7', zh:'深圳图书馆北馆', en:'Shenzhen Library North Branch', area:'龙华', district:'Longhua',
-      note:'北馆外墙用梭形石材交错编织，透过菱形空隙还能看见后面的玻璃。',
-      detail:'Spindle-shaped stone panels weave a screen of diamond openings over the library glazing.',
+      rank:'7', zh:'深圳文化新两馆', en:'Shenzhen Library & Art Museum', area:'龙华', district:'Longhua',
+      note:'从红山站出来，深圳图书馆北馆和深圳美术馆新馆隔着广场相望。两座馆的石材外墙，一疏一密。',
+      detail:'Near Hongshan Station, compare the open stone lattice of Shenzhen Library North with the denser screen of Shenzhen Art Museum.',
       art:
-        block(12,212,27)+block(25,198,12)+block(249,186,23)+block(276,205,10)+
-        band(46,202,208,79,26,'shade','paper',1.5)+
-        path('M48 272L110 235H120L58 272ZM159 272L221 235H231L169 272Z','glass')+
-        rect(45,254,211,3,'paper')+
-        screen('library',35,155,230,85,4,9)+
-        rect(35,154,230,3,'paper')+rect(35,240,230,4,'side')+
-        rect(45,244,210,4,'shade')+rect(91,259,118,4,'light')+
-        band(95,263,110,18,7,'glass','light',2)+
-        trees([15,262,11],[34,267,8],[266,266,9],[287,261,11])
+        // Viewed from the south. The library is west of the plaza.
+        block(0,194,24)+block(38,171,19)+block(99,159,15)+block(118,171,12)+
+        block(151,168,13)+block(183,144,30)+block(242,165,17)+block(265,181,35)+
+        band(20,232,262,49,26,'glass','paper',2.1)+
+        band(96,221,110,36,11,'side','paper',2)+rect(94,249,110,7,'paper')+
+        rect(21,236,112,7,'shade')+rect(22,256,108,3,'paper')+
+        path('M30 256L61 240H69L38 256ZM79 256L110 240H118L87 256Z','side')+
+        screen('library',12,183,127,53,4,8)+
+        rect(12,182,127,3,'paper')+rect(12,236,127,3,'side')+
+        band(41,262,67,19,8,'shade','paper',1.5)+rect(38,260,73,3,'light')+
+        screen('museum',160,198,130,36,3,10,true)+
+        rect(160,196,130,3,'paper')+rect(160,234,130,4,'side')+
+        rect(172,238,105,10,'shade')+rect(172,238,15,33,'paper')+rect(260,238,16,36,'paper')+
+        band(201,253,48,14,7,'shade','paper',1.4)+treads(155,265,136,5)+
+        trees([7,267,9],[122,269,7],[142,263,9],[288,264,10])
     },
     {
-      rank:'8', zh:'深圳美术馆（新馆）', en:'Shenzhen Art Museum (New Building)', area:'龙华', district:'Longhua',
-      note:'大台阶尽头是悬挑的展厅，檐下的阴影一直延伸到入口。',
-      detail:'A broad stair leads into the shadow cast by the gallery cantilever.',
+      rank:'8', zh:'锦绣中华民俗村', en:'Splendid China Folk Village', area:'南山', district:'Nanshan',
+      note:'在华侨城看完微缩景观，可以接着逛民俗村。侗寨鼓楼的重檐从树梢升起，越往上，檐角翘得越高。',
+      detail:'After the miniature landmarks, walk over to the folk village in OCT. The flared roofs of the Dong drum tower rise above the trees.',
       art:
-        block(17,193,24)+block(243,180,16)+block(264,194,18)+
-        band(42,205,216,76,18,'shade','paper',1.4)+
-        rect(44,205,48,76,'side')+rect(208,205,48,76,'side')+
-        rect(43,211,213,23,'shade')+
-        screen('museum',23,163,254,52,3,14,true)+
-        rect(22,161,256,4,'paper')+rect(22,214,256,3,'light')+rect(23,217,254,7,'side')+
-        rect(55,224,27,51,'paper')+rect(77,224,5,51,'side')+
-        rect(218,224,27,51,'paper')+rect(240,224,5,51,'side')+
-        rect(100,246,100,4,'light')+band(104,250,92,10,10,'side')+
-        treads(44,259,212,7)+
-        repeat(3,i=>rect(96+i*53,255,2,26,'light'))+
-        trees([25,266,11],[274,266,11])
+        path('M0 209Q48 172 92 189T175 189Q234 153 300 141V281H0Z','mist')+
+        trees([5,226,22],[32,203,27],[58,193,23],[88,196,17],[109,208,22],
+          [211,202,23],[234,187,26],[267,177,31],[297,196,24])+
+        treads(111,270,135,5)+rect(119,238,119,32,'shade')+
+        band(121,240,114,27,6,'flank','paper',3.6)+
+        rect(162,252,32,18,'side')+treads(159,258,38,5)+
+        // Two raised lanterns above a close stack of spreading timber eaves.
+        line('M179 81V117','shade',1.9)+rect(177,95,4,9,'side')+
+        group('translate(179 0)',drumRoof(114,22,13)+drumRoof(139,32,13)+
+          repeat(9,i=>drumRoof(158+i*9+i*i*.22,33+i*4.5,7)))+
+        trees([12,257,26],[45,240,32],[78,229,23],[100,234,12],[110,266,12],
+          [245,247,16],[275,228,29],[297,260,17])+
+        path('M0 281V267Q36 248 64 266T143 271L138 281ZM226 281Q261 251 300 269V281Z','side')
     },
     {
-      rank:'9', zh:'海上世界文化艺术中心', en:'Sea World Culture and Arts Center', area:'南山', district:'Nanshan',
-      note:'白色悬挑体量下，长阶把屋顶花园与蛇口的海滨步道连在一起。',
-      detail:'Beneath white cantilevers, long flights of steps connect the roof garden to the Shekou waterfront.',
+      rank:'9', zh:'深圳博物馆同心路馆', en:'Shenzhen Museum, Tongxin Road', area:'福田', district:'Futian',
+      note:'荔枝公园旁，同心路 6 号的老馆展出古代艺术。两道竖窗把正面分成三段。',
+      detail:'Two tall strips of glass divide the façade of the ancient art galleries at 6 Tongxin Road, beside Lizhi Park.',
       art:
-        path('M8 281V233L51 199L67 205L122 176Q152 183 182 212L218 209L250 189L292 211V281Z','mist')+
-        rect(33,229,236,52,'paper')+
-        band(44,232,211,43,20,'shade','paper',2)+
-        rect(41,252,220,4,'light')+rect(38,229,224,6,'side')+
-        path('M32 228V222Q36 214 42 219Q46 210 52 218V228ZM101 228V214Q105 210 110 216V228ZM197 228V217Q201 206 208 215V228Z','side')+
-        rect(50,194,52,33,'paper')+rect(51,218,51,10,'glass')+
-        rect(112,170,84,49,'paper')+band(120,176,68,35,8,'glass','paper',1.45)+
-        rect(111,217,86,4,'light')+rect(116,221,75,9,'shade')+
-        rect(207,186,60,40,'paper')+rect(205,219,65,9,'side')+
-        line('M50 217V194H102V217M112 216V170H196V216M207 218V186H267V218','side',1.35)+
-        band(218,192,45,20,3,'glass','paper',1.35)+rect(29,227,242,4,'light')+
-        // The stair at the edge is seen in profile, the waterfront stair face-on.
-        path('M14 281L75 233H99V281Z','side')+
-        repeat(12,i=>rect(14+5*i,277-i*4,5,4,'paper'))+
-        line('M14 276L73 229H98','light',3)+
-        treads(114,231,72,17)+rect(111,229,5,52,'light')+rect(184,229,5,52,'light')+
-        path('M205 281L220 272Q228 255 241 260Q242 244 255 246Q260 234 269 238V281Z','side')+
-        path('M193 276H225V265H242V253H258V242H272V281H193Z','mist')+
-        line('M193 276H225V265H242V253H258V242H272','light',2.2)+
-        trees([94,265,7],[272,268,9],[285,272,6])
+        // The old museum's three broad brick faces are separated by recessed
+        // corner windows, each with a central mullion and four cross rails.
+        rect(24,157,252,111,'mist')+rect(22,151,256,10,'paper')+
+        band(40,161,220,94,10,'side','paper',4)+
+        rect(59,151,182,112,'shade')+
+        repeat(3,i=>rect(65+i*61,151,48,94,'paper'))+
+        repeat(2,i=>group('translate('+(113+i*61)+' 154)',
+          rect(0,0,6.5,92,'flank')+rect(6.5,0,6.5,92,'shade')+
+          repeat(4,j=>line('M0 '+(17+18*j)+'l6.5 1.5 6.5 -1.5','side',1.1))+
+          line('M6.5 0V92','glass',1)))+
+        rect(58,141,184,12,'mist')+rect(58,141,184,2,'light')+
+        rect(58,153,184,2,'side')+line('M61 155H239','edge',1.2)+
+        // Low stone plinth and inset doors at the head of the garden steps.
+        rect(53,246,194,21,'side')+rect(122,245,56,22,'flank')+
+        band(128,249,44,18,6,'shade','paper',1.45)+
+        rect(118,242,64,3,'light')+rect(120,245,60,2,'shade')+
+        treads(90,267,120,6)+
+        trees([8,205,29],[32,227,22],[61,244,17],[239,249,13],[272,212,27],[298,236,18])+
+        rect(0,264,88,17,'side')+rect(212,264,88,17,'side')+
+        rect(0,263,88,3,'mist')+rect(212,263,88,3,'mist')
     },
     {
       rank:'10', zh:'坪山大剧院', en:'Pingshan Theater', area:'坪山', district:'Pingshan',

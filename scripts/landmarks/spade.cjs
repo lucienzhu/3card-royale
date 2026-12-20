@@ -5,25 +5,27 @@
 // 2 https://www.klook.com/ja/activity/156155-shenzhen-shekou-cruise-center-citigo-hotel/
 // 3 https://www.yict.com.cn/news-publication/gallery/381.html?locale=zh_CN
 // 4 https://www.gooood.cn/shenzhen-baoan-international-airport-terminal-3-by-fuksas.htm
-// 5 https://www.sohu.com/a/628805748_100155526
+// 5 https://zjj.sz.gov.cn/xxgk/gzdt/content/post_12746366.html
+//   https://www.sohu.com/a/492277732_791225
 // 6 https://unsplash.com/fr/photos/un-pont-qui-se-trouve-au-dessus-dun-plan-deau-sYV9P6-_y60
-// 7 https://www.gooood.cn/aube-designed-shenzhen-international-convention-and-exhibition-center-szicec-completed.htm
+// 7 https://www.i-mad.com/projects/tencent-dachanwan?page=2
+//   https://www.archiposition.com/items/660ff11d8e
 // 8 https://arquitecturaviva.com/works/sede-de-la-bolsa-de-shenzhen-1
 // 9 https://www.eyeshenzhen.com/content/2023-02/06/content_30063141.htm
 // 10 https://inf.news/en/travel/0706af0a8ecc89939b3cc91b9c8e9138.html
-// J https://www.detail.de/de_en/skyscrapers-in-pleats-shenzhen-energy-mansion-by-big-33565
+// J https://www.gooood.cn/dji-headquarter-sky-city-by-foster-partners.htm
 // Q https://www.skyscrapercenter.com/building/shun-hing-square/258
 // K https://skyscraper.org/supertall/building/kk100/
 // A https://www.kpf.com/project/ping-an-finance-centre/
 // 2 https://zfcxjst.gd.gov.cn/attachements/2019/01/18/7d33092ad31479b28e68033eb5ac50af.pdf#page=1
 // 8 https://www.oma.com/projects/shenzhen-stock-exchange
 // 9 https://static.cninfo.com.cn/finalpage/2016-08-04/1202535654.PDF#page=23
-// J https://css.big.dk/projects/shenzhen-energy-mansion-hq-2314
+// J https://zjj.sz.gov.cn/xxgk/gzdt/content/post_12746366.html
 // 6 https://www.hyd.gov.hk/sc/information_corner/hyd_factsheets/doc/C_Shenzhen_Bay_Bridge.pdf#page=1
 // 10 https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf#page=172
 
 module.exports=({path,rect,circle,group,repeat,line})=>{
-  const areas={南山:'Nanshan',福田:'Futian',龙华:'Longhua',罗湖:'Luohu',盐田:'Yantian',宝安:"Bao'an"};
+  const areas={坪山:'Pingshan',南山:'Nanshan',福田:'Futian',龙华:'Longhua',罗湖:'Luohu',盐田:'Yantian',宝安:"Bao'an"};
   const place=(rank,zh,en,area,note,detail,art)=>({rank,zh,en,area,district:areas[area],note,detail,art});
   const at=(x,y,drawing,s=1)=>group(`translate(${x} ${y}) scale(${s})`,drawing);
   const quiet=(drawing,opacity=.64)=>group('',drawing,`opacity="${opacity}"`);
@@ -66,14 +68,32 @@ module.exports=({path,rect,circle,group,repeat,line})=>{
     return {edge,strip:(a,b)=>edge(a)+edge(b,true)+'Z',atX:profile};
   };
   const t3=roof(x=>160+22*Math.cos((x-43)*Math.PI/202));
-  const hall=roof(x=>152+11*Math.cos((x-135)*Math.PI/108));
-  const pleats=(x,y,w,h,fold,depth,n)=>at(x,y,rect(0,0,w,h,'glass')+
-    repeat(n,i=>{
-      const step=w/n,dx=depth*Math.sin(Math.PI*i/n),f=fold+(i/n-.5)*18;
-      return at(i*step,0,
-        path(`M0 0V${f-28}c0 19 ${dx} 19 ${dx} 35s${-dx} 22 ${-dx} 42V${h}h${step*.54}V${f+49}c0 -20 ${dx} -26 ${dx} -42s${-dx} -16 ${-dx} -35V0Z`,'paper')+
-        line(`M0 0V${f-28}c0 19 ${dx} 19 ${dx} 35s${-dx} 22 ${-dx} 42V${h}`,'edge',1.1));
-    }));
+  // Cloudrise from the water. The three terraces have different profiles,
+  // with daylight below the first floor and a narrow bridge at mid-height.
+  const cloud=(x,y,scale,profile)=>at(x,y,
+    path('M-18 -18H17L12 0H-12Z','glass')+
+    path('M-18 -18H-8L-5 0H-12Z','shade')+
+    profile.map(([r0,r1],i)=>at(0,-13-i*10,
+      path(`M-${r0} 0Q-${r1} -4 -${r1} -10H${r1}Q${r1} -4 ${r0} 0Z`,'alloy')+
+      quiet(bars(4-r0,-8,2*r0-8,7,10,'paper',.8),.55)+
+      path(`M-${r0} -2Q0 1 ${r0} -2V0Q0 4 -${r0} 0Z`,'paper')+
+      rect(-r1-1,-11,r1*2+2,3.4,'paper','rx="1.7"')+
+      line(`M-${r1} -11H${r1}`,'light',1.1))).join(''),scale);
+  const yunhai=(x,y,w)=>at(x,y,
+    path(`M0 ${281-y}V4Q0 -3 ${w*.5} 2Q${w} 7 ${w} 0V${281-y}Z`,'glass')+
+    bars(2,6,w-4,275-y,11,'paper',1.1)+
+    line(`M1 4Q${w*.2} 1 ${w*.5} 4T${w-1} 3`,'light',1.6));
+  // DJI's glazed boxes hang from inverted V trusses at the top of each
+  // volume. Leave the gaps open so the skybridge stays distinct at 62px.
+  const core=(x,y)=>rect(x,y,18,281-y,'flank')+bars(x+1,y,16,281-y,6,'side',1.4);
+  const box=(x,y,w,h,west)=>at(x,y,
+    rect(1,h,w-2,2.2,'edge')+rect(0,0,w,h,'glass')+
+    rect(0,0,w,17,'alloy')+bands(1,21,w-2,h-24,10,'paper',1.15)+
+    quiet(bars(4,1,w-8,h-2,5,'light',.85),.7)+
+    line(`M0 0H${w}V${h}H0ZM0 17H${w}`,'edge',1.35)+
+    line(`M1 1L${west?w*.64:w*.36} 17L${w-1} 1M${west?w*.64:w*.36} 1V${h}`,'lead',2.65)+
+    line(`M1 1L${west?w*.64:w*.36} 17L${w-1} 1M${west?w*.64:w*.36} 1V${h}`,'light',1.65)+
+    line(`M0 1H${w}M0 18H${w}`,'light',1.5));
   return [
     place('A','平安金融中心','Ping An Finance Center','福田','看塔身竖向的银色棱线，到了顶端，它们向内折成尖冠。','The silver ribs turn inward into a pointed crown above the Futian skyline.',
       district([[0,240,26],[26,203,15,4],[42,213,11],[56,230,31],[99,211,21,-8],[122,187,16],[136,229,34],[172,241,10],[185,218,23],[208,198,21,4],[229,235,29],[257,221,16],[280,205,20]])+
@@ -144,23 +164,35 @@ module.exports=({path,rect,circle,group,repeat,line})=>{
       line(t3.edge(45),'light',2)+
       rect(56,258,189,23,'side')+bars(60,259,180,21,15)+
       rect(43,255,215,6,'paper')+line('M43 261H258','shade',1.4)),
-    place('5','深圳北站','Shenzhen North Station','龙华','从东广场望向站房，三组玻璃入口在大屋檐下排开。','Three glazed entrances line up beneath the broad eaves facing the east plaza.',
-      district([[0,199,22],[24,165,22,-8],[49,186,21],[245,190,20,-5],[268,178,17],[291,192,12]],.45)+
-      rect(22,182,256,96,'glass')+bars(25,191,250,75,25)+bands(25,197,250,58,6)+
-      rect(14,229,272,7,'side')+
-      repeat(6,i=>at(32+47*i,181,path('M-10 0H11L5 84H-4Z','paper')+
-        path('M7 0H11L5 84H2Z','side')))+
-      path('M3 160Q150 139 297 160L269 195Q150 185 31 195Z','side')+
-      path('M3 160Q150 138 297 160L283 182Q150 174 17 182Z','paper')+
-      line('M8 167Q150 145 292 167','light',2)+
-      // The four raised characters on the east entrance, drawn as strokes.
-      at(105,157,line('M0 1L3 3M0 6L3 8M0 17L3 12M6 6V2H17V6M10 4L7 8M13 4V7H17M5 11H18M11 8V18M11 11L5 17M11 11L18 17 M22 6H28M25 1V14M22 15L28 13M31 1V10L29 17M34 3V15M39 1V17 M50 1V17M44 6H50M44 15L50 12M55 1V16Q55 18 61 16V13M55 9L61 5 M69 1L70 3M66 5H74M67 8L68 14M73 8L71 14M66 16L74 15M79 1V10M79 5H84M76 10H83V17H76Z','shade',1.55))+
-      rect(12,242,276,39,'mist')+rect(0,258,300,23,'paper')+
-      repeat(3,i=>at(56+i*70,235,
-        path('M0 46V9Q24 -3 48 9V46Z','side')+
-        path('M4 46V12Q24 3 44 12V46Z','glass')+bars(9,12,30,34,6)+
-        path('M12 46V23H36V46Z','shade')+line('M24 23V46M0 17H48','light',1.8)))+
-      palm(15,45)+palm(282,45)+grove(0,5,.78)+grove(267,5,.85)),
+    place('5','比亚迪六角大楼','BYD Hexagon','坪山','坪山的比亚迪总部高六层。从上方看，环绕中庭的楼体像一枚六角螺帽。','In Pingshan, six floors wrap around the courtyard at BYD headquarters. Seen from above, the building takes the shape of a hex nut.',
+      ridge('M0 188Q22 168 54 182L89 168L136 191L187 165L214 171L239 159L272 173L300 160')+
+      district([[0,203,33],[30,192,12],[241,182,28,-5],[273,196,27]],.52)+
+      // A shallow parallel projection reveals the six sides and open court.
+      path('M14 205L82 166H218L286 205L218 245H82Z','side')+
+      path('M32 205L91 171H209L268 205V214L209 248H91L32 214Z','shade')+
+      path('M32 199L91 165H209L268 199V205L209 239H91L32 205Z','alloy')+
+      path('M32 199L91 165H209L268 199L209 233H91Z','paper')+
+      line('M32 199L91 233H209L268 199M91 165L119 188M209 165L181 188','light',2.2)+
+      path('M67 205L109 182H191L233 205L191 228H109Z','shade')+
+      line('M67 205L109 182H191L233 205M71 209L109 187H191L229 209','paper',1.7)+
+      bars(110,184,80,22,12,'side',1.5)+
+      path('M76 212L113 196H187L224 212L188 228H112Z','mist')+
+      path('M89 211L119 201H181L211 211L181 221H119Z','paper')+
+      path('M89 211L119 221H181L211 211V216L181 227H119L89 216Z','side')+
+      path('M126 207A24 18 0 0 1 174 207Q150 212 126 207Z','alloy')+
+      path('M129 205Q131 191 149 190Q137 194 136 205Z','light')+
+      line('M126 207Q150 212 174 207M150 210V221','edge',1.3)+
+      repeat(2,i=>group(i?'translate(300 0) scale(-1 1)':'',
+        path('M13 205L82 245V278L13 239Z','alloy')+
+        repeat(6,j=>line(`M13 ${205+j*5.7}l69 40`,'paper',2))+
+        repeat(7,j=>line(`M${17+j*9.8} ${208+j*5.7}v31`,'paper',1.1))+
+        path('M12 205L82 164H150V167H82L19 205L84 242L82 246Z','light')+
+        line('M84 167L108 181M84 244L108 228M18 205H66','light',2.2)))+
+      rect(82,243,136,36,'glass')+bands(82,244,136,29,6,'light',2.2)+
+      bars(83,243,134,35,17,'paper',1.8)+
+      rect(115,260,70,20,'shade')+bars(119,261,62,19,7)+
+      path('M120 258H180L199 268H101Z','paper')+rect(101,268,98,3,'side')+
+      grove(1,9,1.24)+grove(216,9,1.15)+palm(50,37)+palm(244,42)),
     place('6','深圳湾大桥','Shenzhen Bay Bridge','南山','海平线上，倾斜的独塔把两组拉索撑成一面风帆。','The leaning pylon and two fans of cables describe a sail above the bay.',
       ridge('M0 228L31 215L55 220L93 196L120 199L178 223L201 202L218 210L260 193L289 206L300 205')+
       district([[0,235,30],[36,225,12],[51,223,12],[78,231,40],[150,239,62],[231,213,14],[247,221,10],[279,232,20]],.48)+
@@ -172,19 +204,18 @@ module.exports=({path,rect,circle,group,repeat,line})=>{
       rect(0,238,300,12,'paper')+rect(0,246,300,5,'shade')+
       line('M0 237H300','edge',1.5)+line('M0 242H300','light',2)+
       repeat(8,i=>line(`M${14+i*39} 237v-9h3`,'edge',1.2))),
-    place('7','深圳国际会展中心','Shenzhen World Exhibition & Convention Center','宝安','入口处的白色柱子像树枝一样分叉，托起波浪形屋檐。','Branching white columns support the wave of the entrance canopy.',
-      rect(9,185,282,96,'glass')+bars(15,185,270,96,31,'paper',1.1)+
-      bands(9,209,282,56,7,'light',1.1)+rect(6,230,288,5,'shade')+
-      rect(63,250,174,31,'shade')+bars(68,253,164,28,20,'paper',2.4)+
-      rect(52,248,196,6,'paper')+
-      repeat(4,i=>at(48+i*68,174,
-        path('M-7 107L-5 55L-37 9L-30 6L-4 37L0 -3L5 36L31 3L37 8L7 55L9 107Z','paper')+
-        path('M3 107V53L36 8L7 55L9 107Z','side')+
-        path('M-5 55L-37 9L-7 59Z','side')))+
-      path(hall.strip(0,46),'side')+
-      repeat(4,i=>line(hall.edge(23+i*6),'paper',1.55))+
-      path(hall.strip(0,18),'paper')+line(hall.edge(18),'light',2.3)+
-      grove(0,4,.87)+grove(274,4,.84)),
+    place('7','腾讯企鹅岛','Tencent Penguin Island','宝安','大铲湾畔，腾云中心的三座云楼由空中连廊串起。楼底架空，海风从花园穿过。','At Dachan Bay, skywalks link the three rounded buildings of Tencent Cloudrise. The gardens below open to the sea breeze.',
+      quiet(yunhai(10,157,40)+yunhai(58,143,35)+yunhai(108,161,32)+
+        yunhai(167,114,41)+yunhai(213,129,31)+yunhai(260,148,37),.55)+
+      quiet(grove(33,18,.85))+
+      path('M59 239Q150 245 239 235V240Q148 251 59 244Z','shade')+
+      cloud(39,276,1,[[23,32],[32,39],[39,34],[34,28]])+
+      cloud(248,277,1.18,[[26,34],[34,40],[40,37],[37,32],[32,25]])+
+      cloud(140,279,1.16,[[21,29],[29,39],[39,43],[43,34]])+
+      path('M100 219Q108 212 119 212H161Q173 212 180 219Z','mist')+
+      line('M101 219H179','light',1.5)+
+      path('M0 278Q38 271 71 277T153 276Q216 273 241 277T300 275V281H0Z','side')+
+      grove(0,4,.65)+grove(72,5,.81)+grove(180,4,.65)+grove(267,5,.9)),
     place('8','深圳证券交易所','Shenzhen Stock Exchange','福田','沿着塔楼往下看，悬起的裙楼与地面之间留出整片广场。','The lifted podium leaves an open plaza at the foot of the tower.',
       district([[0,204,28],[28,215,21],[55,174,25,-9],[83,228,33],[106,203,19],[215,166,31,5],[249,220,27],[278,207,22]],.51)+
       rect(157,54,44,227,'alloy')+rect(192,54,9,227,'shade')+
@@ -196,7 +227,7 @@ module.exports=({path,rect,circle,group,repeat,line})=>{
       line('M102 247H256','shade',1.2)+
       rect(152,249,53,32,'shade')+bars(157,252,42,28,8)+rect(152,249,53,4,'flank')+
       grove(1,9,1.35)+grove(95,5,.91)+grove(239,7,1.14)),
-    place('9','赛格广场','SEG Plaza','福田','方形塔身的四个角被切平，窄长的侧面沿着塔身延伸到楼顶。','The chamfered corners form slim vertical faces along the tower above Huaqiangbei.',
+    place('9','华强北·赛格广场','SEG Plaza, Huaqiangbei','福田','从深南中路走进华强北步行街，赛格广场就在街口。塔楼下的电子市场里，柜台一排紧挨着一排。','At the Shennan Road entrance to Huaqiangbei, the faceted tower of SEG Plaza rises above rows of electronics stalls.',
       district([[0,168,33,-12],[39,222,12],[56,200,36,8],[105,220,57],[201,184,24],[230,160,20,4],[254,194,46,-9]],.53)+
       rect(164,65,29,12,'side')+rect(159,72,39,174,'glass')+
       rect(160,73,7,175,'paper')+rect(191,73,8,175,'shade')+
@@ -226,16 +257,19 @@ module.exports=({path,rect,circle,group,repeat,line})=>{
       bars(122,264,123,16,12,'paper',3)+
       district([[0,225,51,-6],[59,248,36,-4],[252,236,48,-5]],.81)+
       palm(18,48)+palm(37,45)+grove(36,9,1.15)+grove(236,6,1.4)),
-    place('J','深圳能源大厦','Shenzhen Energy Mansion','福田','一高一低的双塔之间，裙楼把两边折扇般的竖向幕墙接在一起。','A shared podium joins two towers with folded skins of glass and metal.',
-      district([[0,210,20],[21,192,23],[49,225,29,3],[110,175,21,-10],[140,220,16],[253,156,24],[279,182,21]],.4)+
-      pleats(47,165,56,95,43,-7,11)+pleats(178,66,66,200,55,10,13)+
-      path('M103 244H178V281H103Z','glass')+
-      bars(107,243,68,35,12,'paper',2.8)+
-      rect(47,249,197,32,'side')+bars(49,249,193,32,38,'paper',2.7)+
-      path('M129 281C158 241 197 249 207 199L231 184C230 251 202 249 199 281Z','glass')+
-      repeat(7,i=>line(`M${134+10*i} 281C${157+8*i} 249 ${212+3*i} 249 ${209+3.5*i} 181V175`,'paper',2.6))+
-      path('M150 281Q166 264 188 260L190 281Z','shade')+
-      grove(-2,6,1.07)+grove(81,6,.81)+grove(217,8,1.15)),
+    place('J','大疆天空之城','DJI Sky City','南山','在留仙洞抬头看，玻璃楼体从两座塔芯向外悬挑。两塔之间，一座轻巧的吊桥跨过半空。','In Liuxiandong, glass blocks project from two slender towers. Look between them for the fine curve of the suspension bridge.',
+      district([[0,182,19,-7],[24,211,15],[43,156,24,4],[71,213,39,-6],[112,231,24],[178,229,18],[198,215,19,-7],[284,179,17]],.53)+
+      core(141,100)+core(241,86)+
+      box(155,112,32,62,true)+box(155,186,32,58,true)+
+      box(213,98,32,76,false)+box(213,186,32,58,false)+
+      path('M157 182H243V186H157Z','shade')+line('M158 182H242','light',1.4)+
+      line('M157 172Q200 187 243 172','lead',1.25)+
+      line('M167 175V182M177 177V182M188 179V182M200 179V182M212 179V182M223 177V182M233 175V182','edge',.86)+
+      box(121,133,35,60,true)+box(121,202,35,59,true)+
+      box(244,121,35,65,false)+box(244,195,35,62,false)+
+      rect(107,275,178,6,'side')+line('M106 274H285','paper',2)+
+      district([[0,235,43,-4],[51,251,55,-3]],.84)+
+      grove(-3,10,1.35)+grove(131,5,.81)+grove(188,5,1.19)+grove(259,7,.96)),
     place('Q','地王大厦','Shun Hing Square','罗湖','两侧的白色长柱穿过弧形塔冠，向上延伸为一对尖针。','Two pale shafts rise past a curved crown into the paired spires of Diwang.',
       ridge('M0 215L47 186L86 201L130 188L173 206L231 209L265 183L300 192')+
       district([[0,191,30],[32,213,22],[60,223,38],[115,194,19,4],[134,214,56],[230,188,14],[246,213,34],[280,198,20,-9]],.61)+

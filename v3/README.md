@@ -12,6 +12,14 @@
 
 直接用 Chrome 打开 [首页](index.html)。若在仓库根目录启动静态服务器，访问 `/v3/`。页面共用上层目录的规则引擎、字标、花色和配色，单独复制本目录会缺少这些文件。修改 V3 页面或其直接引用的 JS、CSS 后，运行 `node scripts/v3-standalone.cjs --pages` 并提交生成的根页面。资源链接会带上文件内容摘要，以便内置浏览器刷新缓存。`npm run test:v3` 会检查二者是否一致。经典版在 `/classic/`，通过「体验 V3」进入新版。新版页脚和牌桌设置可返回经典版。
 
+## 更新牌面图鉴
+
+在 `scripts/landmarks/` 的花色文件中修改图形、实景出处和中英文说明。游客常用的别名在 `v3/deck.js`。保持花色、点数和物理牌号不变。
+
+1. 运行 `node scripts/v3-landmarks.cjs`，同时更新 52 张 SVG 和图鉴索引。
+2. 使用 Chrome 和 Playwright 运行 `node scripts/v3-atlas-print.cjs`，重印 A3 图鉴。
+3. 运行 `node scripts/v3-standalone.cjs --pages`，刷新正式站页面中的牌面和 PDF 版本。用 `node tests/v3-system.cjs` 检查角标留白、检索和布局。
+
 ## 手机端动画检查
 
 首页、图鉴、对局、设计系统和结尾开花共用「牌桌设置 → 牌张动画」。默认开启，已有设置的玩家保留原选择。选「关闭」后，选中的牌仍会静态抬起。只有选「跟随系统」才会根据设备的「减少动态效果」设置自动切换。

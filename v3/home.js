@@ -168,7 +168,7 @@
     <div class="coast">${cities.map(id=>{
       const scene=SZLandmarks[id],title=en?scene.en:scene.zh;
       const key=['spade','heart','club','diamond'][GK.suit(id)]+'-'+GK.rankLabel(GK.rank(id));
-      return `<a href="${deckUrl}&amp;card=${key}"><div class="view"><img src="${V3.media}landmarks/${key}.svg" alt="" width="300" height="340" loading="lazy"></div>
+      return `<a href="${deckUrl}&amp;card=${key}"><div class="view"><img src="${V3.plateUrl(key)}" alt="" width="300" height="340" loading="lazy"></div>
         <span class="location">${face(id)}<span>${title}</span></span></a>`;
     }).join('')}</div>`;
 })();

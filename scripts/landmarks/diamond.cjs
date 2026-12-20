@@ -25,9 +25,8 @@
 //    https://www.klook.com/id/activity/161307-enjoy-a-two-day-tour-of-shenzhen/
 // J https://www.sohu.com/a/479750372_121124403
 //   https://www.klook.com/activity/86654-yangmeikeng-luzuishanzhuang-hotel-shenzhen/
-// Q https://www.3sema.com/team-building/tuanjian/633.html
-//   https://www.klook.com/zh-HK/activity/188590-1-day-coastal-tour-at-xiyong-beach-shenzhen/
-//   https://sz.oeeee.com/html/202305/02/1366029.html
+// Q https://zjj.sz.gov.cn/csml/bgs/xxgk/gzdt_1/content/post_12545639.html
+//   https://swj.sz.gov.cn/ztzl/swhjs/swllx/content/post_11742978.html
 // K https://cgj.sz.gov.cn/xsmh/gysz/twf/dgwy/content/post_10841223.html
 //   https://www.dpxq.gov.cn/zjdp/xqmxp/dpfg/content/post_3299418.html
 module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
@@ -336,30 +335,42 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
         rock(51,281,.44)+rock(91,281,1.01)+rock(120,281,1.6)+rock(153,281,.76)+rock(272,281,.84)+rock(296,281,1.11)
     },
     {
-      rank:'Q', zh:'东西涌海岸线', en:'Dongchong–Xichong Coast', area:'大鹏新区', district:'Dapeng',
-      note:"东西涌之间，海角一层层伸入大海。栈道贴着山坡，通向岸边的礁石。",
-      detail:"Between Dongchong and Xichong, headlands recede into the distance. A boardwalk hugs the hillside above the rocks.",
+      rank:'Q', zh:'较场尾', en:'Jiaochangwei', area:'大鹏新区', district:'Dapeng',
+      note:"从大鹏所城向南走到较场尾，民宿的阳台沿着龙岐湾的沙滩一字排开。",
+      detail:"Just south of Dapeng Fortress, guesthouse balconies line the beach at Longqi Bay.",
       art:
-        beach('M0 178Q16 185 38 204L52 202Q77 216 88 217T122 232L165 254 300 257','mist')+
-        path('M0 203L32 214 45 223 55 223 76 235 102 239 126 251H0Z','side')+
-        rect(0,251,270,30,'mist')+
-        path('M0 251H168L119 255H75L56 258H0ZM30 271H120L82 273H30Z','light')+
-        path('M11 261L20 258 29 258 43 250 50 250 61 255 70 256 76 261Z','shade')+
-        flight(65,160,.94)+flight(112,181,.6)+
-        grove(238,181,.72)+grove(274,175,.93)+grove(297,160,.87)+
-        path('M83 281L117 241 154 220 174 191 190 185 214 163 237 158 261 156 300 133V281Z','side')+
-        path('M83 281L117 241 154 220 174 191 190 185 214 163 237 158 215 170 198 196 187 201 164 226 136 234 117 267Z','paper')+
-        path('M135 281L171 235 193 225 224 189 243 178 257 159 268 152 249 186 229 198 211 227 179 242 161 278Z','mist')+
-        path('M193 281Q219 242 241 235L254 204 282 196 300 176V281Z','shade')+
-        path('M186 281L201 258 223 250 235 233 251 227 265 204 278 200 257 233 240 238 224 266Z','mist')+
-        repeat(6,i=>rect(108+i*25,[252,248,230,206,204,191][i],3,24,'shade'))+
-        path('M94 252H120Q132 252 145 240L185 208H202Q217 208 227 196L256 167H268Q284 167 300 149V155Q284 173 268 173H257L228 202Q218 214 202 214H186L148 246Q134 258 120 258H94Z','shade')+
-        path('M94 247H120Q132 247 145 235L185 203H202Q217 203 227 191L256 162H268Q284 162 300 144V149Q284 167 268 167H257L228 196Q218 208 202 208H186L148 240Q134 253 120 253H94Z','paper')+
-        line('M94 237H120Q132 237 145 225L185 193H202Q217 193 227 181L256 152H268Q284 152 300 134','edge',2.4)+
-        line('M94 236H120Q132 236 145 224L185 192H202Q217 192 227 180L256 151H268Q284 151 300 133','light',1.45)+
-        [237,237,237,237,236,234,229,224,218,212,207,201,195,193,193,193,191,187,182,175,168,161,154,152,152,151,149,145,140,134].map((y,i)=>rect(94+i*7.05,y,1.8,11,'paper')).join('')+
-        grove(277,255,1.19)+grove(235,267,.87)+grove(201,270,.58)+grove(157,277,.8)+
-        rock(53,281,.43)+rock(87,281,1.46)+rock(110,281,.86)+rock(146,281,1.32)+rock(175,281,.5)+rock(203,281,.85)+rock(236,281,1.7)+rock(259,281,.7)+rock(300,281,2.81)
+        // The narrow lanes break the run of seafront houses. Keep the three
+        // facades distinct at hand size with a different roofline on each.
+        beach('M0 177L33 158 47 154 69 167 87 164 111 180 125 178 162 194 180 184 193 188 224 171 245 176 280 151 300 146','mist')+
+        blocks([[0,31,44],[35,44,62],[79,25,48],[106,44,58],[183,51,45],[262,38,68]],249)+
+        trees([9,247,.92],[87,244,.64],[270,244,.76])+
+        rect(22,197,59,54,'paper')+rect(70,197,11,54,'side')+
+        repeat(2,i=>rect(27,200+i*26,39,22,'glass')+
+          repeat(3,j=>rect(35+j*10,200+i*26,1.7,22,'paper')))+
+        rail(22,214,48,9,6)+rect(20,222,52,4)+rect(20,194,63,5)+rail(23,185,55,9,7)+
+        rect(97,170,83,81)+rect(171,170,9,81,'side')+
+        rect(147,153,27,17,'paper')+rect(168,153,6,17,'side')+
+        rail(98,161,47,10,6)+rect(94,168,88,4)+
+        repeat(3,i=>at(102,172+i*27,1,
+          rect(0,0,61,24,'glass')+rect(0,0,61,4,'shade')+
+          repeat(3,j=>rect(7+j*23,4,1.5,20,'paper'))+
+          rect(27,0,6,24,'paper')+
+          (i===2?'':rect(-2,16,65,7,'mist')+line('M-2 16H63','edge',1.5)+
+            rect(-4,22,69,5,'paper'))))+
+        rect(199,200,60,51)+rect(251,200,8,51,'side')+
+        rect(207,181,43,19,'paper')+rect(214,184,30,15,'glass')+
+        rect(204,178,49,4,'paper')+rail(197,193,63,9,7)+rect(196,200,66,4)+
+        repeat(3,i=>at(204+i*16,207,1,
+          path('M0 17V6A6 6 0 0 1 12 6V17Z','shade')+rect(0,22,12,22,'glass')))+
+        grove(2,251,.7)+grove(81,251,.51)+grove(282,251,.91)+
+        palm(185,251,1.04)+palm(279,251,.68)+
+        rect(0,250,300,7,'side')+rect(0,249,300,2)+
+        repeat(3,i=>rect(81-2*i,250+i*2.4,15+4*i,1.6,'paper'))+
+        beach('M0 257H300')+path('M0 270Q78 259 162 268T300 272V281H0Z','mist')+
+        [[53,272,1],[235,265,.75]].map(([x,y,k])=>at(x,y,k,
+          ellipse(5,0,17,1.4,'side')+line('M0 0V-29','edge',2)+
+          path('M-23-20Q-15-28 0-30Q15-28 23-20Z','shade')+
+          path('M-16-20Q-11-27 0-30L-6-20ZM0-30Q11-27 16-20H6Z','paper'))).join('')
     },
     {
       rank:'K', zh:'七娘山', en:'Qiniang Mountain', area:'大鹏新区', district:'Dapeng',

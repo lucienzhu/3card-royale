@@ -379,11 +379,31 @@
   $('find-close').setAttribute('aria-label',t('关闭查找','Close search'));
   $('no-place').textContent=t('没有匹配的牌，试试其他地名或牌点。','No matches. Try another place or card.');
   const normalize=value=>value.normalize('NFKC').toLowerCase().replace(/[\s’'·.,-]/g,'');
+  // Visitors often know the district nickname, company or attraction rather
+  // than the name on the building. Keep the short printed captions intact.
+  const aliases={
+    '比亚迪六角大楼':['比亚迪全球总部','比亚迪总部','产业','制造业','BYD Headquarters'],
+    '腾讯企鹅岛':['腾讯总部','腾讯大铲湾','腾讯腾云中心','云海大厦','产业','Tencent Cloudrise'],
+    '大疆天空之城':['大疆总部','大疆创新','无人机','产业','DJI Headquarters'],
+    '华强北·赛格广场':['华强北步行街','赛格电子市场','产业','Huaqiang North'],
+    '深圳证券交易所':['深交所','SZSE'],
+    '地王大厦':['信兴广场','Diwang'],
+    '欢乐港湾·湾区之光':['摩天轮','Ferris wheel'],
+    '深圳市当代艺术与城市规划馆':['两馆','MOCAPE'],
+    '深圳文化新两馆':['龙华两馆','深圳图书馆北馆','深圳美术馆新馆','Shenzhen Library North','Shenzhen Art Museum'],
+    '锦绣中华民俗村':['锦绣中华民俗文化村','中国民俗文化村','侗寨鼓楼'],
+    '深圳博物馆同心路馆':['深博','深圳博物馆老馆','古代艺术馆','Shenzhen Museum of Ancient Art'],
+    '深圳科学技术馆':['深圳科技馆','光明科学城'],
+    '深圳市天文台':['深圳天文台','西涌天文台'],
+    '华润大厦':['春笋','Spring Bamboo'],
+    '深圳湾体育中心':['春茧','Spring Cocoon'],
+    '七娘山':['大鹏半岛国家地质公园','大鹏地质公园','Dapeng Geopark']
+  };
   function matches({s,r,key,art},q){
     const label=rankName(r),symbol='♠♥♣♦'[s],zh=['黑桃','红桃','梅花','方块'][s];
     const suitKey=key.split('-')[0];
     if(/^(10|[2-9ajqk])$/.test(q))return q===label.toLowerCase();
-    return [art.zh,art.en,art.area+'区',art.district,zh+label,label+zh,suitKey+label,
+    return [art.zh,art.en,...(aliases[art.zh]||[]),art.area.endsWith('区')?art.area:art.area+'区',art.district,zh+label,label+zh,suitKey+label,
       suitKey+'s'+label,label+' of '+suitKey+'s',label+symbol,symbol+label].some(v=>normalize(v).includes(q));
   }
   let found=[],cursor=-1;
@@ -399,7 +419,8 @@
   function listPlaces(){
     const q=normalize(input.value);
     found=q?places.filter(p=>matches(p,q)):places;
-    // Local names such as 春笋 and 春茧 also occur in a landmark's caption.
+    // Only look inside descriptions after direct matches, so a neighbouring
+    // sight mentioned in the caption never outranks its own card.
     if(!found.length&&q.length>1)found=places.filter(({art})=>normalize(art.note+' '+art.detail).includes(q));
     results.innerHTML=found.map(({s,r,art},i)=>
       '<div role="option" id="place-'+i+'" aria-selected="false">'+face(idFor(s,r))+
