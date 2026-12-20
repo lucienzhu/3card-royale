@@ -62,7 +62,7 @@ function entries(write,withClassic,media){
       .replace(/<meta charset="utf-8">/i,'$&\n<script src="standalone.js"></script>');
     // Embedded browsers can keep individual scripts from the previous release.
     // Version Pages assets by content, leaving the portable file:// build alone.
-    const versioned=media?html.replace(/\b(src|href)="(v3\/[\w.-]+\.(?:js|css|pdf))"/g,(_,attr,file)=>{
+    const versioned=media?html.replace(/\b(src|href)="(v3\/(?:[\w.-]+\.(?:js|css|pdf)|favicon\.svg))"/g,(_,attr,file)=>{
       const revision=createHash('sha256').update(fs.readFileSync(from(file))).digest('hex').slice(0,12);
       const extra=file==='v3/ui.js'?' data-plates="'+plateRevision+'"':'';
       return attr+'="'+file+'?v='+revision+'"'+extra;

@@ -31,12 +31,13 @@
   ].map(([file,name])=>`<a ${local?'target="_blank" rel="noopener"':'download'} href="${V3.media}${file}.svg"><span><img src="${V3.media}${file}.svg" alt=""></span>${name} <small>SVG ${icon(local?'upRight':'download')}</small></a>`).join('');
   byId('usage').textContent=t('三片苞片代表一手三张牌，花心沿用牌上的红桃轮廓。牌桌顶栏用无底花标搭配当前语言的字标，浏览器标签页单用花标，手机主屏用金底方形图标。小图标用纯金色 #F2CD5D，放大后加一层浅金高光。',
     'Three petals stand for three cards. The center echoes the heart suit. Pair the flower with the wordmark in the header. Use the flower alone in browser tabs and on a gold tile for the app icon. Use solid gold (#F2CD5D) for the heart at small sizes and a soft highlight at larger sizes.');
+  byId('usage').textContent+=' '+t('深浅主题下，标志的花瓣都用品牌玫红 #C5416B。','The petals stay rose (#C5416B) in both themes.');
   byId('formats').innerHTML=[
-    ['mono.svg',t('单色 SVG','Monochrome SVG')],
-    ['favicon.svg',t('标签页 SVG','Favicon SVG')],
-    ['apple-touch-icon.png','180 × 180 PNG'],
-    ['app-icon.png','1024 × 1024 PNG']
-  ].map(([file,name])=>`<a class="text-link" ${local?'target="_blank" rel="noopener"':'download'} href="${V3.media}${file}">${name} ${icon(local?'upRight':'download')}</a>`).join('');
+    [V3.media+'mono.svg',t('单色 SVG','Monochrome SVG')],
+    [document.querySelector('link[rel=icon]').getAttribute('href'),t('标签页 SVG','Favicon SVG')],
+    [V3.media+'apple-touch-icon.png','180 × 180 PNG'],
+    [V3.media+'app-icon.png','1024 × 1024 PNG']
+  ].map(([file,name])=>`<a class="text-link" ${local?'target="_blank" rel="noopener"':'download'} href="${file}">${name} ${icon(local?'upRight':'download')}</a>`).join('');
   // This straight flush is one of the two opening defenses in the live lesson.
   const demo=byId('wild');
   const flush=GK.evaluate(V3.flushHand,2);

@@ -8,9 +8,17 @@ const standalone=process.env.V3_DIST || build(fs.mkdtempSync(path.join(os.tmpdir
 const local=pathToFileURL(standalone+path.sep).href;
 const root=pathToFileURL(path.resolve(__dirname,'../classic')+path.sep).href;
 const source=filename=>fs.readFileSync(path.join(standalone,filename),'utf8');
+// Tabs and link previews can render SVGs in their own system theme.
+for(const mark of ['favicon','petal','app-icon','signature-light','signature-dark','signature-en-light','signature-en-dark']){
+  const svg=source(mark+'.svg');
+  assert.match(svg,/<path class="petals" fill="#C5416B"/,mark);
+  assert.doesNotMatch(svg,/prefers-color-scheme|#E38BA6/i,mark);
+}
+assert.match(source('favicon.svg'),/<path fill="#F2CD5D"/);
 assert.throws(()=>build(standalone),/non-empty/);
 for(const file of ['index','play','rules','deck','design-system','arena','probability','rl','atlas','proof']){
   const html=source(file+'.html');
+  assert.match(html,/<link rel="icon" href="favicon\.svg"/,file);
   assert.ok(html.includes('src="standalone.js"'),file);
   assert.doesNotMatch(html,/\.\.\//);
   for(const m of html.matchAll(/(?:src|href)="([^":?#]+)(?:[?#][^"]*)?"/g))
