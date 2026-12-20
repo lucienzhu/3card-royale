@@ -10,6 +10,7 @@
   <script src="appearance.js"></script>
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="city-map.css">
 </head>
 <body data-page="deck">
 <header id="nav"></header>
@@ -17,7 +18,10 @@
   <header class="page-heading">
     <div><h1 id="deck-title"></h1><p id="deck-note"></p></div>
     <div class="page-actions">
-      <button class="text-link" id="find-place" aria-haspopup="dialog" aria-controls="finder" aria-keyshortcuts="/"></button>
+      <div class="place-tools">
+        <button class="text-link" id="open-map" aria-haspopup="dialog" aria-controls="city-map"></button>
+        <button class="text-link" id="find-place" aria-haspopup="dialog" aria-controls="finder" aria-keyshortcuts="/"></button>
+      </div>
       <button class="text-link" id="turn-set"></button>
       <button class="text-link" id="layout" aria-controls="gallery"></button>
     </div>
@@ -35,6 +39,7 @@
   <div class="detail-inner">
     <header class="detail-head">
       <span id="detail-index"></span>
+      <button class="text-link" id="detail-map" aria-haspopup="dialog" aria-controls="city-map"></button>
       <button class="ib" id="exit" autofocus></button>
     </header>
     <div class="detail-stage">
@@ -57,6 +62,38 @@
     </section>
   </div>
 </dialog>
+<dialog id="city-map" aria-labelledby="map-title">
+  <header class="map-header">
+    <img src="petal.svg" alt="">
+    <h2 id="map-title" tabindex="-1" autofocus></h2>
+    <button class="text-link" id="map-find" aria-haspopup="dialog" aria-controls="finder"></button>
+    <button class="ib" id="map-exit"></button>
+  </header>
+  <div class="map-body">
+    <div class="map-frame">
+      <div id="map-viewport" tabindex="0" role="group">
+        <svg id="map-base" data-src="city-geometry.js" aria-hidden="true" preserveAspectRatio="none"></svg>
+        <div id="map-labels" aria-hidden="true"></div>
+        <div id="map-pins"></div>
+      </div>
+      <div class="map-zoom">
+        <button class="ib" id="map-in"></button>
+        <button class="ib" id="map-out"></button>
+        <button class="ib" id="map-fit"></button>
+      </div>
+      <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+    </div>
+    <section class="map-panel" aria-labelledby="map-group">
+      <div id="map-selection" aria-live="polite"></div>
+      <div class="map-list-heading">
+        <h3 id="map-group"></h3>
+        <small id="map-hint"></small>
+        <button id="map-all" class="text-link"></button>
+      </div>
+      <div id="map-list"></div>
+    </section>
+  </div>
+</dialog>
 <dialog id="finder" aria-labelledby="find-place">
   <div class="finder-bar">
     <input id="place-input" type="search" autocomplete="off" autofocus spellcheck="false" enterkeyhint="go"
@@ -73,6 +110,8 @@
 <script src="i18n.js"></script>
 <script src="ui.js"></script>
 <script src="landmarks.js"></script>
+<script src="city-places.js"></script>
+<script src="city-map.js"></script>
 <script src="deck.js"></script>
 </body>
 </html>

@@ -1,0 +1,138 @@
+'use strict';
+// Run with --webkit for iOS or --live against Pages. No requests to Amap.
+const assert=require('node:assert/strict');
+const path=require('node:path'),{once}=require('node:events');
+const {chromium,webkit,devices}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const serve=require('../scripts/v3-serve.cjs');
+const ios=process.argv.includes('--webkit'),live=process.argv.includes('--live');
+const device=devices[ios?'iPhone 13':'Pixel 7'];
+const sizes=[[320,568],[375,667],[390,844],[430,932],[568,320],[844,390],[768,1024],
+  [820,760],[930,820],[1024,768],[1080,540],[1280,720],[1440,900],[1536,864]];
+
+async function check(browser,site){
+  const page=await browser.newPage({...device,userAgent:device.userAgent+' MicroMessenger/8.0.60'});
+  const issues=[];
+  page.setDefaultTimeout(live?20000:4800);
+  page.on('pageerror',e=>issues.push(e.message));
+  page.on('request',req=>{if(req.url().startsWith('http')&&!req.url().startsWith(site))issues.push(req.url())});
+  page.on('response',r=>{if(r.status()>=400)issues.push(r.status()+' '+r.url())});
+  const open=query=>page.goto(site+'deck.html?'+query);
+  await open('lang=zh-CN&view=all');
+  assert.equal(await page.evaluate(()=>typeof window.SZCityGeometry),'undefined');
+  await page.tap('#open-map');
+  await page.waitForSelector('#city-map[open]');
+  await page.waitForSelector('#map-base .map-sea',{state:'attached'});
+  assert.equal(await page.locator('#map-base path').count(),6);
+  for(const [width,height] of sizes){
+    await page.setViewportSize({width,height});
+    await page.waitForFunction(w=>document.documentElement.clientWidth===w,width);
+    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+    const stats=await page.evaluate(()=>{
+      const pins=[...document.querySelectorAll('#map-pins button:not([hidden])')];
+      return {
+        count:pins.reduce((n,b)=>n+(b.matches('.pin-group')?+b.innerText:1),0),
+        blocked:pins.filter(b=>{
+          const r=b.getBoundingClientRect();
+          return !b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+        }).map(b=>b.title),
+        overflow:[...document.querySelectorAll('#city-map,.map-header,.map-panel')].some(n=>n.scrollWidth>n.clientWidth+1)
+      };
+    });
+    assert.deepEqual(stats,{count:52,blocked:[],overflow:false},width+' × '+height+' '+JSON.stringify(stats));
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.waitForFunction(()=>document.getElementById('map-viewport').clientWidth===390);
+  await page.waitForFunction(()=>!document.querySelector('#map-pins button[hidden]'));
+  const group=page.locator('.pin-group:visible').first(),count=+await group.textContent();
+  await group.tap();
+  assert.equal(await page.locator('#map-list button').count(),count);
+  await page.tap('#map-fit');
+  assert.equal(await page.locator('#map-list button').count(),52);
+  const box=()=>page.getAttribute('#map-base','viewBox');
+  const before=await box();
+  await page.tap('#map-in');
+  assert.notEqual(await box(),before);
+  const after=await box();
+  const frame=await page.locator('#map-viewport').boundingBox();
+  await page.mouse.move(frame.x+45,frame.y+50);
+  await page.mouse.down();
+  await page.mouse.move(frame.x+110,frame.y+95,{steps:6});
+  await page.mouse.up();
+  assert.notEqual(await box(),after);
+  await page.tap('#map-fit');
+  await page.locator('.pin-card:visible').first().tap();
+  await page.waitForSelector('#map-selection a');
+  await page.tap('#map-find');
+  await page.fill('#place-input','大疆');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.textContent('#map-selection h3'),'大疆天空之城');
+  assert.equal(new URL(page.url()).searchParams.get('map'),'spade-J');
+  await page.tap('.map-actions button');
+  await page.waitForSelector('#viewer[open]');
+  assert.match(await page.textContent('#detail-title'),/大疆/);
+  await page.tap('#exit');
+  await page.waitForSelector('#city-map[open]');
+  await page.tap('#map-exit');
+  await page.waitForSelector('#city-map',{state:'hidden'});
+  assert.equal(new URL(page.url()).searchParams.get('view'),'all');
+  await page.tap('.exhibit[data-suit="0"][data-value="6"]');
+  await page.tap('#detail-map');
+  assert.match(await page.textContent('#map-selection p'),/日出剧场/);
+  await page.goBack();
+  await page.waitForSelector('#viewer[open]');
+  assert.match(await page.textContent('#detail-title'),/深圳湾大桥/);
+  await page.goBack();
+  await page.waitForSelector('#viewer',{state:'hidden'});
+  await open('lang=zh-CN&map=all');
+  await page.waitForSelector('#map-base .map-major',{state:'attached'});
+  const report=await page.evaluate(async()=>{
+    const ids=[...document.querySelectorAll('#map-list button')].map(b=>+b.dataset.place);
+    const routes=new Set(),bad=[];
+    for(const id of ids){
+      // Each visit changes history twice. Stay below WebKit's rate limit.
+      await new Promise(done=>setTimeout(done,225));
+      document.querySelector('[data-place="'+id+'"]').click();
+      const active=document.querySelector('#map-pins [aria-current]:not([hidden])');
+      const link=document.querySelector('#map-selection a');
+      const url=new URL(link.href),p=SZCityPlaces[id],to=url.searchParams.get('to');
+      routes.add(to);
+      if(!active?.matches('.pin-card')||active.title!==SZLandmarks[id].zh||
+        +document.querySelector('.map-print .pc').dataset.face!==id||
+        !document.querySelector('#map-selection p').textContent.includes(p.zh)||
+        url.origin+url.pathname!=='https://uri.amap.com/navigation'||url.searchParams.get('callnative')!=='0'||
+        to!==[...p.to,p.zh].join(',')||p.to[0]<113.76||p.to[0]>114.65||p.to[1]<22.43||p.to[1]>22.8)bad.push(id);
+      document.getElementById('map-all').click();
+    }
+    return [ids.length,routes.size,bad];
+  });
+  assert.deepEqual(report,[52,52,[]]);
+  for(const lang of ['en','ja','es','ko']){
+    await page.setViewportSize({width:320,height:568});
+    await open('lang='+lang+'&map=club-Q');
+    await page.evaluate(()=>{V3.store.set('theme','dark');V3.refresh()});
+    const overflow=await page.evaluate(()=>[...document.querySelectorAll('#city-map,.map-header,.map-panel,.map-actions,.map-actions a')]
+      .filter(n=>n.scrollWidth>n.clientWidth+2).map(n=>n.className));
+    assert.deepEqual(overflow,[],lang+': '+overflow);
+    await page.tap('#map-exit');
+    assert.equal(new URL(page.url()).searchParams.has('map'),false);
+  }
+  await page.close();
+  const normal=await browser.newPage(device);
+  await normal.goto(site+'deck.html?map=club-J&lang=zh-CN');
+  const route=new URL(await normal.getAttribute('#map-selection a','href'));
+  assert.equal(route.searchParams.get('callnative'),'1');
+  assert.match(route.searchParams.get('to'),/P7/);
+  await normal.close();
+  assert.deepEqual(issues,[]);
+  console.log(browser.browserType().name(),'52 map pins, 52 destinations, map gestures, search, history, 14 layouts and five languages passed.');
+}
+(async()=>{
+  const server=live?null:serve(path.resolve(__dirname,'..'));
+  if(server)await once(server,'listening');
+  const site=live?'https://lucienzhu.github.io/3card-royale/':'http://127.0.0.1:'+server.address().port+'/';
+  let browser;
+  try{
+    browser=await (ios?webkit.launch():chromium.launch({channel:'chrome'}));
+    await check(browser,site);
+  }finally{await browser?.close();server?.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
