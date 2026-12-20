@@ -271,7 +271,8 @@ window.SZCityMap=function(options){
       caption.prepend(scene);
     }
     const button=document.createElement('button');
-    figure.style.setProperty('--photo-ratio',data.ratio);
+    if(data.position)button.style.setProperty('--photo-position',data.position);
+    if(data.zoom)button.style.setProperty('--photo-zoom',data.zoom);
     button.setAttribute('aria-label',t('放大实景照片','Enlarge photo')+' · '+label);
     button.setAttribute('aria-haspopup','dialog');
     const img=new Image();

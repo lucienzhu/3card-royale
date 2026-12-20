@@ -77,10 +77,10 @@ async function check(browser,site){
   await page.fill('#place-input','大疆');
   await page.keyboard.press('Enter');
   assert.equal(await page.textContent('#map-selection h3'),'大疆天空之城');
-  assert.equal(new URL(page.url()).searchParams.get('map'),'spade-J');
+  assert.equal(new URL(page.url()).searchParams.get('map'),'spade-2');
   await page.tap('.map-photo button');
   await page.waitForSelector('#map-photo-view[open]');
-  assert.match(await page.getAttribute('#map-photo-view img','src'),/spade-J\.jpg(?:\?|$)/);
+  assert.match(await page.getAttribute('#map-photo-view img','src'),/spade-2\.jpg(?:\?|$)/);
   assert.equal(await page.locator('#map-photo-view figcaption a').count(),2);
   await page.tap('#map-photo-exit');
   assert.ok(await page.isVisible('#city-map'));
@@ -89,20 +89,20 @@ async function check(browser,site){
   assert.match(await page.textContent('#detail-title'),/大疆/);
   await page.tap('#detail-photo button');
   await page.waitForSelector('#map-photo-view[open]');
-  assert.match(await page.getAttribute('#map-photo-view img','src'),/spade-J\.jpg/);
+  assert.match(await page.getAttribute('#map-photo-view img','src'),/spade-2\.jpg/);
   await page.tap('#map-photo-exit');
   await page.tap('#turn-one');
   assert.equal(await page.locator('#detail-photo img').count(),0);
   await page.tap('#turn-one');
   await page.tap('#zoom');
-  assert.match(await page.getAttribute('#detail-photo img','src'),/spade-J\.jpg/);
+  assert.match(await page.getAttribute('#detail-photo img','src'),/spade-2\.jpg/);
   await page.tap('#zoom');
   await page.tap('#exit');
   await page.waitForSelector('#city-map[open]');
   await page.tap('#map-exit');
   await page.waitForSelector('#city-map',{state:'hidden'});
   assert.equal(new URL(page.url()).searchParams.get('view'),'all');
-  await page.tap('.exhibit[data-suit="0"][data-value="6"]');
+  await page.tap('.exhibit[data-suit="0"][data-value="5"]');
   await page.tap('#detail-map');
   assert.match(await page.textContent('#map-selection p'),/日出剧场/);
   await page.goBack();
@@ -112,22 +112,26 @@ async function check(browser,site){
   await page.waitForSelector('#viewer',{state:'hidden'});
   await open('lang=zh-CN&map=all');
   await page.waitForSelector('#map-base .map-major',{state:'attached'});
-  for(const [query,key,title] of [['美人鱼洞','diamond-J','杨梅坑'],['Poly Theatre','club-10','深圳保利剧院']]){
+  for(const [query,key,title] of [['美人鱼洞','diamond-Q','杨梅坑'],['Poly Theatre','club-Q','深圳保利剧院']]){
     await page.tap('#map-find');
     await page.fill('#place-input',query);
     await page.keyboard.press('Enter');
     assert.equal(await page.textContent('#map-selection h3'),title);
     assert.equal(new URL(page.url()).searchParams.get('map'),key);
-    assert.match(await page.textContent('#map-selection p'),key==='diamond-J'?/杨梅坑.*鹿嘴山庄/:/深圳保利剧院/);
+    assert.match(await page.textContent('#map-selection p'),key==='diamond-Q'?/杨梅坑.*鹿嘴山庄/:/深圳保利剧院/);
     await page.tap('.map-photo button');
-    assert.match(await page.textContent('#map-photo-title'),key==='diamond-J'?/鹿嘴山庄.*美人鱼洞/:/保利剧院正门/);
+    assert.match(await page.textContent('#map-photo-title'),key==='diamond-Q'?/鹿嘴山庄.*美人鱼洞/:/保利剧院正门/);
     await page.tap('#map-photo-exit');
     await page.tap('#map-all');
   }
   const report=await page.evaluate(async()=>{
     const ids=[...document.querySelectorAll('#map-list button')].map(b=>+b.dataset.place);
-    const routes=new Set(),bad=[],images=new Set();
-    const scenes={3:'比亚迪六角大楼俯瞰',5:'企鹅岛',41:'荷塘廊桥',15:'甘坑碉楼',21:'深圳墙',22:'欢乐谷正门',45:'西湾红树林',49:'西涌沙滩',51:'灯塔纪念台地'};
+    const routes=new Set(),bad=[],images=new Set(),frames=new Set();
+    const scenes={
+      'spade-3':'企鹅岛','spade-6':'比亚迪六角大楼俯瞰',
+      'heart-3':'欢乐谷正门','heart-5':'深圳墙','heart-J':'甘坑碉楼',
+      'diamond-4':'荷塘廊桥','diamond-7':'西涌沙滩','diamond-9':'西湾红树林','diamond-A':'灯塔纪念台地'
+    };
     for(const id of ids){
       // Each visit changes history twice. Stay below WebKit's rate limit.
       await new Promise(done=>setTimeout(done,225));
@@ -137,18 +141,20 @@ async function check(browser,site){
       const image=document.querySelector('#map-selection .map-photo img');
       await image.decode();
       const key=new URL(location.href).searchParams.get('map');
+      if(key!==['spade','heart','club','diamond'][GK.suit(id)]+'-'+GK.rankLabel(GK.rank(id)))bad.push(id);
       const [source,license]=document.querySelectorAll('#map-selection .map-photo figcaption > a');
-      const credits=id===3?source.href===SZCityPhotos[id].press.source&&image.src===SZCityPhotos[id].press.src:id===48?
+      const credits=key==='spade-6'?source.href===SZCityPhotos[id].press.source&&image.src===SZCityPhotos[id].press.src:key==='diamond-Q'?
         source.href==='https://unsplash.com/photos/zY3FLmjA6Tg'&&license.href==='https://unsplash.com/license':
         source.href.startsWith('https://commons.wikimedia.org/wiki/File:')&&license.href.startsWith('https://creativecommons.org/');
-      // Check actual frame dimensions as well as the fit policy. An incorrect
-      // ratio can hide a tower crown or leave blank strips next to the photo.
-      if(Math.abs(image.clientWidth-image.clientHeight*image.naturalWidth/image.naturalHeight)>2||
-         getComputedStyle(image).objectFit!=='contain')bad.push(id);
-      if((id!==3&&!image.src.includes('/photos/'+key+'.'))||!image.naturalWidth||!credits||
+      // Match the deck's 4:3 frame, even for tower portraits and the lake panorama.
+      const frame=image.closest('button'),style=getComputedStyle(image);
+      frames.add(frame.clientWidth+'x'+frame.clientHeight);
+      if(Math.abs(frame.clientWidth-frame.clientHeight*4/3)>2||style.objectFit!=='cover'||
+         style.objectPosition!==((SZCityPhotos[id].press||SZCityPhotos[id]).position||'50% 50%'))bad.push(id);
+      if((key!=='spade-6'&&!image.src.includes('/photos/'+key+'.'))||!image.naturalWidth||!credits||
          !image.getClientRects().length||image.closest('details')||
-         (scenes[id]&&!image.alt.includes(scenes[id])))bad.push(id);
-      if(id===49&&license.href!=='https://creativecommons.org/publicdomain/mark/1.0/')bad.push(id);
+         (scenes[key]&&!image.alt.includes(scenes[key])))bad.push(id);
+      if(key==='diamond-7'&&license.href!=='https://creativecommons.org/publicdomain/mark/1.0/')bad.push(id);
       images.add(image.src);
       const url=new URL(link.href),p=SZCityPlaces[id],to=url.searchParams.get('to');
       routes.add(to);
@@ -159,10 +165,21 @@ async function check(browser,site){
         to!==[...p.to,p.zh].join(',')||p.to[0]<113.76||p.to[0]>114.65||p.to[1]<22.43||p.to[1]>22.8)bad.push(id);
       document.getElementById('map-all').click();
     }
-    return [ids.length,routes.size,images.size,bad];
+    return [ids.length,routes.size,images.size,frames.size,bad];
   });
-  assert.deepEqual(report,[52,52,52,[]]);
-  await open('lang=zh-CN&map=spade-5');
+  assert.deepEqual(report,[52,52,52,1,[]]);
+  await open('lang=zh-CN&card=diamond-5');
+  await page.tap('#detail-photo button');
+  const full=page.locator('#map-photo-view img');
+  await full.waitFor();
+  assert.ok(await full.evaluate(async img=>{
+    await img.decode();
+    const style=getComputedStyle(img);
+    return img.naturalWidth/img.naturalHeight>3&&style.objectFit==='contain'&&style.transform==='none'&&
+      Math.abs(img.clientHeight-img.clientWidth*img.naturalHeight/img.naturalWidth)<2;
+  }),'Fairy Lake should expand to its complete panorama');
+  await page.tap('#map-photo-exit');
+  await open('lang=zh-CN&map=spade-6');
   const aerial=['https://www.bilibili.com/video/BV1by4y1r7j7/?t=131','https://www.youtube.com/watch?v=dfyyf9oPeBA&t=131s'];
   await page.waitForSelector('.map-aerial');
   assert.deepEqual(await page.locator('.map-aerial a').evaluateAll(links=>links.map(a=>a.href)),aerial);
@@ -173,7 +190,7 @@ async function check(browser,site){
   await page.tap('#map-photo-exit');
   for(const lang of ['en','ja','es','ko']){
     await page.setViewportSize({width:320,height:568});
-    await open('lang='+lang+'&map=club-Q');
+    await open('lang='+lang+'&map=club-8');
     if(lang!=='en'){
       const missing=await page.evaluate(locale=>SZCityPhotos.filter(p=>p.caption&&
         V3I18n.translate(locale,p.caption[1])===p.caption[1]).map(p=>p.title),lang);
@@ -187,38 +204,42 @@ async function check(browser,site){
     assert.equal(new URL(page.url()).searchParams.has('map'),false);
   }
   await page.route(press,route=>route.abort());
-  await open('lang=zh-CN&card=spade-5');
-  await page.waitForSelector('#detail-photo img[src*="spade-5.png"]');
+  await open('lang=zh-CN&card=spade-6');
+  await page.waitForSelector('#detail-photo img[src*="spade-6.png"]');
   assert.match(await page.textContent('#detail-photo figcaption'),/正门.*iMoD Official/);
   await page.close();
   const normal=await browser.newPage(device);
-  await normal.goto(site+'deck.html?map=club-J&lang=zh-CN');
+  await normal.goto(site+'deck.html?map=club-7&lang=zh-CN');
   const route=new URL(await normal.getAttribute('#map-selection a','href'));
   assert.equal(route.searchParams.get('callnative'),'1');
   assert.match(route.searchParams.get('to'),/P7/);
   await normal.goto(site+'deck.html?lang=zh-CN&view=all&card=spade-A');
   const cards=await normal.evaluate(async()=>{
-    const ids=new Set(),bad=[];
+    const ids=new Set(),bad=[],frames=new Set();
     for(let i=0;i<52;i++){
       const id=+document.querySelector('#detail-card [data-face]').dataset.face;
       const art=SZLandmarks[id],key=new URL(location.href).searchParams.get('card');
       const image=document.querySelector('#detail-photo img');
       await image.decode();
       ids.add(id);
+      const frame=image.closest('button');
+      frames.add(frame.clientWidth+'x'+frame.clientHeight);
+      if(Math.abs(frame.clientWidth-frame.clientHeight*4/3)>2||getComputedStyle(image).objectFit!=='cover'||
+         (key==='diamond-5'&&getComputedStyle(image).objectPosition!=='34% 50%'))bad.push(key);
       if(!document.querySelector('#detail-title').textContent.includes(art.zh)||
           document.querySelector('#detail-note').textContent!==art.note||
-          (id===3?image.src!==SZCityPhotos[id].press.src:!image.src.includes('/photos/'+key+'.'))||
-          (id===5&&document.querySelector('#detail-photo .scene-panorama')?.href!==SZCityPhotos[id].panorama)||
+          (key==='spade-6'?image.src!==SZCityPhotos[id].press.src:!image.src.includes('/photos/'+key+'.'))||
+          (key==='spade-3'&&document.querySelector('#detail-photo .scene-panorama')?.href!==SZCityPhotos[id].panorama)||
           document.querySelector('#viewer').scrollWidth>innerWidth+1)bad.push(key);
       document.getElementById('next').click();
       await new Promise(requestAnimationFrame);
     }
-    return [ids.size,bad,new URL(location.href).searchParams.get('card')];
+    return [ids.size,frames.size,bad,new URL(location.href).searchParams.get('card')];
   });
-  assert.deepEqual(cards,[52,[],'spade-A']);
+  assert.deepEqual(cards,[52,1,[],'spade-A']);
   await normal.close();
   assert.deepEqual(issues,[]);
-  console.log(browser.browserType().name(),'52 pins, destinations, card photos and captions, offline fallback, credits, scene search, gestures, history, 14 layouts and five languages passed.');
+  console.log(browser.browserType().name(),'52 pins, destinations, 4:3 crops, full-size view, photos and captions, offline fallback, credits, scene search, gestures, history, 14 layouts and five languages passed.');
 }
 (async()=>{
   const server=live?null:serve(path.resolve(__dirname,'..'));

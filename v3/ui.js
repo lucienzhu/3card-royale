@@ -78,7 +78,9 @@
   // Inline variables can resolve relative to cards.css rather than the page.
   const plateRoot=media?new URL('landmarks/',document.currentScript.src).href:'landmarks/';
   const revision=media&&document.currentScript.dataset.plates;
-  const plateUrl=key=>plateRoot+key+'.svg'+(revision?'?v='+revision:'');
+  const plateQuery=revision?'?v='+revision:'';
+  const plateUrl=key=>plateRoot+key+'.svg'+plateQuery;
+  const rulesPdf=media+'rules-print.'+lang+'.pdf'+plateQuery;
   function relief(id,layer){
     const key=plates[GK.suit(id)]+'-'+GK.rankLabel(GK.rank(id));
     return `<span class="${layer}" style="--plate:url('${plateUrl(key)}')"></span>`;
@@ -419,5 +421,5 @@
     });
     return `<div class="spread${cards.length>3?' long':''}">${cards.join('')}${'<span class="empty"></span>'.repeat(Math.max(0,3-cards.length))}</div>`;
   }
-  window.V3={media,shared,t,en,lang,coverHand,flushHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,plateUrl,setGold,setDeclaration,revealWild,previewWild,face,wildAs,store,sound,themePref,themes,sortPref,sorted,tableControls,refresh,brand,brandName,brandMark,signature,pageUrl,tableLink,playLabel,languages,languageOptions,classicLink,daily,reference};
+  window.V3={media,shared,t,en,lang,coverHand,flushHand,ordered,comparison,comparator,decidingRanks,spread,query,kind,icon,pip,card,plateUrl,rulesPdf,setGold,setDeclaration,revealWild,previewWild,face,wildAs,store,sound,themePref,themes,sortPref,sorted,tableControls,refresh,brand,brandName,brandMark,signature,pageUrl,tableLink,playLabel,languages,languageOptions,classicLink,daily,reference};
 })();

@@ -395,6 +395,7 @@
     ["Dawan Residence outer wall", ["大万世居の外壁","다완스쥐 외벽","Muro exterior de la residencia Dawan"]],
     ["Dong village drum tower", ["トン族の村の鼓楼","둥족 마을의 고루","Torre del tambor de la aldea dong"]],
     ["Lakeside facade", ["湖に面した外観","호수를 향한 외벽","Fachada junto al lago"]],
+    ["Peacock Pavilion, Shenzhen Talent Park", ["深圳人材公園の孔雀亭","선전 인재공원 공작정","Pabellón del Pavo Real, parque del Talento de Shenzhen"]],
     ["Kite Square", ["凧揚げ広場","연날리기 광장","Plaza de las Cometas"]],
     ["Covered bridge over the Honghu lotus pond", ["洪湖公園のハス池に架かる屋根付き橋","훙후공원 연못 위의 지붕 달린 다리","Puente cubierto sobre el estanque de lotos de Honghu"]],
     ["Penguin Island · Side view of Tengyun Center", ["ペンギン島・騰雲センターの側面","펭귄섬 · 텅윈 센터 측면","Isla Pingüino · Vista lateral del centro Tengyun"]],

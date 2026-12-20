@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="xMidYMax meet">
-<title>深圳科学技术馆</title>
+<title>深圳保利剧院</title>
 <defs>
 <linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#ebe9e2"/></linearGradient>
-<linearGradient id="alloy" x2="1" y2=".22"><stop offset="0" stop-color="#a0a29c"/><stop offset="0.5" stop-color="#d5d5cf"/><stop offset="1" stop-color="#91948e"/></linearGradient>
 <linearGradient id="flank" x2="1" y2=".22"><stop offset="0" stop-color="#868981"/><stop offset="1" stop-color="#aeafa7"/></linearGradient>
 <linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c5c3bd"/><stop offset="1" stop-color="#dcdad3"/></linearGradient>
 <linearGradient id="shade" x2="1" y2=".22"><stop offset="0" stop-color="#9e9c96"/><stop offset="1" stop-color="#bfbcb5"/></linearGradient>
@@ -17,44 +16,40 @@
 </linearGradient>
 </defs>
 <g id="profile" stroke-linejoin="round" stroke-linecap="round">
-<path d="M160 157C211 190 236 187 300 184V273H160Z" fill="url(#flank)"/>
-<path d="M165 162C218 190 246 202 300 188V215L211 246Z" fill="url(#shade)"/>
-<path d="M176 167Q213 191 300 185" fill="none" stroke="#cac8c2" stroke-width="2"/>
+<path d="M0 165Q150 103 300 165V275H0Z" fill="url(#mist)"/>
+<path d="M0 178Q150 104 300 178V235H0Z" fill="url(#side)"/>
+<path d="M0 195C76 121 224 121 300 195V239H0Z" fill="url(#shade)"/>
+<path d="M0 178Q150 104 300 178M0 195C76 121 224 121 300 195" fill="none" stroke="#f8f7f5" stroke-width="1.4"/>
 <defs>
-<clipPath id="globe">
-<path d="M34 228C53 193 140 110 183 136Q197 141 203 180Q212 182 214 195Q221 198 226 208Q240 211 246 218Q230 248 231 273H42Q33 266 34 256Q28 250 33 242Q30 237 34 228Z" fill="#ffffff"/>
+<clipPath id="polyGlass">
+<path d="M0 228C60 129 240 129 300 228V275H0Z" fill="#ffffff"/>
 </clipPath>
 </defs>
-<g clip-path="url(#globe)">
-<path d="M34 228C53 193 140 110 183 136Q197 141 203 180Q212 182 214 195Q221 198 226 208Q240 211 246 218Q230 248 231 273H42Q33 266 34 256Q28 250 33 242Q30 237 34 228Z" fill="url(#side)"/>
-<path d="M29 231Q86 150 157 130L204 130L238 238L125 259L36 264Z" fill="url(#glass)"/>
-<path d="M29 226C55 191 141 132 195 160Q164 129 140 136L29 176Z" fill="url(#mist)"/>
-<path d="M24 248C46 221 191 175 221 193L222 205C177 188 53 234 24 259Z" fill="url(#alloy)"/>
-<path d="M25 258C85 235 219 199 245 221L221 275H25Z" fill="url(#alloy)"/>
-<path d="M18 274C63 244 160 234 245 220L223 281H10Z" fill="url(#shade)"/>
-<path d="M34 232Q48 211 87 199L80 211Q56 220 34 240ZM32 245L52 236L49 247L30 256Z" fill="url(#flank)"/>
-<path d="M40 272Q73 244 113 249L104 277H40Z" fill="url(#flank)"/>
-<rect x="51" y="253" width="51" height="25" fill="url(#glass)"/>
-<path d="M58.29 253v25M65.57 253v25M72.86 253v25M80.14 253v25M87.43 253v25M94.71 253v25" fill="none" stroke="#afaea7" stroke-width="1.5"/>
-<path d="M34 224Q118 153 241 147" fill="none" stroke="#f8f7f5" stroke-width="1" opacity=".46"/>
-<path d="M34 229Q118 161 241 157" fill="none" stroke="#f8f7f5" stroke-width="1" opacity=".46"/>
-<path d="M34 234Q118 169 241 167" fill="none" stroke="#f8f7f5" stroke-width="1" opacity=".46"/>
-<path d="M34 239Q118 177 241 177" fill="none" stroke="#f8f7f5" stroke-width="1" opacity=".46"/>
-<path d="M34 244Q118 185 241 187" fill="none" stroke="#f8f7f5" stroke-width="1" opacity=".46"/>
-<path d="M34 249Q118 193 241 197" fill="none" stroke="#f8f7f5" stroke-width="1" opacity=".46"/>
-<path d="M34 254Q118 201 241 207" fill="none" stroke="#f8f7f5" stroke-width="1" opacity=".46"/>
-<path d="M34 259Q118 209 241 217" fill="none" stroke="#f8f7f5" stroke-width="1" opacity=".46"/>
-<path d="M34 264Q118 217 241 227" fill="none" stroke="#f8f7f5" stroke-width="1" opacity=".46"/>
-<path d="M34 269Q118 225 241 237" fill="none" stroke="#f8f7f5" stroke-width="1" opacity=".46"/>
-<path d="M34 274Q118 233 241 247" fill="none" stroke="#f8f7f5" stroke-width="1" opacity=".46"/>
-<path d="M34 279Q118 241 241 257" fill="none" stroke="#f8f7f5" stroke-width="1" opacity=".46"/>
-<path d="M34 284Q118 249 241 267" fill="none" stroke="#f8f7f5" stroke-width="1" opacity=".46"/>
-<path d="M29 238C67 215 187 162 212 189C178 174 66 223 29 243ZM28 248C74 224 195 181 221 205C193 190 74 230 28 254ZM26 259C86 234 222 191 246 221C214 204 92 240 27 267Z" fill="url(#paper)"/>
-<path d="M41 216Q147 126 193 155M35 245C66 228 185 173 211 191M33 257C70 237 190 194 223 207M34 268C97 246 221 209 244 222" fill="none" stroke="#ffffff" stroke-width="1.65"/>
+<g clip-path="url(#polyGlass)">
+<path d="M0 228C60 129 240 129 300 228V275H0Z" fill="url(#glass)"/>
+<path d="M0 265L88 139H116L48 276H0ZM219 147L300 239V275H274Z" fill="url(#side)"/>
+<path d="M79 266L125 143H159L141 266ZM181 145L221 260H240L191 145Z" fill="url(#mist)"/>
+<path d="M0 254L85 148M0 206L48 273M27 186L82 266M300 254L215 148M300 206L252 273M273 186L218 266" fill="none" stroke="#afaea7" stroke-width="2"/>
+<path d="M0 158h300M0 168h300M0 178h300M0 188h300M0 198h300M0 208h300M0 218h300M0 228h300M0 238h300M0 248h300M0 258h300M0 268h300" fill="none" stroke="#f8f7f5" stroke-width="1.2"/>
+<path d="M15 142V275M30 142V275M45 142V275M60 142V275M75 142V275M90 142V275M105 142V275M120 142V275M135 142V275M150 142V275M165 142V275M180 142V275M195 142V275M210 142V275M225 142V275M240 142V275M255 142V275M270 142V275M285 142V275" fill="none" stroke="#f8f7f5" stroke-width="1.4"/>
 </g>
-<path d="M34 228C53 193 140 110 183 136Q197 141 203 180Q212 182 214 195Q221 198 226 208Q240 211 246 218Q230 248 231 273H42Q33 266 34 256Q28 250 33 242Q30 237 34 228Z" fill="none" stroke="#cac8c2" stroke-width="1.2"/>
-<path d="M0 281V275L45 271H300V281Z" fill="url(#mist)"/>
-<path d="M53 274H281M107 279H256" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M0 228C60 129 240 129 300 228" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+<rect x="73" y="225" width="154" height="50" fill="url(#shade)"/>
+<rect x="78" y="232" width="144" height="17" fill="url(#glass)"/>
+<path d="M96 232v17M114 232v17M132 232v17M150 232v17M168 232v17M186 232v17M204 232v17" fill="none" stroke="#f8f7f5" stroke-width="1.6"/>
+<rect x="78" y="250" width="144" height="25" fill="url(#flank)"/>
+<path d="M102 250v25M126 250v25M150 250v25M174 250v25M198 250v25" fill="none" stroke="#f8f7f5" stroke-width="2"/>
+<path d="M90 251v24M114 251v24M138 251v24M162 251v24M186 251v24M210 251v24" fill="none" stroke="#cac8c2" stroke-width="1"/>
+<path d="M77 250H223M77 259H223" fill="none" stroke="#eae9e4" stroke-width="1.5"/>
+<rect x="67" y="225" width="7" height="50" fill="url(#paper)"/>
+<rect x="74" y="225" width="3" height="50" fill="#afaea7"/>
+<rect x="223" y="225" width="3" height="50" fill="#afaea7"/>
+<rect x="226" y="225" width="7" height="50" fill="url(#paper)"/>
+<path d="M59 219H241L228 231H72Z" fill="url(#shade)"/>
+<rect x="59" y="215" width="182" height="6" fill="url(#paper)"/>
+<path d="M76 226h4M92 226h4M108 226h4M124 226h4M140 226h4M156 226h4M172 226h4M188 226h4M204 226h4M220 226h4" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+<rect x="0" y="275" width="300" height="6" fill="url(#side)"/>
+<path d="M0 275h300M0 278h300" fill="none" stroke="#ffffff" stroke-width="1.4"/>
 </g>
 <rect x="0" y="281" width="300" height="59" fill="url(#ground)"/>
 <path d="M0 282H300" fill="none" stroke="#ffffff" stroke-width="1.6"/>

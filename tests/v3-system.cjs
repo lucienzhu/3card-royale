@@ -220,6 +220,25 @@ async function journey(p){
   }));
   assert.equal(new Set(deck.map(c=>c.plate)).size,52);
   assert.equal(new Set(deck.map(c=>c.caption)).size,52);
+  // Each row is a rank from 2 through A. Columns follow ♠ ♥ ♣ ♦.
+  // Read by physical card id so the gallery can choose its own display order.
+  const landmarks=[];
+  for(const {id,place} of deck)landmarks[id]=place;
+  assert.deepEqual(Array.from({length:13},(_,r)=>[0,13,26,39].map(base=>landmarks[base+r])),[
+    ['大疆天空之城','东门老街','深圳文化新两馆','深圳人才公园'],
+    ['腾讯企鹅岛','深圳欢乐谷','深圳音乐厅','莲花山公园'],
+    ['深圳证券交易所','南头古城','何香凝美术馆','洪湖公园'],
+    ['深圳湾大桥','华侨城创意文化园','深圳市当代艺术与城市规划馆','仙湖植物园'],
+    ['比亚迪六角大楼','大万世居','大芬油画村','大梅沙海滨公园'],
+    ['盐田港','中英街','深圳市天文台','西涌沙滩'],
+    ['深圳宝安国际机场 T3','观澜版画村','深圳科学技术馆','光明虹桥公园'],
+    ['蛇口邮轮母港','海上世界明华轮','深圳湾体育中心','西湾红树林公园'],
+    ['深圳国贸大厦','华强北·赛格广场','深圳博物馆同心路馆','荔枝公园'],
+    ['地王大厦','甘坑古镇','锦绣中华民俗村','梧桐山'],
+    ['京基100','大鹏所城','深圳保利剧院','杨梅坑'],
+    ['平安金融中心','世界之窗','深圳大运中心','七娘山'],
+    ['华润大厦','欢乐港湾·湾区之光','深圳市民中心','深圳湾公园']
+  ]);
   const tens=await p.locator('#gallery .ten').evaluateAll(nodes=>nodes.map(el=>
     el.getBoundingClientRect().height/parseFloat(getComputedStyle(el).lineHeight)));
   assert.equal(tens.length,4);
@@ -340,7 +359,7 @@ async function resumeAndExplore(p){
   await p.goto(url('index.html?lang=zh-CN'));
   assert.ok(await p.isVisible('#learn'));
   assert.equal(await p.locator('.trial-hand [aria-pressed=true]').count(),0);
-  await p.click('.coast a[href*="spade-6"]');
+  await p.click('.coast a[href*="spade-5"]');
   await p.waitForSelector('#viewer[open]');
   assert.match(await p.innerText('#detail-title'),/深圳湾大桥/);
   await p.click('#exit');
