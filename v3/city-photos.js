@@ -1,5 +1,5 @@
 // Local previews from Wikimedia Commons and Unsplash. See photos/README.md for attribution.
-// Optional object-position and zoom for the 4:3 preview. Zooming the viewer shows the complete photo.
+// Optional object-position, zoom and transform origin for the 4:3 preview. Zooming the viewer shows the complete photo.
 window.SZCityPhotos=[
   {"title":"南山 大疆天空之城.jpg","author":"Liuxingy","license":"CC BY-SA 4.0"}, // spade-2
   {"title":"深圳腾讯总部园区 3.jpg","author":"Lhzss8","license":"CC BY-SA 4.0","caption":["企鹅岛 · 腾云中心侧景","Penguin Island · Side view of Tengyun Center"],"panorama":"https://www.i-mad.com/articles/ma-yansong-tencent-a-corporate-campus-opens-to-the-all"}, // spade-3
@@ -10,9 +10,9 @@ window.SZCityPhotos=[
   {"title":"Shenzhen Bao'an International Airport Terminal 20140516.JPG","author":"颐园新居","license":"CC BY-SA 3.0","position":"58% 50%"}, // spade-8
   {"title":"Shekou cruise center 01.jpg","author":"Lhzss8","license":"CC BY-SA 4.0"}, // spade-9
   {"title":"Guomao Building in Shenzhen2021.jpg","author":"Charlie fong","license":"CC BY-SA 4.0","position":"50% 4%"}, // spade-10
-  {"title":"Shun Hing Square 2021.jpg","author":"Charlie fong","license":"CC BY-SA 4.0","position":"50% 6%"}, // spade-J
-  {"title":"深圳“京基100”摩天大楼.jpg","author":"JHH755","license":"CC BY-SA 3.0","position":"50% 0%"}, // spade-Q
-  {"title":"Ping An Finance Center - 2018-11-30.jpg","author":"Mx. Granger","license":"CC0","position":"50% 10%"}, // spade-K
+  {"title":"Diwang Dasha 27.JPG","author":"Brücke-Osteuropa","license":"Public domain","position":"48% 50%"}, // spade-J
+  {"title":"Skyline KK101&Shun Hing Square2021.jpg","author":"Charlie fong","license":"CC BY-SA 4.0","position":"0% 50%","zoom":1.61,"origin":"43% 12%"}, // spade-Q
+  {"title":"The panorama of Futian Shenzhen.jpg","author":"Charlie fong","license":"CC BY-SA 4.0","position":"54% 50%","zoom":1.41,"origin":"50% 10%"}, // spade-K
   {"title":"China Resources Tower View from Shenzhen Bay 20210825.jpg","author":"歪歪","license":"CC BY-SA 4.0"}, // spade-A
   {"title":"OLD STREET(LAO JIE) SHENZHEN (334).jpg","author":"Dinkun Chen","license":"CC BY-SA 4.0","caption":["东门老街 · 临街楼阁","Dongmen shopping arcades"],"position":"88% 50%"}, // heart-2
   {"title":"深圳欢乐谷—正门.jpg","author":"古海岸遗址","license":"CC BY-SA 3.0","caption":["欢乐谷正门","Happy Valley main entrance"]}, // heart-3

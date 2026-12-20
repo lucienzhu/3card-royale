@@ -273,6 +273,7 @@ window.SZCityMap=function(options){
     const button=document.createElement('button');
     if(data.position)button.style.setProperty('--photo-position',data.position);
     if(data.zoom)button.style.setProperty('--photo-zoom',data.zoom);
+    if(data.origin)button.style.setProperty('--photo-origin',data.origin);
     button.setAttribute('aria-label',t('放大实景照片','Enlarge photo')+' · '+label);
     button.setAttribute('aria-haspopup','dialog');
     const img=new Image();

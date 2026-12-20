@@ -26,7 +26,7 @@
 
 更换地标时按物理牌号同步更新 `v3/city-places.js`。其中 `lng/lat` 是显示在底图上的 WGS84 坐标，`to` 是高德导航终点的 GCJ-02 经度和纬度，`zh/en` 是实际终点名。山峰、海崖、货运港和企业园区等地点要另行核对可抵达的入口或观景点。
 
-实景照片按牌面编号记录在 `city-photos.js`，只在点开一张牌或选中地图地标时加载对应图片。图鉴和地图的实景预览统一裁成 4∶3 横幅。可在照片记录里用 `position` 指定 CSS 取景位置，用 `zoom` 微调预览放大倍率。高楼保留塔冠，仙湖保留亭子和白桥。点开放大后显示完整原图。照片保留各自的[作者和授权](photos/README.md)。换图时核对画中的具体建筑、视角和照片许可，例如方块 Q 对应鹿嘴山庄美人鱼洞。每张牌都直接展示对应实景，若换了取景地点，须同步更新插画、双语说明、地图图钉和高德导航。照片没有精确定位时以景点为准。比亚迪六角大楼优先显示 BYD UK Media 的航拍预览，离线或图片加载失败时显示本地的正门照片。视频入口链接到原作者在哔哩哔哩或 YouTube 发布的航拍。企鹅岛的侧景照片下方有 MAD 三座建筑的全景链接。
+实景照片按牌面编号记录在 `city-photos.js`，只在点开一张牌或选中地图地标时加载对应图片。图鉴和地图的实景预览统一裁成 4∶3 横幅。可在照片记录里用 `position` 指定 CSS 取景位置，用 `zoom` 微调预览放大倍率，`origin` 指定缩放中心。高楼选横向远景，同时保留塔冠和主体轮廓，仙湖保留亭子和白桥。点开放大后显示完整原图。照片保留各自的[作者和授权](photos/README.md)。换图时核对画中的具体建筑、视角和照片许可，例如方块 Q 对应鹿嘴山庄美人鱼洞。每张牌都直接展示对应实景，若换了取景地点，须同步更新插画、双语说明、地图图钉和高德导航。照片没有精确定位时以景点为准。比亚迪六角大楼优先显示 BYD UK Media 的航拍预览，离线或图片加载失败时显示本地的正门照片。视频入口链接到原作者在哔哩哔哩或 YouTube 发布的航拍。企鹅岛的侧景照片下方有 MAD 三座建筑的全景链接。
 
 底图来自 [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，按 ODbL 1.0 提供。更新时下载 [Geofabrik 广东数据](https://download.geofabrik.de/asia/china/guangdong.html)，安装 Python 的 `osmium` 和 `shapely` 2，运行 `python3 scripts/v3-city-geometry.py guangdong-latest.osm.pbf`。生成的 `v3/city-geometry.js` 仅在打开地图时加载。刷新正式站页面后运行 `node tests/v3-city-map.cjs` 和 `node tests/v3-city-map.cjs --webkit`。
 
