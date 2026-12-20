@@ -5,6 +5,7 @@ const path=require('node:path'),{once}=require('node:events');
 const {chromium,webkit,devices}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const serve=require('../scripts/v3-serve.cjs');
 const ios=process.argv.includes('--webkit'),live=process.argv.includes('--live');
+const press='https://s3-eu-west-2.amazonaws.com/byd.epresspacks.com/epa/ed43cbf42a677638/images/preview/1-5.jpg';
 const device=devices[ios?'iPhone 13':'Pixel 7'];
 const sizes=[[320,568],[375,667],[430,932],[568,320],[844,390],[768,1024],
   [820,760],[930,820],[1024,768],[1080,540],[1280,720],[1440,900],[1536,864],[390,844]];
@@ -14,10 +15,16 @@ async function check(browser,site){
   const issues=[];
   page.setDefaultTimeout(live?20000:4800);
   page.on('pageerror',e=>issues.push(e.message));
-  page.on('request',req=>{if(req.url().startsWith('http')&&!req.url().startsWith(site))issues.push(req.url())});
+  const photoRequests=[];
+  page.on('request',req=>{
+    const url=req.url();
+    if(url===press||url.includes('/photos/'))photoRequests.push(url);
+    if(url.startsWith('http')&&!url.startsWith(site)&&url!==press)issues.push(url);
+  });
   page.on('response',r=>{if(r.status()>=400)issues.push(r.status()+' '+r.url())});
   const open=query=>page.goto(site+'deck.html?'+query);
   await open('lang=zh-CN&view=all');
+  assert.deepEqual(photoRequests,[]);
   assert.equal(await page.evaluate(()=>typeof window.SZCityGeometry),'undefined');
   await page.tap('#open-map');
   await page.waitForSelector('#city-map[open]');
@@ -80,6 +87,16 @@ async function check(browser,site){
   await page.tap('.map-actions button');
   await page.waitForSelector('#viewer[open]');
   assert.match(await page.textContent('#detail-title'),/大疆/);
+  await page.tap('#detail-photo button');
+  await page.waitForSelector('#map-photo-view[open]');
+  assert.match(await page.getAttribute('#map-photo-view img','src'),/spade-J\.jpg/);
+  await page.tap('#map-photo-exit');
+  await page.tap('#turn-one');
+  assert.equal(await page.locator('#detail-photo img').count(),0);
+  await page.tap('#turn-one');
+  await page.tap('#zoom');
+  assert.match(await page.getAttribute('#detail-photo img','src'),/spade-J\.jpg/);
+  await page.tap('#zoom');
   await page.tap('#exit');
   await page.waitForSelector('#city-map[open]');
   await page.tap('#map-exit');
@@ -110,25 +127,25 @@ async function check(browser,site){
   const report=await page.evaluate(async()=>{
     const ids=[...document.querySelectorAll('#map-list button')].map(b=>+b.dataset.place);
     const routes=new Set(),bad=[],images=new Set();
-    const scenes={3:'比亚迪坪山总部正门',5:'企鹅岛',41:'荷塘廊桥',15:'甘坑碉楼',21:'深圳墙',22:'欢乐谷正门',45:'西湾红树林',49:'西涌沙滩',51:'灯塔纪念台地'};
+    const scenes={3:'比亚迪六角大楼俯瞰',5:'企鹅岛',41:'荷塘廊桥',15:'甘坑碉楼',21:'深圳墙',22:'欢乐谷正门',45:'西湾红树林',49:'西涌沙滩',51:'灯塔纪念台地'};
     for(const id of ids){
       // Each visit changes history twice. Stay below WebKit's rate limit.
       await new Promise(done=>setTimeout(done,225));
       document.querySelector('[data-place="'+id+'"]').click();
       const active=document.querySelector('#map-pins [aria-current]:not([hidden])');
       const link=document.querySelector('#map-selection a');
-      const image=document.querySelector('.map-photo img');
+      const image=document.querySelector('#map-selection .map-photo img');
       await image.decode();
       const key=new URL(location.href).searchParams.get('map');
-      const [source,license]=document.querySelectorAll('.map-photo figcaption > a');
-      const credits=id===48?
+      const [source,license]=document.querySelectorAll('#map-selection .map-photo figcaption > a');
+      const credits=id===3?source.href===SZCityPhotos[id].press.source&&image.src===SZCityPhotos[id].press.src:id===48?
         source.href==='https://unsplash.com/photos/zY3FLmjA6Tg'&&license.href==='https://unsplash.com/license':
         source.href.startsWith('https://commons.wikimedia.org/wiki/File:')&&license.href.startsWith('https://creativecommons.org/');
       // Check actual frame dimensions as well as the fit policy. An incorrect
       // ratio can hide a tower crown or leave blank strips next to the photo.
       if(Math.abs(image.clientWidth-image.clientHeight*image.naturalWidth/image.naturalHeight)>2||
          getComputedStyle(image).objectFit!=='contain')bad.push(id);
-      if(!image.src.includes('/photos/'+key+'.')||!image.naturalWidth||!credits||
+      if((id!==3&&!image.src.includes('/photos/'+key+'.'))||!image.naturalWidth||!credits||
          !image.getClientRects().length||image.closest('details')||
          (scenes[id]&&!image.alt.includes(scenes[id])))bad.push(id);
       if(id===49&&license.href!=='https://creativecommons.org/publicdomain/mark/1.0/')bad.push(id);
@@ -151,6 +168,7 @@ async function check(browser,site){
   assert.deepEqual(await page.locator('.map-aerial a').evaluateAll(links=>links.map(a=>a.href)),aerial);
   await page.tap('.map-photo>button');
   await page.waitForSelector('#map-photo-view img');
+  assert.equal(await page.getAttribute('#map-photo-view img','src'),press);
   assert.deepEqual(await page.locator('#map-photo-view .map-aerial a').evaluateAll(links=>links.map(a=>a.href)),aerial);
   await page.tap('#map-photo-exit');
   for(const lang of ['en','ja','es','ko']){
@@ -168,15 +186,39 @@ async function check(browser,site){
     await page.tap('#map-exit');
     assert.equal(new URL(page.url()).searchParams.has('map'),false);
   }
+  await page.route(press,route=>route.abort());
+  await open('lang=zh-CN&card=spade-5');
+  await page.waitForSelector('#detail-photo img[src*="spade-5.png"]');
+  assert.match(await page.textContent('#detail-photo figcaption'),/正门.*iMoD Official/);
   await page.close();
   const normal=await browser.newPage(device);
   await normal.goto(site+'deck.html?map=club-J&lang=zh-CN');
   const route=new URL(await normal.getAttribute('#map-selection a','href'));
   assert.equal(route.searchParams.get('callnative'),'1');
   assert.match(route.searchParams.get('to'),/P7/);
+  await normal.goto(site+'deck.html?lang=zh-CN&view=all&card=spade-A');
+  const cards=await normal.evaluate(async()=>{
+    const ids=new Set(),bad=[];
+    for(let i=0;i<52;i++){
+      const id=+document.querySelector('#detail-card [data-face]').dataset.face;
+      const art=SZLandmarks[id],key=new URL(location.href).searchParams.get('card');
+      const image=document.querySelector('#detail-photo img');
+      await image.decode();
+      ids.add(id);
+      if(!document.querySelector('#detail-title').textContent.includes(art.zh)||
+          document.querySelector('#detail-note').textContent!==art.note||
+          (id===3?image.src!==SZCityPhotos[id].press.src:!image.src.includes('/photos/'+key+'.'))||
+          (id===5&&document.querySelector('#detail-photo .scene-panorama')?.href!==SZCityPhotos[id].panorama)||
+          document.querySelector('#viewer').scrollWidth>innerWidth+1)bad.push(key);
+      document.getElementById('next').click();
+      await new Promise(requestAnimationFrame);
+    }
+    return [ids.size,bad,new URL(location.href).searchParams.get('card')];
+  });
+  assert.deepEqual(cards,[52,[],'spade-A']);
   await normal.close();
   assert.deepEqual(issues,[]);
-  console.log(browser.browserType().name(),'52 pins, destinations and local photos, credits, scene search, gestures, history, 14 layouts and five languages passed.');
+  console.log(browser.browserType().name(),'52 pins, destinations, card photos and captions, offline fallback, credits, scene search, gestures, history, 14 layouts and five languages passed.');
 }
 (async()=>{
   const server=live?null:serve(path.resolve(__dirname,'..'));

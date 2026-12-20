@@ -3,9 +3,9 @@ window.SZCityPhotos=[
   {"title":"Shekou Cruise Center 15.jpg","author":"李汉宗(Lhzss8)","license":"CC BY-SA 4.0","ratio":1.33333}, // spade-2
   {"title":"盐田 停靠在盐田港的船只 01.jpg","author":"Liuxingy","license":"CC BY-SA 4.0","ratio":1.5}, // spade-3
   {"title":"Shenzhen Bao'an International Airport Terminal 20140516.JPG","author":"颐园新居","license":"CC BY-SA 3.0","ratio":1.6}, // spade-4
-  {"ext":"png","title":"BYD Company Limited headquarters 02.png","author":"iMoD Official","license":"CC BY 3.0","caption":["比亚迪坪山总部正门","Main entrance to BYD’s Pingshan headquarters"],"ratio":2,"aerial":{"Bilibili":"https://www.bilibili.com/video/BV1by4y1r7j7/?t=131","YouTube":"https://www.youtube.com/watch?v=dfyyf9oPeBA&t=131s"}}, // spade-5
+  {"ext":"png","title":"BYD Company Limited headquarters 02.png","author":"iMoD Official","license":"CC BY 3.0","caption":["比亚迪坪山总部正门","Main entrance to BYD’s Pingshan headquarters"],"ratio":2,"press":{"src":"https://s3-eu-west-2.amazonaws.com/byd.epresspacks.com/epa/ed43cbf42a677638/images/preview/1-5.jpg","source":"https://bydukmedia.com/en/galleries/people-offices-facilities/byd-head-offices.html","author":"BYD UK Media","caption":["比亚迪六角大楼俯瞰","Aerial view of BYD Hexagon"],"ratio":1.50376},"aerial":{"Bilibili":"https://www.bilibili.com/video/BV1by4y1r7j7/?t=131","YouTube":"https://www.youtube.com/watch?v=dfyyf9oPeBA&t=131s"}}, // spade-5
   {"title":"Shenzhen Bay Bridge2.jpg","author":"岭南浪人","license":"CC BY-SA 3.0","ratio":1.15236}, // spade-6
-  {"title":"深圳腾讯总部园区.jpg","author":"Lhzss8","license":"CC BY-SA 4.0","caption":["企鹅岛 · 园区步桥与塔楼","Penguin Island · Footbridge and towers"],"ratio":1.33333}, // spade-7
+  {"title":"深圳腾讯总部园区 3.jpg","author":"Lhzss8","license":"CC BY-SA 4.0","caption":["企鹅岛 · 腾云中心侧景","Penguin Island · Side view of Tengyun Center"],"panorama":"https://www.i-mad.com/articles/ma-yansong-tencent-a-corporate-campus-opens-to-the-all","ratio":1.33333}, // spade-7
   {"title":"Shenzhen Stock Exchange 1-2014.jpg","author":"Jay Sterling Austin","license":"CC BY 2.0","ratio":1.33333}, // spade-8
   {"title":"SEG Plaza in Shenzhen2021.jpg","author":"Charlie fong","license":"CC BY-SA 4.0","ratio":0.56272}, // spade-9
   {"title":"Guomao Building in Shenzhen2021.jpg","author":"Charlie fong","license":"CC BY-SA 4.0","ratio":0.66667}, // spade-10
@@ -42,7 +42,7 @@ window.SZCityPhotos=[
   {"title":"Lawn of Lianhuashan Park4.jpg","author":"Huangdan2060","license":"CC BY 3.0","caption":["风筝广场","Kite Square"],"ratio":1.5}, // diamond-2
   {"title":"SHENZHEN LYCHEE PARK (44).jpg","author":"Dinkun Chen","license":"CC BY-SA 4.0","ratio":1.5}, // diamond-3
   {"title":"Lotus pond of Honghu Park26.jpg","author":"Huangdan2060","license":"CC0","caption":["洪湖公园 · 荷塘廊桥","Covered bridge over the Honghu lotus pond"],"ratio":1.5}, // diamond-4
-  {"title":"SHENZHEN TALENTS PARK (18).jpg","author":"Dinkun Chen","license":"CC BY-SA 4.0","ratio":0.66713}, // diamond-5
+  {"title":"Shenzhen Talents Park 17.jpg","author":"钉钉","license":"CC BY-SA 4.0","ratio":1.33333}, // diamond-5
   {"title":"Lake Xian in Shenzhen.jpg","author":"Huangdan2060","license":"CC BY 3.0","caption":["仙湖湖畔","Fairy Lake shoreline"],"ratio":3.08682}, // diamond-6
   {"title":"SHENZHEN TV TOWER (2).jpg","author":"Dinkun Chen","license":"CC BY-SA 4.0","caption":["小梧桐电视塔","Little Wutong TV Tower"],"ratio":1.5}, // diamond-7
   {"title":"宝安西湾红树林公园 4.jpg","author":"Mx. Granger","license":"CC0","caption":["西湾红树林 · 观海栈桥","Xiwan mangroves and coastal boardwalk"],"ratio":1.33333}, // diamond-8

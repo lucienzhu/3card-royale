@@ -333,6 +333,78 @@
 <path d="M103 237L106 226L104 220L111 218L114 221L111 226L113 237Z" fill="url(#glass)"/>
 <circle cx="108" cy="216" r="3" fill="url(#side)"/>
 </g>
+<g transform="translate(35 81.48) scale(.76667 .71)">
+<path d="M46 281Q150 126 254 281Z" fill="url(#mist)" opacity=".5"/>
+<path d="M51 280Q99.5 197 150 197" fill="none" stroke="#afaea7" stroke-width="2.9" opacity=".52"/>
+<path d="M51 280Q99.5 197 150 197" fill="none" stroke="#ffffff" stroke-width="1.75"/>
+<path d="M61.5 280Q104.75 197.55 150 197.55" fill="none" stroke="#afaea7" stroke-width="2.9" opacity=".52"/>
+<path d="M61.5 280Q104.75 197.55 150 197.55" fill="none" stroke="#ffffff" stroke-width="1.75"/>
+<path d="M72 280Q110 198.1 150 198.1" fill="none" stroke="#afaea7" stroke-width="2.9" opacity=".52"/>
+<path d="M72 280Q110 198.1 150 198.1" fill="none" stroke="#ffffff" stroke-width="1.75"/>
+<path d="M82.5 280Q115.25 198.65 150 198.65" fill="none" stroke="#afaea7" stroke-width="2.9" opacity=".52"/>
+<path d="M82.5 280Q115.25 198.65 150 198.65" fill="none" stroke="#ffffff" stroke-width="1.75"/>
+<path d="M93 280Q120.5 199.2 150 199.2" fill="none" stroke="#afaea7" stroke-width="2.9" opacity=".52"/>
+<path d="M93 280Q120.5 199.2 150 199.2" fill="none" stroke="#ffffff" stroke-width="1.75"/>
+<path d="M103.5 280Q125.75 199.75 150 199.75" fill="none" stroke="#afaea7" stroke-width="2.9" opacity=".52"/>
+<path d="M103.5 280Q125.75 199.75 150 199.75" fill="none" stroke="#ffffff" stroke-width="1.75"/>
+<path d="M114 280Q131 200.3 150 200.3" fill="none" stroke="#afaea7" stroke-width="2.9" opacity=".52"/>
+<path d="M114 280Q131 200.3 150 200.3" fill="none" stroke="#ffffff" stroke-width="1.75"/>
+<path d="M124.5 280Q136.25 200.85 150 200.85" fill="none" stroke="#afaea7" stroke-width="2.9" opacity=".52"/>
+<path d="M124.5 280Q136.25 200.85 150 200.85" fill="none" stroke="#ffffff" stroke-width="1.75"/>
+<path d="M135 280Q141.5 201.4 150 201.4" fill="none" stroke="#afaea7" stroke-width="2.9" opacity=".52"/>
+<path d="M135 280Q141.5 201.4 150 201.4" fill="none" stroke="#ffffff" stroke-width="1.75"/>
+<path d="M8 280Q49 247 77 280" fill="none" stroke="#ffffff" stroke-width="2.3"/>
+<path d="M17 280Q49 249 77 280" fill="none" stroke="#ffffff" stroke-width="2.3"/>
+<path d="M26 280Q49 251 77 280" fill="none" stroke="#ffffff" stroke-width="2.3"/>
+<path d="M35 280Q49 253 77 280" fill="none" stroke="#ffffff" stroke-width="2.3"/>
+<path d="M44 280Q49 255 77 280" fill="none" stroke="#ffffff" stroke-width="2.3"/>
+<path d="M53 280Q49 257 77 280" fill="none" stroke="#ffffff" stroke-width="2.3"/>
+<path d="M124 281C141 273 143 238 149 195L150 193V281Z" fill="#ffffff" opacity=".82"/>
+<path d="M144 281Q145 251 149 205" fill="none" stroke="#cac8c2" stroke-width="1.7"/>
+<path d="M137 281q-12 -22 -21 -3" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+<path d="M137 281q-12 -22 -30 -4.3" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+<path d="M137 281q-12 -22 -39 -5.6" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+<path d="M137 281q-12 -22 -48 -6.9" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+<path d="M137 281q-12 -22 -57 -8.2" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+<path d="M137 281q-12 -22 -66 -9.5" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+<path d="M137 281q-12 -22 -75 -10.8" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+<g transform="translate(300 0) scale(-1 1)">
+<path d="M51 280Q99.5 197 150 197" fill="none" stroke="#afaea7" stroke-width="2.9" opacity=".52"/>
+<path d="M51 280Q99.5 197 150 197" fill="none" stroke="#ffffff" stroke-width="1.75"/>
+<path d="M61.5 280Q104.75 197.55 150 197.55" fill="none" stroke="#afaea7" stroke-width="2.9" opacity=".52"/>
+<path d="M61.5 280Q104.75 197.55 150 197.55" fill="none" stroke="#ffffff" stroke-width="1.75"/>
+<path d="M72 280Q110 198.1 150 198.1" fill="none" stroke="#afaea7" stroke-width="2.9" opacity=".52"/>
+<path d="M72 280Q110 198.1 150 198.1" fill="none" stroke="#ffffff" stroke-width="1.75"/>
+<path d="M82.5 280Q115.25 198.65 150 198.65" fill="none" stroke="#afaea7" stroke-width="2.9" opacity=".52"/>
+<path d="M82.5 280Q115.25 198.65 150 198.65" fill="none" stroke="#ffffff" stroke-width="1.75"/>
+<path d="M93 280Q120.5 199.2 150 199.2" fill="none" stroke="#afaea7" stroke-width="2.9" opacity=".52"/>
+<path d="M93 280Q120.5 199.2 150 199.2" fill="none" stroke="#ffffff" stroke-width="1.75"/>
+<path d="M103.5 280Q125.75 199.75 150 199.75" fill="none" stroke="#afaea7" stroke-width="2.9" opacity=".52"/>
+<path d="M103.5 280Q125.75 199.75 150 199.75" fill="none" stroke="#ffffff" stroke-width="1.75"/>
+<path d="M114 280Q131 200.3 150 200.3" fill="none" stroke="#afaea7" stroke-width="2.9" opacity=".52"/>
+<path d="M114 280Q131 200.3 150 200.3" fill="none" stroke="#ffffff" stroke-width="1.75"/>
+<path d="M124.5 280Q136.25 200.85 150 200.85" fill="none" stroke="#afaea7" stroke-width="2.9" opacity=".52"/>
+<path d="M124.5 280Q136.25 200.85 150 200.85" fill="none" stroke="#ffffff" stroke-width="1.75"/>
+<path d="M135 280Q141.5 201.4 150 201.4" fill="none" stroke="#afaea7" stroke-width="2.9" opacity=".52"/>
+<path d="M135 280Q141.5 201.4 150 201.4" fill="none" stroke="#ffffff" stroke-width="1.75"/>
+<path d="M8 280Q49 247 77 280" fill="none" stroke="#ffffff" stroke-width="2.3"/>
+<path d="M17 280Q49 249 77 280" fill="none" stroke="#ffffff" stroke-width="2.3"/>
+<path d="M26 280Q49 251 77 280" fill="none" stroke="#ffffff" stroke-width="2.3"/>
+<path d="M35 280Q49 253 77 280" fill="none" stroke="#ffffff" stroke-width="2.3"/>
+<path d="M44 280Q49 255 77 280" fill="none" stroke="#ffffff" stroke-width="2.3"/>
+<path d="M53 280Q49 257 77 280" fill="none" stroke="#ffffff" stroke-width="2.3"/>
+<path d="M124 281C141 273 143 238 149 195L150 193V281Z" fill="#ffffff" opacity=".82"/>
+<path d="M144 281Q145 251 149 205" fill="none" stroke="#cac8c2" stroke-width="1.7"/>
+<path d="M137 281q-12 -22 -21 -3" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+<path d="M137 281q-12 -22 -30 -4.3" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+<path d="M137 281q-12 -22 -39 -5.6" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+<path d="M137 281q-12 -22 -48 -6.9" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+<path d="M137 281q-12 -22 -57 -8.2" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+<path d="M137 281q-12 -22 -66 -9.5" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+<path d="M137 281q-12 -22 -75 -10.8" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+</g>
+<ellipse cx="150" cy="279" rx="89" ry="2" fill="#ffffff"/>
+</g>
 </g>
 <rect x="0" y="281" width="300" height="59" fill="url(#ground)"/>
 <g mask="url(#ripple)">

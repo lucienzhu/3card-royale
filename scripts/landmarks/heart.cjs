@@ -101,50 +101,51 @@ module.exports = ({path,rect,circle,ellipse,group,repeat,line}) => {
     },
     {
       rank:'2', zh:'东门老街', en:'Dongmen Old Street', area:'罗湖', district:'Luohu',
-      note:'月明楼的挑檐一层叠着一层，栏杆沿着临街的长廊铺开。',
-      detail:'Layered eaves frame Yue Ming Lou, with long balcony rails tracing the shopping arcades below.',
+      note:'东门步行街的广场边，两座尖顶错落相叠，转角楼的层层挑檐伸向街口。',
+      detail:'Two peaked roofs rise above the layered eaves of a corner building on Dongmen Pedestrian Street.',
       art:
-        // Across the square, the eaves of Yue Ming Lou rise to the
-        // right of the curved corner of the shopping arcade.
-        background([[18,146,28],[62,189,40],[194,223,69],[257,193,45]])+
-        rect(32,190,68,91,'glass')+
-        repeat(4,i=>line('M33 '+(190+i*17)+'Q93 '+(170+i*17)+' 101 '+(190+i*17),'paper',4))+
-        path('M0 138L69 166V281H0Z','mist')+
-        repeat(4,i=>path('M0 '+(149+i*24)+'L69 '+(172+i*20)+'v8L0 '+(158+i*24)+'Z','side'))+
-        row(9,3,160,8,rect(0,0,1.5,87,'paper'))+
-        rect(0,248,73,33,'shade')+row(6,3,247,13,rect(0,0,4,34,'paper'))+
-        path('M0 226L76 238V253H0Z','paper')+
-        path('M244 212L300 188V281H244Z','side')+
-        row(3,254,235,21,pane(16,45,'glass'))+
-        repeat(3,i=>line('M239 '+(217+i*10)+'L300 '+(191+i*13),'paper',4))+
-        group('translate(65 39) scale(.86)',
-        rect(85,170,130,111,'glass')+
-        rect(76,216,148,65,'paper')+
-        rect(93,226,114,55,'shade')+
-        row(4,98,236,32,rect(0,0,8,45,'side')+rect(0,0,5,45))+
-        repeat(2,i=>at(0,171+i*30,
-          rect(87,0,126,24,'shade')+row(12,91,3,10,pane(8,18))+
-          row(5,91,0,28,rect(0,0,4,28))+at(79,20,balustrade(142,19))))+
-        row(2,82,222,130,rect(0,0,7,59,'glass')+rect(-2,54,11,5,'side'))+
-        roof(58,216,184,16,12)+roof(68,184,164,15,9)+roof(78,144,144,27,11)+
-        rect(125,164,50,23,'paper')+rect(127,166,46,19,'shade')+
-        rect(129,168,42,15,'shade')+
-        // 月明楼, outlined here to keep the small sign independent of fonts.
-        at(130,170,line(
-          'M0 11Q1 9 1 6V0H9V11H7M1 3.6H9M1 7H9'+
-          'M13 1H17V9H13ZM13 5H17M18 11Q20 9 20 5V0H25V11H23M20 3.5H25M20 7H25'+
-          'M28 3H32M30 0V11M30 4L28 8M30 5L32 7M33 0L34 1M39 0L38 1M33 2.5H39M36 0V5M36 2.5L33 5M36 2.5L39 5M32.5 6.5H39.5M35 5L33.5 8L39 11M38 6.5Q37 10 32.5 11',
-          'paper',1.3))+
-        rect(98,224,104,18,'paper')+rect(100,226,100,13,'shade')+
-        row(14,102,227,7,rect(0,0,5,11,'side')+rect(2,0,1.3,11,'paper'))+
-        row(2,76,234,148,lantern(0,0))+
-        row(2,113,241,74,lantern(0,0)))+
-        crown(111,281,30)+crown(84,281,17)
+        // OLD STREET (334). Keep the recessed wing behind the corner pavilion.
+        group('',path('M0 133L50 153V281H0Z','mist')+
+          path('M35 161Q81 144 98 169V281H35Z','glass')+
+          repeat(5,i=>line('M35 '+(169+i*14)+'Q80 '+(156+i*16)+' 98 '+(177+i*13),'paper',3))+
+          path('M0 131L53 147L48 273H0Z','paper')+
+          repeat(3,i=>path('M0 '+(178+i*22)+'L50 '+(187+i*20)+'v14L0 '+(193+i*22)+'Z','glass'))+
+          row(6,3,173,8,rect(0,0,1.5,86,'paper'))+
+          rect(0,249,71,32,'shade')+row(8,2,248,10,rect(0,0,3,33,'paper'))+
+          path('M55 235L109 242V281H55Z','side')+
+          path('M229 207L300 194V281H229Z','mist')+
+          row(7,232,241,11,pane(8,40))+
+          path('M267 274V195Q270 173 300 159V281Z','side')+
+          repeat(5,i=>line('M265 '+(201+i*11)+'Q269 '+(188+i*12)+' 300 '+(178+i*11),'light',3)),'opacity=".59"')+
+        // Dark, narrow window bays fold around the shallow right return.
+        rect(140,158,76,123,'glass')+path('M216 158L231 169V281H216Z','shade')+
+        repeat(4,i=>at(140,164+20*i,
+          rect(1,0,75,18,'alloy')+rect(79,1,12,16,'side')+
+          row(10,2,1,7.3,rect(0,0,1.2,16,'paper'))+row(3,80,2,4,rect(0,0,1,14,'paper'))+
+          row(4,1,0,24.3,rect(0,0,3.3,19,'light'))+
+          path('M-5 14H77L95 17L91 21L76 19H0Z','shade')+
+          path('M-6 12H77L95 15L93 18L77 16H-2Z','paper')+
+          line('M-5 12H77L95 15M77 11L81 9M94 16L97 14','edge',1.4)))+
+        group('translate(167 146)',line('M0 -11V3','lead',1.9)+circle(0,-8,2.5,'flank')+
+          path('M-30 6Q-15 10 0 -6Q13 8 32 6L25 14H-22Z','side'))+
+        at(182,146,
+          line('M0 -16V-5','lead',1.8)+circle(0,-12,2.2,'flank')+
+          path('M-36 10Q-14 11 0 -7Q18 12 52 5L38 17H-30Z','shade')+
+          path('M0 -7Q13 10 36 8L30 15H-28Q-9 9 0 -7Z','side')+
+          repeat(11,i=>line('M0 -5L'+(-24+5.1*i)+' 13','paper',.9))+
+          path('M0 -7Q14 13 30 13L44 10Q15 9 0 -7Z','alloy')+
+          line('M-39 6Q-34 16 -24 16H26Q35 16 39 5M30 15L46 11L54 5','paper',2)+
+          line('M0 -7Q16 17 35 9M-36 13Q-12 10 0 -7','edge',1.4))+
+        rect(141,244,90,37,'side')+rect(145,251,65,30,'shade')+
+        row(6,146,252,12,rect(0,0,3,29,'paper'))+rect(215,248,4,33,'paper')+
+        rect(130,248,78,4,'paper')+rect(129,252,79,3,'edge')+
+        crown(89,281,23)+crown(103,278,37)+crown(120,256,31)+crown(131,245,18)+
+        crown(132,270,21)+crown(93,270,25)
     },
     {
       rank:'3', zh:'中英街', en:'Chung Ying Street', area:'盐田', district:'Yantian',
-      note:'博物馆的弧形玻璃幕墙前，警世钟悬在方正的钟架下。',
-      detail:'In front of the museum’s curved glass façade, a bronze bell hangs inside a square frame.',
+      note:'中英街博物馆的弧形玻璃幕墙前，警世钟悬在方正的钟架下。',
+      detail:'A bronze bell hangs in a square frame in front of the curved glass facade of Chung Ying Street Museum.',
       art:
         background([[19,200,38],[48,184,36],[230,203,31],[253,215,33]])+
         rect(32,195,147,78,'paper')+
@@ -172,8 +173,8 @@ module.exports = ({path,rect,circle,ellipse,group,repeat,line}) => {
     },
     {
       rank:'4', zh:'甘坑古镇', en:'Gankeng Ancient Town', area:'龙岗', district:'Longgang',
-      note:'甘坑碉楼高处开着两扇窄窗。石阶另一侧，木楼的檐下挂着一排灯笼。',
-      detail:'Narrow windows punctuate Gankeng’s watchtower. Across the steps, lanterns hang from the eaves of a timber balcony.',
+      note:'甘坑碉楼旁，石阶另一侧的木楼檐下挂着一排灯笼。',
+      detail:'Across the stone steps from Gankeng’s watchtower, a row of lanterns hangs from the eaves of a timber house.',
       art:
         background([[69,187,28],[112,162,39],[146,171,36],[236,172,27],[259,167,21]])+
         crown(99,229,28)+crown(149,231,33)+crown(255,231,27)+
@@ -205,8 +206,8 @@ module.exports = ({path,rect,circle,ellipse,group,repeat,line}) => {
     },
     {
       rank:'5', zh:'大芬油画村', en:'Dafen Oil Painting Village', area:'龙岗', district:'Longgang',
-      note:'大芬美术馆的长窗旁挂着两列展览海报。清水混凝土墙上的箭头指向右方。',
-      detail:'Two columns of exhibition posters hang beside the long window at Dafen Art Museum. An arrow on the concrete wall points right.',
+      note:'油画村里，大芬美术馆的清水混凝土外墙上挂着两列展览海报。',
+      detail:'In the painting village, two columns of exhibition posters hang on the bare concrete wall of Dafen Art Museum.',
       art:
         background([[76,139,64],[142,105,48],[199,111,41],[246,151,32]])+
         [[76,139,5],[142,105,8],[199,111,8],[246,151,5]].map(([x,y,n])=>at(x,y,
@@ -232,8 +233,8 @@ module.exports = ({path,rect,circle,ellipse,group,repeat,line}) => {
     },
     {
       rank:'6', zh:'观澜版画村', en:'Guanlan Printmaking Village', area:'龙华', district:'Longhua',
-      note:'观澜版画村的石坪边，青砖老屋的山墙与门楼交错排开。左边的屋脊后露出一座碉楼。',
-      detail:'Brick gables alternate with tiled entrances along the stone courtyard at Guanlan Printmaking Village. A watchtower peeks above the roofs on the left.',
+      note:'观澜版画村的石坪边，青砖老屋一字排开，屋脊后露出一座碉楼。',
+      detail:'At Guanlan Printmaking Village, a watchtower peeks above the brick houses lining the stone courtyard.',
       art:
         path('M8 210Q37 178 62 206T127 207Q183 173 225 181T292 143V281H8Z','mist')+
         crown(26,249,29)+crown(239,217,23)+crown(272,203,28)+
@@ -262,8 +263,8 @@ module.exports = ({path,rect,circle,ellipse,group,repeat,line}) => {
     },
     {
       rank:'7', zh:'南头古城', en:'Nantou Ancient City', area:'南山', district:'Nanshan',
-      note:'新安县衙的四根石柱撑起雕花屋脊，门边还立着一面鼓。',
-      detail:'Four stone columns carry an ornate ridge at the old Xin’an county office. Look for the drum beside the doorway.',
+      note:'南头古城里，新安县衙的四根石柱撑起雕花屋脊，门边还立着一面鼓。',
+      detail:'In Nantou, four stone columns frame the entrance to the old Xin’an county office, with a drum beside the doorway.',
       art:
         background([[27,180,45],[51,197,57],[181,173,30],[211,150,54]])+
         rect(24,203,252,78,'mist')+stone(26,206,248,75,14,6)+
@@ -336,7 +337,7 @@ module.exports = ({path,rect,circle,ellipse,group,repeat,line}) => {
     },
     {
       rank:'10', zh:'华侨城创意文化园', en:'OCT-LOFT', area:'南山', district:'Nanshan',
-      note:'2025 年春，华侨城创意文化园南区的旧厂房外墙上，像素拼成的「深圳」嵌在两段拼音之间。',
+      note:'2025 年春，南区旧厂房墙上的「深圳」二字嵌在两段拼音之间。',
       detail:'In spring 2025, the old factory wall at OCT-LOFT spelled out 深圳 in pixels, flanked by SHEN and ZHEN.',
       art:
         background([[19,179,21],[41,171,25],[259,104,25]])+
@@ -413,8 +414,8 @@ module.exports = ({path,rect,circle,ellipse,group,repeat,line}) => {
     },
     {
       rank:'Q', zh:'世界之窗', en:'Window of the World', area:'南山', district:'Nanshan',
-      note:'缩小的埃菲尔铁塔立在两排古典柱廊之间，层层台阶通向水池。',
-      detail:'A replica of the Eiffel Tower rises between classical porticoes above the terraced reflecting pool.',
+      note:'世界之窗的喷泉在台阶前铺开一道水幕，两侧柱廊之间是微缩的埃菲尔铁塔。',
+      detail:'Fountain jets fan out below a miniature Eiffel Tower framed by two classical colonnades.',
       art:
         line('M150 114V92','shade',2.4)+
         mirror(
@@ -441,7 +442,21 @@ module.exports = ({path,rect,circle,ellipse,group,repeat,line}) => {
         repeat(7,i=>at(116-3*i,246+i*5,rect(0,0,68+i*6,5,'side')+rect(0,0,68+i*6,2,'paper')))+
         mirror(rect(102,239,12,20,'mist')+band(102,239,12)+
           path('M103 237L106 226L104 220L111 218L114 221L111 226L113 237Z','glass')+
-          circle(108,216,3,'side'))
+          circle(108,216,3,'side'))+
+        // The central jet rises through a fan of water in front of the stairs.
+        group('translate(35 81.48) scale(.76667 .71)',
+        path('M46 281Q150 126 254 281Z','mist','opacity=".5"')+
+        mirror(
+          repeat(9,i=>{
+            const x=51+i*10.5,h=197+i*.55;
+            const d='M'+x+' 280Q'+((x+150)/2-1)+' '+h+' 150 '+h;
+            return line(d,'edge',2.9,'opacity=".52"')+line(d,'light',1.75);
+          })+
+          repeat(6,i=>line('M'+(8+i*9)+' 280Q49 '+(247+i*2)+' 77 280','light',2.3))+
+          path('M124 281C141 273 143 238 149 195L150 193V281Z','light','opacity=".82"')+
+          line('M144 281Q145 251 149 205','side',1.7)+
+          repeat(7,i=>line('M137 281q-12 -22 -'+(21+i*9)+' -'+(3+i*1.3),'light',1.8)))+
+        ellipse(150,279,89,2,'light'))
     },
     {
       rank:'K', zh:'海上世界明华轮', en:'Minghua at Sea World', area:'南山', district:'Nanshan',

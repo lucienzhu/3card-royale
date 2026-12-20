@@ -78,8 +78,8 @@ module.exports = ({path, rect, group, repeat, line}) => {
   return [
     {
       rank:'A', zh:'华润大厦', en:'China Resources Tower', area:'南山', district:'Nanshan',
-      note:'春笋的银色立柱沿弧面向上，在塔冠交织成网。',
-      detail:'Silver ribs trace the curves of the Bamboo Shoot and cross at its crown.',
+      note:'从深圳湾望去，「春笋」的银色立柱越往上越密，在塔尖交织成网。',
+      detail:'Seen from Shenzhen Bay, the silver ribs of the Bamboo Shoot form a lattice at its tip.',
       art:
         // The crown and base both have paired diagonal structural ribs.
         path('M8 281V259H19V249H35V263H54V241H74V260H127V230H147V265H196V248H214V236H228V261H269V254H292V281Z','mist')+
@@ -112,8 +112,8 @@ module.exports = ({path, rect, group, repeat, line}) => {
     },
     {
       rank:'2', zh:'深圳湾体育中心', en:'Shenzhen Bay Sports Center', area:'南山', district:'Nanshan',
-      note:'从海湾看春茧，菱形网壳在临海看台前留出一道弧形开口。',
-      detail:'Seen from the bay, the diamond lattice opens in a wide arch in front of the stands.',
+      note:'隔水望向「春茧」，菱形网壳在临海的看台前留出一道弧形开口。',
+      detail:'Across the water, a wide arch in the Spring Cocoon’s diamond lattice reveals the stadium seats.',
       art:
         // Keep clear air above the roof, including the two shoulders.
         block(22,259,18)+block(258,259,18)+
@@ -140,8 +140,8 @@ module.exports = ({path, rect, group, repeat, line}) => {
     },
     {
       rank:'3', zh:'深圳大运中心', en:'Shenzhen Universiade Center', area:'龙岗', district:'Longgang',
-      note:'大运体育场的屋顶像一排晶体。每个尖顶下，几块深浅不同的三角玻璃汇到同一个折角。',
-      detail:'The stadium roof forms a row of crystals. Beneath each peak, glass triangles of different shades meet at a single fold.',
+      note:'龙岗大运体育场的三角形玻璃深浅相间，拼出一排水晶般的尖顶。',
+      detail:'Triangles of light and dark glass form a row of crystal peaks along the stadium roof in Longgang.',
       art:
         band(24,244,252,34,21,'glass','paper',1.5)+
         path('M0 170L72 200L152 157L221 204L300 174V252H0Z','side')+
@@ -162,8 +162,8 @@ module.exports = ({path, rect, group, repeat, line}) => {
     },
     {
       rank:'4', zh:'何香凝美术馆', en:'He Xiangning Art Museum', area:'南山', district:'Nanshan',
-      note:'美术馆的石墙沿着水池往远处延伸。凸出的玻璃方窗下，一枚银色卵石映着天光。',
-      detail:'The stone wall recedes along the pool. A polished silver pebble catches the sky below the projecting bay window.',
+      note:'沿着美术馆的石墙走向玻璃方窗，窗旁一块银色的卵石映着天光。',
+      detail:'Follow the museum’s stone wall to the square window, where a silver pebble reflects the sky.',
       art:
         trees([169,210,25],[204,199,22],[226,203,19],[266,192,24],[290,198,30])+
         path('M0 153L296 211V239L0 281Z','paper')+
@@ -193,8 +193,8 @@ module.exports = ({path, rect, group, repeat, line}) => {
     },
     {
       rank:'5', zh:'深圳市当代艺术与城市规划馆', en:'Museum of Contemporary Art and Urban Planning', area:'福田', district:'Futian',
-      note:'一道宽阔的斜面从高处落到广场。沿着它的右缘，可以看到弧形屋顶下的玻璃入口。',
-      detail:'A broad metal plane slopes down to the plaza. Along its right edge, a curved roof shelters the glazed entrance.',
+      note:'从广场望向福田的「两馆」，斜墙右侧的弧形屋顶下就是玻璃入口。',
+      detail:'From the plaza in Futian, look right of the sloping wall for the glass entrance beneath a curved roof.',
       art:
         block(7,182,15)+block(26,158,19)+block(222,157,27)+block(260,170,21)+
         path('M51 139L112 151L109 259H38Z','mist')+
@@ -217,8 +217,8 @@ module.exports = ({path, rect, group, repeat, line}) => {
     },
     {
       rank:'6', zh:'深圳音乐厅', en:'Shenzhen Concert Hall', area:'福田', district:'Futian',
-      note:'三座玻璃尖顶连在一起。透过门厅的格窗，可以看见金树大厅里向上分叉的钢柱。',
-      detail:'Three glass peaks rise over the lobby. Branching steel columns are visible through the grid of the Golden Tree Hall.',
+      note:'夜里，音乐厅的三座玻璃尖顶亮起，金树大厅的钢柱像树枝一样舒展。',
+      detail:'At night, steel columns branch out beneath three illuminated glass peaks in the Golden Tree Hall.',
       art:
         path('M0 156L39 182V281H0ZM252 173L299 187V281H252Z','mist')+
         path('M26 176L198 170L265 180L278 266L120 279H26Z','glass')+
@@ -249,8 +249,8 @@ module.exports = ({path, rect, group, repeat, line}) => {
     },
     {
       rank:'7', zh:'深圳文化新两馆', en:'Shenzhen Library & Art Museum', area:'龙华', district:'Longhua',
-      note:'从广场一侧看去，图书馆北馆的梭形石片层层错开。右边是深圳美术馆新馆伸向广场的屋檐。',
-      detail:'Staggered stone fins wrap the corner of Shenzhen Library North. On the right, the roof of Shenzhen Art Museum reaches over the square.',
+      note:'龙华的两馆相邻而立，左边是图书馆北馆的层叠石墙，右边是美术馆的宽檐。',
+      detail:'In Longhua, look for the layered stone walls of Shenzhen Library North beside the wide eaves of Shenzhen Art Museum.',
       art:
         // The library corner fills the left of the photograph, with the
         // museum's low projecting canopy beyond it across the plaza.
@@ -287,8 +287,8 @@ module.exports = ({path, rect, group, repeat, line}) => {
     },
     {
       rank:'8', zh:'锦绣中华民俗村', en:'Splendid China Folk Village', area:'南山', district:'Nanshan',
-      note:'在华侨城看完微缩景观，可以接着逛民俗村。侗寨鼓楼的重檐从树梢升起，越往上，檐角翘得越高。',
-      detail:'After the miniature landmarks, walk over to the folk village in OCT. The flared roofs of the Dong drum tower rise above the trees.',
+      note:'逛到民俗村的侗寨，隔水能看见鼓楼层层上翘的屋檐高过树梢。',
+      detail:'In the Dong village, look across the water for the drum tower’s tiered roofs rising above the trees.',
       art:
         path('M0 209Q48 172 92 189T175 189Q234 153 300 141V281H0Z','mist')+
         trees([5,226,22],[32,203,27],[58,193,23],[88,196,17],[109,208,22],
@@ -306,7 +306,7 @@ module.exports = ({path, rect, group, repeat, line}) => {
     },
     {
       rank:'9', zh:'深圳博物馆同心路馆', en:'Shenzhen Museum, Tongxin Road', area:'福田', district:'Futian',
-      note:'荔枝公园旁，同心路 6 号的老馆展出古代艺术。两道竖窗把正面分成三段。',
+      note:'在荔枝公园旁的同心路 6 号，两道竖窗把古代艺术馆的正面分成三段。',
       detail:'Two tall strips of glass divide the façade of the ancient art galleries at 6 Tongxin Road, beside Lizhi Park.',
       art:
         // The old museum's three broad brick faces are separated by recessed
@@ -333,7 +333,7 @@ module.exports = ({path, rect, group, repeat, line}) => {
     {
       rank:'10', zh:'深圳保利剧院', en:'Shenzhen Poly Theater', area:'南山', district:'Nanshan',
       note:'弧形金属屋檐环抱玻璃幕墙，正门上方的雨棚从弧线下平伸出来。',
-      detail:'A broad metal arch frames the glass facade. A flat canopy projects over the main entrance.',
+      detail:'A metal arch frames the theater’s glass front, with a flat canopy over the main entrance.',
       art:
         path('M0 165Q150 103 300 165V275H0Z','mist')+
         path('M0 178Q150 104 300 178V235H0Z','side')+
@@ -361,8 +361,8 @@ module.exports = ({path, rect, group, repeat, line}) => {
     },
     {
       rank:'J', zh:'深圳市天文台', en:'Shenzhen Observatory', area:'大鹏新区', district:'Dapeng',
-      note:'沿山脊俯瞰，左远右近的两座白色圆顶由观测平台相连。远处是西涌起伏的海岸线。',
-      detail:'Seen from above, a terrace links the two white domes on the ridge. The Xichong coastline winds away in the distance.',
+      note:'山脊上的观测平台连起两座白色圆顶，往山下望就是西涌海岸。',
+      detail:'On the ridge above the Xichong coast, a viewing platform links the observatory’s two white domes.',
       art:
         path('M0 138L38 150L63 144L104 151L142 147L204 166L266 179L229 182L289 198L252 202L260 207L202 218L0 210Z','mist')+
         path('M0 159L47 164L95 162L167 178L245 196L224 202L246 208L193 224L122 234L0 225Z','side')+
@@ -388,8 +388,8 @@ module.exports = ({path, rect, group, repeat, line}) => {
     },
     {
       rank:'Q', zh:'深圳科学技术馆', en:'Shenzhen Science and Technology Museum', area:'光明', district:'Guangming',
-      note:'从近处仰望，科技馆的银色外壳向右卷起，层层挑出的露台在转角处收拢。',
-      detail:'Seen from below, the museum’s silver skin curls up to the right. Overhanging terraces wrap tightly around the corner.',
+      note:'走到科技馆临湖的一侧，层层露台沿银色外墙转过弯，在高处收拢。',
+      detail:'On the lakeside of the museum, terraces sweep around the silver facade and taper towards the roof.',
       art:
         path('M160 157C211 190 236 187 300 184V273H160Z','flank')+
         path('M165 162C218 190 246 202 300 188V215L211 246Z','shade')+

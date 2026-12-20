@@ -38,9 +38,9 @@
 <dialog id="viewer" aria-labelledby="detail-title">
   <div class="detail-inner">
     <header class="detail-head">
-      <span id="detail-index"></span>
+      <span id="detail-index" tabindex="-1" autofocus></span>
       <button class="text-link" id="detail-map" aria-haspopup="dialog" aria-controls="city-map"></button>
-      <button class="ib" id="exit" autofocus></button>
+      <button class="ib" id="exit"></button>
     </header>
     <div class="detail-stage">
       <button class="ib" id="prev"></button>
@@ -48,18 +48,21 @@
       <button class="ib" id="next"></button>
     </div>
     <section class="detail-copy">
-      <div id="suit-list" role="group"></div>
       <div class="detail-title" aria-live="polite" aria-atomic="true">
         <h2 id="detail-title"></h2>
         <p id="detail-note"></p>
       </div>
+      <div id="detail-photo"></div>
+    </section>
+    <div class="detail-controls">
       <div class="detail-tools">
         <button class="dk-link" id="turn-one"></button>
         <button class="dk-link" id="zoom"></button>
         <button class="dk-link" id="wild-one"></button>
       </div>
+      <div id="suit-list" role="group"></div>
       <div id="detail-ranks" class="rank-list" role="group"></div>
-    </section>
+    </div>
   </div>
 </dialog>
 <dialog id="city-map" aria-labelledby="map-title">
@@ -117,6 +120,7 @@
 <script src="i18n.js"></script>
 <script src="ui.js"></script>
 <script src="landmarks.js"></script>
+<script src="city-notes.js"></script>
 <script src="city-places.js"></script>
 <script src="city-photos.js"></script>
 <script src="city-map.js"></script>

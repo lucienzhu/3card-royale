@@ -71,7 +71,7 @@
   // Tab crosses a group in one step. Arrows choose its next rank or suit.
   for(const group of [$('rank-list'),$('detail-ranks'),$('suit-list')]){
     group.addEventListener('keydown',e=>{
-      if(e.metaKey||e.altKey||e.ctrlKey||zoomed)return;
+      if(e.metaKey||e.altKey||e.ctrlKey||(viewer.open&&zoomed))return;
       const buttons=Array.from(group.children),i=buttons.indexOf(e.target);
       const shift={ArrowRight:1,ArrowLeft:-1,Home:-i,End:buttons.length-1-i}[e.key];
       if(i<0||shift===undefined)return;
@@ -102,12 +102,13 @@
     if(push)history.pushState({deckViewer:true,fromMap:new URL(location.href).searchParams.get('map')},'',url.href);
     else if(url.href!==location.href)history.replaceState(history.state,'',url.href);
   }
+  const introduction=art=>window.SZCityNotes?.[art.zh]?.[V3.lang]||t(art.note,art.detail);
   function subject(s,r,isBack){
     const art=SZLandmarks[idFor(s,r)];
     const name=t(art.zh,art.en),where=t(art.area,art.district);
     if(isBack)return [t('牌背','Card back'),t('金底三角梅','Bougainvillea on gold'),t('三片花瓣围着一枚金色的心。','Three petals surround a golden heart.')];
     if(s===1&&r===level)return [t('花牌','Wild card'),name,t('打 '+rankName(r)+' 时，这张红桃可以代替任意一张牌。点「看原牌」回到'+name+'。','At level '+rankName(r)+', this heart is wild. Choose Original to see '+name+'.')];
-    return [name,where,t(art.note,art.detail)];
+    return [name,where,introduction(art)];
   }
   // The two faces share an axis. Tilt belongs to a separate parent so a flip
   // never changes the point under the pointer.
@@ -179,17 +180,24 @@
   const cardNumber=()=>all?13*suit+ranks.indexOf(largeRank):4*ranks.indexOf(largeRank)+suit;
   let pendingQuery=false;
   function detailText(){
-    const [name,area,note]=subject(suit,largeRank,largeBack);
+    const [name,,note]=subject(suit,largeRank,largeBack);
     document.title=name+' · '+title+' · '+V3.brandName;
-    $('detail-index').textContent=String(cardNumber()+1).padStart(2,'0')+' / 52　'+(largeBack?title:suits[suit][1]+' · '+area);
-    $('detail-title').innerHTML=face(idFor(suit,largeRank))+' '+name;
+    const id=idFor(suit,largeRank),art=SZLandmarks[id];
+    const district=t(art.area.endsWith('区')?art.area:art.area+'区',art.district);
+    $('detail-index').textContent=String(cardNumber()+1).padStart(2,'0')+' / 52　'+(largeBack?title:suits[suit][1]+' · '+district);
+    $('detail-title').innerHTML=face(id)+' '+name;
     $('detail-note').textContent=note;
+    city.showPhoto($('detail-photo'),largeBack?null:id);
     detail.setAttribute('aria-label',zoomed?t('拖动查看，点按还原','Drag to inspect. Tap to zoom out.'):largeBack?showFace:showBack);
     detail.classList.toggle('reverse',largeBack);
     $('turn-one').innerHTML=icon('flip')+(largeBack?showFace:showBack);
     $('wild-one').hidden=suit!==1;
     $('wild-one').setAttribute('aria-pressed',String(level===largeRank));
     $('wild-one').innerHTML='<img src="petal.svg" alt="">'+(level===largeRank?t('看原牌','Original'):t('作花牌','Wild heart'));
+    for(const button of [$('turn-one'),$('zoom'),$('wild-one')]){
+      button.title=button.textContent;
+      button.setAttribute('aria-label',button.textContent);
+    }
     pressed($('suit-list'),'suit',suit);
     pressed($('detail-ranks'),'rank',largeRank);
     if(viewer.open&&!pendingQuery){
@@ -254,6 +262,9 @@
   };
   $('prev').onclick=()=>move(-1);
   $('next').onclick=()=>move(1);
+  viewer.addEventListener('close',()=>{
+    if(!viewer.open)city.showPhoto($('detail-photo'),null);
+  });
   function leave(){
     if(history.state?.deckViewer)history.back();
     else closeCard();
@@ -384,7 +395,8 @@
   // than the name on the building. Keep the short printed captions intact.
   const aliases={
     '比亚迪六角大楼':['比亚迪全球总部','比亚迪总部','产业','制造业','BYD Headquarters'],
-    '腾讯企鹅岛':['腾讯总部','腾讯大铲湾','腾讯腾云中心','云海大厦','产业','Tencent Cloudrise'],
+    '腾讯企鹅岛':['腾讯总部','腾讯大铲湾','腾讯腾云中心','云海大厦','产业','Tencent Cloudrise','Tengyun Center','飞碟','MAD'],
+    '深圳人才公园':['孔雀亭','Peacock Pavilion'],
     '大疆天空之城':['大疆总部','大疆创新','无人机','产业','DJI Headquarters'],
     '华强北·赛格广场':['华强北步行街','赛格电子市场','产业','Huaqiang North'],
     '深圳证券交易所':['深交所','SZSE'],
@@ -432,7 +444,7 @@
     found=q?places.filter(p=>matches(p,q)):places;
     // Only look inside descriptions after direct matches, so a neighbouring
     // sight mentioned in the caption never outranks its own card.
-    if(!found.length&&q.length>1)found=places.filter(({art})=>normalize(art.note+' '+art.detail).includes(q));
+    if(!found.length&&q.length>1)found=places.filter(({art})=>normalize(art.note+' '+art.detail+' '+introduction(art)).includes(q));
     results.innerHTML=found.map(({s,r,art},i)=>
       '<div role="option" id="place-'+i+'" aria-selected="false">'+face(idFor(s,r))+
       '<span>'+t(art.zh,art.en)+'</span><small>'+t(art.area,art.district)+'</small></div>').join('');
@@ -514,6 +526,7 @@
     city.show(idFor(suit,largeRank),true);
   };
   function restore(url){
+    if($('map-photo-view').open)$('map-photo-view').close();
     const pin=url.searchParams.get('map'),place=getCard(pin);
     if(pin==='all'||place){
       if(viewer.open)viewer.close();
