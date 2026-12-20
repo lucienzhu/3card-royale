@@ -46,9 +46,8 @@ const red=ds.brand.red;
 write('petal',svg('0 0 120 120',label,mark(red)));
 write('petal-gold',svg('0 0 120 120',label,mark(ds.light.gold,2.02,'rival')));
 write('mono',svg('0 0 120 120',label,mark('currentColor',2.02,'open')));
-// Use a larger, flat gold inlay at tab size. The system crops app icons itself.
-write('favicon',svg('0 0 120 120',label,`<style>@media(prefers-color-scheme:dark){.petals{fill:${ds.dark.redText}}}</style>
-${mark(red,2.18,'small')}`));
+// The mark keeps its brand red across themes. Only enlarge the gold heart at tab size.
+write('favicon',svg('0 0 120 120',label,mark(red,2.18,'small')));
 write('app-icon',svg('0 0 160 160',label,`<defs>
   <linearGradient id="paper" x1=".13" y1="0" x2=".85" y2="1">
     <stop stop-color="#fff1cf"/><stop offset=".58" stop-color="#f5e1b2"/><stop offset="1" stop-color="${ds.brand.goldBase}"/>
