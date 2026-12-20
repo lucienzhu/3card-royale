@@ -10,7 +10,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="v3/apple-touch-icon.png">
   <script src="v3/appearance.js?v=9736249e8ba9"></script>
   <link rel="stylesheet" href="v3/base.css?v=6f128c6ed736">
-  <link rel="stylesheet" href="v3/deck.css?v=ba967ab16a20">
+  <link rel="stylesheet" href="v3/deck.css?v=2ce0d4476b84">
+  <link rel="stylesheet" href="v3/city-map.css?v=444782e9ad22">
 </head>
 <body data-page="deck">
 <header id="nav"></header>
@@ -18,7 +19,10 @@
   <header class="page-heading">
     <div><h1 id="deck-title"></h1><p id="deck-note"></p></div>
     <div class="page-actions">
-      <button class="text-link" id="find-place" aria-haspopup="dialog" aria-controls="finder" aria-keyshortcuts="/"></button>
+      <div class="place-tools">
+        <button class="text-link" id="open-map" aria-haspopup="dialog" aria-controls="city-map"></button>
+        <button class="text-link" id="find-place" aria-haspopup="dialog" aria-controls="finder" aria-keyshortcuts="/"></button>
+      </div>
       <button class="text-link" id="turn-set"></button>
       <button class="text-link" id="layout" aria-controls="gallery"></button>
     </div>
@@ -36,6 +40,7 @@
   <div class="detail-inner">
     <header class="detail-head">
       <span id="detail-index"></span>
+      <button class="text-link" id="detail-map" aria-haspopup="dialog" aria-controls="city-map"></button>
       <button class="ib" id="exit" autofocus></button>
     </header>
     <div class="detail-stage">
@@ -58,6 +63,38 @@
     </section>
   </div>
 </dialog>
+<dialog id="city-map" aria-labelledby="map-title">
+  <header class="map-header">
+    <img src="v3/petal.svg" alt="">
+    <h2 id="map-title" tabindex="-1" autofocus></h2>
+    <button class="text-link" id="map-find" aria-haspopup="dialog" aria-controls="finder"></button>
+    <button class="ib" id="map-exit"></button>
+  </header>
+  <div class="map-body">
+    <div class="map-frame">
+      <div id="map-viewport" tabindex="0" role="group">
+        <svg id="map-base" data-src="v3/city-geometry.js?v=9d08fd35f5a9" aria-hidden="true" preserveAspectRatio="none"></svg>
+        <div id="map-labels" aria-hidden="true"></div>
+        <div id="map-pins"></div>
+      </div>
+      <div class="map-zoom">
+        <button class="ib" id="map-in"></button>
+        <button class="ib" id="map-out"></button>
+        <button class="ib" id="map-fit"></button>
+      </div>
+      <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+    </div>
+    <section class="map-panel" aria-labelledby="map-group">
+      <div id="map-selection" aria-live="polite"></div>
+      <div class="map-list-heading">
+        <h3 id="map-group"></h3>
+        <small id="map-hint"></small>
+        <button id="map-all" class="text-link"></button>
+      </div>
+      <div id="map-list"></div>
+    </section>
+  </div>
+</dialog>
 <dialog id="finder" aria-labelledby="find-place">
   <div class="finder-bar">
     <input id="place-input" type="search" autocomplete="off" autofocus spellcheck="false" enterkeyhint="go"
@@ -71,9 +108,11 @@
 <script src="./gamecore.js"></script>
 <script src="./app/theme-tokens.js"></script>
 <script src="./app/card-face.js"></script>
-<script src="v3/i18n.js?v=223c47f2496e"></script>
+<script src="v3/i18n.js?v=7c08cae28bf6"></script>
 <script src="v3/ui.js?v=5e1effc0168a" data-plates="3aea40770af0"></script>
 <script src="v3/landmarks.js?v=a59e09f89b4a"></script>
-<script src="v3/deck.js?v=f47758842143"></script>
+<script src="v3/city-places.js?v=9c55af71ed0b"></script>
+<script src="v3/city-map.js?v=9ce1f0f4bc85"></script>
+<script src="v3/deck.js?v=b53ad6fc002f"></script>
 </body>
 </html>

@@ -20,6 +20,14 @@
 2. 使用 Chrome 和 Playwright 运行 `node scripts/v3-atlas-print.cjs`，重印 A3 图鉴。
 3. 运行 `node scripts/v3-standalone.cjs --pages`，刷新正式站页面中的牌面和 PDF 版本。用 `node tests/v3-system.cjs` 检查角标留白、检索和布局。
 
+## 深圳五十二景地图
+
+从[地图总览](deck.html?map=all)点数字看同一带的地标，也可以从[大疆天空之城](deck.html?map=spade-J)这样的单牌链接进入。选中后列出直线距离最近的五处地标。地图只用本地数据，不请求用户定位。点击「高德导航」后由[高德地图](https://lbs.amap.com/api/uri-api/guide/travel/route)处理路线和起点。微信和 QQ 内优先使用网页。
+
+更换地标时按物理牌号同步更新 `v3/city-places.js`。其中 `lng/lat` 是显示在底图上的 WGS84 坐标，`to` 是高德导航终点的 GCJ-02 经度和纬度，`zh/en` 是实际终点名。山峰、海崖、货运港和企业园区等地点要另行核对可抵达的入口或观景点。
+
+底图来自 [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，按 ODbL 1.0 提供。更新时下载 [Geofabrik 广东数据](https://download.geofabrik.de/asia/china/guangdong.html)，安装 Python 的 `osmium` 和 `shapely` 2，运行 `python3 scripts/v3-city-geometry.py guangdong-latest.osm.pbf`。生成的 `v3/city-geometry.js` 仅在打开地图时加载。刷新正式站页面后运行 `node tests/v3-city-map.cjs` 和 `node tests/v3-city-map.cjs --webkit`。
+
 ## 手机端动画检查
 
 首页、图鉴、对局、设计系统和结尾开花共用「牌桌设置 → 牌张动画」。默认开启，已有设置的玩家保留原选择。选「关闭」后，选中的牌仍会静态抬起。只有选「跟随系统」才会根据设备的「减少动态效果」设置自动切换。
