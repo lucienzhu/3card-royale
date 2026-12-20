@@ -11,20 +11,23 @@
  body{print-color-adjust:exact;-webkit-print-color-adjust:exact;color:#202321;background:#ecece9}
  main{margin:auto;width:297mm;height:419mm;padding:10mm 12mm 8mm;background:#f8f8f6;display:flex;flex-direction:column;justify-content:space-between}
  header,footer{display:flex;align-items:center;justify-content:space-between;margin-inline:5mm}
- header{border-bottom:.22mm solid #bbbcb6;padding-bottom:5mm}
+ header{border-bottom:.22mm solid #bbbcb6;padding-bottom:4mm}
  header img{width:49mm}
+ header img:not(:lang(zh)){width:56mm}
  h1{font-size:20pt;line-height:1.2;letter-spacing:.03em}
- header div{text-align:right}
- header p{font:500 8pt/1.6 var(--ui);letter-spacing:.15em;color:#636762;margin-top:.8mm}
- section{--cw:27mm;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(2,44mm);row-gap:.8mm;text-align:center}
+ h1:not(:lang(zh)){letter-spacing:-.025em}
+ section{--cw:26mm;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(2,44mm);row-gap:1.5mm;text-align:center}
+ section:lang(zh){--cw:27mm}
  section+section{border-top:.2mm solid #d9dbd6;padding-top:3.4mm}
  section h2{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1mm;height:calc(1.4 * var(--cw));font-size:12pt}
  h2 .pip{font-size:21pt;margin:0 0 1.5mm}
  h2 small{font-size:7pt;text-transform:uppercase;font-weight:550;letter-spacing:.09em;color:#646b65}
  section:nth-of-type(even) h2 .pip{color:var(--heart)}
- figure{margin:0}
+ figure{margin:0;display:flex;align-items:center;flex-direction:column}
  @media screen{section a:hover figcaption{color:var(--accent)}}
- figcaption{font-size:7.6pt;line-height:1.4;margin-top:1.45mm;white-space:nowrap}
+ figcaption{font-size:7.5pt;line-height:1.2;margin-top:1.1mm;padding-inline:.5mm;text-wrap:balance}
+ figcaption:lang(es){font-size:7.4pt}
+ figcaption:lang(ko){word-break:keep-all}
  .pc{--depth:0 .28mm .45mm #1118110f}
  .pc:not(.wild) .engraving{top:19.0476%;opacity:1}
  .pc .idx{font-size:.29em;top:.3em;left:.18em}
@@ -34,25 +37,37 @@
 <body>
 <main>
 <header>
-  <img src="v3/signature-light.svg" alt="深圳花牌 · 3Card Royale">
-  <div><h1>深圳五十二景</h1><p>52 VIEWS OF SHENZHEN</p></div>
+  <img alt="">
+  <h1></h1>
 </header>
-<footer><span>点选牌面，查看实景与位置</span><span>3CARD ROYALE　 /　 V3</span></footer>
+<footer><span></span><span>3CARD ROYALE　 /　 V3</span></footer>
 </main>
 <script src="./gamecore.js"></script>
 <script src="./app/theme-tokens.js"></script>
 <script src="./app/card-face.js"></script>
-<script src="v3/i18n.js?v=5b342d368056"></script>
-<script src="v3/ui.js?v=057074c2e4dd" data-plates="810d09724d73"></script>
+<script src="v3/i18n.js?v=f220547a3481"></script>
+<script src="v3/ui.js?v=61aa7ef2e6fb" data-plates="810d09724d73" data-pdfs="9264abfadd73"></script>
 <script src="v3/landmarks.js?v=a55d8384f327"></script>
 <script>
-  const groups=[['城市轮廓','Skyline'],['人间烟火','City life'],['文体场馆','Arts & sport'],['山海公园','Outdoors']];
+  const {t,lang}=V3;
+  const title=t('深圳五十二景','52 views of Shenzhen');
+  document.title=title+' · '+V3.brandName;
+  document.querySelector('header img').src=V3.media+V3.signature('light')+'.svg';
+  document.querySelector('h1').textContent=title;
+  document.querySelector('footer span').textContent=t('点选牌面，查看实景与位置','Select a card to see its photo and location.');
+  const groups=[
+    [t('城市轮廓','Skyline'),t('黑桃','Spades')],
+    [t('人间烟火','City life'),t('红桃','Hearts')],
+    [t('文体场馆','Arts & sport'),t('梅花','Clubs')],
+    [t('山海公园','Outdoors'),t('方块','Diamonds')]
+  ];
   const ranks=[14,2,3,4,5,6,7,8,9,10,11,12,13];
   const sheets=groups.map(([title,subtitle],s)=>{
     const faces=ranks.map(r=>{
       const id=s*13+r-2,key=['spade','heart','club','diamond'][s]+'-'+GK.rankLabel(r);
-      return '<a href="deck.html?view=all&amp;card='+key+'"><figure>'+
-        V3.card(id)+'<figcaption>'+SZLandmarks[id].zh+'</figcaption></figure></a>';
+      const art=SZLandmarks[id];
+      return '<a href="deck.html?lang='+lang+'&amp;view=all&amp;card='+key+'"><figure>'+
+        V3.card(id)+'<figcaption>'+t(art.zh,art.en)+'</figcaption></figure></a>';
     });
     return '<section><h2>'+V3.pip(s)+title+'<small>'+subtitle+'</small></h2>'+faces.join('')+'</section>';
   });

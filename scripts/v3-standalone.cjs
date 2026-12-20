@@ -55,6 +55,14 @@ function entries(write,withClassic,media){
     plates.update(file).update(fs.readFileSync(from('v3/landmarks/'+file)));
   }
   const plateRevision=plates.digest('hex').slice(0,12);
+  const pdfs=createHash('sha256');
+  for(const name of ['atlas','card-proof','rules-print']){
+    for(const lang of ['zh-CN','en','ja','ko','es']){
+      const file='v3/'+name+'.'+lang+'.pdf';
+      pdfs.update(file).update(fs.readFileSync(from(file)));
+    }
+  }
+  const pdfRevision=pdfs.digest('hex').slice(0,12);
   for(const page of fs.readdirSync(from('v3')).filter(p=>p.endsWith('.html'))){
     const html=fs.readFileSync(from('v3/'+page),'utf8')
       .replace(/\b(src|href)="\.\.\//g,'$1="./')
@@ -64,7 +72,7 @@ function entries(write,withClassic,media){
     // Version Pages assets by content, leaving the portable file:// build alone.
     const versioned=media?html.replace(/\b(src|href)="(v3\/(?:[\w.-]+\.(?:js|css|pdf)|favicon\.svg))"/g,(_,attr,file)=>{
       const revision=createHash('sha256').update(fs.readFileSync(from(file))).digest('hex').slice(0,12);
-      const extra=file==='v3/ui.js'?' data-plates="'+plateRevision+'"':'';
+      const extra=file==='v3/ui.js'?' data-plates="'+plateRevision+'" data-pdfs="'+pdfRevision+'"':'';
       return attr+'="'+file+'?v='+revision+'"'+extra;
     }):html;
     write(page,versioned);

@@ -41,11 +41,19 @@ async function main(){
       assert.equal(await page.getAttribute('html','lang'),lang);
       assert.equal(await page.locator('#rb-title').textContent(),rules);
       assert.equal(await page.getAttribute('#rb-pdf','href'),'rules-print.'+lang+'.pdf');
+      assert.equal(await page.getAttribute('#rb-pdf','hreflang'),lang);
       assert.ok(await page.locator('#rb-chapters details').count()>3);
       assert.equal(await page.locator('#rb-chapters .rb-example').count(),8);
       await checkLayout('rules',lang);
       for(const file of ['deck','design-system']){
         await page.goto(url(file+'.html?lang='+lang));
+        const atlas=file==='deck'?'#atlas':'#ds-atlas';
+        assert.equal(await page.getAttribute(atlas,'href'),'atlas.'+lang+'.pdf');
+        assert.equal(await page.getAttribute(atlas,'hreflang'),lang);
+        if(file==='design-system'){
+          assert.equal(await page.getAttribute('#ds-proof','href'),'card-proof.'+lang+'.pdf');
+          assert.equal(await page.getAttribute('#ds-proof','hreflang'),lang);
+        }
         await checkLayout(file,lang);
       }
       await page.goto(url('play.html?seed=103&first=0&lang='+lang));

@@ -80,7 +80,14 @@
   const revision=media&&document.currentScript.dataset.plates;
   const plateQuery=revision?'?v='+revision:'';
   const plateUrl=key=>plateRoot+key+'.svg'+plateQuery;
-  const rulesPdf=media+'rules-print.'+lang+'.pdf'+plateQuery;
+  // A translated PDF can change without any change to the card artwork.
+  const pdfRevision=media&&document.currentScript.dataset.pdfs;
+  const pdfUrl=name=>media+name+'.'+lang+'.pdf'+(pdfRevision?'?v='+pdfRevision:'');
+  const rulesPdf=pdfUrl('rules-print');
+  for(const link of document.querySelectorAll('a[data-pdf]')){
+    link.href=pdfUrl(link.dataset.pdf);
+    link.hreflang=lang;
+  }
   function relief(id,layer){
     const key=plates[GK.suit(id)]+'-'+GK.rankLabel(GK.rank(id));
     return `<span class="${layer}" style="--plate:url('${plateUrl(key)}')"></span>`;

@@ -376,7 +376,7 @@
     if(zoomed){setZoom(false);detailText()}
     else flip();
   };
-  // The jump list searches the same bilingual records as the gallery. It
+  // The jump list searches the localized names as well as both original names. It
   // does not filter or reorder the 52 cards behind the viewer.
   const findLabel=t('查找地点','Find a place');
   const lens='<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>';
@@ -426,7 +426,7 @@
     const label=rankName(r),symbol='♠♥♣♦'[s],zh=['黑桃','红桃','梅花','方块'][s];
     const suitKey=key.split('-')[0];
     if(/^(10|[2-9ajqk])$/.test(q))return q===label.toLowerCase();
-    return [art.zh,art.en,...(aliases[art.zh]||[]),art.area.endsWith('区')?art.area:art.area+'区',art.district,zh+label,label+zh,suitKey+label,
+    return [art.zh,art.en,t(art.zh,art.en),t(art.area,art.district),...(aliases[art.zh]||[]),art.area.endsWith('区')?art.area:art.area+'区',art.district,zh+label,label+zh,suitKey+label,
       suitKey+'s'+label,label+' of '+suitKey+'s',label+symbol,symbol+label].some(v=>normalize(v).includes(q));
   }
   let found=[],cursor=-1;
