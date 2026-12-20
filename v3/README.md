@@ -14,19 +14,19 @@
 
 ## 更新牌面图鉴
 
-在 `scripts/landmarks/` 的花色文件中修改图形、实景出处和中英文说明。日语、西班牙语和韩语的单牌简介在 `v3/city-notes.js`。游客常用的别名在 `v3/deck.js`。保持花色、点数和物理牌号不变。
+在 `scripts/landmarks/` 按地标名搜索，修改图形、实景出处和中英文说明。四个文件按绘图方法共用函数，牌号由每幅画的 `face` 指定，例如春笋用 `spade-A`。日语、西班牙语和韩语的单牌简介在 `v3/city-notes.js`。游客常用的别名在 `v3/deck.js`。保持花色、点数和物理牌号不变。
 
 1. 运行 `node scripts/v3-landmarks.cjs`，同时更新 52 张 SVG 和图鉴索引。
-2. 使用 Chrome 和 Playwright 运行 `node scripts/v3-atlas-print.cjs`，重印带 52 个单牌链接的 A3 图鉴与 A4 尺寸样张。
+2. 使用 Chrome 和 Playwright 运行 `node scripts/v3-atlas-print.cjs`，重印带 52 个单牌链接的 A3 图鉴与 A4 尺寸样张。若更新了开局例牌的插画，同时运行 `node scripts/v3-rules-print.cjs` 更新中英文规则卡。
 3. 运行 `node scripts/v3-standalone.cjs --pages`，刷新正式站页面中的牌面和 PDF 版本。用 `node tests/v3-system.cjs` 检查角标留白、检索和布局。
 
 ## 深圳五十二景地图
 
-从[地图总览](deck.html?map=all)点数字看同一带的地标，也可以从[大疆天空之城](deck.html?map=spade-J)这样的单牌链接进入。选中后列出直线距离最近的五处地标。地图只用本地数据，不请求用户定位。点击「高德导航」后由[高德地图](https://lbs.amap.com/api/uri-api/guide/travel/route)处理路线和起点。微信和 QQ 内优先使用网页。
+从[地图总览](deck.html?map=all)点数字看同一带的地标，也可以从[大疆天空之城](deck.html?map=spade-2)这样的单牌链接进入。选中后列出直线距离最近的五处地标。地图只用本地数据，不请求用户定位。点击「高德导航」后由[高德地图](https://lbs.amap.com/api/uri-api/guide/travel/route)处理路线和起点。微信和 QQ 内优先使用网页。
 
 更换地标时按物理牌号同步更新 `v3/city-places.js`。其中 `lng/lat` 是显示在底图上的 WGS84 坐标，`to` 是高德导航终点的 GCJ-02 经度和纬度，`zh/en` 是实际终点名。山峰、海崖、货运港和企业园区等地点要另行核对可抵达的入口或观景点。
 
-实景照片按牌面编号记录在 `city-photos.js`，只在点开一张牌或选中地图地标时加载对应图片。`ratio` 为实拍图片的宽高比。预览和放大均保留原图构图，以免裁掉建筑的屋顶和底座。照片保留各自的[作者和授权](photos/README.md)。换图时核对画中的具体建筑、视角和照片许可，例如方块 J 对应鹿嘴山庄美人鱼洞。每张牌都直接展示对应实景，若换了取景地点，须同步更新插画、双语说明、地图图钉和高德导航。照片没有精确定位时以景点为准。比亚迪六角大楼优先显示 BYD UK Media 的航拍预览，离线或图片加载失败时显示本地的正门照片。视频入口链接到原作者在哔哩哔哩或 YouTube 发布的航拍。企鹅岛的侧景照片下方有 MAD 三座建筑的全景链接。
+实景照片按牌面编号记录在 `city-photos.js`，只在点开一张牌或选中地图地标时加载对应图片。图鉴和地图的实景预览统一裁成 4∶3 横幅。可在照片记录里用 `position` 指定 CSS 取景位置，用 `zoom` 微调预览放大倍率。高楼保留塔冠，仙湖保留亭子和白桥。点开放大后显示完整原图。照片保留各自的[作者和授权](photos/README.md)。换图时核对画中的具体建筑、视角和照片许可，例如方块 Q 对应鹿嘴山庄美人鱼洞。每张牌都直接展示对应实景，若换了取景地点，须同步更新插画、双语说明、地图图钉和高德导航。照片没有精确定位时以景点为准。比亚迪六角大楼优先显示 BYD UK Media 的航拍预览，离线或图片加载失败时显示本地的正门照片。视频入口链接到原作者在哔哩哔哩或 YouTube 发布的航拍。企鹅岛的侧景照片下方有 MAD 三座建筑的全景链接。
 
 底图来自 [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，按 ODbL 1.0 提供。更新时下载 [Geofabrik 广东数据](https://download.geofabrik.de/asia/china/guangdong.html)，安装 Python 的 `osmium` 和 `shapely` 2，运行 `python3 scripts/v3-city-geometry.py guangdong-latest.osm.pbf`。生成的 `v3/city-geometry.js` 仅在打开地图时加载。刷新正式站页面后运行 `node tests/v3-city-map.cjs` 和 `node tests/v3-city-map.cjs --webkit`。
 
@@ -50,7 +50,7 @@
 
 首页「每日同局」优先显示今天这局的剩余手牌，按牌桌偏好排序。打完整场后可查看结果。查阅规则后用浏览器返回，或在首页切换语言，会恢复花牌演示和试牌区的选择。
 
-[牌面图鉴](deck.html?view=all) 收录深圳五十二景。首页「牌上的深圳」可直接打开对应的牌，例如[黑桃 6 · 深圳湾大桥](deck.html?view=all&card=spade-6)。点「查找地点」或按 `/`，输入地名、区名或牌点即可找到一张牌。放大后拖动或按方向键查看细节。关闭大图后回到刚看到的牌。黑桃画城市轮廓，红桃画街巷与游乐地，梅花画文体场馆，方块画山海公园。每张牌按原始花色和点数对应一处地点。按点数看时，左右切换四种花色。全副浏览时，按同一花色从 A 翻到 K，再进入下一组。可逐张翻面、放大或切换花牌。进入全副浏览时先恢复 52 张原牌。三片苞片围成一朵三角梅，金色花心来自 `app/card-face.js` 的红桃，单色版保留镂空。
+[牌面图鉴](deck.html?view=all) 收录深圳五十二景。首页「牌上的深圳」可直接打开对应的牌，例如[黑桃 5 · 深圳湾大桥](deck.html?view=all&card=spade-5)。点「查找地点」或按 `/`，输入地名、区名或牌点即可找到一张牌。放大后拖动或按方向键查看细节。关闭大图后回到刚看到的牌。黑桃画城市轮廓，红桃画街巷与游乐地，梅花画文体场馆，方块画山海公园。每张牌按原始花色和点数对应一处地点。按点数看时，左右切换四种花色。全副浏览时，按同一花色从 A 翻到 K，再进入下一组。可逐张翻面、放大或切换花牌。进入全副浏览时先恢复 52 张原牌。三片苞片围成一朵三角梅，金色花心来自 `app/card-face.js` 的红桃，单色版保留镂空。
 
 四组矢量图源、地点资料和出处在 `scripts/landmarks/`。按 `node scripts/v3-landmarks.cjs` 重建 52 张 SVG 和以实体牌 ID 索引的中英文图录，添加 `--check` 可以校验生成物。
 

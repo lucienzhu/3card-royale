@@ -38,10 +38,10 @@ const tools={
 // All horizons use the same elevation. Reflections are clipped copies of the
 // actual profile. Only the water is broken up into horizontal ripples.
 const shore={
-  spade:{2:'sea',3:'sea',6:'sea'},
-  heart:{A:'sea',Q:'lake',K:'lake'},
-  club:{A:'sea',2:'sea',4:'lake'},
-  diamond:{A:'sea',3:'lake',4:'lake',5:'lake',6:'lake',8:'marsh',9:'lake',10:'beach',J:'sea',Q:'beach'}
+  spade:{5:'sea',7:'sea',9:'sea',A:'sea'},
+  heart:{A:'sea',9:'lake',K:'lake'},
+  club:{4:'lake',9:'sea',J:'lake'},
+  diamond:{A:'sea',10:'lake',4:'lake',2:'lake',5:'lake',9:'marsh',8:'lake',6:'beach',Q:'sea',7:'beach'}
 };
 function elevation(art,suit,rank){
   const kind=shore[suit][rank]||'land';
@@ -92,11 +92,16 @@ const only=process.argv.find(arg=>arg.startsWith('--suit='))?.split('=')[1];
 if(only)assert.ok(suits.includes(only));
 const artworks=new Set(),names=new Set(),records=[];
 fs.mkdirSync(path.join(dir,'landmarks'),{recursive:true});
+// Keep the drawing helpers together by family. Face IDs, not source file
+// positions, determine the physical cards used by play, print and the map.
+const studies=suits.flatMap(family=>require('./landmarks/'+family+'.cjs')(tools));
+assert.equal(studies.length,52);
 for(const [suit,key] of suits.entries()){
   if(only&&only!==key)continue;
-  const cards=require('./landmarks/'+key+'.cjs')(tools);
+  const cards=studies.filter(study=>study.face.startsWith(key+'-'));
   assert.equal(cards.length,13,key);
-  for(const {rank,zh,en,area,district,note,detail,art} of cards){
+  for(const {face,zh,en,area,district,note,detail,art} of cards){
+    const rank=face.slice(key.length+1);
     const r=Array.from({length:13},(_,i)=>i+2).find(n=>GK.rankLabel(n)===String(rank));
     assert.ok(r&&[zh,en,area,district,note,detail,art].every(s=>typeof s==='string'&&s.trim()),key+rank);
     const id=suit*13+r-2;

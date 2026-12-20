@@ -2,28 +2,28 @@
 
 // Ground-level studies, all finishing at the same bank (y=281). The scenes
 // are original elevations; the links document the landmarks, not SVG assets.
-// A https://commons.wikimedia.org/wiki/File:SHENZHEN_BAY_(DEEP_BAY)_(109).jpg
+// diamond-A https://commons.wikimedia.org/wiki/File:SHENZHEN_BAY_(DEEP_BAY)_(109).jpg
 //   https://www.szns.gov.cn/mlns/stns/kh/bhgy/content/post_12595646.html
-// 2 https://commons.wikimedia.org/wiki/File:Lawn_of_Lianhuashan_Park4.jpg
-// 3 https://id.trip.com/moments/detail/shenzhen-26-142592164
+// diamond-3 https://commons.wikimedia.org/wiki/File:Lawn_of_Lianhuashan_Park5.jpg
+// diamond-10 https://id.trip.com/moments/detail/shenzhen-26-142592164
 //   https://www.chinadiscovery.com/shenzhen-tours/shenzhen-attractions.html
-// 4 https://commons.wikimedia.org/wiki/File:Lotus_pond_of_Honghu_Park26.jpg
-// 5 https://commons.wikimedia.org/wiki/File:Shenzhen_Talents_Park_17.jpg
+// diamond-4 https://commons.wikimedia.org/wiki/File:Lotus_pond_of_Honghu_Park26.jpg
+// diamond-2 https://commons.wikimedia.org/wiki/File:Shenzhen_Talents_Park_14.jpg
 //   https://www.dutenews.com/n/article/8467902
-// 6 https://commons.wikimedia.org/wiki/File:Lake_Xian_in_Shenzhen.jpg
-// 7 https://sz.people.com.cn/GB/203418/414537/index.html
+// diamond-5 https://commons.wikimedia.org/wiki/File:Lake_Xian_in_Shenzhen.jpg
+// diamond-J https://sz.people.com.cn/GB/203418/414537/index.html
 //   https://www.mepai.me/tags/ODk1NDY%3D
-// 8 https://commons.wikimedia.org/wiki/File:宝安西湾红树林公园_4.jpg
+// diamond-9 https://commons.wikimedia.org/wiki/File:宝安西湾红树林公园_4.jpg
 //   https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10774777.html
-// 9 https://commons.wikimedia.org/wiki/File:Hongqiao_Park,_Guangming_District,_Shenzhen_-_20251213_-_5.jpg
-// 10 https://www.eyeshenzhen.com/content/2020-08/03/content_18721732.htm
+// diamond-8 https://commons.wikimedia.org/wiki/File:Hongqiao_Park,_Guangming_District,_Shenzhen_-_20251213_-_5.jpg
+// diamond-6 https://www.eyeshenzhen.com/content/2020-08/03/content_18721732.htm
 //   https://www.synotrip.com/china-guangdong-province-shenzhen/yukiheart/dameisha-seaside-park
 //    https://www.klook.com/id/activity/161307-enjoy-a-two-day-tour-of-shenzhen/
-// J https://www.sohu.com/a/479750372_121124403
+// diamond-Q https://www.sohu.com/a/479750372_121124403
 //   https://www.klook.com/activity/86654-yangmeikeng-luzuishanzhuang-hotel-shenzhen/
-// Q https://commons.wikimedia.org/wiki/File:Sunset_on_Xichong.JPG
+// diamond-7 https://commons.wikimedia.org/wiki/File:Sunset_on_Xichong.JPG
 //   https://www.dpxq.gov.cn/ztzl/pyxsj/wzdp/zjd/content/post_11584514.html
-// K https://commons.wikimedia.org/wiki/File:深圳大鹏半岛国家地质公园博物馆_1.jpg
+// diamond-K https://commons.wikimedia.org/wiki/File:深圳大鹏半岛国家地质公园博物馆_1.jpg
 module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
   const at=(x,y,k,art)=>group(`translate(${x} ${y}) scale(${k})`,art);
   const grove=(x,y,k)=>at(x,y,k,
@@ -53,9 +53,6 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
   const rock=(x,y,k)=>at(x,y,k,
     path('M-24 0L-18-12-3-18 14-12 24 0Z','side')+
     path('M-24 0L-18-12-3-18-11-6 2 0Z')+path('M-3-18 14-12 24 0 8-2Z','shade'));
-  const tower=(x,y,k)=>at(x,y,k,
-    path('M-23 0L-19-96 0-158 19-96 23 0Z','paper')+
-    path('M0-158 19-96 23 0H0Z','side')+line('M0-158-10-95-12 0M0-158 10-95 12 0','mist',2));
   const kite=(x,y,k,a)=>group(`translate(${x} ${y}) rotate(${a}) scale(${k})`,
     path('M0-24 21-3 0 32-21-3Z','paper')+path('M0-24 21-3 0 32Z','side')+
     path('M-21-3H19L0 4Z','shade')+line('M0-24V32','light',1.5));
@@ -67,32 +64,20 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
     path('M-41 0Q-9-16 30-6L45 0Z','side')+
     ellipse(-18,-7,26,5,'glass')+ellipse(14,-13,22,6,'paper')+
     path('M-6-13Q19-7 35-13Q28-1 18-3Z','shade'));
-  const flyer=(x,y,k,angle,pose)=>group(`translate(${x} ${y}) scale(${angle<0?-k:k} ${k})`,
-    group('rotate('+angle+' 0 -73)',
-      path('M-1-70Q-15-76-19-93L-35-123Q-17-117-12-100L-8-103Q1-95-1-70Z','glass')+
-      path('M1-69Q25-76 28-104L35-126Q26-124 17-106L18-113Q6-106 1-86Z','side')+
-      path('M3-75Q19-112 32-122L19-97 21-97 9-82Z','paper')+
-      path('M-29-117L-11-94-8-80-23-112Z','paper')+
-      line('M-31-119L-4-78M31-120L4-72','edge',1.5))+
-    path(pose===1?'M-9-78Q-14-61-27-66L-38-69-38-65-25-60Q-11-54-4-74M6-79L20-77 26-56 29-57 24-84 6-85Z':
-      pose===2?'M-5-78Q-22-71-28-101L-31-100Q-28-64-2-72M5-74Q19-68 38-90L36-93Q19-76 5-85Z':
-      'M-10-79Q-25-68-31-38L-27-38Q-21-60-6-71M5-85L14-89 27-112 30-111 18-81 6-76Z','shade')+
-    path(pose===1?'M-8-56L-15-34-11-3-16 0H-6L-9-31 2-44Q22-45 21-18L25-19Q29-51 11-53L4-56Z':
-      'M-7-55Q-12-21-17-2L-19 0H-11L-4-30 0-43Q14-36 25-12L29-14Q15-45 9-51L7-56Z','shade')+
-    path('M-6-49Q-3-62-12-78L-7-85Q4-88 10-82L6-63 10-49Z','shade')+
-    path('M-14-3Q-6-37-6-51Q-3-63-12-78L-7-85H3Q-4-77 2-57Q-4-47-7-29Z','side')+
-    ellipse(-4,-92,6,8,'glass'));
-  // The two steel birds face the water. Keep the narrow space between their
-  // necks clear at hand size and suggest the openwork with a few broad ribs.
+  // Seen from behind the fan. A few negative spaces stand in for the metal lace.
   const peacock=(x,y,k)=>at(x,y,k,
-    line('M15-68l1-8M18-68l5-10M20-67l9-7','edge',1.7)+
-    path('M0-60L10-66Q19-72 23-66C32-56 11-46 23-38C38-30 55-31 63-12L68 0H15C-3-22 6-36 13-46Q21-58 10-60Z','paper','stroke="#afaea7" stroke-width="1.3"')+
-    path('M16-61Q27-60 19-48C7-29 11-10 23 0H16C-5-28 27-51 16-61Z','side')+
-    path('M19-29Q44-31 59-8Q28-4 19-29Z','side')+
-    line('M24-25Q30-10 55-9M25-25L47-14','light',2)+circle(16,-65,1.2,'lead'));
+    line('M-8 2L-18-5M-8 1L-14-10M-6 0L-8-12','lead',1.45)+
+    [[-19,-6],[-15,-11],[-8,-13]].map(([u,v])=>ellipse(u,v,1.9,2.7,'edge')).join('')+
+    path('M16 5L7 3Q-2-7-10 3C-17 14-2 28-3 41C-4 58-30 58-51 79Q-72 98-82 119L-39 116C2 110 24 81 13 49C9 35-6 20 4 12L16 7Z','light','stroke="#a09f99" stroke-width="1.45"')+
+    path('M-9 6C-14 19 4 30 1 45C14 36-8 20-3 8ZM4 47Q15 58 10 73L-5 60ZM-4 65Q-37 71-64 108L-46 100ZM-4 72L-38 103Q-1 95 7 78Z','side')+
+    line('M-43 91L-15 86M-28 74L-24 95M-56 101L2 74','light',2.4)+
+    circle(1,4.5,1.65,'lead')+line('M9 6h6','shade',1.25));
+  const shorebird=(x,y,k,tilt)=>group(`translate(${x} ${y}) rotate(${tilt}) scale(${k})`,
+    path('M-22-9Q-10-10-2-1Q9-17 24-15Q13-12 4 1L9 3L1 4Q-5 3-8-2Z','lead')+
+    path('M-9 1L-3-1L1 0L-4 3Z','shade'));
   return [
     {
-      rank:'A', zh:'深圳湾公园', en:'Shenzhen Bay Park', area:'南山', district:'Nanshan',
+      face:'diamond-A', zh:'深圳湾公园', en:'Shenzhen Bay Park', area:'南山', district:'Nanshan',
       note:"沿灯塔纪念台地的弧形栏杆走到白塔旁，隔海能望见连绵的山脊。",
       detail:"Follow the curved railing to the white tower at Lighthouse Terrace for a view of the hills across the bay.",
       art:
@@ -123,46 +108,59 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
         [0,1,2,3,4].map(i=>circle(223+i*8,235+i%2*3+i*1.4,1.7,'side')).join('')
     },
     {
-      rank:'2', zh:'莲花山公园', en:'Lianhua Hill Park', area:'福田', district:'Futian',
-      note:"长尾风筝从风筝广场的草坪上升起，越过棕榈树梢，背后是福田的楼群。",
-      detail:"Long-tailed kites rise over the lawn at Kite Square, framed by palms and the towers of Futian.",
+      face:'diamond-3', zh:'莲花山公园', en:'Lianhua Hill Park', area:'福田', district:'Futian',
+      note:"风筝广场的草坪边，一只长尾风筝刚越过棕榈树梢，另两只还在低处飞。",
+      detail:"At Kite Square, a long-tailed kite clears the palms while two others skim the lawn.",
       art:
-        blocks([[53,14,53],[82,15,60],[102,28,49],[141,13,71],[155,19,61],[179,29,88],[212,22,62],[258,42,69]],243)+
-        tower(114,240,.65)+
-        path('M-4 224Q42 186 64 201T104 211Q115 225 146 224T218 216Q266 191 305 182V250H-4Z','mist')+
-        trees([10,253,1.28],[44,254,.86],[69,250,.65],[231,247,.45],[263,251,.74],[301,251,1.09])+
-        palm(245,245,.48)+palm(270,245,.63)+palm(294,245,.54)+
-        grove(117,248,.64)+grove(166,248,.58)+grove(205,248,.54)+
-        beach('M0 246Q159 239 300 246')+
-        path('M0 250Q104 256 300 247Q127 261 0 260Z','mist')+
-        path('M32 278Q215 270 294 254L300 279Z','mist')+
-        line('M153 254Q197 193 210 111M98 247Q139 212 159 149','edge',1.4)+
-        line('M207 242Q245 197 264 140M202 124Q207 138 190 147T182 171M210 123Q218 139 202 157','side',2)+
-        kite(163,145,.39,18)+kite(210,107,.94,16)+kite(264,140,.34,-15)
+        // Two kites just above the palm grove and one higher over the lawn.
+        repeat(9,i=>grove(38*i,210,.69+i%3*.12))+
+        trees([3,223,.72],[66,222,.67],[123,217,.67],[189,217,.66],[262,221,.63],[303,226,.84])+
+        path('M0 215Q144 201 300 213V281H0Z','mist')+
+        path('M0 242Q92 231 171 239L300 222V281H0Z','paper')+
+        path('M0 250L101 242 0 256ZM29 278Q155 270 300 258V279Z','mist')+
+        [[9,.77],[48,.58],[86,.55],[123,.65],[163,.54],[201,.72],[246,.49],[292,.62]]
+          .map(([x,k],i)=>palm(x,229+5*(i%3),k)).join('')+
+        line('M78 159Q97 187 144 233M184 94Q183 177 163 248M250 144Q239 186 216 244','edge',1.45)+
+        line('M178 103Q185 120 167 133T157 144M187 107Q189 125 177 141','side',2.4)+
+        kite(184,84,.74,16)+
+        at(78,152,1,
+          path('M-35 4L-1-20 33-2 1 7Z','shade')+path('M-35 4L-1-20 1 7Z','paper')+
+          line('M-1-20L-24 2M-1-20L14 2M-24 4l-4 10M-15 4l-3 8M-8 7Q-9 22-22 18T-41 29M2 6l-2 10M16 2l-2 8','edge',2.5))+
+        at(250,137,.92,
+          path('M-24-14L-6-14 18 9 2 5Z','shade')+path('M-24-14L0-2-12 0Z','paper')+
+          line('M11 4Q29 17 42 2M18 10Q30 17 35 13','edge',2.7))
     },
     {
-      rank:'3', zh:'荔枝公园', en:'Lizhi Park', area:'福田', district:'Futian',
+      face:'diamond-10', zh:'荔枝公园', en:'Lizhi Park', area:'福田', district:'Futian',
       note:"隔湖望去，绿树遮住了白石桥的两头，只露出一道高高的圆拱。",
       detail:"Trees frame the ends of the white stone bridge, leaving a single high arch above the lake.",
       art:
-        blocks([[47,31,52],[88,16,79],[133,24,57],[176,17,102],[200,27,78],[248,18,69]],239)+
-        trees([12,257,1.25],[49,252,.86],[91,249,.45],[252,250,.95],[287,262,1.1])+
-        palm(236,239,.72)+palm(65,249,.85)+
-        grove(114,259,.56)+grove(162,259,.45)+grove(198,259,.48)+
-        rect(0,259,300,22,'mist')+
-        path('M0 250C70 249 69 201 150 201S230 249 300 250V281H201A51 51 0 0 0 99 281H0Z','shade')+
-        path('M0 246C70 246 69 197 150 197S230 246 300 246V281H210A60 60 0 0 0 90 281H0Z')+
-        path('M0 268C54 264 74 249 94 227L80 281H0ZM300 268C244 263 228 248 206 228L221 281H300Z','mist')+
-        repeat(17,i=>group('translate(150 281) rotate('+(-84+10.5*i)+')',line('M0-60V-67','side',1.5)))+
-        line('M87 281A63 63 0 0 1 213 281','side',1.7)+
-        repeat(21,i=>rect(i*14-1+10,182+49*(1+Math.cos(i*Math.PI/10))/2,3.8,21,'side','rx="1"'))+
-        line('M11 234C73 234 85 186 150 186S227 234 289 234','edge',2.5)+
-        line('M11 232C73 232 85 184 150 184S227 232 289 232','light',2)+
-        line('M10 250C73 250 83 202 150 202S226 250 289 250','side',2)+
-        grove(21,281,.96)+grove(281,281,.85)+rock(49,281,1.2)
+        blocks([[0,24,74],[36,21,62],[59,33,51],[116,32,87],[147,22,72],[285,15,66]],226)+
+        repeat(3,i=>at(178+i*33,133+i*2,1,
+          rect(0,4,31,92,'mist')+rect(11,0,11,8,'side')+
+          rect(24,5,7,83,'side')+repeat(7,j=>line('M1 '+(11+j*7)+'h27','light',1.6))))+
+        rect(0,218,300,63,'mist')+
+        repeat(10,i=>grove(31*i,230,.84+.17*(i%3)))+
+        trees([6,261,1.14],[44,255,.87],[97,258,.72],[173,262,.78],[259,251,.9],[291,247,.94])+
+        [40,58,192,215,233,252,268].map((x,i)=>palm(x,264,.73+.08*(i%3))).join('')+
+        rail(167,262,133,15,19)+rect(164,276,136,5,'side')+
+        rect(89,243,88,38,'mist')+grove(131,276,.87)+rect(97,275,75,6,'side')+
+        // Bring the arch a little closer than in the long view across the lake.
+        at(34,90,.68,
+          path('M0 250C70 249 69 201 150 201S230 249 300 250V281H201A51 51 0 0 0 99 281H0Z','shade')+
+          path('M0 246C70 246 69 197 150 197S230 246 300 246V281H210A60 60 0 0 0 90 281H0Z')+
+          path('M0 268C54 264 74 249 94 227L80 281H0ZM300 268C244 263 228 248 206 228L221 281H300Z','mist')+
+          repeat(17,i=>group('translate(150 281) rotate('+(-84+10.5*i)+')',line('M0-60V-67','side',1.5)))+
+          line('M87 281A63 63 0 0 1 213 281','side',1.7)+
+          repeat(21,i=>rect(i*14-1+10,182+49*(1+Math.cos(i*Math.PI/10))/2,3.8,21,'side','rx="1"'))+
+          line('M11 234C73 234 85 186 150 186S227 234 289 234','edge',2.5)+
+          line('M11 232C73 232 85 184 150 184S227 232 289 232','light',2)+
+          line('M10 250C73 250 83 202 150 202S226 250 289 250','side',2))+
+        trees([49,276,.88],[205,273,.85],[186,276,.62])+
+        grove(18,281,1.18)+grove(75,281,.65)+grove(192,281,.78)+grove(283,281,.74)+rock(63,281,1.05)
     },
     {
-      rank:'4', zh:'洪湖公园', en:'Honghu Park', area:'罗湖', district:'Luohu',
+      face:'diamond-4', zh:'洪湖公园', en:'Honghu Park', area:'罗湖', district:'Luohu',
       note:"洪湖的荷叶一直铺到廊桥脚下，两根桥柱恰好框住远处的小亭。",
       detail:"Across the lotus pond, the columns of Honghu’s covered bridge frame a small pavilion in the distance.",
       art:
@@ -207,86 +205,96 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
         repeat(6,i=>lotusBed(i*57,281,.94+i%2*.23))
     },
     {
-      rank:'5', zh:'深圳人才公园', en:'Shenzhen Talent Park', area:'南山', district:'Nanshan',
-      note:"人才公园的中心湖东南岸，孔雀亭的一对白孔雀临水开屏。",
-      detail:"At Peacock Pavilion on the lake’s southeast shore, two white peacock sculptures spread their tails over the water.",
+      face:'diamond-2', zh:'深圳人才公园', en:'Shenzhen Talent Park', area:'南山', district:'Nanshan',
+      note:"冬日站在孔雀亭，越过一对白孔雀的剪影，能看见候鸟掠过湖面。",
+      detail:"Look past the two white peacocks at Peacock Pavilion to watch migratory birds skim the lake in winter.",
       art:
-        // Far bank, then the water and the curved edge of the lawn.
-        repeat(8,i=>grove(i*44,214,.84+.12*(i%4)))+
-        trees([3,224,.83],[58,222,.67],[107,218,.86],[159,220,.71],[220,217,.68],[276,220,.9])+
-        palm(37,227,.58)+palm(80,223,.39)+
-        path('M0 220Q98 214 187 226L300 218V281H0Z','mist')+
-        path('M0 224Q98 221 174 237L300 221V281H0Z','side')+
-        path('M0 229Q123 227 221 257L300 267V281H0Z','paper')+
-        line('M4 240h34M64 247h58M18 255h54M104 266h34M50 275h31','mist',2)+
-        grove(287,249,1.15)+path('M300 239Q255 249 247 281H300Z','side')+
-        // White deck with two branching piers.
-        [116,175].map(x=>at(x,281,1,
-          path('M-5 0V-19L-19-39H-12L-2-26 10-39H17L5-20V0Z','shade')+
-          rect(-4,-37,6,37,'paper'))).join('')+
-        path('M85 238H286V244L101 247Z','shade')+rect(85,235,199,5,'paper')+
-        // The rear fan stands upright, the near one opens out over the lake.
-        path('M191 231L178 174L187 150L198 126L209 105L215 233Z','side')+
-        [[178,174],[187,150],[198,126],[209,105]].map(([x,y],i)=>
-          line('M'+x+' '+y+'L'+(193+i*7)+' 234','light',3.1)+circle(x,y,2.4,'edge')).join('')+
-        peacock(110,234,.89)+peacock(143,234,1.05)+
-        path('M193 225Q231 195 227 103L247 117L265 135L278 155L285 178L288 201L285 225L273 248L250 265Z','shade')+
-        [[227,103,231,195],[247,117,243,193],[265,135,255,193],[278,155,257,199],[285,178,257,208],[288,201,257,219],[285,225,254,227],[273,248,245,240],[250,265,233,249]].map(([x,y,a,b])=>
-          line('M193 225Q'+a+' '+b+' '+x+' '+y,'paper',4)+circle(x,y,2.4,'edge')).join('')+
-        rail(86,213,108,23,9)+line('M84 236H198','light',2)
+        // The opposite bank stays below the sightline from the viewing deck.
+        [[54,133,19],[87,154,14],[106,162,18],[172,158,21],[196,144,15],[215,166,16],[274,157,22]].map(([x,y,w])=>
+          rect(x,y,w,197-y,'mist')+rect(x+w*.75,y,w*.25,197-y,'#deddd8')+
+          rect(x+1,y-2,w*.58,2,'mist')+repeat(3,i=>rect(x+2,y+i*4+4,w*.74,1,'light'))).join('')+
+        repeat(10,i=>grove(i*34,199,.48+.1*(i%3)))+
+        rect(0,198,300,83,'mist')+path('M0 197H229Q279 197 238 207L138 229H0Z','side')+
+        path('M157 201Q311 197 210 215L218 211Q281 199 157 203Z','shade')+
+        line('M229 211v6M239 209v6M247 206v7M265 213h22M253 232h27M228 256h33M270 266h34','side',1.5)+
+        trees([35,224,.83],[68,210,.66],[94,207,.47])+
+        // A pair in flight, in the clear sky above the binoculars.
+        shorebird(244,119,.89,-7)+shorebird(273,100,.58,10)+
+        // Figure with binoculars, standing just behind the rail.
+        group('translate(204 194) scale(1.15)',
+          path('M-5 43L-4 20L-6 12Q-6 4-2 3L2 3Q5 5 5 11L4 23L8 43H4L-1 25L-2 43Z','flank')+
+          circle(0,-1.8,4.7,'lead')+
+          line('M-3 9L6 12L10-6M3 5L11 7L11-5','lead',3.2,'stroke-linejoin="round"')+
+          path('M3-5L13-12L16-6L5-2Z','lead'))+
+        [[95,1],[184,.85]].map(([x,k])=>at(x,281,k,
+          path('M-5 0V-13L-24-33H-17L0-18 20-33H26L5-13V0Z','shade')+rect(-4,-31,6,31,'paper'))).join('')+
+        path('M0 242L184 236L226 245L50 253H0Z','side')+
+        path('M0 251L227 244V250L0 258Z','shade')+
+        line('M0 252L229 245','light',3)+
+        line('M0 222L183 217L223 224V245M184 217V236M0 230L183 225L223 232M0 238L183 233L223 240','edge',1.55)+
+        repeat(6,i=>line('M'+(10+31*i)+' '+(222-i)+'v25','edge',1.5))+
+        // The ribs of the tails enter from the far left.
+        path('M0 135C13 204 34 230 86 281H0Z','shade')+
+        repeat(6,i=>line('M'+(10-i*6)+' '+(134+i*11)+'Q'+(16-i*8)+' 228 '+(85-i*12)+' 281','paper',3.1))+
+        peacock(113,153,.8)+peacock(163,125,1.06)+
+        path('M58 254L130 249L125 281H84Z','side')+
+        repeat(7,i=>line('M'+(59+i*12)+' '+(254-i*.8)+'L'+(85+7*i)+' 281','paper',2.6))+
+        line('M58 253L135 249','light',3)
     },
     {
-      rank:'6', zh:'仙湖植物园', en:'Fairy Lake Botanical Garden', area:'罗湖', district:'Luohu',
+      face:'diamond-5', zh:'仙湖植物园', en:'Fairy Lake Botanical Garden', area:'罗湖', district:'Luohu',
       note:"站在仙湖岸边，左侧是临水的小亭，右侧的白桥从树影间露出几道小拱。",
       detail:"Across Fairy Lake, look just right of the pavilion for the low arches of a white bridge among the trees.",
       art:
-        beach('M0 189Q25 166 49 174L72 168 91 175 112 171 132 179Q160 159 188 164L222 138 242 143 258 139 300 154','mist')+
-        beach('M0 210L34 180 54 188 77 182Q101 199 115 198Q127 176 152 187Q178 164 198 178L224 167 241 180 265 153 300 150','side')+
-        repeat(10,i=>grove(32*i,224,.72-.06*(i%4)))+
-        rect(0,224,300,57,'mist')+
-        rect(135,215,83,10,'paper')+
-        repeat(5,i=>path('M'+(139+15*i)+' 225a5.5 6 0 0 1 11 0Z','shade'))+rail(133,211,85,6,13)+
-        trees([280,228,1.13],[251,222,.78],[295,231,.84],[8,229,1.15])+
-        grove(245,233,1.25)+grove(290,239,1.15)+
-        rect(53,187,59,41,'glass')+
-        repeat(4,i=>rect(50+i*20,189,4,39,'shade')+rect(50+i*20,189,1.6,39,'paper'))+
-        path('M37 183Q69 188 82 155Q95 188 128 183L117 195H47Z','shade')+
-        path('M36 180Q69 186 82 150Q95 186 129 180L117 189H47Z','paper')+
-        path('M82 152Q98 186 129 180L117 189H100Z','side')+line('M82 148v6','edge',2.5)+
-        rect(38,225,92,6,'side')+rect(38,224,92,3)+
-        line('M142 245h51M204 238h27M89 254h35M170 267h40M23 249h53M150 251h25M96 261h31','light',2)+
-        beach('M0 233Q19 239 33 253L115 281H0Z','side')+
-        rock(32,262,1.34)+rock(67,271,.64)+rock(139,281,.74)+rock(100,281,1.18)+grove(4,281,1.08)
+        beach('M0 172L24 165 43 170 58 162 77 164Q97 144 124 151L164 160Q195 130 215 139L253 136Q279 138 300 162','mist')+
+        beach('M0 187L34 177 69 189 91 178Q108 158 134 169L172 174Q195 150 219 158L256 149 300 180','side')+
+        repeat(11,i=>grove(31*i,216,.7+.12*(i%4)))+
+        rect(0,216,300,65,'mist')+
+        rect(131,206,70,11,'paper')+
+        repeat(5,i=>path('M'+(133+13*i)+' 217a6 7 0 0 1 12 0Z','shade'))+rail(130,203,73,5,11)+
+        trees([226,222,.93],[253,221,1.02],[282,218,.83],[299,221,1.3],[2,228,1.12],[35,226,.89])+
+        grove(248,222,1.16)+grove(291,224,1.18)+
+        at(32,74,.66,
+          rect(53,187,59,41,'glass')+
+          repeat(4,i=>rect(50+i*20,189,4,39,'shade')+rect(50+i*20,189,1.6,39,'paper'))+
+          path('M37 183Q69 188 82 155Q95 188 128 183L117 195H47Z','shade')+
+          path('M36 180Q69 186 82 150Q95 186 129 180L117 189H47Z','paper')+
+          path('M82 152Q98 186 129 180L117 189H100Z','side')+line('M82 148v6M36 180Q69 186 82 150Q95 186 129 180','edge',2.3)+
+          rect(38,225,92,6,'side')+rect(38,224,92,3))+
+        line('M142 236h51M204 238h27M89 254h35M157 267h31M23 239h53M150 251h25M96 261h31','light',2)+
+        path('M0 233Q19 239 33 253L115 281H0ZM300 231Q266 244 210 281H300Z','side')+
+        repeat(14,i=>circle(147+i*9,266-i*i*.17,1.8,'edge'))+
+        rock(32,262,1.34)+rock(67,271,.64)+rock(99,281,.84)+grove(4,281,1.08)+
+        rock(280,259,.72)+rock(255,270,.84)+rock(228,281,1.18)
     },
     {
-      rank:'7', zh:'梧桐山', en:'Wutong Mountain', area:'罗湖', district:'Luohu',
+      face:'diamond-J', zh:'梧桐山', en:'Wutong Mountain', area:'罗湖', district:'Luohu',
       note:"远望梧桐山，山脊上立着蓝色电视塔的那座山峰就是小梧桐。",
       detail:"Look for the blue TV tower on the ridge to pick out the summit of Little Wutong.",
       art:
-        beach('M0 191L27 177Q43 158 61 158L76 154 89 161 103 159 122 174 133 171 158 192 183 199 226 188 258 204 265 203 300 180','mist')+
-        path('M78 155Q56 176 53 188L0 212V190Q36 173 49 161Z')+
-        path('M87 161L110 170 131 198 105 188 96 188Z','side')+
-        line('M188 78V137','edge',2.2)+rect(185,96,6,31,'side')+
-        path('M182 120H194L198 179H178Z','glass')+
-        path('M170 136H206L201 147H175Z','shade')+rect(170,130,36,9,'glass','rx="2"')+
-        rect(173,128,30,4,'side')+rect(176,122,24,5,'paper')+
-        line('M172 139H204M178 148H198','light',2)+
-        path('M175 178V166H201V178H211V183H141V165H155V170H162V166H175Z','side')+
-        rect(143,164,13,4)+rect(165,166,9,9)+line('M149 166V151','edge',1.6)+
-        beach('M0 233L48 215 60 218 98 203 106 193 121 189 142 177 153 180 177 171 199 176 206 176 231 193 239 194 252 202 284 222 300 223','side')+
-        path('M0 233L50 215 60 218 95 205 124 188 140 179 164 177Q136 192 123 210L92 223 83 240 52 256H0Z')+
-        path('M199 176L206 176 235 194 246 197 285 222 299 222V252L269 244 258 232 234 224 218 199Z','shade')+
-        path('M171 184Q141 218 134 238L117 266H86L106 231 133 213Z','mist')+
-        path('M178 183Q180 196 173 198Q175 215 160 224L126 255 153 224 163 218 166 206Z','paper')+
-        path('M194 187L204 205 204 218 211 222 218 236 205 229 198 215 196 197Z','mist')+
-        path('M114 216Q107 229 104 246L88 261 96 248 99 236Z','side')+
-        path('M67 167L58 189 33 207 44 197 50 185Z','side')+
-        beach('M0 211Q56 224 98 255Q162 255 222 234L248 230 274 232 300 224')+
-        beach('M0 249Q19 241 38 252Q57 242 81 258Q122 280 164 271Q232 252 245 254Q278 238 300 240','mist')+
-        grove(16,281,.68)+grove(258,281,.78)+grove(298,281,.5)
+        // A long stepped aerial, a flared gallery and a short foot above the ridge.
+        line('M163 56V119','edge',1.9)+
+        path('M161 91H165L167 133H159Z','glass')+
+        path('M159 130H167L173 148H153Z','glass')+
+        repeat(5,i=>rect(158-i*1.3,129+i*4.3,10+i*2.6,1.6,'shade'))+
+        rect(156,182,14,13,'glass')+
+        path('M147 154L150 148H176L179 154L173 186H153Z','shade')+
+        path('M147 154L150 148H159L160 186H153Z','glass')+
+        path('M169 149H175L179 154L173 185H166Z','side')+
+        repeat(5,i=>line('M'+(151+6*i)+' 153L'+(155+4*i)+' 185','paper',1.12))+
+        repeat(4,i=>line('M'+(148+i*1.5)+' '+(154+i*8)+'h'+(30-3*i),'edge',1.45))+
+        line('M152 184H174M153 188H173','shade',2)+
+        line('M251 224V206M248 220L251 210 254 224','edge',1.4)+
+        beach('M0 251L24 243 49 239 63 231 84 225 117 211 132 207 146 198 161 193 170 194 199 207 216 219 230 217 246 222 254 222 277 237 300 245','side')+
+        path('M0 251L24 243 49 239 63 231 84 225 117 211 132 207 146 198 161 193L148 213 130 219 101 238 87 243 53 267H0Z')+
+        path('M170 194L199 207 216 219 230 217 246 222 254 222 277 237 300 245V261L263 254 233 237 208 239 195 222Z','shade')+
+        path('M165 200L160 218 148 229 137 252 119 259 100 281H65L95 251 134 230 146 218Z','mist')+
+        path('M181 214L200 235 213 251 231 263 205 257 189 236Z','mist')+
+        beach('M0 258Q51 250 96 270Q142 272 194 258L220 255 253 258 300 249','mist')+
+        grove(16,281,.68)+grove(258,281,.62)+grove(298,281,.5)
     },
     {
-      rank:'8', zh:'西湾红树林公园', en:'Xiwan Mangrove Park', area:'宝安', district:'Bao’an',
+      face:'diamond-9', zh:'西湾红树林公园', en:'Xiwan Mangrove Park', area:'宝安', district:'Bao’an',
       note:"木栈桥在红树林前折向海面，远处沿江高速的桥墩一直排到天际。",
       detail:"Beyond the mangrove boardwalk, the piers of the coastal expressway stretch across the water to the horizon.",
       art:
@@ -318,7 +326,7 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
         grove(5,281,1.05)+grove(56,281,.78)+rock(98,281,.96)+rock(134,281,.66)+rock(155,281,.42)
     },
     {
-      rank:'9', zh:'光明虹桥公园', en:'Hongqiao Park', area:'光明', district:'Guangming',
+      face:'diamond-8', zh:'光明虹桥公园', en:'Hongqiao Park', area:'光明', district:'Guangming',
       note:"虹桥在湖面上画出一道长弯，绕过树丛，沿着对岸的山坡向上延伸。",
       detail:"The Red Bridge curves low across the lake, then winds through the trees and up the hillside.",
       art:
@@ -339,49 +347,71 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
         grove(301,263,1.39)+grove(261,279,1.02)+grove(292,281,1.23)+grove(225,281,.91)+grove(188,281,.48)
     },
     {
-      rank:'10', zh:'大梅沙海滨公园', en:'Dameisha Beach Park', area:'盐田', district:'Yantian',
+      face:'diamond-6', zh:'大梅沙海滨公园', en:'Dameisha Beach Park', area:'盐田', district:'Yantian',
       note:"沿大梅沙的沙滩走，山脚下几座色彩鲜艳的飞人雕塑正迎风展翅。",
       detail:"On Dameisha Beach, brightly colored sculptures spread their wings against a backdrop of hills.",
       art:
-        beach('M0 178L18 190 36 188 53 196 72 191Q105 204 133 198L168 181 181 181 211 157Q230 147 254 156L267 150 300 162','mist')+
-        beach('M0 197L25 204 56 200 88 211 107 204 143 222Q172 221 188 204L209 198 226 188 246 191 258 178 289 177 300 168','side')+
-        blocks([[0,53,30],[55,37,42],[95,39,31],[226,37,43],[265,35,63]],250)+
-        grove(18,256,.94)+grove(71,256,.64)+grove(149,256,.93)+grove(218,256,.72)+grove(285,256,1)+
-        palm(21,263,.98)+palm(62,258,.74)+palm(281,258,.76)+
-        beach('M0 248Q78 254 162 248T300 251')+
-        flyer(13,266,.5,13,2)+flyer(51,267,.59,-9,0)+flyer(102,271,.76,12,1)+
-        flyer(164,275,1.11,-4,0)+flyer(220,270,.69,6,2)+flyer(261,267,.56,-9,1)+flyer(296,265,.4,10,0)+
-        line('M0 274H48M78 278H127M204 277H267','side',1.5)
+        beach('M0 232L22 230 39 218 76 205 110 207 130 202 150 193 174 190 193 183 213 184 238 171 253 154 276 143 300 142','mist')+
+        beach('M0 246L28 242 50 230 92 219 157 214Q211 198 241 185L261 173 288 167 300 169','side')+
+        blocks([[136,19,22],[156,18,27],[196,26,21],[233,21,17],[280,21,26]],248)+
+        grove(104,252,.57)+grove(151,252,.66)+grove(209,252,.47)+grove(243,250,.72)+grove(284,249,.84)+
+        path('M0 244L86 249V275H0Z','glass')+
+        beach('M0 267Q64 252 128 252T300 246')+
+        // From the west, three poses are visible against the headland.
+        // The left figure leans back between two long feathered wings.
+        at(88,259,.87,
+          path('M-7-66C-24-68-27-92-19-111L-17-91-19-94-13-80-18-83-4-71Z','shade')+
+          path('M3-68C18-66 24-76 28-98L19-90 20-85 16-88 8-76 4-75Z','side')+
+          path('M-5-71L6-74 5-48 13-21 12-8 18-1H10L7-19 0-35-5-22 7-2 1 0-13-23-10-45Z','shade')+
+          ellipse(6,-78,4.8,6,'shade')+line('M-20-99Q-19-80-7-69M8-70Q19-75 23-88','paper',1.5))+
+        // The middle figure crosses its legs and raises both wings.
+        at(143,265,1,
+          path('M-5-92L-12-90-17-94-14-97-20-95-23-99-19-103-24-101-28-106-24-109Q-33-112-33-121Q-20-119-14-105L-4-102Z','shade')+
+          path('M5-99L13-103 18-113Q27-119 31-111L24-110 28-105 24-100 19-102 23-97 18-92 12-95 11-90 5-91Z','side')+
+          ellipse(0,-106,5.2,7.1,'shade')+
+          path('M-8-98L-3-102 9-98Q4-87 9-74Q14-55-1-35L-16-5-14 0H-23L-22-7-4-43-7-59-7-70Z','shade')+
+          path('M-7-71Q-6-84-9-98L-2-100-2-72-4-45-8-2H-16L-11-9-11-40Z','glass')+
+          line('M-21-5Q-4-43 3-65M-27-116L-11-97M24-112L14-97','paper',1.7))+
+        // The third figure is in profile, reaching out over the sand.
+        at(201,257,.88,
+          path('M-25-2L-5-35Q-6-53 3-70L14-85 35-90 17-81 10-68Q-2-46 0-36L-15-3Z','shade')+
+          path('M-23-2L-6-35Q-4-65 10-76L15-72 8-60 8-43Q4-32-16-9L-15 0Z','lead')+
+          ellipse(16,-70,6,4.5,'shade'))+
+        line('M10 273H45M72 264H107M113 271H161M172 262H209M238 272H289','side',1.5)
     },
     {
-      rank:'J', zh:'杨梅坑', en:'Yangmeikeng', area:'大鹏新区', district:'Dapeng',
+      face:'diamond-Q', zh:'杨梅坑', en:'Yangmeikeng', area:'大鹏新区', district:'Dapeng',
       note:"鹿嘴山庄下的美人鱼洞藏在崖壁间，海浪绕过洞前的礁石，涌入洞口。",
       detail:"Below Luzui Resort, waves curl around the rocks at the mouth of Mermaid Cave.",
       art:
-        beach('M0 223L19 222 36 230 56 233 78 247 108 251 131 269 161 275 213 278 300 281','mist')+
-        beach('M0 254L36 257 57 269 74 270 98 281H300','side')+
-        flight(41,179,.62)+flight(84,164,.83)+
-        rail(178,147,94,11,16)+
-        grove(241,169,.88)+grove(288,170,1.37)+
-        path('M70 281L82 262 105 257 115 227 135 219 147 183 160 181 167 165 200 154 225 156 238 150 276 148 300 154V281Z','side')+
-        path('M70 281L82 262 105 257 115 227 135 219 147 183 160 181 167 165 200 154 225 156 180 173 174 194 155 202 148 221 128 251 115 255 107 269Z')+
-        path('M147 182L160 181 167 165 200 154 178 168 173 183 156 190 135 219Z','light')+
-        path('M164 224L184 170 225 156 202 173 196 197 185 202 171 232 152 253Z','mist')+
-        path('M214 192L229 158 277 149 261 155 243 175 246 191 222 202Z','paper')+
-        path('M300 179L269 202 260 220 277 228 263 248 267 281H300Z','shade')+
-        path('M300 154L282 163 256 190 267 192 300 176Z','mist')+
-        path('M300 237L272 256 276 266 257 281H300Z','mist')+
-        path('M127 281L144 248 163 241 183 212 206 201 226 205 247 225 259 229 272 281Z','shade')+
-        path('M145 281L166 248 185 235 196 219 215 216 243 234 261 281Z','edge')+
-        path('M152 281L178 248 193 245 200 231 216 224 233 234 245 265 238 281Z','lead')+
-        path('M214 281L224 259 225 252 228 245 233 258 244 281Z','side')+
-        path('M141 272L154 245 173 233 180 211 211 202 236 210 213 211 194 222 179 243Z','paper')+
-        path('M174 281L184 256 192 254 196 237 208 229 196 249 196 261 189 272 190 281Z','shade')+
-        line('M118 232L138 225 154 210M249 187L260 166 289 150M245 233L249 222 269 197M287 208L275 216 284 227 300 213M211 177L197 201 187 203','edge',1.7)+
-        rock(51,281,.44)+rock(91,281,1.01)+rock(120,281,1.6)+rock(153,281,.76)+rock(272,281,.84)+rock(296,281,1.11)
+        // Overlook at Luzui. The seaward spur crosses the left of the inlet.
+        flight(41,152,.43)+flight(76,138,.56)+
+        path('M0 177L120 150 300 160V281H0Z','mist')+
+        path('M0 198L61 174 128 182 105 214 71 228 32 222 0 243Z','paper')+
+        path('M0 233L85 199 217 185 268 195 279 260 230 281 164 275 104 259 51 262 0 256Z','glass','opacity=".55"')+
+        path('M0 201L16 181 39 175 54 166 72 163 82 148 104 145 112 137 139 132 159 100 177 105 189 98 212 110 240 101 256 93 300 78V281H246L256 207 203 199 159 214 124 207 101 210 87 196 54 201 39 208Z','side')+
+        path('M0 201L16 181 39 175 54 166 72 163 82 148 104 145 112 137 139 132 159 100 177 105 133 139 123 157 96 161 63 177 47 179Z','paper')+
+        path('M38 206L65 179 103 165 84 181 61 188 54 197Z','shade')+
+        path('M77 197L95 172 114 165 132 150 156 153 145 168 121 172 111 187 97 186 101 209Z','mist')+
+        path('M159 100L177 105 189 98 212 110 199 127 160 138 142 162 129 148 150 129Z','glass')+
+        path('M114 198L151 176 161 151 189 135 207 139 188 149 188 171 164 189 152 207Z','shade')+
+        // The two unequal sides of the arch meet above a shaded pool.
+        path('M145 213L163 199 178 179 182 151L194 139Q211 121 225 135L230 144L238 167 244 181 266 191 261 224 233 212 208 209 186 216Z','shade')+
+        path('M164 212L181 187 189 163L197 152Q205 134 217 139L224 149 231 162L237 182 259 195 251 211 221 203 210 202Z','lead')+
+        path('M225 166L235 178 234 186 248 197 242 209 221 202 192 211 216 195Z','edge')+
+        path('M183 140L212 110 240 101 256 93 300 78 300 108 275 117 251 138 242 153 225 135 217 117Z','paper')+
+        path('M231 158L250 144 257 132 300 113V184L277 209 264 204 270 179 249 179Z','shade')+
+        path('M244 164L266 149 284 124 300 117V142L277 171 252 174Z','mist')+
+        path('M254 190L300 155V281H211L233 266 255 254 251 232 261 208Z','side')+
+        path('M270 196L300 172V200L283 227 287 233 258 261 266 227Z','paper')+
+        path('M243 281L266 252 274 252 300 223V281Z','shade')+
+        path('M0 269L23 265 40 270 65 266 83 271 101 270 144 281H0Z','side')+
+        line('M4 210Q32 222 57 207Q75 200 102 217Q122 211 160 222Q193 212 209 215M37 221Q73 196 102 223M112 222Q143 235 171 226M155 263Q192 276 218 267M13 252Q73 233 77 243T111 248Q116 257 138 262M151 233Q178 224 191 228M238 253Q248 241 240 231','light',2.1)+
+        path('M9 251L28 231 52 226 72 214 82 224 69 233 53 246 21 253Z','shade')+
+        path('M13 248L28 231 52 226 72 214 46 235Z','paper')+rock(91,227,.66)
     },
     {
-      rank:'Q', zh:'西涌沙滩', en:'Xichong Beach', area:'大鹏新区', district:'Dapeng',
+      face:'diamond-7', zh:'西涌沙滩', en:'Xichong Beach', area:'大鹏新区', district:'Dapeng',
       note:"从西涌沙滩望出去，岸边的礁石伸进浅浪里，海上小岛高出远处的山影。",
       detail:"Beyond the rocks at the water’s edge, a small island rises against the distant hills off Xichong Beach.",
       art:
@@ -406,7 +436,7 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
         flight(67,177,.38)+flight(87,162,.51)
     },
     {
-      rank:'K', zh:'七娘山', en:'Qiniang Mountain', area:'大鹏新区', district:'Dapeng',
+      face:'diamond-K', zh:'七娘山', en:'Qiniang Mountain', area:'大鹏新区', district:'Dapeng',
       note:"七娘山脚下，地质公园博物馆的小窗像晶体一样嵌在倾斜的石墙上。",
       detail:"At the foot of Qiniang Mountain, small angular windows dot the sloping stone facade of the Geopark Museum.",
       art:

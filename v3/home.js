@@ -160,7 +160,7 @@
   }
   if(document.hidden)document.addEventListener('visibilitychange',fanOut,{once:true});
   else fanOut();
-  const cities=[4,25,26,40];
+  const cities=[3,25,33,47];
   const deckUrl=returning?V3.tableLink('deck.html')+'&view=all':'deck.html?view=all';
   $('#explore').innerHTML=`<div class="section-heading"><h2 id="city-title">${t('牌上的深圳','Shenzhen in the cards')}</h2>
     <a class="text-link" href="${deckUrl}">${t('看全部 52 张','See all 52')}${icon('arrow')}</a></div>

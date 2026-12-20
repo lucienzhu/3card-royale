@@ -1,32 +1,32 @@
 'use strict';
 // Reference elevations, photographs and project descriptions. All geometry
 // below is drawn in card coordinates; no bitmap or remote resources are used.
-// A https://www.archilovers.com/projects/204268/ping-an-finance-centre.html
-// 2 https://www.klook.com/ja/activity/156155-shenzhen-shekou-cruise-center-citigo-hotel/
-// 3 https://www.yict.com.cn/news-publication/gallery/381.html?locale=zh_CN
-// 4 https://www.gooood.cn/shenzhen-baoan-international-airport-terminal-3-by-fuksas.htm
-// 5 https://zjj.sz.gov.cn/xxgk/gzdt/content/post_12746366.html
+// spade-K https://www.archilovers.com/projects/204268/ping-an-finance-centre.html
+// spade-9 https://www.klook.com/ja/activity/156155-shenzhen-shekou-cruise-center-citigo-hotel/
+// spade-7 https://www.yict.com.cn/news-publication/gallery/381.html?locale=zh_CN
+// spade-8 https://www.gooood.cn/shenzhen-baoan-international-airport-terminal-3-by-fuksas.htm
+// spade-6 https://zjj.sz.gov.cn/xxgk/gzdt/content/post_12746366.html
 //   https://www.sohu.com/a/492277732_791225
-// 6 https://unsplash.com/fr/photos/un-pont-qui-se-trouve-au-dessus-dun-plan-deau-sYV9P6-_y60
-// 7 https://www.i-mad.com/projects/tencent-dachanwan?page=2
+// spade-5 https://unsplash.com/fr/photos/un-pont-qui-se-trouve-au-dessus-dun-plan-deau-sYV9P6-_y60
+// spade-3 https://www.i-mad.com/projects/tencent-dachanwan?page=2
 //   https://www.archiposition.com/items/660ff11d8e
-// 8 https://arquitecturaviva.com/works/sede-de-la-bolsa-de-shenzhen-1
-// 9 https://www.eyeshenzhen.com/content/2023-02/06/content_30063141.htm
-// 10 https://inf.news/en/travel/0706af0a8ecc89939b3cc91b9c8e9138.html
-// J https://www.gooood.cn/dji-headquarter-sky-city-by-foster-partners.htm
-// Q https://www.skyscrapercenter.com/building/shun-hing-square/258
-// K https://skyscraper.org/supertall/building/kk100/
-// A https://www.kpf.com/project/ping-an-finance-centre/
-// 2 https://zfcxjst.gd.gov.cn/attachements/2019/01/18/7d33092ad31479b28e68033eb5ac50af.pdf#page=1
-// 8 https://www.oma.com/projects/shenzhen-stock-exchange
-// 9 https://static.cninfo.com.cn/finalpage/2016-08-04/1202535654.PDF#page=23
-// J https://zjj.sz.gov.cn/xxgk/gzdt/content/post_12746366.html
-// 6 https://www.hyd.gov.hk/sc/information_corner/hyd_factsheets/doc/C_Shenzhen_Bay_Bridge.pdf#page=1
-// 10 https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf#page=172
+// spade-4 https://arquitecturaviva.com/works/sede-de-la-bolsa-de-shenzhen-1
+// heart-10 https://www.eyeshenzhen.com/content/2023-02/06/content_30063141.htm
+// spade-10 https://inf.news/en/travel/0706af0a8ecc89939b3cc91b9c8e9138.html
+// spade-2 https://www.gooood.cn/dji-headquarter-sky-city-by-foster-partners.htm
+// spade-J https://www.skyscrapercenter.com/building/shun-hing-square/258
+// spade-Q https://skyscraper.org/supertall/building/kk100/
+// spade-K https://www.kpf.com/project/ping-an-finance-centre/
+// spade-9 https://zfcxjst.gd.gov.cn/attachements/2019/01/18/7d33092ad31479b28e68033eb5ac50af.pdf#page=1
+// spade-4 https://www.oma.com/projects/shenzhen-stock-exchange
+// heart-10 https://static.cninfo.com.cn/finalpage/2016-08-04/1202535654.PDF#page=23
+// spade-2 https://zjj.sz.gov.cn/xxgk/gzdt/content/post_12746366.html
+// spade-5 https://www.hyd.gov.hk/sc/information_corner/hyd_factsheets/doc/C_Shenzhen_Bay_Bridge.pdf#page=1
+// spade-10 https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf#page=172
 
 module.exports=({path,rect,circle,ellipse,group,repeat,line})=>{
   const areas={坪山:'Pingshan',南山:'Nanshan',福田:'Futian',龙华:'Longhua',罗湖:'Luohu',盐田:'Yantian',宝安:"Bao'an"};
-  const place=(rank,zh,en,area,note,detail,art)=>({rank,zh,en,area,district:areas[area],note,detail,art});
+  const place=(face,zh,en,area,note,detail,art)=>({face,zh,en,area,district:areas[area],note,detail,art});
   const at=(x,y,drawing,s=1)=>group(`translate(${x} ${y}) scale(${s})`,drawing);
   const quiet=(drawing,opacity=.64)=>group('',drawing,`opacity="${opacity}"`);
   const bars=(x,y,w,h,count,ink='light',stroke=1.3)=>repeat(count,i=>
@@ -108,7 +108,7 @@ module.exports=({path,rect,circle,ellipse,group,repeat,line})=>{
     line(`M1 1L${west?w*.64:w*.36} 17L${w-1} 1M${west?w*.64:w*.36} 1V${h}`,'light',1.65)+
     line(`M0 1H${w}M0 18H${w}`,'light',1.5));
   return [
-    place('A','平安金融中心','Ping An Finance Center','福田','在福田的天际线上，银色棱线沿塔身向上收拢，汇成尖顶。','Silver ribs run up the tower and meet in a sharp point above the Futian skyline.',
+    place('spade-K','平安金融中心','Ping An Finance Center','福田','在福田的天际线上，银色棱线沿塔身向上收拢，汇成尖顶。','Silver ribs run up the tower and meet in a sharp point above the Futian skyline.',
       // The silver chevrons converge on a single point. Keep the lower
       // skyline in one pale plane so the tower reads even in a fanned hand.
       district([[0,250,19],[20,236,18],[40,245,31],[72,218,25],[99,238,14],[115,231,20],[211,245,19],[232,222,18],[251,238,24],[277,247,24]],.3)+
@@ -119,13 +119,14 @@ module.exports=({path,rect,circle,ellipse,group,repeat,line})=>{
       path('M170 24L164 56L160 242L153 270H159L165 242L166 56ZM170 24L176 56L180 242L187 270H181L175 242L174 56Z','light')+
       path('M170 24L186 55L194 240L201 270H196L189 242L183 55Z','paper')+
       line('M170 24L152 55L144 240L136 271M170 24L188 55L196 240L204 271','lead',1.5)+
-      line('M170 27V268M154 113L162 102M186 113L178 102M151 177L161 164M189 177L179 164M148 235L160 221M192 235L180 221','paper',1.7)+
+      path('M164 39H176L179 49H161Z','flank')+
+      line('M170 27V268M163 44H177M156 112L163 156L152 203M184 112L177 156L188 203','paper',1.7)+
       rect(113,268,114,13,'shade')+rect(110,266,120,3,'paper')+bars(117,270,106,11,17)+
       quiet(grove(-2,12,.94)+grove(220,9,1.14),.7)),
-    place('2','蛇口邮轮母港','Shekou Cruise Homeport','南山','从海上望向蛇口，候船楼的玻璃幕墙沿码头升起，折出一道斜脊。','Seen from the water, the glass facade of Shekou’s cruise terminal rises to a sharp ridge above the quay.',
-      // The quay seen from the ferry, with the tall fold just right of centre.
-      // https://commons.wikimedia.org/wiki/File:Shekou_Cruise_Center_15.jpg
-      district([[0,186,16,-8],[16,204,16,-7],[32,187,22,-9],[54,217,13],[68,202,20],[90,225,19],[219,229,14],[239,211,9],[253,208,13]],.52)+
+    place('spade-9','蛇口邮轮母港','Shekou Cruise Homeport','南山','从海上望向蛇口，候船楼的玻璃幕墙沿码头升起，折出一道斜脊。','Seen from the water, the glass facade of Shekou’s cruise terminal rises to a sharp ridge above the quay.',
+      // The quay seen from the ferry, with the tall fold meets the low pier.
+      // https://commons.wikimedia.org/wiki/File:Shekou_cruise_center_01.jpg
+      district([[0,199,16,-8],[16,209,16,-7],[32,201,22,-9],[54,217,13],[68,212,20],[90,225,19],[219,234,14],[239,228,9],[253,225,13]],.33)+
       line('M48 187V178M39 180L76 175M68 203V196M64 198L90 194','side',1.1)+
       // The screen follows the same fold as the glazing. Compress its cells
       // on the receding face and let the long low wing cut across it.
@@ -153,20 +154,22 @@ module.exports=({path,rect,circle,ellipse,group,repeat,line})=>{
         line('M2 0L8 -10L17 -1L26 -10L33 0M3 -18L13 -14M33 -18L25 -14','light',1.3)))+
       rect(0,274,300,7,'side')+line('M0 274H300','light',2)+
       repeat(16,i=>rect(5+19*i,275,4,6,'shade'))),
-    place('3','盐田港','Yantian Port','盐田','背靠盐田群山，码头上一排岸桥把长臂伸向停泊的货轮。','A line of crane booms reaches over the ship, with the hills of Yantian behind.',
-      ridge('M0 190L31 181L43 187L79 163L105 171L149 150L198 175L231 164L260 155L300 182')+
-      quiet(path('M0 218L54 185L88 196L142 180L170 198L202 177L300 203V277H0Z','side'),.48)+
-      crane(83,.73)+crane(157,1.05)+crane(250,1.37)+
-      rect(0,271,300,10,'side')+
-      repeat(7,i=>repeat(i===5?2:3,j=>at(12+24*i,228-j*11,
-        rect(0,0,23,10,(i+j)%3?'side':'paper')+bars(3,1,17,8,6,'light',.95))))+
-      rect(40,193,20,54,'paper')+rect(36,190,28,7,'glass')+rect(38,191,24,3,'shade')+
-      line('M49 190V172M44 181H55','edge',1.45)+
-      path('M0 236H178L222 228L211 264L193 281H14L0 266Z','glass')+
-      path('M0 236H178L222 228L218 239H0Z','paper')+
-      path('M5 266H210L193 281H14Z','shade')+
-      circle(195,245,3,'shade')+line('M7 261H205','light',1.6)),
-    place('4','深圳宝安国际机场 T3','Shenzhen Airport T3','宝安','从停机坪望去，航站楼的蜂巢外壳向两侧延伸，塔台从屋顶后方探出。','Seen across the apron, the control tower rises above the long honeycomb shell of Terminal 3.',
+    place('spade-7','盐田港','Yantian Port','盐田','背靠盐田群山，码头上一排岸桥把长臂伸向停泊的货轮。','A line of crane booms reaches over the ship, with the hills of Yantian behind.',
+      // The hull sits broadside. The cranes recede in pairs towards the left.
+      ridge('M0 244L32 236L51 240L78 232L103 243L142 230L222 240L283 222L300 226')+
+      quiet(crane(95,.73)+crane(117,.78)+crane(156,.88),.72)+
+      crane(190,.96)+crane(241,1.08)+
+      rect(0,273,300,8,'side')+
+      rect(142,187,22,48,'paper')+rect(134,184,37,8,'glass')+
+      rect(137,185,31,3,'shade')+line('M153 184V173M149 177H159','edge',1.45)+
+      repeat(9,i=>repeat([3,4,4,4,3,5,4,4,3][i],j=>at(12+25*i,227-j*9.5,
+        rect(0,0,24,9,(i+2*j)%4===0?'alloy':(i+j)%3?'side':'paper')+bars(3,1,18,7,7,'light',.85))))+
+      path('M9 235H195L245 227L239 260L218 281H41L11 264Z','alloy')+
+      path('M9 235H195L245 227L243 237L193 241H9Z','paper')+
+      path('M11 263H232L218 281H41Z','shade')+
+      path('M174 281L213 245L243 237L236 263L218 281Z','flank')+
+      circle(223,246,3,'side')+line('M11 263H232','paper',1.6)),
+    place('spade-8','深圳宝安国际机场 T3','Shenzhen Airport T3','宝安','从停机坪望去，航站楼的蜂巢外壳向两侧延伸，塔台从屋顶后方探出。','Seen across the apron, the control tower rises above the long honeycomb shell of Terminal 3.',
       path('M221 197L219 148L211 140L209 129H241L239 140L231 148L229 197Z','glass')+
       rect(211,130,28,7,'alloy')+bars(213,130,24,7,6,'paper',1.3)+
       line('M209 129H241M211 139H239M225 127V111','edge',2)+rect(218,123,14,5,'side')+
@@ -191,18 +194,18 @@ module.exports=({path,rect,circle,ellipse,group,repeat,line})=>{
       line(t3.edge(45),'light',2)+
       rect(0,259,300,22,'mist')+line('M0 262H300M0 277H300','side',1.3)+
       // Aircraft on the apron, nose to the right.
-      path('M54 246L37 215L47 214L74 243L186 244Q199 244 209 254Q213 260 196 261H86Q58 259 43 248Z','paper')+
+      group('translate(48 14) scale(.92 .95)',path('M54 246L37 215L47 214L74 243L186 244Q199 244 209 254Q213 260 196 261H86Q58 259 43 248Z','paper')+
       path('M37 215L47 214L74 243L54 246ZM45 248Q94 257 204 256Q196 264 84 260Z','shade')+
       repeat(21,i=>rect(77+i*5,248,2.8,2.9,'edge','rx=".8"'))+
       path('M126 252H142L94 268H79ZM185 246H195L201 251H189Z','side')+
       rect(117,256,19,9,'alloy','rx="4"')+circle(133,260,3,'edge')+
-      line('M161 260V267M181 260V267M65 269H201','shade',1.7)),
-    place('5','比亚迪六角大楼','BYD Hexagon','坪山','比亚迪坪山总部大楼围出六角形内院，正门双柱托起微翘的屋檐。','BYD’s Pingshan headquarters surrounds a hexagonal courtyard, with twin columns supporting the upturned canopy at the entrance.',
+      line('M161 260V267M181 260V267M65 269H201','shade',1.7))),
+    place('spade-6','比亚迪六角大楼','BYD Hexagon','坪山','比亚迪坪山总部大楼围出六角形内院，正门双柱托起微翘的屋檐。','BYD’s Pingshan headquarters surrounds a hexagonal courtyard, with twin columns supporting the upturned canopy at the entrance.',
       // Two concentric roofs, the inner court and the projecting canopy
       // share a centre line. Leave the six corners clear of the tree line.
       ridge('M0 172L30 157L58 161L94 145L129 160L171 135L199 142L222 130L265 150L300 144')+
       district([[0,201,19],[22,183,15,-6],[46,192,34],[228,177,26,-5],[256,166,44]],.46)+
-      path('M11 199L78 150H222L289 199V233L224 275H76L11 233Z','side')+
+      group('translate(0 -30.25) scale(1 1.11)',path('M11 199L78 150H222L289 199V233L224 275H76L11 233Z','side')+
       path('M11 199L78 150H222L289 199L222 238H78Z','paper')+
       path('M24 198L85 154H215L276 198L218 232H82Z','glass')+
       path('M34 197L89 156H211L266 197V204L214 232H86L34 204Z','shade')+
@@ -212,6 +215,8 @@ module.exports=({path,rect,circle,ellipse,group,repeat,line})=>{
       repeat(3,i=>line('M'+(65+i*6)+' '+(193+i*3)+'L104 '+(168+i*5)+'H196L'+(235-i*6)+' '+(193+i*3),'paper',1.25))+
       bars(107,168,86,14,14,'paper',1.05)+
       path('M90 203L120 185H180L210 203L193 216H107Z','paper')+
+      ellipse(150,204,28,9,'shade')+
+      ellipse(150,203,27,8,'paper')+
       path('M125 205Q126 187 150 186Q173 186 175 205Q150 213 125 205Z','alloy')+
       path('M129 203Q132 190 149 188Q137 193 136 205Z','light')+
       line('M125 205Q150 213 175 205M150 209V220','edge',1.25)+
@@ -221,7 +226,7 @@ module.exports=({path,rect,circle,ellipse,group,repeat,line})=>{
         repeat(6,j=>line(`M11 ${199+j*5.8}l67 39`,'paper',1.95))+
         repeat(7,j=>line(`M${13+j*10.5} ${201+j*6.1}v32`,'paper',1.1))+
         line('M11 198L78 237M34 193L86 222H150','light',2.2)))+
-      rect(78,238,144,37,'glass')+bands(78,238,144,35,7,'light',2)+bars(80,239,140,34,16,'paper',1.55)+
+      rect(78,238,144,37,'glass')+bands(78,238,144,35,7,'light',2)+bars(80,239,140,34,16,'paper',1.55))+
       // Keep the projecting entrance, columns and wide steps legible
       // in both the street-level photograph and this elevated view.
       rect(100,246,100,27,'shade')+bars(102,248,96,23,10,'paper',1.55)+
@@ -233,36 +238,38 @@ module.exports=({path,rect,circle,ellipse,group,repeat,line})=>{
       rect(123,266,4,11,'flank')+rect(173,266,4,11,'flank')+
       path('M126 274H174L181 281H119Z','side')+bands(125,275,50,5,3,'light',1.3)+
       grove(0,8,1.2)+grove(223,8,1.19)+palm(57,29)+palm(239,29)),
-    place('6','深圳湾大桥','Shenzhen Bay Bridge','南山','从深圳湾公园日出剧场远眺，大桥的斜塔和拉索像一面扬起的帆。','From the Sunrise Theater lookout in Shenzhen Bay Park, the bridge’s leaning tower and cables resemble a sail.',
-      ridge('M0 228L31 215L55 220L93 196L120 199L178 223L201 202L218 210L260 193L289 206L300 205')+
-      district([[0,235,30],[36,225,12],[51,223,12],[78,231,40],[150,239,62],[231,213,14],[247,221,10],[279,232,20]],.48)+
-      repeat(12,i=>line(`M${8+i*10.7} 239L${187-i*1.95} ${99+i*9.25}L${316-i*10.4} 239`,'edge',1.35))+
-      path('M185 87L194 91L162 274H137Z','side')+
-      path('M185 87L146 274H137Z','paper')+path('M194 91L162 274H155Z','shade')+line('M185 87L137 274','edge',1.1)+
+    place('spade-5','深圳湾大桥','Shenzhen Bay Bridge','南山','从深圳湾公园日出剧场远眺，大桥的斜塔和拉索像一面扬起的帆。','From the Sunrise Theater lookout in Shenzhen Bay Park, the bridge’s leaning tower and cables resemble a sail.',
+      ridge('M0 154L29 137L51 158L95 169L148 135L175 147L226 179L255 183L300 210')+
+      path('M0 175L67 149L93 154L122 162L197 134L234 170L300 198V239H0Z','mist')+
+      quiet(path('M0 187L53 157L82 182L109 166L140 159L163 187L231 201L300 229V239H0Z','side'),.32)+
+      repeat(12,i=>line(`M${-15+i*13.3} 239L${187-i*1.95} ${99+i*9.25}`,'edge',1.42))+
+      repeat(12,i=>line(`M${187-i*1.95} ${99+i*9.25}L${261-i*6.3} 239`,'shade',1.05,'opacity=".69"'))+
+      path('M185 87L194 80L162 274H137Z','side')+
+      path('M185 87L194 80L146 274H137Z','paper')+path('M194 80L162 274H155Z','shade')+line('M185 87L137 274','edge',1.1)+
       rect(130,273,40,8,'side')+rect(126,270,48,4,'paper')+
       repeat(4,i=>at([15,70,232,285][i],247,path('M-9 0H9L4 11V34H-4V11Z','side')+rect(-4,8,5,26,'paper')))+
       rect(0,238,300,12,'paper')+rect(0,246,300,5,'shade')+
       line('M0 237H300','edge',1.5)+line('M0 242H300','light',2)+
       repeat(8,i=>line(`M${14+i*39} 237v-9h3`,'edge',1.2))),
-    place('7','腾讯企鹅岛','Tencent Penguin Island','宝安','在大铲湾的企鹅岛上，连廊把腾云中心三座飞碟般的建筑接在一起。','At Tencent’s Penguin Island in Dachan Bay, skybridges link the three saucer-shaped buildings of Tengyun Center.',
+    place('spade-3','腾讯企鹅岛','Tencent Penguin Island','宝安','在大铲湾的企鹅岛上，连廊把腾云中心三座飞碟般的建筑接在一起。','At Tencent’s Penguin Island in Dachan Bay, skybridges link the three saucer-shaped buildings of Tengyun Center.',
       // MAD, completed campus and roof plan. The front dome sits below
       // the open ring on the left and the set-back terraces on the right.
       // https://www.i-mad.com/articles/ma-yansong-tencent-a-corporate-campus-opens-to-the-all
-      quiet([[0,149,33],[38,134,42],[88,139,40],[142,84,53],[203,105,41],[251,121,46]].map(([x,y,w])=>
+      quiet([[0,148,36],[41,135,48],[95,131,43],[139,108,39],[183,124,50],[238,148,55]].map(([x,y,w])=>
         at(x,y,path('M0 6Q8 -2 17 2T'+w+' 4V114H0Z','mist')+bars(4,6,w-8,107,8,'side',1.5))
       ).join(''),.47)+
       path('M0 207Q146 184 300 204V281H0Z','mist')+
       path('M0 215Q106 226 122 263L68 281H0ZM164 281Q215 215 300 217V248L217 281Z','side','opacity=".55"')+
       line('M0 224Q61 231 112 263T264 270M194 281Q269 253 295 219M9 281Q43 247 114 257','light',4.5)+
       grove(227,9,1.45)+grove(0,6,1.21)+
-      cloud(202,151,.90,'terrace')+
-      path('M115 179Q137 184 171 169L232 180Q181 204 214 226L140 222Z','shade')+
-      path('M113 172Q137 177 171 162L232 173Q181 197 214 219L140 215Z','paper')+
-      cloud(84,183,.91,'ring')+
-      ellipse(153,267,66,9,'shade','opacity=".28"')+
-      cloud(152,211,1.06,'cap')+
-      line('M6 270C72 244 122 291 197 272Q257 258 280 237','paper',3)),
-    place('8','深圳证券交易所','Shenzhen Stock Exchange','福田','在福田，深交所的裙楼悬在半空，楼下留出一整片广场。','In Futian, the stock exchange’s raised podium shelters an open plaza at the foot of the tower.',
+      path('M104 192L181 177L196 192L173 216L124 220Z','shade')+
+      path('M104 188L181 173L196 188L173 212L124 216Z','paper')+
+      cloud(165,163,.82,'terrace')+
+      cloud(89,192,.9,'ring')+
+      ellipse(132,270,66,8,'shade','opacity=".28"')+
+      cloud(132,221,1.02,'cap')+
+      line('M6 259C72 265 126 294 199 269Q247 253 274 224M185 281Q204 267 238 263T300 236','paper',3)),
+    place('spade-4','深圳证券交易所','Shenzhen Stock Exchange','福田','在福田，深交所的裙楼悬在半空，楼下留出一整片广场。','In Futian, the stock exchange’s raised podium shelters an open plaza at the foot of the tower.',
       district([[0,224,38],[39,240,29],[60,182,18,-9],[83,228,33],[249,220,27],[278,207,22]],.46)+
       group('translate(213 143) skewY(-5)',rect(0,0,39,110,'side')+bands(0,3,39,98,20,'paper',1.1)+
         bars(2,1,35,101,7,'light',1.4)+path('M39 0L52 9V100H39Z','shade'))+
@@ -274,27 +281,30 @@ module.exports=({path,rect,circle,ellipse,group,repeat,line})=>{
       path('M44 245L103 214V249L44 270Z','shade')+
       repeat(4,i=>line(`M44 ${245+i*7}L103 ${215+i*9}`,'paper',1.7))+
       rect(103,217,152,32,'flank')+rect(103,217,152,25,'alloy')+
-      repeat(8,i=>at(104+i*18.75,218,path('M0 24L9.4 0L18.8 24H15L9.4 8L4 24Z','paper')))+
+      quiet(repeat(8,i=>at(104+i*18.75,218,path('M0 24L9.4 0L18.8 24H15L9.4 8L4 24Z','paper'))),.48)+
+      bands(103,219,152,21,4,'paper',2.4)+bars(105,219,146,22,18,'side',.85)+
       rect(101,214,156,4,'paper')+rect(102,241,154,5,'paper')+
       line('M102 247H256','shade',1.2)+
       rect(152,249,53,32,'shade')+bars(157,252,42,28,8)+rect(152,249,53,4,'flank')+
       grove(1,9,1.35)+grove(95,5,.91)+grove(239,7,1.14)),
-    place('9','华强北·赛格广场','SEG Plaza, Huaqiangbei','福田','华强北步行街口，赛格广场楼下的电子市场里，柜台一排紧挨着一排。','At the Shennan Road entrance to Huaqiangbei, the faceted tower of SEG Plaza rises above rows of electronics stalls.',
+    place('heart-10','华强北·赛格广场','SEG Plaza, Huaqiangbei','福田','华强北步行街口，赛格广场楼下的电子市场里，柜台一排紧挨着一排。','At the Shennan Road entrance to Huaqiangbei, the faceted tower of SEG Plaza rises above rows of electronics stalls.',
       district([[0,168,33,-12],[39,222,12],[56,200,36,8],[105,220,57],[201,184,24],[230,160,20,4],[254,194,46,-9]],.53)+
-      line('M171 66V40M186 66V40','edge',1.75)+rect(164,65,29,12,'side')+rect(159,72,39,174,'glass')+
-      rect(160,73,7,175,'paper')+rect(191,73,8,175,'shade')+
-      rect(169,72,20,175,'alloy')+
-      repeat(4,i=>at(158,78+39*i,
-        bands(1,1,39,33,10,'paper',1.1)+rect(0,35,42,4,'shade')+
-        rect(0,34,42,1.4,'light')))+
-      bars(166,74,24,167,3,'light',1.5)+
+      // Two aerials on a short roof truss. Read the octagon and offset spine first.
+      line('M179 61V33M186 61V32M171 60L179 52H186L191 58V65','lead',1.55)+
+      path('M156 66L166 61L187 58L201 65V235L190 241H166L156 235Z','alloy')+
+      path('M156 66L166 61V241L156 235ZM186 60L201 65V235L186 241Z','shade')+
+      repeat(43,i=>line('M156 '+(75+i*3.8)+'l10 -3 20 -1 15 4','paper',1.05))+
+      repeat(4,i=>line('M156 '+(75+i*43)+'l10 -3 20 -1 15 4','flank',3.6))+
+      path('M155 65L166 60L187 57L202 64V73L187 66L166 69L155 74Z','flank')+
+      line('M155 65L166 60L187 57L202 64M155 74L166 69L187 66L202 73','paper',1.6)+
+      rect(167,59,7,180,'flank','rx="3"')+line('M167 62V238M174 62V238','paper',1)+
       rect(103,239,156,42,'glass')+rect(105,238,149,5,'side')+
       bands(105,245,151,18,5,'light',2)+
       rect(104,263,155,18,'shade')+rect(137,258,84,23,'paper')+
       rect(149,268,60,13,'side')+bars(153,269,52,12,8)+
       rect(0,232,70,49,'paper')+rect(4,238,60,11,'side')+bands(4,255,61,23,4,'side',2)+
       grove(16,6,.9)+palm(79,33)+palm(271,39)),
-    place('10','深圳国贸大厦','International Trade Centre','罗湖','深色长窗和浅色立柱交替向上，顶端托着圆形旋转餐厅。','Pale vertical ribs alternate with dark windows beneath the round revolving restaurant.',
+    place('spade-10','深圳国贸大厦','International Trade Centre','罗湖','深色长窗和浅色立柱交替向上，顶端托着圆形旋转餐厅。','Pale vertical ribs alternate with dark windows beneath the round revolving restaurant.',
       district([[0,198,34],[38,174,28,-9],[69,162,38,4],[108,224,30],[227,198,19],[247,183,23,-8],[273,146,27]],.57)+
       rect(153,127,63,141,'paper')+rect(161,127,47,140,'alloy')+
       quiet(bands(159,135,51,126,28,'paper',1),.46)+bars(161,131,47,132,10,'paper',2.7)+
@@ -309,20 +319,21 @@ module.exports=({path,rect,circle,ellipse,group,repeat,line})=>{
       bars(122,264,123,16,12,'paper',3)+
       district([[0,225,51,-6],[59,248,36,-4],[252,236,48,-5]],.81)+
       palm(18,48)+palm(37,45)+grove(36,9,1.15)+grove(236,6,1.4)),
-    place('J','大疆天空之城','DJI Sky City','南山','在留仙洞抬头看，大疆双塔的玻璃楼体向外悬挑，吊桥横跨两塔之间。','Look up in Liuxiandong for the suspension bridge between the twin towers and their projecting glass blocks.',
+    place('spade-2','大疆天空之城','DJI Sky City','南山','在留仙洞抬头看，大疆双塔的玻璃楼体向外悬挑，吊桥横跨两塔之间。','Look up in Liuxiandong for the suspension bridge between the twin towers and their projecting glass blocks.',
       district([[0,182,19,-7],[24,211,15],[43,156,24,4],[71,213,39,-6],[112,231,24],[178,229,18],[198,215,19,-7],[284,179,17]],.53)+
-      core(141,100)+core(247,86)+
-      box(155,112,32,62,true)+box(155,186,32,58,true)+
-      box(218,98,32,76,false)+box(218,186,32,58,false)+
+      group('translate(-47 9) scale(1 .97)',
+      core(141,126)+core(247,105)+
+      box(155,129,32,45,true)+box(155,186,32,58,true)+
+      box(218,111,32,63,false)+box(218,186,32,58,false)+
       path('M157 182H243V186H157Z','shade')+line('M158 182H242','light',1.4)+
       line('M157 172Q200 187 243 172','lead',1.25)+
       line('M167 175V182M177 177V182M188 179V182M200 179V182M212 179V182M223 177V182M233 175V182','edge',.86)+
-      box(112,133,31,60,true)+box(112,202,31,59,true)+
+      box(112,146,31,47,true)+box(112,202,31,59,true)+
       box(262,121,30,65,false)+box(262,195,30,62,false)+
-      rect(107,275,178,6,'side')+line('M106 274H285','paper',2)+
-      district([[0,235,43,-4],[51,251,55,-3]],.84)+
+      rect(107,275,178,6,'side')+line('M106 274H285','paper',2))+
+      district([[0,235,43,-4],[51,251,22,-3],[249,229,22,-4]],.48)+
       grove(-3,10,1.35)+grove(131,5,.81)+grove(188,5,1.19)+grove(259,7,.96)),
-    place('Q','地王大厦','Shun Hing Square','罗湖','两侧的白色长柱穿过弧形塔冠，向上延伸为一对尖针。','Two pale shafts rise past a curved crown into the paired spires of Diwang.',
+    place('spade-J','地王大厦','Shun Hing Square','罗湖','两侧的白色长柱穿过弧形塔冠，向上延伸为一对尖针。','Two pale shafts rise past a curved crown into the paired spires of Diwang.',
       district([[0,238,22],[22,210,21],[44,226,13],[59,247,34],[95,225,23],[119,246,21],[213,238,25],[240,213,17],[258,245,21],[280,222,20]],.27)+
       // Rounded centre bay, flanking shafts and two fine aerials.
       path('M152 269V97Q176 67 202 97V269Z','glass')+
@@ -336,7 +347,7 @@ module.exports=({path,rect,circle,ellipse,group,repeat,line})=>{
       rect(107,254,138,27,'side')+bands(107,256,138,19,4,'light',2.6)+
       rect(156,258,40,23,'glass')+bars(159,259,34,22,6,'paper',1.8)+
       quiet(grove(-4,10,.91)+grove(78,6,1.06)+grove(232,8,1.2)+palm(71,32),.78)),
-    place('K','京基100','KK100','罗湖','京基 100 的玻璃幕墙沿塔身向上弯曲，在楼顶收成一道圆弧。','The glass facade of KK100 curves inward at the top to form a smooth arch above Luohu.',
+    place('spade-Q','京基100','KK100','罗湖','京基 100 的玻璃幕墙沿塔身向上弯曲，在楼顶收成一道圆弧。','The glass facade of KK100 curves inward at the top to form a smooth arch above Luohu.',
       district([[0,239,24],[26,229,27],[54,215,18],[74,247,26],[102,235,34],[210,242,27],[238,228,16],[258,220,19],[279,236,21]],.28)+
       // A single rounded crown seen over the curved podium of KK Mall.
       group('translate(-40 -13) scale(1.12 1.05)',

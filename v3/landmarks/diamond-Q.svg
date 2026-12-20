@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="xMidYMax meet">
-<title>西涌沙滩</title>
+<title>杨梅坑</title>
 <defs>
 <linearGradient id="paper" x2=".45" y2=".85"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#ebe9e2"/></linearGradient>
 <linearGradient id="side" x2="1" y2=".22"><stop offset="0" stop-color="#c5c3bd"/><stop offset="1" stop-color="#dcdad3"/></linearGradient>
@@ -22,30 +22,38 @@
 </mask>
 </defs>
 <g id="profile" stroke-linejoin="round" stroke-linecap="round">
-<path d="M0 219L24 217 44 219H147L158 215 167 217 188 215 220 217 246 215 260 219H300V281H0Z" fill="url(#mist)"/>
-<path d="M49 219L58 213 72 208 76 209 86 205 98 203 108 207 114 206 120 202 131 200 141 205 147 210 156 219Z" fill="url(#side)"/>
-<path d="M51 219L82 211 95 213 115 209 130 204 112 216 101 219Z" fill="url(#mist)"/>
-<path d="M162 220L171 214 179 201 189 191 204 186 213 187 227 191 239 199 247 212 249 219 261 221Z" fill="url(#shade)"/>
-<path d="M161 220Q184 196 189 194L203 188 191 206 183 208 177 216Z" fill="url(#side)"/>
-<path d="M192 211L208 194 200 212 223 204 238 217 243 221H177Z" fill="url(#side)"/>
-<path d="M221 190L237 199 245 213 229 202Z" fill="url(#mist)"/>
-<path d="M0 221H300V281H0Z" fill="url(#glass)" opacity=".34"/>
-<path d="M123 219L168 219 169 222 110 221Z" fill="#afaea7"/>
-<path d="M268 214H284L281 217H271Z" fill="url(#shade)"/>
-<rect x="273" y="211" width="6" height="3" fill="url(#side)"/>
-<path d="M179 223h76M193 226h34M84 223h52M27 241h65M100 239h40M0 255h53M146 248h48M164 253h37M23 271h42M101 265h48M170 276h25" fill="none" stroke="#ffffff" stroke-width="2"/>
-<path d="M0 279Q34 273 74 277T145 277Q192 271 241 277L300 278V281H0Z" fill="url(#paper)"/>
-<path d="M230 250L246 248 253 254 272 247 283 250 300 249V281H279L264 265 244 260Z" fill="url(#shade)"/>
-<path d="M231 250L248 248 252 253 240 255ZM250 255L273 248 282 251 266 258Z" fill="url(#paper)"/>
-<path d="M264 264L280 259 288 253 300 252V278L286 269Z" fill="url(#side)"/>
-<path d="M235 263L248 264 262 271M205 280h55" fill="none" stroke="#ffffff" stroke-width="2.2"/>
-<path d="M93 177Q112 175 118 166Q127 151 140 153Q157 127 180 145Q191 144 198 154Q210 155 212 166Q223 165 233 177Z" fill="url(#mist)"/>
-<path d="M94 176Q116 173 122 162Q151 170 160 159Q179 167 186 161Q208 163 210 172L231 177Z" fill="url(#side)" opacity=".48"/>
-<g transform="translate(67 177) scale(0.38)">
+<g transform="translate(41 152) scale(0.43)">
 <path d="M-26-9Q-8-12 1-2Q9-12 26-8Q10-8 0 3Q-12-8-26-9Z" fill="url(#shade)"/>
 </g>
-<g transform="translate(87 162) scale(0.51)">
+<g transform="translate(76 138) scale(0.56)">
 <path d="M-26-9Q-8-12 1-2Q9-12 26-8Q10-8 0 3Q-12-8-26-9Z" fill="url(#shade)"/>
+</g>
+<path d="M0 177L120 150 300 160V281H0Z" fill="url(#mist)"/>
+<path d="M0 198L61 174 128 182 105 214 71 228 32 222 0 243Z" fill="url(#paper)"/>
+<path d="M0 233L85 199 217 185 268 195 279 260 230 281 164 275 104 259 51 262 0 256Z" fill="url(#glass)" opacity=".55"/>
+<path d="M0 201L16 181 39 175 54 166 72 163 82 148 104 145 112 137 139 132 159 100 177 105 189 98 212 110 240 101 256 93 300 78V281H246L256 207 203 199 159 214 124 207 101 210 87 196 54 201 39 208Z" fill="url(#side)"/>
+<path d="M0 201L16 181 39 175 54 166 72 163 82 148 104 145 112 137 139 132 159 100 177 105 133 139 123 157 96 161 63 177 47 179Z" fill="url(#paper)"/>
+<path d="M38 206L65 179 103 165 84 181 61 188 54 197Z" fill="url(#shade)"/>
+<path d="M77 197L95 172 114 165 132 150 156 153 145 168 121 172 111 187 97 186 101 209Z" fill="url(#mist)"/>
+<path d="M159 100L177 105 189 98 212 110 199 127 160 138 142 162 129 148 150 129Z" fill="url(#glass)"/>
+<path d="M114 198L151 176 161 151 189 135 207 139 188 149 188 171 164 189 152 207Z" fill="url(#shade)"/>
+<path d="M145 213L163 199 178 179 182 151L194 139Q211 121 225 135L230 144L238 167 244 181 266 191 261 224 233 212 208 209 186 216Z" fill="url(#shade)"/>
+<path d="M164 212L181 187 189 163L197 152Q205 134 217 139L224 149 231 162L237 182 259 195 251 211 221 203 210 202Z" fill="#92938d"/>
+<path d="M225 166L235 178 234 186 248 197 242 209 221 202 192 211 216 195Z" fill="#afaea7"/>
+<path d="M183 140L212 110 240 101 256 93 300 78 300 108 275 117 251 138 242 153 225 135 217 117Z" fill="url(#paper)"/>
+<path d="M231 158L250 144 257 132 300 113V184L277 209 264 204 270 179 249 179Z" fill="url(#shade)"/>
+<path d="M244 164L266 149 284 124 300 117V142L277 171 252 174Z" fill="url(#mist)"/>
+<path d="M254 190L300 155V281H211L233 266 255 254 251 232 261 208Z" fill="url(#side)"/>
+<path d="M270 196L300 172V200L283 227 287 233 258 261 266 227Z" fill="url(#paper)"/>
+<path d="M243 281L266 252 274 252 300 223V281Z" fill="url(#shade)"/>
+<path d="M0 269L23 265 40 270 65 266 83 271 101 270 144 281H0Z" fill="url(#side)"/>
+<path d="M4 210Q32 222 57 207Q75 200 102 217Q122 211 160 222Q193 212 209 215M37 221Q73 196 102 223M112 222Q143 235 171 226M155 263Q192 276 218 267M13 252Q73 233 77 243T111 248Q116 257 138 262M151 233Q178 224 191 228M238 253Q248 241 240 231" fill="none" stroke="#ffffff" stroke-width="2.1"/>
+<path d="M9 251L28 231 52 226 72 214 82 224 69 233 53 246 21 253Z" fill="url(#shade)"/>
+<path d="M13 248L28 231 52 226 72 214 46 235Z" fill="url(#paper)"/>
+<g transform="translate(91 227) scale(0.66)">
+<path d="M-24 0L-18-12-3-18 14-12 24 0Z" fill="url(#side)"/>
+<path d="M-24 0L-18-12-3-18-11-6 2 0Z" fill="url(#paper)"/>
+<path d="M-3-18 14-12 24 0 8-2Z" fill="url(#shade)"/>
 </g>
 </g>
 <rect x="0" y="281" width="300" height="59" fill="url(#ground)"/>
@@ -79,7 +87,5 @@
 <path d="M232 330.34l29.25 -.5 9.75 .65 -31.2 2.27Z" fill="#ffffff" opacity=".86"/>
 <path d="M-4 331.34l42 -.5 14 .65 -44.8 2.27Z" fill="#ffffff" opacity=".86"/>
 <path d="M107 330.34l22.5 -.5 7.5 .65 -24 2.27Z" fill="#ffffff" opacity=".86"/>
-<path d="M0 302C68 307 166 340 300 315V340H0Z" fill="url(#paper)"/>
-<path d="M0 305C63 310 187 342 300 319" fill="none" stroke="#ffffff" stroke-width="2"/>
 <path d="M0 281H300" fill="none" stroke="#afaea7" stroke-width="1.25" opacity=".68"/>
 </svg>

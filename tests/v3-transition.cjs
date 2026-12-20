@@ -41,7 +41,8 @@ async function main(){
     assert.ok(await page.locator('#free').isVisible());
     await page.goto(origin+'about.html?lang=en#learn');
     await page.waitForURL(origin+'rules.html?lang=en#rb-pdf');
-    assert.equal(await page.locator('#rb-pdf').evaluate(el=>el.href),origin+(pages?'v3/':'')+'rules-print.en.pdf');
+    const stamp=pages?read('rules.html').match(/data-plates="([a-f0-9]{12})"/)[1]:'';
+    assert.equal(await page.locator('#rb-pdf').evaluate(el=>el.href),origin+(pages?'v3/':'')+'rules-print.en.pdf'+(pages?'?v='+stamp:''));
     await page.goto(origin+'?seed=103&first=0&lang=zh-CN');
     await page.waitForURL(origin+'play.html?seed=103&first=0&lang=zh-CN');
     assert.equal(await page.evaluate(()=>BayMatch.game.seed),103);
