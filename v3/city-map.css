@@ -84,9 +84,6 @@ html:has(#city-map[open]){overflow:hidden}
 .map-aerial{display:flex;align-items:center;flex-wrap:wrap;gap:0 14px;margin-top:7px;color:var(--ink);font-size:13px}
 .map-aerial .text-link{display:inline-flex;align-items:center;gap:3px;min-height:40px;font-size:13px}
 .map-aerial .i{width:14px;height:14px}
-.scene-panorama.text-link{display:flex;width:fit-content;min-height:34px;font-size:13px;gap:4px}
-.scene-panorama.text-link .i{width:14px;height:14px}
-#map-photo-view .scene-panorama{margin-top:4px}
 .map-photo a:hover,#map-photo-view a:hover{text-decoration:underline}
 .map-photo>.text-link{font-size:14px;min-height:32px}
 #map-photo-view{width:fit-content;max-width:min(960px,96vw);max-height:96dvh;background:var(--panel);color:var(--ink);padding:0;border:none;border-radius:var(--curve);overflow:auto}

@@ -5,7 +5,9 @@ const path=require('node:path'),{once}=require('node:events');
 const {chromium,webkit,devices}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const serve=require('../scripts/v3-serve.cjs');
 const ios=process.argv.includes('--webkit'),live=process.argv.includes('--live');
-const press='https://s3-eu-west-2.amazonaws.com/byd.epresspacks.com/epa/ed43cbf42a677638/images/preview/1-5.jpg';
+const madCover='https://cdn.sanity.io/images/2d8zs6ec/production/e835332eacafa526356a653b72d6c61e85866928-879x881.jpg';
+const madAlternate=url=>url.startsWith('https://www.i-mad.com/_next/image?')&&
+  new URL(url).searchParams.get('url')===madCover+'?w=2000';
 const device=devices[ios?'iPhone 13':'Pixel 7'];
 const sizes=[[320,568],[375,667],[430,932],[568,320],[844,390],[768,1024],
   [820,760],[930,820],[1024,768],[1080,540],[1280,720],[1440,900],[1536,864],[390,844]];
@@ -18,8 +20,8 @@ async function check(browser,site){
   const photoRequests=[];
   page.on('request',req=>{
     const url=req.url();
-    if(url===press||url.includes('/photos/'))photoRequests.push(url);
-    if(url.startsWith('http')&&!url.startsWith(site)&&url!==press)issues.push(url);
+    if(url===madCover||madAlternate(url)||url.includes('/photos/'))photoRequests.push(url);
+    if(url.startsWith('http')&&!url.startsWith(site)&&url!==madCover&&!madAlternate(url))issues.push(url);
   });
   page.on('response',r=>{if(r.status()>=400)issues.push(r.status()+' '+r.url())});
   const open=query=>page.goto(site+'deck.html?'+query);
@@ -128,7 +130,7 @@ async function check(browser,site){
     const ids=[...document.querySelectorAll('#map-list button')].map(b=>+b.dataset.place);
     const routes=new Set(),bad=[],images=new Set(),frames=new Set();
     const scenes={
-      'spade-3':'企鹅岛','spade-6':'比亚迪六角大楼俯瞰',
+      'spade-3':'腾云中心全景','spade-6':'比亚迪六角大楼俯瞰',
       'heart-3':'欢乐谷正门','heart-5':'深圳墙','heart-J':'甘坑碉楼',
       'diamond-4':'荷塘廊桥','diamond-7':'西涌沙滩','diamond-9':'西湾红树林','diamond-A':'灯塔纪念台地'
     };
@@ -143,7 +145,8 @@ async function check(browser,site){
       const key=new URL(location.href).searchParams.get('map');
       if(key!==['spade','heart','club','diamond'][GK.suit(id)]+'-'+GK.rankLabel(GK.rank(id)))bad.push(id);
       const [source,license]=document.querySelectorAll('#map-selection .map-photo figcaption > a');
-      const credits=key==='spade-6'?source.href===SZCityPhotos[id].press.source&&image.src===SZCityPhotos[id].press.src:key==='diamond-Q'?
+      const photo=SZCityPhotos[id];
+      const credits=photo.source?source.href===photo.source&&source.textContent===photo.author:key==='diamond-Q'?
         source.href==='https://unsplash.com/photos/zY3FLmjA6Tg'&&license.href==='https://unsplash.com/license':
         source.href.startsWith('https://commons.wikimedia.org/wiki/File:')&&license.href.startsWith('https://creativecommons.org/');
       // Match the deck's 4:3 frame, even for tower portraits and the lake panorama.
@@ -159,8 +162,8 @@ async function check(browser,site){
       }
       frames.add(frame.clientWidth+'x'+frame.clientHeight);
       if(Math.abs(frame.clientWidth-frame.clientHeight*4/3)>2||style.objectFit!=='cover'||
-         style.objectPosition!==((SZCityPhotos[id].press||SZCityPhotos[id]).position||'50% 50%'))bad.push(id);
-      if((key!=='spade-6'&&!image.src.includes('/photos/'+key+'.'))||!image.naturalWidth||!credits||
+         style.objectPosition!==(photo.position||'50% 50%'))bad.push(id);
+      if((photo.src?image.src!==photo.src:!image.src.includes('/photos/'+key+'.'))||!image.naturalWidth||!credits||
          !image.getClientRects().length||image.closest('details')||
          (scenes[key]&&!image.alt.includes(scenes[key])))bad.push(id);
       if(key==='diamond-7'&&license.href!=='https://creativecommons.org/publicdomain/mark/1.0/')bad.push(id);
@@ -194,7 +197,8 @@ async function check(browser,site){
   assert.deepEqual(await page.locator('.map-aerial a').evaluateAll(links=>links.map(a=>a.href)),aerial);
   await page.tap('.map-photo>button');
   await page.waitForSelector('#map-photo-view img');
-  assert.equal(await page.getAttribute('#map-photo-view img','src'),press);
+  assert.match(await page.getAttribute('#map-photo-view img','src'),/spade-6\.jpg(?:\?|$)/);
+  assert.match(await page.textContent('#map-photo-view figcaption'),/BYD UK Media/);
   assert.deepEqual(await page.locator('#map-photo-view .map-aerial a').evaluateAll(links=>links.map(a=>a.href)),aerial);
   await page.tap('#map-photo-exit');
   for(const lang of ['en','ja','es','ko']){
@@ -212,10 +216,21 @@ async function check(browser,site){
     await page.tap('#map-exit');
     assert.equal(new URL(page.url()).searchParams.has('map'),false);
   }
-  await page.route(press,route=>route.abort());
+  // A failure used to silently swap in a street view. Never accept a different angle.
+  await page.addInitScript(()=>Object.defineProperty(navigator,'onLine',{value:false}));
   await open('lang=zh-CN&card=spade-6');
-  await page.waitForSelector('#detail-photo img[src*="spade-6.png"]');
-  assert.match(await page.textContent('#detail-photo figcaption'),/正门.*iMoD Official/);
+  const byd=page.locator('#detail-photo img');
+  assert.match(await byd.getAttribute('src'),/spade-6\.jpg(?:\?|$)/);
+  assert.deepEqual(await byd.evaluate(async i=>{await i.decode();return [i.naturalWidth,i.naturalHeight]}),[600,399]);
+  assert.match(await page.textContent('#detail-photo figcaption'),/六角大楼俯瞰.*BYD UK Media/);
+  await page.route(madCover,route=>route.abort());
+  await page.route('https://www.i-mad.com/_next/image**',route=>route.abort());
+  await open('lang=zh-CN&card=spade-3');
+  const link=page.locator('#detail-photo .map-photo > a');
+  assert.match(await link.getAttribute('href'),/^https:\/\/www\.i-mad\.com\/articles\//);
+  assert.equal(photoRequests.at(-2),madCover);
+  assert.ok(madAlternate(photoRequests.at(-1)));
+  assert.equal(await page.locator('#detail-photo img').count(),0);
   await page.close();
   const normal=await browser.newPage(device);
   await normal.goto(site+'deck.html?map=club-7&lang=zh-CN');
@@ -237,8 +252,7 @@ async function check(browser,site){
          (key==='diamond-5'&&getComputedStyle(image).objectPosition!=='34% 50%'))bad.push(key);
       if(!document.querySelector('#detail-title').textContent.includes(art.zh)||
           document.querySelector('#detail-note').textContent!==art.note||
-          (key==='spade-6'?image.src!==SZCityPhotos[id].press.src:!image.src.includes('/photos/'+key+'.'))||
-          (key==='spade-3'&&document.querySelector('#detail-photo .scene-panorama')?.href!==SZCityPhotos[id].panorama)||
+          (key==='spade-3'?image.src!==SZCityPhotos[id].src:!image.src.includes('/photos/'+key+'.'))||
           document.querySelector('#viewer').scrollWidth>innerWidth+1)bad.push(key);
       document.getElementById('next').click();
       await new Promise(requestAnimationFrame);

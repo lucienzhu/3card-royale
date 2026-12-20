@@ -183,7 +183,7 @@ html:has(#viewer[open]) {overflow:hidden}
 #detail-photo .map-photo>button {width:min(100%,var(--photo-ratio) * min(40svh,375px))}
 #detail-photo figcaption>span {display:inline;font-size:inherit;color:inherit}
 #detail-photo figcaption>span::after {content:'  ·  ';white-space:pre}
-#detail-photo figcaption>a:not(.scene-panorama) {display:inline-block}
+#detail-photo figcaption>a {display:inline-block}
 #detail-photo .map-aerial{display:none}
 .detail-controls {
   grid-column:1/-1;display:flex;align-items:center;gap:clamp(22px,3.3vw,48px);
@@ -299,7 +299,6 @@ html:has(#viewer[open]) {overflow:hidden}
   #detail-photo .map-photo{margin:13px auto 0}
   #detail-photo .map-photo>button{width:min(100%,var(--photo-ratio) * 21svh);margin:auto}
   #detail-photo figcaption{font-size:11px}
-  #detail-photo .scene-panorama {margin-inline:auto}
   .detail-controls{display:grid;grid-template-columns:auto 1fr;gap:4px 0;padding-block:6px 12px}
   #suit-list{justify-self:end}
   #detail-ranks{grid-column:1/-1;padding:0;border:0}
