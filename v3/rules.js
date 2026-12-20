@@ -10,7 +10,6 @@
   $('#rb-intro').textContent = t('每人 8 张，每轮一攻一守。满 5 伤输掉小局。打自己的 A 时，赢一次通关，累计输三次回到 2。',
     'Start with 8 cards. Attack and defend once each round. At 5 wounds, you lose the game. Win your own Ace game to take the match. Lose three of them and you return to 2.');
   $('#rb-ranks').innerHTML = icon('cards') + t('牌型与分数', 'Hand ranks');
-  $('#rb-pdf').href = V3.rulesPdf;
   $('#rb-pdf').innerHTML = icon('download') + t('规则卡 PDF', 'Rules PDF');
   $('#rb-pdf').setAttribute('aria-label', t('查看 A4 规则卡 PDF', 'Open the A4 rules PDF'));
   $('#rb-play').href = V3.tableLink();

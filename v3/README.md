@@ -17,8 +17,11 @@
 在 `scripts/landmarks/` 按地标名搜索，修改图形、实景出处和中英文说明。四个文件按绘图方法共用函数，牌号由每幅画的 `face` 指定，例如春笋用 `spade-A`。日语、西班牙语和韩语的单牌简介在 `v3/city-notes.js`。游客常用的别名在 `v3/deck.js`。保持花色、点数和物理牌号不变。
 
 1. 运行 `node scripts/v3-landmarks.cjs`，同时更新 52 张 SVG 和图鉴索引。
-2. 使用 Chrome 和 Playwright 运行 `node scripts/v3-atlas-print.cjs`，重印带 52 个单牌链接的 A3 图鉴与 A4 尺寸样张。若更新了开局例牌的插画，同时运行 `node scripts/v3-rules-print.cjs` 更新中英文规则卡。
-3. 运行 `node scripts/v3-standalone.cjs --pages`，刷新正式站页面中的牌面和 PDF 版本。用 `node tests/v3-system.cjs` 检查角标留白、检索和布局。
+2. 使用 Chrome 和 Playwright 运行 `node scripts/v3-atlas-print.cjs`，重印带 52 个单牌链接的 A3 图鉴与 A4 尺寸样张。若更新了开局例牌或规则，同时运行 `node scripts/v3-rules-print.cjs`。
+3. 用安装了 pypdf 6 的 Python 运行 `python3 scripts/v3-verify-pdfs.py --fix-text`。这一步修正字体造成的地名复制问题，检查 15 份文件的语言、纸张尺寸、页数和链接。去掉 `--fix-text` 可只读检查。
+4. 运行 `node scripts/v3-standalone.cjs --pages`，刷新正式站页面中的牌面和 PDF 版本。用 `node tests/v3-system.cjs` 检查角标留白、检索和布局。
+
+图鉴、牌面样张和规则卡各有简中、英文、日文、韩文和西语版，文件名为 `atlas.<语言>.pdf`、`card-proof.<语言>.pdf` 和 `rules-print.<语言>.pdf`。下载按钮跟随当前语言（`zh-CN`、`en`、`ja`、`ko`、`es`），图鉴里的链接也会用同一种语言打开单牌。旧地址 `atlas.pdf` 和 `card-proof.pdf` 保留简中版。
 
 ## 深圳五十二景地图
 
@@ -125,5 +128,5 @@
 
 - `npm run test:v3` 或 `node tests/v3-match.cjs && node tests/v3-tactics.cjs && node tests/v3-compare.cjs && node tests/v3-reserve.cjs` 检查开局、存档、复盘、建议和决定胜负的点数。
 - 已装 Chrome 和 Playwright 时运行 `npm run test:v3:browser`，或分别运行 `node tests/v3-browser.cjs` 和 `node tests/v3-system.cjs`。可通过环境变量 `PLAYWRIGHT_MODULE` 指向本地的 Playwright。前者检查打牌操作和布局，后者检查五个页面、两种语言、明暗主题和 13 个级别，也覆盖每日同局续打、查找地点、八种例牌、建议确认与跨页返回。
-- `node scripts/v3-rules-print.cjs` 通过 Chrome 重建[中文规则卡](rules-print.zh-CN.pdf)和[英文规则卡](rules-print.en.pdf)。脚本以规则引擎验证示例分数。
+- `node scripts/v3-rules-print.cjs` 通过 Chrome 重建规则卡（[简中](rules-print.zh-CN.pdf)、[英文](rules-print.en.pdf)、[日文](rules-print.ja.pdf)、[韩文](rules-print.ko.pdf)、[西语](rules-print.es.pdf)）。脚本以规则引擎验证示例分数。
 - [设计系统](design-system.html) 和 [A4 牌面样张](card-proof.pdf) 共用牌面。可从 [样张源页面](proof.html) 以 A4、100%、无边距、开启背景图形、关闭页眉页脚重新打印。先核对 50 mm 标尺。63 × 88 mm 是观察尺寸，印厂仍需单独处理纸张、出血、色样和工艺。
