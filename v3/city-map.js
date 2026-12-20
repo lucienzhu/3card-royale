@@ -1,5 +1,5 @@
 // The card gallery owns history and search. The map only loads local shapes
-// and place data. Directions and photo sources open only on request.
+// and place data. BYD's aerial preview stays on its own media server.
 window.SZCityMap=function(options){
   'use strict';
   const {places,findPlace,lens,onSelect,onView,onClose}=options;
@@ -231,15 +231,17 @@ window.SZCityMap=function(options){
     a.textContent=text;
     return a;
   }
-  // Only the selected landmark loads an image. Keep credits in both views,
-  // and leave the map and directions usable if the photo cannot be loaded.
-  function addPhoto(place){
+  // The card and map show the very same frame, credit and full-size viewer.
+  // Only create an image when a place is selected, never for the 52-card grid.
+  function addPhoto(place,container,localOnly=false){
     const photo=window.SZCityPhotos?.[place.id];
     if(!photo)return;
+    const press=!localOnly&&navigator.onLine!==false&&photo.press;
     const figure=document.createElement('figure');
     figure.className='map-photo';
-    const label=photo.caption?t(...photo.caption):name(place);
-    selection.append(figure);
+    const data=press||photo;
+    const label=data.caption?t(...data.caption):name(place);
+    container.append(figure);
     function fallback(url,label){
       const link=photoLink(url,label);
       link.className='text-link';
@@ -247,31 +249,44 @@ window.SZCityMap=function(options){
       figure.replaceChildren(link);
     }
     const unsplash=photo.unsplash;
-    const source=unsplash?'https://unsplash.com/photos/'+unsplash:
+    const source=press?press.source:unsplash?'https://unsplash.com/photos/'+unsplash:
       'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(photo.title.replaceAll(' ','_'));
     const [,type,version]=photo.license.split(' ');
     const license=unsplash?'https://unsplash.com/license':
       photo.license==='Public domain'?'https://creativecommons.org/publicdomain/mark/1.0/':
       'https://creativecommons.org/'+(type?'licenses/'+type.toLowerCase()+'/'+version+'/':'publicdomain/zero/1.0/');
     const caption=document.createElement('figcaption');
-    const credit=photoLink(source,photo.author);
-    credit.title=photo.title+' · '+(unsplash?'Unsplash':'Wikimedia Commons');
-    caption.append(credit,' · ',photoLink(license,photo.license));
+    const credit=photoLink(source,data.author);
+    if(press){
+      caption.append(credit,' · ',t('仅限编辑用途','Editorial use only'));
+    }else{
+      credit.title=photo.title+' · '+(unsplash?'Unsplash':'Wikimedia Commons');
+      caption.append(credit,' · ',photoLink(license,photo.license));
+    }
     // Name the precise viewpoint when it differs from the card (e.g. the
     // Geopark Museum at the foot of Mount Qiniang).
-    if(photo.caption){
+    if(data.caption){
       const scene=document.createElement('span');
       scene.textContent=label;
       caption.prepend(scene);
     }
     const button=document.createElement('button');
-    figure.style.setProperty('--photo-ratio',photo.ratio);
+    figure.style.setProperty('--photo-ratio',data.ratio);
     button.setAttribute('aria-label',t('放大实景照片','Enlarge photo')+' · '+label);
     button.setAttribute('aria-haspopup','dialog');
     const img=new Image();
+    button.disabled=true;
+    img.onload=()=>{button.disabled=false};
     img.alt=label;
-    img.onerror=()=>fallback(source,t('前往来源网站查看实景','View photo at source'));
-    img.src=V3.media+'photos/'+place.key+'.'+(photo.ext||'jpg')+photoVersion;
+    img.referrerPolicy='no-referrer';
+    img.onerror=()=>{
+      if(!figure.isConnected)return;
+      if(!press)return fallback(source,t('前往来源网站查看实景','View photo at source'));
+      // Keep the offline view usable. Replace photo and attribution together.
+      figure.remove();
+      addPhoto(place,container,true);
+    };
+    img.src=press?press.src:V3.media+'photos/'+place.key+'.'+(photo.ext||'jpg')+photoVersion;
     button.append(img);
     button.insertAdjacentHTML('beforeend',draw('M4 10V4h6m4 0h6v6m0 4v6h-6M4 14v6h6'));
     button.onclick=()=>{
@@ -279,11 +294,17 @@ window.SZCityMap=function(options){
       photoView.querySelector('figure').replaceChildren(img.cloneNode(),caption.cloneNode(true));
       photoView.showModal();
     };
+    if(photo.panorama){
+      const link=photoLink(photo.panorama,t('MAD · 三座飞碟全景','MAD · All three buildings'));
+      link.className='text-link scene-panorama';
+      link.insertAdjacentHTML('beforeend',icon('upRight'));
+      caption.append(link);
+    }
     // The photographer’s aerial footage stays on its original platforms.
     if(photo.aerial){
       const aerial=document.createElement('div');
       aerial.className='map-aerial';
-      aerial.textContent=t('航拍全景','Aerial view');
+      aerial.textContent=t('航拍视频','Aerial video');
       for(const [site,url] of Object.entries(photo.aerial)){
         const link=photoLink(url,site==='Bilibili'?t('哔哩哔哩',site):site);
         link.className='text-link';
@@ -310,7 +331,7 @@ window.SZCityMap=function(options){
       const link=selection.querySelector('a');
       link.href=route(d);
       if(embedded)link.target='_self';
-      addPhoto(p);
+      addPhoto(p,selection);
     }
     $('map-group').textContent=active?t('附近地标','Nearby places'):
       (subset?groupTitle:t('全部地标','All places'))+' · '+items.length;
@@ -394,5 +415,12 @@ window.SZCityMap=function(options){
     dialog.close();
     document.title=t('牌面图鉴','The deck')+' · '+V3.brandName;
   }
-  return {get open(){return dialog.open},show,select,close};
+  function showPhoto(container,id){
+    if(container.dataset.photoId===String(id))return;
+    container.replaceChildren();
+    container.dataset.photoId=id;
+    const place=points.find(p=>p.id===id);
+    if(place)addPhoto(place,container);
+  }
+  return {get open(){return dialog.open},show,select,close,showPhoto};
 };

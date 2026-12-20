@@ -8,9 +8,8 @@
 // 3 https://id.trip.com/moments/detail/shenzhen-26-142592164
 //   https://www.chinadiscovery.com/shenzhen-tours/shenzhen-attractions.html
 // 4 https://commons.wikimedia.org/wiki/File:Lotus_pond_of_Honghu_Park26.jpg
-// 5 https://www.travelofchina.com/shenzhen-talent-park/
-//   https://j.people.com.cn/n3/2020/0416/c94638-9680492-3.html
-//   https://swj.sz.gov.cn/ztzl/swhjs/bdfc/content/post_11740850.html
+// 5 https://commons.wikimedia.org/wiki/File:Shenzhen_Talents_Park_17.jpg
+//   https://www.dutenews.com/n/article/8467902
 // 6 https://commons.wikimedia.org/wiki/File:Lake_Xian_in_Shenzhen.jpg
 // 7 https://sz.people.com.cn/GB/203418/414537/index.html
 //   https://www.mepai.me/tags/ODk1NDY%3D
@@ -83,11 +82,19 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
     path('M-6-49Q-3-62-12-78L-7-85Q4-88 10-82L6-63 10-49Z','shade')+
     path('M-14-3Q-6-37-6-51Q-3-63-12-78L-7-85H3Q-4-77 2-57Q-4-47-7-29Z','side')+
     ellipse(-4,-92,6,8,'glass'));
+  // The two steel birds face the water. Keep the narrow space between their
+  // necks clear at hand size and suggest the openwork with a few broad ribs.
+  const peacock=(x,y,k)=>at(x,y,k,
+    line('M15-68l1-8M18-68l5-10M20-67l9-7','edge',1.7)+
+    path('M0-60L10-66Q19-72 23-66C32-56 11-46 23-38C38-30 55-31 63-12L68 0H15C-3-22 6-36 13-46Q21-58 10-60Z','paper','stroke="#afaea7" stroke-width="1.3"')+
+    path('M16-61Q27-60 19-48C7-29 11-10 23 0H16C-5-28 27-51 16-61Z','side')+
+    path('M19-29Q44-31 59-8Q28-4 19-29Z','side')+
+    line('M24-25Q30-10 55-9M25-25L47-14','light',2)+circle(16,-65,1.2,'lead'));
   return [
     {
       rank:'A', zh:'深圳湾公园', en:'Shenzhen Bay Park', area:'南山', district:'Nanshan',
-      note:"灯塔纪念台地上，白塔临水而立。沿着弯过海面的栏杆望去，对岸的山脊连成一线。",
-      detail:"At Lighthouse Terrace, the railing curves out over the bay. A white tower stands against a distant ridge.",
+      note:"沿灯塔纪念台地的弧形栏杆走到白塔旁，隔海能望见连绵的山脊。",
+      detail:"Follow the curved railing to the white tower at Lighthouse Terrace for a view of the hills across the bay.",
       art:
         beach('M0 217L34 214 67 218 84 211 106 213 123 208 139 204 151 209 161 205 180 211 202 207 220 201 230 204 241 198 252 204 269 205 288 210 300 208','side')+
         path('M0 217L69 218 110 213 142 211 175 216 196 212 219 214 248 207 275 212 300 210V281H0Z','mist')+
@@ -117,7 +124,7 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
     },
     {
       rank:'2', zh:'莲花山公园', en:'Lianhua Hill Park', area:'福田', district:'Futian',
-      note:"莲花山的风筝广场上，长尾风筝在草地上空升起，远处是成排的棕榈与福田的楼群。",
+      note:"长尾风筝从风筝广场的草坪上升起，越过棕榈树梢，背后是福田的楼群。",
       detail:"Long-tailed kites rise over the lawn at Kite Square, framed by palms and the towers of Futian.",
       art:
         blocks([[53,14,53],[82,15,60],[102,28,49],[141,13,71],[155,19,61],[179,29,88],[212,22,62],[258,42,69]],243)+
@@ -135,7 +142,7 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
     },
     {
       rank:'3', zh:'荔枝公园', en:'Lizhi Park', area:'福田', district:'Futian',
-      note:"水岸的树冠在桥两头合拢，中间留出一孔高高的白石拱。",
+      note:"隔湖望去，绿树遮住了白石桥的两头，只露出一道高高的圆拱。",
       detail:"Trees frame the ends of the white stone bridge, leaving a single high arch above the lake.",
       art:
         blocks([[47,31,52],[88,16,79],[133,24,57],[176,17,102],[200,27,78],[248,18,69]],239)+
@@ -156,8 +163,8 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
     },
     {
       rank:'4', zh:'洪湖公园', en:'Honghu Park', area:'罗湖', district:'Luohu',
-      note:"洪湖的荷叶一直铺到廊桥脚下。透过翘檐下的桥柱，还能望见远处一座小亭。",
-      detail:"Lotus leaves reach the foot of the covered bridge. Its columns frame a smaller pavilion across the pond.",
+      note:"洪湖的荷叶一直铺到廊桥脚下，两根桥柱恰好框住远处的小亭。",
+      detail:"Across the lotus pond, the columns of Honghu’s covered bridge frame a small pavilion in the distance.",
       art:
         // Compress the distant apartments to leave room for the suit mark.
         blocks([[118,40,45],[160,23,71],[180,57,89],[239,12,62],[255,21,74]],194)+
@@ -201,36 +208,37 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
     },
     {
       rank:'5', zh:'深圳人才公园', en:'Shenzhen Talent Park', area:'南山', district:'Nanshan',
-      note:"人才星光桥上，星光柱沿桥面排开。隔湖望去，春笋从后海的楼群中升起。",
-      detail:"Posts trace the curve of Starlight Bridge, with the tapered Bamboo Shoot rising behind the Houhai skyline.",
+      note:"人才公园的中心湖东南岸，孔雀亭的一对白孔雀临水开屏。",
+      detail:"At Peacock Pavilion on the lake’s southeast shore, two white peacock sculptures spread their tails over the water.",
       art:
-        blocks([[0,21,53],[22,37,110],[65,16,70],[89,31,85],[126,22,67],[201,28,107],[234,19,84],[272,13,96],[290,14,77]],249)+
-        path('M221 243V115L248 122L258 247Z','side')+path('M221 115L231 111L239 243H221Z','glass')+
-        repeat(5,i=>line('M'+(225+5*i)+' '+(116+i*1.3)+'l5 124','paper',1.45))+
-        path('M150 246Q128 146 176 78Q224 146 202 246Z','paper')+
-        path('M176 78Q224 146 202 246H175Q202 158 176 78Z','shade')+
-        path('M176 78Q137 143 161 246H151Q128 146 176 78Z','side')+
-        repeat(7,i=>line('M176 80Q'+(114+21*i)+' 158 '+(148+9*i)+' 244','mist',1.5))+
-        line('M148 137Q180 207 206 226M203 137Q167 207 145 226','light',1.6)+
-        rect(8,212,75,39,'paper')+repeat(8,i=>rect(14+i*8,218,4,27,'side'))+
-        repeat(8,i=>grove(i*46,261,.62+i%3*.06))+
-        rect(0,261,300,20,'mist')+
-        // Seen from the garden, the path folds round the near shore.
-        path('M24 253Q166 203 291 248L300 269Q182 234 24 263Z','shade')+
-        path('M24 251Q159 200 291 245L300 257Q182 222 24 258Z','paper')+
-        repeat(11,i=>line('M'+(35+i*24)+' '+(222+(i-5)**2*.96)+'v-13','edge',1.65))+
-        line('M35 233Q154 186 275 231','side',2)+
-        repeat(4,i=>rect(53+i*66,251,5,30,'side'))+
-        grove(112,253,.88)+grove(143,249,.81)+grove(173,249,.93)+
-        path('M0 257L66 250Q107 246 142 251Q194 257 243 249L300 259V271L191 258Q92 254 0 267Z','mist')+
-        path('M205 244Q263 251 237 281H277Q281 258 241 246Z','shade')+
-        path('M184 241Q244 254 216 281H255Q273 246 184 241Z','paper')+
-        line('M193 243Q259 255 232 281','side',1.6)
+        // Far bank, then the water and the curved edge of the lawn.
+        repeat(8,i=>grove(i*44,214,.84+.12*(i%4)))+
+        trees([3,224,.83],[58,222,.67],[107,218,.86],[159,220,.71],[220,217,.68],[276,220,.9])+
+        palm(37,227,.58)+palm(80,223,.39)+
+        path('M0 220Q98 214 187 226L300 218V281H0Z','mist')+
+        path('M0 224Q98 221 174 237L300 221V281H0Z','side')+
+        path('M0 229Q123 227 221 257L300 267V281H0Z','paper')+
+        line('M4 240h34M64 247h58M18 255h54M104 266h34M50 275h31','mist',2)+
+        grove(287,249,1.15)+path('M300 239Q255 249 247 281H300Z','side')+
+        // White deck with two branching piers.
+        [116,175].map(x=>at(x,281,1,
+          path('M-5 0V-19L-19-39H-12L-2-26 10-39H17L5-20V0Z','shade')+
+          rect(-4,-37,6,37,'paper'))).join('')+
+        path('M85 238H286V244L101 247Z','shade')+rect(85,235,199,5,'paper')+
+        // The rear fan stands upright, the near one opens out over the lake.
+        path('M191 231L178 174L187 150L198 126L209 105L215 233Z','side')+
+        [[178,174],[187,150],[198,126],[209,105]].map(([x,y],i)=>
+          line('M'+x+' '+y+'L'+(193+i*7)+' 234','light',3.1)+circle(x,y,2.4,'edge')).join('')+
+        peacock(110,234,.89)+peacock(143,234,1.05)+
+        path('M193 225Q231 195 227 103L247 117L265 135L278 155L285 178L288 201L285 225L273 248L250 265Z','shade')+
+        [[227,103,231,195],[247,117,243,193],[265,135,255,193],[278,155,257,199],[285,178,257,208],[288,201,257,219],[285,225,254,227],[273,248,245,240],[250,265,233,249]].map(([x,y,a,b])=>
+          line('M193 225Q'+a+' '+b+' '+x+' '+y,'paper',4)+circle(x,y,2.4,'edge')).join('')+
+        rail(86,213,108,23,9)+line('M84 236H198','light',2)
     },
     {
       rank:'6', zh:'仙湖植物园', en:'Fairy Lake Botanical Garden', area:'罗湖', district:'Luohu',
       note:"站在仙湖岸边，左侧是临水的小亭，右侧的白桥从树影间露出几道小拱。",
-      detail:"A pavilion stands to the left on the lakefront. To the right, the low arches of a white bridge emerge from the trees.",
+      detail:"Across Fairy Lake, look just right of the pavilion for the low arches of a white bridge among the trees.",
       art:
         beach('M0 189Q25 166 49 174L72 168 91 175 112 171 132 179Q160 159 188 164L222 138 242 143 258 139 300 154','mist')+
         beach('M0 210L34 180 54 188 77 182Q101 199 115 198Q127 176 152 187Q178 164 198 178L224 167 241 180 265 153 300 150','side')+
@@ -252,8 +260,8 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
     },
     {
       rank:'7', zh:'梧桐山', en:'Wutong Mountain', area:'罗湖', district:'Luohu',
-      note:"小梧桐的电视塔立在山脊上，远处还能看到大梧桐浑圆的峰顶。",
-      detail:"The television tower stands on Little Wutong, with the rounded summit of Great Wutong beyond.",
+      note:"远望梧桐山，山脊上立着蓝色电视塔的那座山峰就是小梧桐。",
+      detail:"Look for the blue TV tower on the ridge to pick out the summit of Little Wutong.",
       art:
         beach('M0 191L27 177Q43 158 61 158L76 154 89 161 103 159 122 174 133 171 158 192 183 199 226 188 258 204 265 203 300 180','mist')+
         path('M78 155Q56 176 53 188L0 212V190Q36 173 49 161Z')+
@@ -280,7 +288,7 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
     {
       rank:'8', zh:'西湾红树林公园', en:'Xiwan Mangrove Park', area:'宝安', district:'Bao’an',
       note:"木栈桥在红树林前折向海面，远处沿江高速的桥墩一直排到天际。",
-      detail:"A wooden walkway turns through the mangroves. Beyond it, the coastal expressway stretches across the water.",
+      detail:"Beyond the mangrove boardwalk, the piers of the coastal expressway stretch across the water to the horizon.",
       art:
         flight(179,135,.54)+flight(214,151,.37)+
         path('M0 170L287 176V281H0Z','mist')+
@@ -332,8 +340,8 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
     },
     {
       rank:'10', zh:'大梅沙海滨公园', en:'Dameisha Beach Park', area:'盐田', district:'Yantian',
-      note:"大梅沙的山脚下，七座带翅膀的人形雕塑沿沙滩排开。",
-      detail:"Seven winged figures stand on Dameisha Beach beneath the hills.",
+      note:"沿大梅沙的沙滩走，山脚下几座色彩鲜艳的飞人雕塑正迎风展翅。",
+      detail:"On Dameisha Beach, brightly colored sculptures spread their wings against a backdrop of hills.",
       art:
         beach('M0 178L18 190 36 188 53 196 72 191Q105 204 133 198L168 181 181 181 211 157Q230 147 254 156L267 150 300 162','mist')+
         beach('M0 197L25 204 56 200 88 211 107 204 143 222Q172 221 188 204L209 198 226 188 246 191 258 178 289 177 300 168','side')+
@@ -374,8 +382,8 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
     },
     {
       rank:'Q', zh:'西涌沙滩', en:'Xichong Beach', area:'大鹏新区', district:'Dapeng',
-      note:"从西涌沙滩望向海面，近处小岛的轮廓高出远处的山影。岸边的礁石伸进浅浪里。",
-      detail:"A small island rises above a more distant ridge off Xichong Beach. Low waves break around a spur of rock on the right.",
+      note:"从西涌沙滩望出去，岸边的礁石伸进浅浪里，海上小岛高出远处的山影。",
+      detail:"Beyond the rocks at the water’s edge, a small island rises against the distant hills off Xichong Beach.",
       art:
         path('M0 219L24 217 44 219H147L158 215 167 217 188 215 220 217 246 215 260 219H300V281H0Z','mist')+
         path('M49 219L58 213 72 208 76 209 86 205 98 203 108 207 114 206 120 202 131 200 141 205 147 210 156 219Z','side')+
@@ -399,7 +407,7 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
     },
     {
       rank:'K', zh:'七娘山', en:'Qiniang Mountain', area:'大鹏新区', district:'Dapeng',
-      note:"七娘山脚下，地质博物馆的石墙向外倾斜，不规则的窗孔像一块块镶在岩层里的晶体。",
+      note:"七娘山脚下，地质公园博物馆的小窗像晶体一样嵌在倾斜的石墙上。",
       detail:"At the foot of Qiniang Mountain, small angular windows dot the sloping stone facade of the Geopark Museum.",
       art:
         beach('M0 193Q15 177 31 168L51 163 66 169 80 167Q97 168 107 163L128 154 145 153 177 131 190 135 209 149 219 148 242 166 258 172 271 186 300 190','mist')+

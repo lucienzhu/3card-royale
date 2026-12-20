@@ -22,6 +22,7 @@
  h2 small{font-size:7pt;text-transform:uppercase;font-weight:550;letter-spacing:.09em;color:#646b65}
  section:nth-of-type(even) h2 .pip{color:var(--heart)}
  figure{margin:0}
+ @media screen{section a:hover figcaption{color:var(--accent)}}
  figcaption{font-size:7.6pt;line-height:1.4;margin-top:1.45mm;white-space:nowrap}
  .pc{--depth:0 .28mm .45mm #1118110f}
  .pc:not(.wild) .engraving{top:19.0476%;opacity:1}
@@ -35,7 +36,7 @@
   <img src="signature-light.svg" alt="深圳花牌 · 3Card Royale">
   <div><h1>深圳五十二景</h1><p>52 VIEWS OF SHENZHEN</p></div>
 </header>
-<footer><span>深圳花牌　·　牌面图鉴</span><span>3CARD ROYALE　 /　 V3</span></footer>
+<footer><span>点选牌面，查看实景与位置</span><span>3CARD ROYALE　 /　 V3</span></footer>
 </main>
 <script src="../gamecore.js"></script>
 <script src="../app/theme-tokens.js"></script>
@@ -48,8 +49,9 @@
   const ranks=[14,2,3,4,5,6,7,8,9,10,11,12,13];
   const sheets=groups.map(([title,subtitle],s)=>{
     const faces=ranks.map(r=>{
-      const id=s*13+r-2;
-      return '<figure>'+V3.card(id)+'<figcaption>'+SZLandmarks[id].zh+'</figcaption></figure>';
+      const id=s*13+r-2,key=['spade','heart','club','diamond'][s]+'-'+GK.rankLabel(r);
+      return '<a href="deck.html?view=all&amp;card='+key+'"><figure>'+
+        V3.card(id)+'<figcaption>'+SZLandmarks[id].zh+'</figcaption></figure></a>';
     });
     return '<section><h2>'+V3.pip(s)+title+'<small>'+subtitle+'</small></h2>'+faces.join('')+'</section>';
   });

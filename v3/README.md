@@ -14,10 +14,10 @@
 
 ## 更新牌面图鉴
 
-在 `scripts/landmarks/` 的花色文件中修改图形、实景出处和中英文说明。游客常用的别名在 `v3/deck.js`。保持花色、点数和物理牌号不变。
+在 `scripts/landmarks/` 的花色文件中修改图形、实景出处和中英文说明。日语、西班牙语和韩语的单牌简介在 `v3/city-notes.js`。游客常用的别名在 `v3/deck.js`。保持花色、点数和物理牌号不变。
 
 1. 运行 `node scripts/v3-landmarks.cjs`，同时更新 52 张 SVG 和图鉴索引。
-2. 使用 Chrome 和 Playwright 运行 `node scripts/v3-atlas-print.cjs`，重印 A3 图鉴。
+2. 使用 Chrome 和 Playwright 运行 `node scripts/v3-atlas-print.cjs`，重印带 52 个单牌链接的 A3 图鉴与 A4 尺寸样张。
 3. 运行 `node scripts/v3-standalone.cjs --pages`，刷新正式站页面中的牌面和 PDF 版本。用 `node tests/v3-system.cjs` 检查角标留白、检索和布局。
 
 ## 深圳五十二景地图
@@ -26,7 +26,7 @@
 
 更换地标时按物理牌号同步更新 `v3/city-places.js`。其中 `lng/lat` 是显示在底图上的 WGS84 坐标，`to` 是高德导航终点的 GCJ-02 经度和纬度，`zh/en` 是实际终点名。山峰、海崖、货运港和企业园区等地点要另行核对可抵达的入口或观景点。
 
-实景照片按牌面编号记录在 `city-photos.js`，只在选中地标时加载对应图片。`ratio` 为实拍图片的宽高比。预览和放大均保留原图构图，以免裁掉建筑的屋顶和底座。照片保留各自的[作者和授权](photos/README.md)。换图时核对画中的具体建筑、视角和照片许可，例如方块 J 对应鹿嘴山庄美人鱼洞。每张牌都直接展示对应实景，若换了取景地点，须同步更新插画、双语说明、地图图钉和高德导航。照片没有精确定位时以景点为准。比亚迪另有航拍入口，点击后才会打开原作者在哔哩哔哩或 YouTube 发布的视频。
+实景照片按牌面编号记录在 `city-photos.js`，只在点开一张牌或选中地图地标时加载对应图片。`ratio` 为实拍图片的宽高比。预览和放大均保留原图构图，以免裁掉建筑的屋顶和底座。照片保留各自的[作者和授权](photos/README.md)。换图时核对画中的具体建筑、视角和照片许可，例如方块 J 对应鹿嘴山庄美人鱼洞。每张牌都直接展示对应实景，若换了取景地点，须同步更新插画、双语说明、地图图钉和高德导航。照片没有精确定位时以景点为准。比亚迪六角大楼优先显示 BYD UK Media 的航拍预览，离线或图片加载失败时显示本地的正门照片。视频入口链接到原作者在哔哩哔哩或 YouTube 发布的航拍。企鹅岛的侧景照片下方有 MAD 三座建筑的全景链接。
 
 底图来自 [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，按 ODbL 1.0 提供。更新时下载 [Geofabrik 广东数据](https://download.geofabrik.de/asia/china/guangdong.html)，安装 Python 的 `osmium` 和 `shapely` 2，运行 `python3 scripts/v3-city-geometry.py guangdong-latest.osm.pbf`。生成的 `v3/city-geometry.js` 仅在打开地图时加载。刷新正式站页面后运行 `node tests/v3-city-map.cjs` 和 `node tests/v3-city-map.cjs --webkit`。
 

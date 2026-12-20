@@ -53,15 +53,13 @@
 <script src="./gamecore.js"></script>
 <script src="./app/theme-tokens.js"></script>
 <script src="./app/card-face.js"></script>
-<script src="v3/i18n.js?v=b6ba72f80f45"></script>
-<script src="v3/ui.js?v=5e1effc0168a" data-plates="8de290726251"></script>
+<script src="v3/i18n.js?v=23bc274e259b"></script>
+<script src="v3/ui.js?v=5e1effc0168a" data-plates="ea2f5100e917"></script>
+<script src="v3/landmarks.js?v=f797b42c7aef"></script>
 <script>
-  const cover=[
-    [12,'黑桃 · 福田','Futian'],[38,'梅花 · 后海','Houhai'],[13,'红桃 2 · 花牌','Wild card']
-  ];
-  const states=[
-    [25,'红桃 · 宝安','Bao’an'],[51,'方块 · 深圳湾','Shenzhen Bay'],[13,'花牌 · 代红桃 A','Wild as an ace']
-  ];
+  const place=id=>[id,SZLandmarks[id].zh,SZLandmarks[id].district];
+  const cover=[place(12),place(38),[13,'红桃 2 · 花牌','Wild card']];
+  const states=[place(25),place(51),[13,'花牌 · 代红桃 A','Wild as an ace']];
   function row(cards,art){
     return '<div class="proof-row'+(art?' cover':'')+'">'+cards.map(([id,zh,en])=>
       '<figure>'+V3.card(id,{level:2,back:id===null,move:art?null:GK.evaluate(V3.coverHand,2)})+'<figcaption><b>'+zh+'</b><span>'+en+'</span></figcaption></figure>'
