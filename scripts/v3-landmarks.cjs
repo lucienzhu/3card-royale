@@ -38,9 +38,9 @@ const tools={
 // All horizons use the same elevation. Reflections are clipped copies of the
 // actual profile. Only the water is broken up into horizontal ripples.
 const shore={
-  spade:{2:'sea',3:'sea',6:'sea',7:'sea'},
+  spade:{2:'sea',3:'sea',6:'sea'},
   heart:{A:'sea',Q:'lake',K:'lake'},
-  club:{A:'sea',2:'sea',3:'lake',4:'lake',J:'sea',Q:'lake'},
+  club:{A:'sea',2:'sea',4:'lake'},
   diamond:{A:'sea',3:'lake',4:'lake',5:'lake',6:'lake',8:'marsh',9:'lake',10:'beach',J:'sea',Q:'beach'}
 };
 function elevation(art,suit,rank){

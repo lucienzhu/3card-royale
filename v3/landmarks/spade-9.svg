@@ -55,6 +55,7 @@
 <path d="M255 255.88h44" fill="none" stroke="#ffffff" stroke-width="1.2"/>
 <path d="M255 264h44" fill="none" stroke="#ffffff" stroke-width="1.2"/>
 </g>
+<path d="M171 66V40M186 66V40" fill="none" stroke="#afaea7" stroke-width="1.75"/>
 <rect x="164" y="65" width="29" height="12" fill="url(#side)"/>
 <rect x="159" y="72" width="39" height="174" fill="url(#glass)"/>
 <rect x="160" y="73" width="7" height="175" fill="url(#paper)"/>

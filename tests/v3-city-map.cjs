@@ -110,7 +110,7 @@ async function check(browser,site){
   const report=await page.evaluate(async()=>{
     const ids=[...document.querySelectorAll('#map-list button')].map(b=>+b.dataset.place);
     const routes=new Set(),bad=[],images=new Set();
-    const scenes={15:'甘坑碉楼',21:'深圳墙',22:'欢乐谷正门',45:'西湾红树林',49:'西涌沙滩',51:'灯塔纪念台地'};
+    const scenes={3:'比亚迪坪山总部正门',5:'企鹅岛',41:'荷塘廊桥',15:'甘坑碉楼',21:'深圳墙',22:'欢乐谷正门',45:'西湾红树林',49:'西涌沙滩',51:'灯塔纪念台地'};
     for(const id of ids){
       // Each visit changes history twice. Stay below WebKit's rate limit.
       await new Promise(done=>setTimeout(done,225));
@@ -120,10 +120,14 @@ async function check(browser,site){
       const image=document.querySelector('.map-photo img');
       await image.decode();
       const key=new URL(location.href).searchParams.get('map');
-      const [source,license]=document.querySelectorAll('.map-photo figcaption a');
+      const [source,license]=document.querySelectorAll('.map-photo figcaption > a');
       const credits=id===48?
         source.href==='https://unsplash.com/photos/zY3FLmjA6Tg'&&license.href==='https://unsplash.com/license':
         source.href.startsWith('https://commons.wikimedia.org/wiki/File:')&&license.href.startsWith('https://creativecommons.org/');
+      // Check actual frame dimensions as well as the fit policy. An incorrect
+      // ratio can hide a tower crown or leave blank strips next to the photo.
+      if(Math.abs(image.clientWidth-image.clientHeight*image.naturalWidth/image.naturalHeight)>2||
+         getComputedStyle(image).objectFit!=='contain')bad.push(id);
       if(!image.src.includes('/photos/'+key+'.')||!image.naturalWidth||!credits||
          !image.getClientRects().length||image.closest('details')||
          (scenes[id]&&!image.alt.includes(scenes[id])))bad.push(id);
@@ -141,6 +145,14 @@ async function check(browser,site){
     return [ids.length,routes.size,images.size,bad];
   });
   assert.deepEqual(report,[52,52,52,[]]);
+  await open('lang=zh-CN&map=spade-5');
+  const aerial=['https://www.bilibili.com/video/BV1by4y1r7j7/?t=131','https://www.youtube.com/watch?v=dfyyf9oPeBA&t=131s'];
+  await page.waitForSelector('.map-aerial');
+  assert.deepEqual(await page.locator('.map-aerial a').evaluateAll(links=>links.map(a=>a.href)),aerial);
+  await page.tap('.map-photo>button');
+  await page.waitForSelector('#map-photo-view img');
+  assert.deepEqual(await page.locator('#map-photo-view .map-aerial a').evaluateAll(links=>links.map(a=>a.href)),aerial);
+  await page.tap('#map-photo-exit');
   for(const lang of ['en','ja','es','ko']){
     await page.setViewportSize({width:320,height:568});
     await open('lang='+lang+'&map=club-Q');

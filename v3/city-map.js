@@ -265,12 +265,11 @@ window.SZCityMap=function(options){
       caption.prepend(scene);
     }
     const button=document.createElement('button');
-    if(photo.aspect)button.style.aspectRatio=photo.aspect;
+    figure.style.setProperty('--photo-ratio',photo.ratio);
     button.setAttribute('aria-label',t('放大实景照片','Enlarge photo')+' · '+label);
     button.setAttribute('aria-haspopup','dialog');
     const img=new Image();
     img.alt=label;
-    img.style.objectPosition=(photo.focusX??50)+'% '+(photo.focus??50)+'%';
     img.onerror=()=>fallback(source,t('前往来源网站查看实景','View photo at source'));
     img.src=V3.media+'photos/'+place.key+'.'+(photo.ext||'jpg')+photoVersion;
     button.append(img);
@@ -280,6 +279,19 @@ window.SZCityMap=function(options){
       photoView.querySelector('figure').replaceChildren(img.cloneNode(),caption.cloneNode(true));
       photoView.showModal();
     };
+    // The photographer’s aerial footage stays on its original platforms.
+    if(photo.aerial){
+      const aerial=document.createElement('div');
+      aerial.className='map-aerial';
+      aerial.textContent=t('航拍全景','Aerial view');
+      for(const [site,url] of Object.entries(photo.aerial)){
+        const link=photoLink(url,site==='Bilibili'?t('哔哩哔哩',site):site);
+        link.className='text-link';
+        link.insertAdjacentHTML('beforeend',icon('upRight'));
+        aerial.append(link);
+      }
+      caption.append(aerial);
+    }
     figure.append(button,caption);
   }
   function panel(){
