@@ -7,7 +7,7 @@
 // 2 https://commons.wikimedia.org/wiki/File:Lawn_of_Lianhuashan_Park4.jpg
 // 3 https://id.trip.com/moments/detail/shenzhen-26-142592164
 //   https://www.chinadiscovery.com/shenzhen-tours/shenzhen-attractions.html
-// 4 https://commons.wikimedia.org/wiki/File:HONGHU_PARK,_SHENZHEN_(89).jpg
+// 4 https://commons.wikimedia.org/wiki/File:Lotus_pond_of_Honghu_Park26.jpg
 // 5 https://www.travelofchina.com/shenzhen-talent-park/
 //   https://j.people.com.cn/n3/2020/0416/c94638-9680492-3.html
 //   https://swj.sz.gov.cn/ztzl/swhjs/bdfc/content/post_11740850.html
@@ -156,24 +156,48 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
     },
     {
       rank:'4', zh:'洪湖公园', en:'Honghu Park', area:'罗湖', district:'Luohu',
-      note:"洪湖岸边，荷叶铺向湖心。低桥对面，地王大厦的双尖顶和京基 100 一同露出树梢。",
-      detail:"Lotus leaves spread out from the bank. Across the low bridge, the twin spires of Shun Hing Square rise beside the rounded top of KK100.",
+      note:"洪湖的荷叶一直铺到廊桥脚下。透过翘檐下的桥柱，还能望见远处一座小亭。",
+      detail:"Lotus leaves reach the foot of the covered bridge. Its columns frame a smaller pavilion across the pond.",
       art:
-        blocks([[31,35,43],[66,14,32],[86,21,25],[111,15,61],[128,9,52],[142,16,32],[171,12,35],[188,8,39],[214,8,42],[249,18,54],[272,25,82]],207)+
-        path('M191 210V168H194V153H207V164H210V210Z','glass')+
-        line('M196 137V157M205 138V157','edge',1.6)+rect(196,154,3,55,'side')+
-        path('M229 208L231 143Q237 129 244 143L247 208Z','glass')+
-        line('M233 155h10M231 182h14','paper',1.6)+
-        repeat(10,i=>grove(i*33,221,.44+.15*(i%3)))+
-        rect(0,218,300,63,'mist')+
-        repeat(5,i=>rect(117+i*27,208,4,11,'side'))+rect(99,205,146,6,'shade')+rect(99,204,146,2)+
-        trees([2,242,1.31],[39,230,.85],[63,224,.52],[288,222,.88],[258,220,.5])+
-        grove(16,253,1.2)+grove(278,226,.95)+
-        repeat(7,i=>lotusBed(i*30,233+(i%3)*5,.47))+
-        repeat(7,i=>lotusBed(i*42,250+(i%3)*4,.65))+
-        repeat(6,i=>lotusBed(i*53,269,.6+i%3*.12))+
-        [37,98,139,245,274].map((x,i)=>line('M'+x+' 272v-22','edge',1.5)+lotus(x,250-(i%2)*6,[.85,.57,.46,.61,.4][i])).join('')+
-        repeat(6,i=>lotusBed(i*58,281,.9+i%2*.26))
+        // Compress the distant apartments to leave room for the suit mark.
+        blocks([[118,40,45],[160,23,71],[180,57,89],[239,12,62],[255,21,74]],194)+
+        repeat(4,i=>rect(183+13*i,108,4,66,'paper'))+
+        repeat(6,i=>line('M181 '+(116+9*i)+'h52','light',1.1))+
+        repeat(5,i=>grove(90+35*i,211,.83+i%2*.21))+
+        // Through the middle bay, a second roof is visible beyond the pond.
+        rect(74,211,176,70,'mist')+
+        repeat(3,i=>rect(139+i*13,197,2.5,17,'shade'))+
+        path('M131 197Q145 193 153 188Q163 194 173 197Z','paper')+path('M152 188L173 197H158Z','shade')+
+        line('M131 198H173M153 186v3','edge',1.6)+
+        grove(197,219,.37)+grove(132,220,.31)+
+        trees([290,218,1.28],[267,224,.76])+
+        grove(286,241,1.3)+grove(253,233,.74)+
+        // The horizontal beams and roof overhang anchor the span.
+        rect(121,228,14,25,'shade')+rect(194,228,14,25,'shade')+
+        path('M52 255L98 217H222L273 242V252L221 230H98L55 263Z','side')+
+        line('M63 250L98 226H222L267 248M99 231H220','edge',1.6)+
+        rect(99,176,124,10,'shade')+
+        repeat(4,i=>group('translate('+(102+i*38)+' 0)',
+          rect(0,182,6,38,'glass')+rect(0,179,7,5,'side')+
+          rect(-1,217,8,4,'mist')+line('M6 184V216','edge',1.3)))+
+        path('M81 168Q97 173 111 155H212Q230 173 243 165Q237 181 219 181H100Q88 179 81 168Z','shade')+
+        path('M83 168Q101 172 111 159V153H212V159Q231 173 243 165Q237 177 219 178H100Q90 177 83 168Z','paper')+
+        path('M212 153V159Q231 173 243 165Q237 177 219 178Z','side')+
+        path('M83 168Q101 172 111 159L104 178Q88 177 83 168Z','side')+
+        line('M111 154H212M212 151V159Q231 173 243 165','edge',1.45)+
+        repeat(19,i=>line('M'+(113+i*5.4)+' 157l'+((i-9)*.65)+' 19','edge',1.15))+
+        line('M90 176Q96 179 109 179H219Q234 178 240 172','light',1.9)+
+        rail(101,210,122,9,21)+line('M101 210H223M101 216H223','lead',1.8)+
+        line('M101 221H222L269 244M101 219L64 241','paper',1.7)+
+        line('M221 206L272 231M223 207V219M246 218V231M267 228V241','edge',2.1)+
+        trees([12,246,1.43],[51,229,1.16],[89,214,.91],[76,247,.74])+
+        grove(16,250,1.46)+grove(64,244,.97)+grove(295,245,1.08)+
+        // Distinct folded leaves, with a little space between the flower heads.
+        repeat(10,i=>lotusBed(i*32,245+(i%3)*5,.46))+
+        repeat(8,i=>lotusBed(i*43,261+(i%3)*3,.62))+
+        [[49,249,.86],[133,248,.56],[235,252,.73]].map(([x,y,k])=>
+          line('M'+x+' '+y+'v23','edge',1.5)+lotus(x,y,k)).join('')+
+        repeat(6,i=>lotusBed(i*57,281,.94+i%2*.23))
     },
     {
       rank:'5', zh:'深圳人才公园', en:'Shenzhen Talent Park', area:'南山', district:'Nanshan',
@@ -181,6 +205,8 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
       detail:"Posts trace the curve of Starlight Bridge, with the tapered Bamboo Shoot rising behind the Houhai skyline.",
       art:
         blocks([[0,21,53],[22,37,110],[65,16,70],[89,31,85],[126,22,67],[201,28,107],[234,19,84],[272,13,96],[290,14,77]],249)+
+        path('M221 243V115L248 122L258 247Z','side')+path('M221 115L231 111L239 243H221Z','glass')+
+        repeat(5,i=>line('M'+(225+5*i)+' '+(116+i*1.3)+'l5 124','paper',1.45))+
         path('M150 246Q128 146 176 78Q224 146 202 246Z','paper')+
         path('M176 78Q224 146 202 246H175Q202 158 176 78Z','shade')+
         path('M176 78Q137 143 161 246H151Q128 146 176 78Z','side')+
@@ -189,14 +215,17 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
         rect(8,212,75,39,'paper')+repeat(8,i=>rect(14+i*8,218,4,27,'side'))+
         repeat(8,i=>grove(i*46,261,.62+i%3*.06))+
         rect(0,261,300,20,'mist')+
-        repeat(5,i=>rect(16+i*65,233,7,48,'side')+rect(16+i*65,233,3,48))+
-        repeat(15,i=>at(8+20*i,209+33*((i-7)/7)**2,1,
-          rect(0,-25,4,25,'shade')+rect(0,-25,1.6,25,'light')+
-          rect(-.6,-25,5.2,4,'side')+rect(8,-9,1.6,9,'side')))+
-        line('M0 238Q150 163 300 238','side',2)+
-        path('M0 250Q150 175 300 250V264Q150 193 0 264Z','shade')+
-        path('M0 247Q150 172 300 247V258Q150 183 0 258Z')+
-        line('M0 254Q150 179 300 254','mist',2)
+        // Seen from the garden, the path folds round the near shore.
+        path('M24 253Q166 203 291 248L300 269Q182 234 24 263Z','shade')+
+        path('M24 251Q159 200 291 245L300 257Q182 222 24 258Z','paper')+
+        repeat(11,i=>line('M'+(35+i*24)+' '+(222+(i-5)**2*.96)+'v-13','edge',1.65))+
+        line('M35 233Q154 186 275 231','side',2)+
+        repeat(4,i=>rect(53+i*66,251,5,30,'side'))+
+        grove(112,253,.88)+grove(143,249,.81)+grove(173,249,.93)+
+        path('M0 257L66 250Q107 246 142 251Q194 257 243 249L300 259V271L191 258Q92 254 0 267Z','mist')+
+        path('M205 244Q263 251 237 281H277Q281 258 241 246Z','shade')+
+        path('M184 241Q244 254 216 281H255Q273 246 184 241Z','paper')+
+        line('M193 243Q259 255 232 281','side',1.6)
     },
     {
       rank:'6', zh:'仙湖植物园', en:'Fairy Lake Botanical Garden', area:'罗湖', district:'Luohu',
@@ -334,8 +363,9 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
         path('M300 179L269 202 260 220 277 228 263 248 267 281H300Z','shade')+
         path('M300 154L282 163 256 190 267 192 300 176Z','mist')+
         path('M300 237L272 256 276 266 257 281H300Z','mist')+
-        path('M153 281L168 253 178 251 188 231 205 219 221 222 237 239 242 239 253 281Z','shade')+
-        path('M176 281L183 256 192 254 196 237 211 228 226 235 233 258 244 281Z','edge')+
+        path('M127 281L144 248 163 241 183 212 206 201 226 205 247 225 259 229 272 281Z','shade')+
+        path('M145 281L166 248 185 235 196 219 215 216 243 234 261 281Z','edge')+
+        path('M152 281L178 248 193 245 200 231 216 224 233 234 245 265 238 281Z','lead')+
         path('M214 281L224 259 225 252 228 245 233 258 244 281Z','side')+
         path('M141 272L154 245 173 233 180 211 211 202 236 210 213 211 194 222 179 243Z','paper')+
         path('M174 281L184 256 192 254 196 237 208 229 196 249 196 261 189 272 190 281Z','shade')+

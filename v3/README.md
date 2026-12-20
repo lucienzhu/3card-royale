@@ -26,7 +26,7 @@
 
 更换地标时按物理牌号同步更新 `v3/city-places.js`。其中 `lng/lat` 是显示在底图上的 WGS84 坐标，`to` 是高德导航终点的 GCJ-02 经度和纬度，`zh/en` 是实际终点名。山峰、海崖、货运港和企业园区等地点要另行核对可抵达的入口或观景点。
 
-实景照片按牌面编号记录在 `city-photos.js`，只在选中地标时加载对应图片。预览按画面重点裁切，点击后显示完整构图。照片保留各自的[作者和授权](photos/README.md)。换图时核对画中的具体建筑、视角和照片许可，例如方块 J 对应鹿嘴山庄美人鱼洞。每张牌都直接展示对应实景，若换了取景地点，须同步更新插画、双语说明、地图图钉和高德导航。照片没有精确定位时以景点为准。
+实景照片按牌面编号记录在 `city-photos.js`，只在选中地标时加载对应图片。`ratio` 为实拍图片的宽高比。预览和放大均保留原图构图，以免裁掉建筑的屋顶和底座。照片保留各自的[作者和授权](photos/README.md)。换图时核对画中的具体建筑、视角和照片许可，例如方块 J 对应鹿嘴山庄美人鱼洞。每张牌都直接展示对应实景，若换了取景地点，须同步更新插画、双语说明、地图图钉和高德导航。照片没有精确定位时以景点为准。比亚迪另有航拍入口，点击后才会打开原作者在哔哩哔哩或 YouTube 发布的视频。
 
 底图来自 [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，按 ODbL 1.0 提供。更新时下载 [Geofabrik 广东数据](https://download.geofabrik.de/asia/china/guangdong.html)，安装 Python 的 `osmium` 和 `shapely` 2，运行 `python3 scripts/v3-city-geometry.py guangdong-latest.osm.pbf`。生成的 `v3/city-geometry.js` 仅在打开地图时加载。刷新正式站页面后运行 `node tests/v3-city-map.cjs` 和 `node tests/v3-city-map.cjs --webkit`。
 

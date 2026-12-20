@@ -8,7 +8,7 @@ window.SZCityPlaces = [
   {lng:113.806778,lat:22.630476,to:[113.811840,22.627554],zh:"深圳宝安国际机场T3航站楼",en:"Shenzhen Airport Terminal 3"}, // 2 · B0FFFZRC7K
   {lng:114.356112,lat:22.681144,to:[114.361085,22.682131],zh:"比亚迪北站（坪山云巴）",en:"BYD North SkyShuttle Station"}, // 3 · BV09079172 / B02F37VLYX
   {lng:113.960234,lat:22.471811,to:[113.954013,22.499650],zh:"深圳湾公园日出剧场观景平台",en:"Sunrise Theater Lookout"}, // 4 · B0FFIXSUDN / B02F38JQZX
-  {lng:113.861959,lat:22.542954,to:[113.866592,22.542540],zh:"腾讯云海大厦1栋公交站",en:"Tencent Yunhai Tower 1 Bus Stop"}, // 5 · BV09459356 / 腾云中心
+  {lng:113.861567,lat:22.545873,to:[113.866592,22.542540],zh:"腾讯云海大厦1栋公交站",en:"Tencent Yunhai Tower 1 Bus Stop"}, // 5 · BV09459356 / 深圳腾讯总部园区.jpg
   {lng:114.048090,lat:22.543638,to:[114.053198,22.540912],zh:"深圳证券交易所",en:"Shenzhen Stock Exchange"}, // 6 · B02F308NLK
   {lng:114.082316,lat:22.543923,to:[114.087444,22.541239],zh:"赛格广场",en:"SEG Plaza"}, // 7 · B02F3007DC
   {lng:114.114392,lat:22.543864,to:[114.119490,22.541173],zh:"国贸SPRING",en:"Guomao SPRING"}, // 8 · B0FFFDS8J9
@@ -44,7 +44,7 @@ window.SZCityPlaces = [
   {lng:113.941608,lat:22.517882,to:[113.946487,22.514871],zh:"中国华润大厦",en:"China Resources Tower"}, // 38 · B0FFHUMTDA
   {lng:114.054793,lat:22.552135,to:[114.055768,22.548946],zh:"莲花山公园南门",en:"Lianhua Hill Park South Gate"}, // 39 · B02F37UEYX / B02F38OXYB
   {lng:114.095935,lat:22.546325,to:[114.101056,22.543644],zh:"荔枝公园西门",en:"Lizhi Park West Gate"}, // 40 · B02F37UD1K
-  {lng:114.113808,lat:22.563033,to:[114.120735,22.562873],zh:"洪湖公园东门",en:"Honghu Park East Gate"}, // 41 · B02F37VHRI / HONGHU PARK, SHENZHEN (89).jpg
+  {lng:114.115295,lat:22.568501,to:[114.120735,22.562873],zh:"洪湖公园东门",en:"Honghu Park East Gate"}, // 41 · B02F37VHRI / B02F300190
   {lng:113.946433,lat:22.513280,to:[113.946065,22.511633],zh:"深圳人才公园西门",en:"Shenzhen Talent Park West Gate"}, // 42 · B0FFITA9XG / W736632011
   {lng:114.165550,lat:22.578639,to:[114.168404,22.568352],zh:"仙湖植物园总站",en:"Fairy Lake Botanical Garden Bus Terminal"}, // 43 · BV10405156 / Lake Xian in Shenzhen.jpg
   {lng:114.188793,lat:22.570999,to:[114.195839,22.589735],zh:"梧桐山风景名胜区北门",en:"Wutong Mountain North Gate"}, // 44 · B02F37VMLK / W275168893

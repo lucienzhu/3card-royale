@@ -37,6 +37,15 @@
 <rect x="255" y="211" width="13" height="70" fill="url(#mist)"/>
 <rect x="265" y="211" width="3" height="70" fill="url(#side)"/>
 <rect x="247" y="211" width="12" height="6" fill="url(#mist)"/>
+<rect x="83" y="199" width="23" height="82" fill="url(#mist)"/>
+<rect x="103" y="199" width="3" height="82" fill="url(#side)"/>
+<rect x="85" y="206" width="21" height="60" fill="url(#side)"/>
+<path d="M89.2 206v60M93.4 206v60M97.6 206v60M101.8 206v60" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="64" y="215" width="13" height="66" fill="url(#mist)"/>
+<rect x="74" y="215" width="3" height="66" fill="url(#side)"/>
+<rect x="190" y="185" width="19" height="87" fill="url(#shade)"/>
+<path d="M190 192h19M190 199h19M190 206h19M190 213h19M190 220h19M190 227h19M190 234h19M190 241h19M190 248h19M190 255h19" fill="none" stroke="#f8f7f5" stroke-width="1"/>
+<g transform="translate(62 -45) scale(1 1.16)">
 <path d="M92 132C111 155 116 228 109 281H75C68 228 73 155 92 132Z" fill="url(#alloy)"/>
 <path d="M92 132C111 155 116 228 109 281H94C104 232 104 169 92 132Z" fill="url(#flank)"/>
 <path d="M92 132C74 160 73 243 82 281H76C68 226 74 154 92 132Z" fill="url(#side)"/>
@@ -65,9 +74,10 @@
 <path d="M78 178L108 133M106 178L76 133M77 164L98 133M107 164L86 133" fill="none" stroke="#f8f7f5" stroke-width="1.4"/>
 </g>
 <path d="M75 280C68 228 73 155 92 133C111 155 116 228 109 280" fill="none" stroke="#92938d" stroke-width="1.7"/>
-<rect x="143" y="240" width="12" height="41" fill="url(#side)"/>
-<rect x="145" y="237" width="7" height="3" fill="url(#mist)"/>
-<rect x="125" y="250" width="28" height="5" fill="url(#paper)"/>
+</g>
+<rect x="114" y="240" width="12" height="41" fill="url(#side)"/>
+<rect x="116" y="237" width="7" height="3" fill="url(#mist)"/>
+<rect x="100" y="250" width="28" height="5" fill="url(#paper)"/>
 <rect x="199" y="250" width="16" height="31" fill="url(#side)"/>
 <path d="M204.33 250v30.25M209.67 250v30.25" fill="none" stroke="#ffffff" stroke-width="1.5"/>
 <path d="M183 212h11M183 219h11M183 226h11M183 233h11M183 240h11" fill="none" stroke="#f8f7f5" stroke-width="1.9"/>

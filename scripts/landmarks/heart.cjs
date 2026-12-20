@@ -104,11 +104,20 @@ module.exports = ({path,rect,circle,ellipse,group,repeat,line}) => {
       note:'月明楼的挑檐一层叠着一层，栏杆沿着临街的长廊铺开。',
       detail:'Layered eaves frame Yue Ming Lou, with long balcony rails tracing the shopping arcades below.',
       art:
-        background([[23,212,41],[65,219,51],[193,208,34],[226,165,32],[250,191,28]])+
-        mirror(rect(20,217,71,64)+rect(20,244,72,37,'side')+
-          row(5,23,221,14,pane(10,16,'glass'))+
-          row(5,27,253,14,rect(0,0,4,28,'light'))+band(17,241,71)+
-          rect(21,212,66,4,'side')+band(18,209,69)+crown(25,281,12))+
+        // Across the square, the eaves of Yue Ming Lou rise to the
+        // right of the curved corner of the shopping arcade.
+        background([[18,146,28],[62,189,40],[194,223,69],[257,193,45]])+
+        rect(32,190,68,91,'glass')+
+        repeat(4,i=>line('M33 '+(190+i*17)+'Q93 '+(170+i*17)+' 101 '+(190+i*17),'paper',4))+
+        path('M0 138L69 166V281H0Z','mist')+
+        repeat(4,i=>path('M0 '+(149+i*24)+'L69 '+(172+i*20)+'v8L0 '+(158+i*24)+'Z','side'))+
+        row(9,3,160,8,rect(0,0,1.5,87,'paper'))+
+        rect(0,248,73,33,'shade')+row(6,3,247,13,rect(0,0,4,34,'paper'))+
+        path('M0 226L76 238V253H0Z','paper')+
+        path('M244 212L300 188V281H244Z','side')+
+        row(3,254,235,21,pane(16,45,'glass'))+
+        repeat(3,i=>line('M239 '+(217+i*10)+'L300 '+(191+i*13),'paper',4))+
+        group('translate(65 39) scale(.86)',
         rect(85,170,130,111,'glass')+
         rect(76,216,148,65,'paper')+
         rect(93,226,114,55,'shade')+
@@ -129,7 +138,8 @@ module.exports = ({path,rect,circle,ellipse,group,repeat,line}) => {
         rect(98,224,104,18,'paper')+rect(100,226,100,13,'shade')+
         row(14,102,227,7,rect(0,0,5,11,'side')+rect(2,0,1.3,11,'paper'))+
         row(2,76,234,148,lantern(0,0))+
-        row(2,113,241,74,lantern(0,0))
+        row(2,113,241,74,lantern(0,0)))+
+        crown(111,281,30)+crown(84,281,17)
     },
     {
       rank:'3', zh:'中英街', en:'Chung Ying Street', area:'盐田', district:'Yantian',
