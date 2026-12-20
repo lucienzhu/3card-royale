@@ -6,8 +6,8 @@ const {chromium,webkit,devices}=require(process.env.PLAYWRIGHT_MODULE||'playwrig
 const serve=require('../scripts/v3-serve.cjs');
 const ios=process.argv.includes('--webkit'),live=process.argv.includes('--live');
 const device=devices[ios?'iPhone 13':'Pixel 7'];
-const sizes=[[320,568],[375,667],[390,844],[430,932],[568,320],[844,390],[768,1024],
-  [820,760],[930,820],[1024,768],[1080,540],[1280,720],[1440,900],[1536,864]];
+const sizes=[[320,568],[375,667],[430,932],[568,320],[844,390],[768,1024],
+  [820,760],[930,820],[1024,768],[1080,540],[1280,720],[1440,900],[1536,864],[390,844]];
 
 async function check(browser,site){
   const page=await browser.newPage({...device,userAgent:device.userAgent+' MicroMessenger/8.0.60'});
@@ -23,10 +23,17 @@ async function check(browser,site){
   await page.waitForSelector('#city-map[open]');
   await page.waitForSelector('#map-base .map-sea',{state:'attached'});
   assert.equal(await page.locator('#map-base path').count(),6);
+  assert.equal(await page.locator('.map-photo img').count(),0);
   for(const [width,height] of sizes){
     await page.setViewportSize({width,height});
-    await page.waitForFunction(w=>document.documentElement.clientWidth===w,width);
-    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+    // WebKit can update viewport dimensions before ResizeObserver has
+    // reprojected the pins. Wait for the actual SVG before measuring groups.
+    await page.waitForFunction(w=>{
+      const vp=document.getElementById('map-viewport');
+      const box=document.getElementById('map-base').viewBox.baseVal;
+      return document.documentElement.clientWidth===w&&
+        Math.abs(box.width/box.height-vp.clientWidth/vp.clientHeight)<.0001;
+    },width);
     const stats=await page.evaluate(()=>{
       const pins=[...document.querySelectorAll('#map-pins button:not([hidden])')];
       return {
@@ -40,9 +47,6 @@ async function check(browser,site){
     });
     assert.deepEqual(stats,{count:52,blocked:[],overflow:false},width+' × '+height+' '+JSON.stringify(stats));
   }
-  await page.setViewportSize({width:390,height:844});
-  await page.waitForFunction(()=>document.getElementById('map-viewport').clientWidth===390);
-  await page.waitForFunction(()=>!document.querySelector('#map-pins button[hidden]'));
   const group=page.locator('.pin-group:visible').first(),count=+await group.textContent();
   await group.tap();
   assert.equal(await page.locator('#map-list button').count(),count);
@@ -67,6 +71,12 @@ async function check(browser,site){
   await page.keyboard.press('Enter');
   assert.equal(await page.textContent('#map-selection h3'),'大疆天空之城');
   assert.equal(new URL(page.url()).searchParams.get('map'),'spade-J');
+  await page.tap('.map-photo button');
+  await page.waitForSelector('#map-photo-view[open]');
+  assert.match(await page.getAttribute('#map-photo-view img','src'),/spade-J\.jpg$/);
+  assert.equal(await page.locator('#map-photo-view figcaption a').count(),2);
+  await page.tap('#map-photo-exit');
+  assert.ok(await page.isVisible('#city-map'));
   await page.tap('.map-actions button');
   await page.waitForSelector('#viewer[open]');
   assert.match(await page.textContent('#detail-title'),/大疆/);
@@ -87,13 +97,24 @@ async function check(browser,site){
   await page.waitForSelector('#map-base .map-major',{state:'attached'});
   const report=await page.evaluate(async()=>{
     const ids=[...document.querySelectorAll('#map-list button')].map(b=>+b.dataset.place);
-    const routes=new Set(),bad=[];
+    const routes=new Set(),bad=[],images=new Set();
     for(const id of ids){
       // Each visit changes history twice. Stay below WebKit's rate limit.
       await new Promise(done=>setTimeout(done,225));
       document.querySelector('[data-place="'+id+'"]').click();
       const active=document.querySelector('#map-pins [aria-current]:not([hidden])');
       const link=document.querySelector('#map-selection a');
+      const image=document.querySelector('.map-photo img');
+      if(id===34){
+        if(!document.querySelector('.map-photo a[href^="https://www.szpsq.gov.cn/"]'))bad.push(id);
+      }else{
+        await image.decode();
+        const key=new URL(location.href).searchParams.get('map');
+        if(!image.src.includes('/photos/'+key+'.')||!image.naturalWidth||
+          !document.querySelector('.map-photo figcaption a[href^="https://commons.wikimedia.org/wiki/File:"]')||
+          !document.querySelector('.map-photo figcaption a[href^="https://creativecommons.org/"]'))bad.push(id);
+        images.add(image.src);
+      }
       const url=new URL(link.href),p=SZCityPlaces[id],to=url.searchParams.get('to');
       routes.add(to);
       if(!active?.matches('.pin-card')||active.title!==SZLandmarks[id].zh||
@@ -103,9 +124,9 @@ async function check(browser,site){
         to!==[...p.to,p.zh].join(',')||p.to[0]<113.76||p.to[0]>114.65||p.to[1]<22.43||p.to[1]>22.8)bad.push(id);
       document.getElementById('map-all').click();
     }
-    return [ids.length,routes.size,bad];
+    return [ids.length,routes.size,images.size,bad];
   });
-  assert.deepEqual(report,[52,52,[]]);
+  assert.deepEqual(report,[52,52,51,[]]);
   for(const lang of ['en','ja','es','ko']){
     await page.setViewportSize({width:320,height:568});
     await open('lang='+lang+'&map=club-Q');
@@ -124,7 +145,7 @@ async function check(browser,site){
   assert.match(route.searchParams.get('to'),/P7/);
   await normal.close();
   assert.deepEqual(issues,[]);
-  console.log(browser.browserType().name(),'52 map pins, 52 destinations, map gestures, search, history, 14 layouts and five languages passed.');
+  console.log(browser.browserType().name(),'52 pins and destinations, 51 local photos and 1 official gallery link, gestures, search, history, 14 layouts and five languages passed.');
 }
 (async()=>{
   const server=live?null:serve(path.resolve(__dirname,'..'));

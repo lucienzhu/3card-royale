@@ -212,6 +212,71 @@ window.SZCityMap=function(options){
     return 'https://uri.amap.com/navigation?to='+to.join(',')+','+encodeURIComponent(zh)+
       '&mode=car&src=3CardRoyale&callnative='+Number(native);
   }
+  const photoView=$('map-photo-view');
+  tool('map-photo-exit',icon('close'),t('关闭','Close'),()=>photoView.close());
+  photoView.onclick=e=>{
+    if(e.target!==photoView)return;
+    const r=photoView.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)photoView.close();
+  };
+  function photoLink(url,text){
+    const a=document.createElement('a');
+    a.href=url;
+    a.target='_blank';
+    a.rel='noopener noreferrer';
+    a.textContent=text;
+    return a;
+  }
+  // Only the selected landmark loads an image. Keep credits in both views,
+  // and leave the map and directions usable if the photo cannot be loaded.
+  function addPhoto(place){
+    const photo=window.SZCityPhotos?.[place.id];
+    if(!photo)return;
+    const figure=document.createElement('figure');
+    figure.className='map-photo';
+    selection.append(figure);
+    function fallback(url,label){
+      const link=photoLink(url,label);
+      link.className='text-link';
+      link.insertAdjacentHTML('beforeend',icon('upRight'));
+      figure.replaceChildren(link);
+    }
+    if(photo.external){
+      fallback(photo.external,t('在坪山区政府网站查看实景','Photo on the Pingshan district website'));
+      return;
+    }
+    const source='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(photo.title.replaceAll(' ','_'));
+    const [,type,version]=photo.license.split(' ');
+    const license='https://creativecommons.org/'+(type?'licenses/'+type.toLowerCase()+'/'+version+'/':'publicdomain/zero/1.0/');
+    const caption=document.createElement('figcaption');
+    const credit=photoLink(source,photo.author);
+    credit.title=photo.title+' · Wikimedia Commons';
+    caption.append(credit,' · ',photoLink(license,photo.license));
+    const label=photo.caption?t(...photo.caption):name(place);
+    // Name the precise viewpoint when it differs from the card (e.g. the
+    // Geopark Museum at the foot of Mount Qiniang).
+    if(photo.caption){
+      const scene=document.createElement('span');
+      scene.textContent=label;
+      caption.prepend(scene);
+    }
+    const button=document.createElement('button');
+    button.setAttribute('aria-label',t('放大实景照片','Enlarge photo')+' · '+label);
+    button.setAttribute('aria-haspopup','dialog');
+    const img=new Image();
+    img.alt=label;
+    img.style.objectPosition='50% '+(photo.focus??50)+'%';
+    img.onerror=()=>fallback(source,t('前往来源网站查看实景','View photo at source'));
+    img.src=V3.media+'photos/'+place.key+'.'+(photo.ext||'jpg');
+    button.append(img);
+    button.insertAdjacentHTML('beforeend',draw('M4 10V4h6m4 0h6v6m0 4v6h-6M4 14v6h6'));
+    button.onclick=()=>{
+      $('map-photo-title').textContent=label;
+      photoView.querySelector('figure').replaceChildren(img.cloneNode(),caption.cloneNode(true));
+      photoView.showModal();
+    };
+    figure.append(button,caption);
+  }
   function panel(){
     selection.replaceChildren();
     let items=subset||points;
@@ -228,6 +293,7 @@ window.SZCityMap=function(options){
       const link=selection.querySelector('a');
       link.href=route(d);
       if(embedded)link.target='_self';
+      addPhoto(p);
     }
     $('map-group').textContent=active?t('附近地标','Nearby places'):
       (subset?groupTitle:t('全部地标','All places'))+' · '+items.length;
@@ -286,6 +352,7 @@ window.SZCityMap=function(options){
   }
   let observing=false;
   function show(id,push=false){
+    if(photoView.open)photoView.close();
     loadShapes();
     if(!observing){
       observing=true;
@@ -306,6 +373,7 @@ window.SZCityMap=function(options){
   }
   function close(){
     touches.clear();
+    if(photoView.open)photoView.close();
     dialog.close();
     document.title=t('牌面图鉴','The deck')+' · '+V3.brandName;
   }

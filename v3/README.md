@@ -26,6 +26,8 @@
 
 更换地标时按物理牌号同步更新 `v3/city-places.js`。其中 `lng/lat` 是显示在底图上的 WGS84 坐标，`to` 是高德导航终点的 GCJ-02 经度和纬度，`zh/en` 是实际终点名。山峰、海崖、货运港和企业园区等地点要另行核对可抵达的入口或观景点。
 
+实景照片按牌面编号记录在 `city-photos.js`，只在选中地标时加载对应图片。预览按画面重点裁切，点击后显示完整构图。照片保留各自的[作者和授权](photos/README.md)，更新时同步核对照片的地点、作者和许可。坪山大剧院链接至坪山区政府的实景介绍。
+
 底图来自 [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，按 ODbL 1.0 提供。更新时下载 [Geofabrik 广东数据](https://download.geofabrik.de/asia/china/guangdong.html)，安装 Python 的 `osmium` 和 `shapely` 2，运行 `python3 scripts/v3-city-geometry.py guangdong-latest.osm.pbf`。生成的 `v3/city-geometry.js` 仅在打开地图时加载。刷新正式站页面后运行 `node tests/v3-city-map.cjs` 和 `node tests/v3-city-map.cjs --webkit`。
 
 ## 手机端动画检查
