@@ -148,6 +148,15 @@ async function check(browser,site){
         source.href.startsWith('https://commons.wikimedia.org/wiki/File:')&&license.href.startsWith('https://creativecommons.org/');
       // Match the deck's 4:3 frame, even for tower portraits and the lake panorama.
       const frame=image.closest('button'),style=getComputedStyle(image);
+      // Keep the three skyline portraits in landscape sources with the same framing on every screen.
+      if(['spade-J','spade-Q','spade-K'].includes(key)){
+        if(image.naturalWidth<image.naturalHeight*4/3)bad.push(id);
+        const {zoom=1,origin='50% 50%'}=SZCityPhotos[id];
+        const [x,y]=style.transformOrigin.split(' ').map(parseFloat);
+        const [ox,oy]=origin.split(' ').map(parseFloat);
+        if(Math.abs(image.getBoundingClientRect().width/frame.clientWidth-zoom)>.01||
+           Math.abs(x-image.clientWidth*ox/100)>1||Math.abs(y-image.clientHeight*oy/100)>1)bad.push(id);
+      }
       frames.add(frame.clientWidth+'x'+frame.clientHeight);
       if(Math.abs(frame.clientWidth-frame.clientHeight*4/3)>2||style.objectFit!=='cover'||
          style.objectPosition!==((SZCityPhotos[id].press||SZCityPhotos[id]).position||'50% 50%'))bad.push(id);
