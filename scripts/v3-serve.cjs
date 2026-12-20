@@ -3,7 +3,7 @@
 const http=require('node:http'),path=require('node:path'),fs=require('node:fs');
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript',
   '.json':'application/json','.webmanifest':'application/manifest+json','.wasm':'application/wasm',
-  '.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2','.pdf':'application/pdf'};
+  '.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2','.pdf':'application/pdf'};
 function serve(folder,port=0){
   const root=fs.realpathSync(folder)+path.sep;
   if(!fs.existsSync(root+'standalone.js'))throw Error('Run this preview from a built V3 directory.');

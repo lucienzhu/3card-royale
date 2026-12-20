@@ -469,7 +469,7 @@
     if(option)choose(+option.id.slice(6));
   };
   document.addEventListener('keydown',e=>{
-    if(e.key!=='/'||e.metaKey||e.altKey||e.ctrlKey||viewer.open||finder.open||e.isComposing)return;
+    if(e.key!=='/'||e.metaKey||e.altKey||e.ctrlKey||viewer.open||finder.open||$('map-photo-view').open||e.isComposing)return;
     e.preventDefault();
     findPlace();
   });
