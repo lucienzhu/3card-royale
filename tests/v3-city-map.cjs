@@ -73,7 +73,7 @@ async function check(browser,site){
   assert.equal(new URL(page.url()).searchParams.get('map'),'spade-J');
   await page.tap('.map-photo button');
   await page.waitForSelector('#map-photo-view[open]');
-  assert.match(await page.getAttribute('#map-photo-view img','src'),/spade-J\.jpg$/);
+  assert.match(await page.getAttribute('#map-photo-view img','src'),/spade-J\.jpg(?:\?|$)/);
   assert.equal(await page.locator('#map-photo-view figcaption a').count(),2);
   await page.tap('#map-photo-exit');
   assert.ok(await page.isVisible('#city-map'));
@@ -95,6 +95,25 @@ async function check(browser,site){
   await page.waitForSelector('#viewer',{state:'hidden'});
   await open('lang=zh-CN&map=all');
   await page.waitForSelector('#map-base .map-major',{state:'attached'});
+  for(const [query,key,title] of [['美人鱼洞','diamond-J','杨梅坑'],['Poly Theatre','club-10','深圳保利剧院']]){
+    await page.tap('#map-find');
+    await page.fill('#place-input',query);
+    await page.keyboard.press('Enter');
+    assert.equal(await page.textContent('#map-selection h3'),title);
+    assert.equal(new URL(page.url()).searchParams.get('map'),key);
+    assert.match(await page.textContent('#map-selection p'),key==='diamond-J'?/杨梅坑.*鹿嘴山庄/:/深圳保利剧院/);
+    await page.tap('.map-photo button');
+    assert.match(await page.textContent('#map-photo-title'),key==='diamond-J'?/鹿嘴山庄.*美人鱼洞/:/保利剧院正门/);
+    await page.tap('#map-photo-exit');
+    await page.tap('#map-all');
+  }
+  await page.locator('#map-list [data-place="51"]').tap();
+  assert.match(await page.textContent('.map-reference'),/白鹭坡书吧/);
+  assert.equal(await page.isVisible('.map-photo img'),false);
+  await page.tap('.map-alternate summary');
+  assert.match(await page.getAttribute('.map-photo img','alt'),/日出剧场/);
+  assert.ok(await page.isVisible('.map-photo img'));
+  await page.tap('#map-all');
   const report=await page.evaluate(async()=>{
     const ids=[...document.querySelectorAll('#map-list button')].map(b=>+b.dataset.place);
     const routes=new Set(),bad=[],images=new Set();
@@ -105,16 +124,14 @@ async function check(browser,site){
       const active=document.querySelector('#map-pins [aria-current]:not([hidden])');
       const link=document.querySelector('#map-selection a');
       const image=document.querySelector('.map-photo img');
-      if(id===34){
-        if(!document.querySelector('.map-photo a[href^="https://www.szpsq.gov.cn/"]'))bad.push(id);
-      }else{
-        await image.decode();
-        const key=new URL(location.href).searchParams.get('map');
-        if(!image.src.includes('/photos/'+key+'.')||!image.naturalWidth||
-          !document.querySelector('.map-photo figcaption a[href^="https://commons.wikimedia.org/wiki/File:"]')||
-          !document.querySelector('.map-photo figcaption a[href^="https://creativecommons.org/"]'))bad.push(id);
-        images.add(image.src);
-      }
+      await image.decode();
+      const key=new URL(location.href).searchParams.get('map');
+      const [source,license]=document.querySelectorAll('.map-photo figcaption a');
+      const credits=id===48?
+        source.href==='https://unsplash.com/photos/zY3FLmjA6Tg'&&license.href==='https://unsplash.com/license':
+        source.href.startsWith('https://commons.wikimedia.org/wiki/File:')&&license.href.startsWith('https://creativecommons.org/');
+      if(!image.src.includes('/photos/'+key+'.')||!image.naturalWidth||!credits)bad.push(id);
+      images.add(image.src);
       const url=new URL(link.href),p=SZCityPlaces[id],to=url.searchParams.get('to');
       routes.add(to);
       if(!active?.matches('.pin-card')||active.title!==SZLandmarks[id].zh||
@@ -126,7 +143,7 @@ async function check(browser,site){
     }
     return [ids.length,routes.size,images.size,bad];
   });
-  assert.deepEqual(report,[52,52,51,[]]);
+  assert.deepEqual(report,[52,52,52,[]]);
   for(const lang of ['en','ja','es','ko']){
     await page.setViewportSize({width:320,height:568});
     await open('lang='+lang+'&map=club-Q');
@@ -145,7 +162,7 @@ async function check(browser,site){
   assert.match(route.searchParams.get('to'),/P7/);
   await normal.close();
   assert.deepEqual(issues,[]);
-  console.log(browser.browserType().name(),'52 pins and destinations, 51 local photos and 1 official gallery link, gestures, search, history, 14 layouts and five languages passed.');
+  console.log(browser.browserType().name(),'52 pins, destinations and local photos, credits, scene search, gestures, history, 14 layouts and five languages passed.');
 }
 (async()=>{
   const server=live?null:serve(path.resolve(__dirname,'..'));

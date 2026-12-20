@@ -310,8 +310,8 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
     },
     {
       rank:'J', zh:'杨梅坑', en:'Yangmeikeng', area:'大鹏新区', district:'Dapeng',
-      note:"鹿嘴山庄下，岩壁底部被海浪掏出一道深洞，潮水直抵洞口。",
-      detail:"At Luzui, waves reach into a sea cave at the foot of the cliffs.",
+      note:"鹿嘴山庄下的美人鱼洞藏在崖壁间，海浪绕过洞前的礁石，涌入洞口。",
+      detail:"Below Luzui Resort, waves curl around the rocks at the mouth of Mermaid Cave.",
       art:
         beach('M0 223L19 222 36 230 56 233 78 247 108 251 131 269 161 275 213 278 300 281','mist')+
         beach('M0 254L36 257 57 269 74 270 98 281H300','side')+

@@ -1,9 +1,13 @@
 // The card gallery owns history and search. The map only loads local shapes
-// and place data. Only a deliberate directions link opens a route provider.
+// and place data. Directions and photo sources open only on request.
 window.SZCityMap=function(options){
   'use strict';
   const {places,findPlace,lens,onSelect,onView,onClose}=options;
   const {t,face,card,icon}=V3;
+  // On Pages the metadata URL is content-versioned. Reuse that revision so
+  // a reassigned face cannot keep showing its previous photograph in WebViews.
+  const photoScript=document.querySelector('script[src*="city-photos.js"]');
+  const photoVersion=photoScript?new URL(photoScript.src).search:'';
   const $=id=>document.getElementById(id);
   const dialog=$('city-map'),view=$('map-viewport'),base=$('map-base');
   const list=$('map-list'),selection=$('map-selection'),pins=$('map-pins');
@@ -234,40 +238,58 @@ window.SZCityMap=function(options){
     if(!photo)return;
     const figure=document.createElement('figure');
     figure.className='map-photo';
-    selection.append(figure);
+    const label=photo.caption?t(...photo.caption):name(place);
+    // Where an exact view is available only on the original site, identify
+    // it first. Never present a nearby attraction as the scene on the card.
+    let parent=selection;
+    if(photo.reference){
+      const ref=photo.reference;
+      const link=photoLink(ref.url,t('牌面取景','Card scene')+' · '+t(...ref.scene));
+      link.className='text-link map-reference';
+      link.insertAdjacentHTML('beforeend',icon('upRight'));
+      selection.append(link);
+      if(ref.alternate){
+        parent=document.createElement('details');
+        parent.className='map-alternate';
+        const summary=document.createElement('summary');
+        summary.textContent=t('另一个视角','Another view')+' · '+label;
+        parent.append(summary);
+        selection.append(parent);
+      }
+    }
+    parent.append(figure);
     function fallback(url,label){
       const link=photoLink(url,label);
       link.className='text-link';
       link.insertAdjacentHTML('beforeend',icon('upRight'));
       figure.replaceChildren(link);
     }
-    if(photo.external){
-      fallback(photo.external,t('在坪山区政府网站查看实景','Photo on the Pingshan district website'));
-      return;
-    }
-    const source='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(photo.title.replaceAll(' ','_'));
+    const unsplash=photo.unsplash;
+    const source=unsplash?'https://unsplash.com/photos/'+unsplash:
+      'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(photo.title.replaceAll(' ','_'));
     const [,type,version]=photo.license.split(' ');
-    const license='https://creativecommons.org/'+(type?'licenses/'+type.toLowerCase()+'/'+version+'/':'publicdomain/zero/1.0/');
+    const license=unsplash?'https://unsplash.com/license':
+      'https://creativecommons.org/'+(type?'licenses/'+type.toLowerCase()+'/'+version+'/':'publicdomain/zero/1.0/');
     const caption=document.createElement('figcaption');
     const credit=photoLink(source,photo.author);
-    credit.title=photo.title+' · Wikimedia Commons';
+    credit.title=photo.title+' · '+(unsplash?'Unsplash':'Wikimedia Commons');
     caption.append(credit,' · ',photoLink(license,photo.license));
-    const label=photo.caption?t(...photo.caption):name(place);
     // Name the precise viewpoint when it differs from the card (e.g. the
     // Geopark Museum at the foot of Mount Qiniang).
-    if(photo.caption){
+    if(photo.caption&&!photo.reference?.alternate){
       const scene=document.createElement('span');
       scene.textContent=label;
       caption.prepend(scene);
     }
     const button=document.createElement('button');
+    if(photo.aspect)button.style.aspectRatio=photo.aspect;
     button.setAttribute('aria-label',t('放大实景照片','Enlarge photo')+' · '+label);
     button.setAttribute('aria-haspopup','dialog');
     const img=new Image();
     img.alt=label;
-    img.style.objectPosition='50% '+(photo.focus??50)+'%';
+    img.style.objectPosition=(photo.focusX??50)+'% '+(photo.focus??50)+'%';
     img.onerror=()=>fallback(source,t('前往来源网站查看实景','View photo at source'));
-    img.src=V3.media+'photos/'+place.key+'.'+(photo.ext||'jpg');
+    img.src=V3.media+'photos/'+place.key+'.'+(photo.ext||'jpg')+photoVersion;
     button.append(img);
     button.insertAdjacentHTML('beforeend',draw('M4 10V4h6m4 0h6v6m0 4v6h-6M4 14v6h6'));
     button.onclick=()=>{
@@ -285,7 +307,7 @@ window.SZCityMap=function(options){
       items=points.filter(q=>q!==p).sort((a,b)=>distance(p,a)-distance(p,b)).slice(0,5);
       selection.innerHTML='<div class="map-place"><button class="map-print">'+card(p.id)+'</button>'+
         '<div><small>'+area(p)+'</small><h3 tabindex="-1">'+name(p)+'</h3>'+
-        '<p>'+t('导航至','Destination')+' · '+t(d.zh,d.en)+'</p></div></div>'+
+        '<p>'+(d.approach?t(...d.approach):t('导航至','Destination')+' · '+t(d.zh,d.en))+'</p></div></div>'+
         '<div class="map-actions"><button class="btn">'+t('查看牌面','View card')+'</button>'+
         '<a class="btn primary" target="_blank" rel="noopener noreferrer">'+directions+routeLabel+'</a></div>';
       selection.querySelector('.map-print').setAttribute('aria-label',t('查看牌面','View card')+' · '+name(p));
