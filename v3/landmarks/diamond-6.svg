@@ -21,6 +21,7 @@
 <rect y="281" width="300" height="59" fill="url(#fade)"/>
 </mask>
 </defs>
+<defs><linearGradient id="blush" x1="0" x2=".14" y1="0" y2="1"><stop stop-color="#da7e8b"/><stop offset=".46" stop-color="#d8949b"/><stop offset="1" stop-color="#d4c8c2"/></linearGradient><linearGradient id="flankRose" x1="0" x2="1" y1=".2" y2=".4"><stop stop-color="#e3c6bf"/><stop offset=".6" stop-color="#d7838d"/><stop offset="1" stop-color="#ce999b"/></linearGradient></defs>
 <g id="profile" stroke-linejoin="round" stroke-linecap="round">
 <path d="M0 232L22 230 39 218 76 205 110 207 130 202 150 193 174 190 193 183 213 184 238 171 253 154 276 143 300 142 V281H0Z" fill="url(#mist)"/>
 <path d="M0 246L28 242 50 230 92 219 157 214Q211 198 241 185L261 173 288 167 300 169 V281H0Z" fill="url(#side)"/>
@@ -60,6 +61,7 @@
 <path d="M-34 0Q-32-9-20-8Q-17-20-2-16Q-12-9-8 0Z" fill="url(#paper)"/>
 </g>
 <path d="M0 244L86 249V275H0Z" fill="url(#glass)"/>
+<path fill="#d8d5cf" d="M221 250Q227 241 237 242Q243 237 248 240Q253 235 261 238Q270 234 276 239Q284 237 294 246V251Z"/><g transform="translate(252.3 239.8) rotate(-9) scale(0.96)" opacity="0.91"><path fill="url(#flankRose)" opacity="0.89" d="M-7 .7Q-6-1.4-4-1Q-3.1-2.35-1.9-1.7Q.4-3.5 1-1.85Q2.45-2.05 2.8-.95Q4.6-1.1 5.55 .8L.8 2.1Z"/><path fill="#b9475e" opacity="0.58" d="M-4.6-.4Q-3.2-.85-2.1.04Q-1.6-1.42 .26-1.5L1-.8Q2-1.11 2.25-.6L-.58 .82Z"/><path fill="#de8593" opacity="0.8" d="M3.7-.1Q5-1.53 6.43-.79Q5.6 .3 3.7-.1Z"/></g><g transform="translate(253.6 239.4) rotate(19) scale(0.87)" opacity="1"><path fill="#de8593" d="M-.1 .42Q-1.58-1.31 .4-2.97Q1.39-.87-.1 .42Z"/><path fill="#b9475e" d="M.03 .3Q.36-1.22 2.45-1.29Q2.06 .5 .03 .3Z"/><path fill="#bf4962" d="M-.22 .51Q-1.95 .54-2.61-1.29Q-.35-1.1-.22 .51Z"/><path fill="#fff7e5" d="M-.39-.43L.16-.26 .02 .23Z"/></g><g transform="translate(264.5 238.2) rotate(7) scale(0.61)" opacity="0.86"><path fill="url(#blush)" d="M-5 1Q-4.35-1.3-2.5-.47Q-2.5-2 .4-1.53Q1.1-2.39 2.5-2.1Q2.6-1.35 4.5-.86L5 2Z"/><path fill="#b9475e" opacity="0.7" d="M-3.83-.34Q-3.07-1.77-1.67-1.14Q-2.77-.08-3.83-.34ZM.38-.95Q1.56-2.9 2.9-2.04L2-.43Z"/></g><path fill="#c9c6bf" d="M228 249Q232 241 243 244Q251 239 260 242Q267 237 276 242Q282 240 296 248Z"/><path fill="#eae8e1" d="M221 247L294 243V246L221 250Z"/>
 <path d="M0 267Q64 252 128 252T300 246 V281H0Z" fill="url(#paper)"/>
 <g transform="translate(88 259) scale(0.87)">
 <path d="M-7-66C-24-68-27-92-19-111L-17-91-19-94-13-80-18-83-4-71Z" fill="url(#shade)"/>

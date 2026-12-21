@@ -1,0 +1,82 @@
+'use strict';
+
+// The hedge, wall and terrace silhouettes share the perspective of each street.
+module.exports=({path,mist,half,cold,bloom,tip})=>({
+  // Low curved kerb under the two trees, clear of the bell plinth.
+  streetBell:
+    path('M245 281Q247 275 254 275Q256 272 260 273Q266 267 271 272Q278 270 280 274Q286 273 289 279V281Z',half)+
+    path('M249 278Q255 272 258 276Q267 269 271 274Q276 272 282 278Z',mist)+
+    bloom(266,273,.88,-7,2)+tip(273,273.4,.85,17,1)+
+    path('M247 280Q249 276 255 277Q258 274 262 276Q264 272 268 275Q272 273 275 276Q280 274 285 278Z',cold)+
+    path('M242 280Q269 278 290 275V281H242Z',mist)+
+    path('M258 281L290 277V281Z',half),
+
+  // A narrow timber box straddles two bays of the upper balustrade.
+  streetGankeng:
+    path('M72 248Q69 243 76 242Q78 237 84 240Q88 234 94 238Q99 236 101 240Q107 238 108 244L104 248Z',half)+
+    path('M73 244Q78 240 84 243Q85 239 91 241Q97 238 102 244Z',mist)+
+    bloom(89.3,239.8,1,-12,3)+bloom(99,241,.5,19,1,.81)+
+    path('M75 246Q80 241 85 243Q87 240 90 242Q93 240 96 243Q101 242 102 246Z',cold)+
+    path('M76 244H103L102 249H77Z',half)+path('M75 244H104V245H75Z',mist)+
+    path('M80 241Q77 246 72 248Q76 248 77 252Q80 251 80 246L84 245Z',cold)+tip(76,247,.96,-42),
+
+  // The sloping parapet masks the lower stems, leaving the posters legible.
+  streetDafen:
+    path('M28 241Q32 235 38 236Q40 230 48 232Q53 228 57 233Q64 229 69 235Q76 232 83 240L85 247L27 242Z',half)+
+    path('M29 240Q39 235 43 238Q50 231 55 236Q62 231 69 238Q75 235 82 242Z',mist)+
+    bloom(52,234.6,.94,6,2)+bloom(63,235.6,.61,9,0,.8)+tip(45,235,.77,-27)+
+    path('M34 242Q37 236 45 238Q50 234 54 237Q61 234 63 238Q70 236 74 242L75 245Z',cold),
+
+  // One branch curls over the near side of the receding courtyard wall.
+  streetNantou:
+    path('M242 179Q247 172 253 172Q254 165 261 167Q264 161 270 164Q277 158 283 162Q287 164 284 169Q279 169 278 174Q272 172 268 177Q264 175 260 179Q255 178 250 183Z',half)+
+    path('M247 176Q257 168 263 171Q269 165 275 166Q269 169 263 174L252 179Z',mist)+
+    path('M258 173Q249 176 251 183L248 192L253 187Q257 183 255 178L263 175ZM272 169Q270 174 276 179Q276 173 272 169Z',cold)+
+    bloom(264.2,169.8,.92,-21,2)+tip(271,166.7,1.01,12)+bloom(254,177,.57,-29,3)+
+    path('M257 176Q258 170 263 172Q266 169 271 170Q269 175 264 174Q259 179 257 176ZM253 181Q248 183 247 178Q252 178 253 181Z',cold),
+
+  // A woody spray rises behind the left stone base, outside the archway.
+  streetDapeng:
+    path('M32 257L34 242L29 233L36 240L39 227L38 240L49 234L40 244L36 257Z',cold)+
+    path('M35 249Q29 250 25 244Q18 244 19 237Q24 236 25 230Q31 225 36 229Q43 219 48 225Q56 222 57 228Q61 230 58 234Q51 231 49 237Q42 235 43 240Q45 245 35 249Z',half)+
+    path('M24 239Q25 231 33 233Q39 225 46 228Q44 232 38 232Q35 239 29 236Z',mist)+
+    bloom(44,227.7,1.02,-13,3)+tip(51,228,.86,16,1)+bloom(30.2,234,.58,-20,2)+
+    path('M35 241L42 229L39 238Q44 234 50 236Q46 242 39 240L36 246ZM36 244Q27 246 26 239Q31 238 36 244Z',cold),
+
+  // Against the long Hakka wall, a low terracotta pot casts a small foot shadow.
+  streetDawan:
+    path('M198 280L222 278L233 281H198Z',half)+
+    path('M200 266H222L219 280H203Z',cold)+path('M200 266H215L213 280H203Z',half)+
+    path('M201 268H215L214 269H201Z',mist)+
+    path('M209 267Q216 252 209 241L216 250L224 240L217 255L226 251L216 258L212 267Z',cold)+
+    path('M214 257Q204 257 204 250Q197 245 204 240Q208 237 215 240Q220 233 227 236Q231 233 235 238Q242 240 238 247Q236 251 230 249Q229 255 222 252Q218 258 214 257Z',half)+
+    path('M202 246Q207 239 214 243Q219 236 228 238L221 243Q214 245 209 250Z',mist)+
+    bloom(225,238.8,1.08,-5,2)+bloom(207.2,244.6,.57,-31,3)+tip(233,240.9,.88,44)+
+    path('M214 257Q217 247 226 244Q225 249 219 252Q226 248 233 251Q225 256 219 253L215 259ZM215 253Q208 252 207 247Q212 246 215 253Z',cold)+
+    path('M198 265H224V268H198Z',cold)+path('M198 265H216V268H198Z',half),
+
+  // Recessed bed in the shaded gap between the trees and the factory corner.
+  streetLoft:
+    path('M13 281L16 270Q23 266 27 269Q29 261 35 264Q39 256 46 260Q52 255 57 261Q67 260 67 269L76 277V281Z',half)+
+    path('M20 274Q26 267 33 270Q38 261 47 264Q51 258 58 266Q65 264 69 274Z',mist)+
+    bloom(45,262.2,1,-7,2)+bloom(55.4,263,.66,8,1)+tip(36.5,265.2,.95,-25,1)+
+    path('M21 276Q27 270 33 272Q39 265 42 267Q44 262 49 265Q55 263 59 269Q63 267 70 275L64 280Z',cold)+
+    path('M16 276L66 273L65 281H16Z',half)+path('M16 275L67 272V274L16 277Z',mist),
+
+  // A shallow box tucked into the sill below the three circular windows.
+  streetValley:
+    path('M239 230Q238 225 244 226Q248 222 252 225Q254 219 259 221Q266 217 269 224Q277 221 279 229V233H239Z',half)+
+    bloom(261,223.3,.99,5,3)+bloom(248,226.4,.52,-7,1,.8)+tip(268.5,224,.94,29,1)+
+    path('M239 231Q245 227 251 229Q256 224 261 226Q266 222 270 227Q278 225 280 231Z',cold)+
+    path('M239 229H280V232H239Z',mist)+path('M266 229H280V232H266Z',half),
+
+  // A strip of quayside behind the bow ends at the pool's waterline.
+  streetMinghua:
+    path('M260 275L275 264L300 261V281H260Z',cold)+
+    path('M265 269Q270 259 276 261Q278 255 283 256Q285 249 291 251Q295 247 300 249V271H265Z',half)+
+    path('M274 265Q277 258 284 260Q288 253 295 256L300 254V268Z',mist)+
+    bloom(288.5,256,.91,-22,2)+bloom(297,253.4,.49,-9,1,.8)+tip(281,259,.75,-40,1)+
+    path('M272 269Q280 262 285 262Q288 256 292 259Q296 256 300 258V269Z',cold)+
+    path('M269 269L300 265V274H269Z',half)+path('M268 267L300 263V265L268 269Z',mist)+
+    path('M263 275H300V278H263Z',mist)
+});

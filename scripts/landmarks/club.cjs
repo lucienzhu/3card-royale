@@ -152,6 +152,7 @@ module.exports = ({flowers, path, rect, group, repeat, line, circle}) => {
           path('M145 205Q239 203 266 237Q217 219 158 219Z','mist'))+
         line(cocoon,'side',1.35)+
         path('M0 281V269Q15 259 53 266T100 266Q130 262 164 267T222 266Q257 259 300 268V281Z','side')+
+        flowers('cultureCocoon')+
         trees([11,266,8],[30,269,7],[51,268,6],[85,268,7],[114,272,5],[157,268,6],[197,271,6],[241,267,8],[258,270,6],[292,265,9])
     },
     {
@@ -174,7 +175,8 @@ module.exports = ({flowers, path, rect, group, repeat, line, circle}) => {
         line('M0 211L35 139L110 184L180 139L230 195L273 161L300 201','edge',1.3)+
         line('M22 255L101 232L166 264L240 226L300 239','edge',3)+
         line('M68 260L100 239L161 270M20 266L101 237L166 270L248 229','light',1.9)+
-        rect(0,275,300,6,'mist')+trees([7,239,17],[25,243,15],[51,259,12],[252,254,14],[281,241,20],[299,246,10])
+        rect(0,275,300,6,'mist')+flowers('culturePrisms')+
+        trees([7,239,17],[25,243,15],[51,259,12],[252,254,14],[281,241,20],[299,246,10])
     },
     {
       face:'club-4', zh:'何香凝美术馆', en:'He Xiangning Art Museum', area:'南山', district:'Nanshan',
@@ -230,6 +232,7 @@ module.exports = ({flowers, path, rect, group, repeat, line, circle}) => {
         line('M129 178V219M136 178V198M129 231H138','paper',2.3)+
         line('M142 245H191','edge',1.6)+
         band(52,255,46,17,5,'shade')+rect(50,253,50,2,'paper')+
+        flowers('culturePlaza')+
         treads(259,262,41,6)+rect(29,273,246,8,'side')+rect(27,273,251,3,'light')+
         trees([6,252,11],[19,260,8],[34,267,6])
     },
@@ -262,6 +265,7 @@ module.exports = ({flowers, path, rect, group, repeat, line, circle}) => {
         path('M0 168L115 225L37 234L30 281H0Z','side')+
         path('M0 168L115 225L0 207Z','paper')+
         line('M0 168L115 225L37 234','edge',1.65)+
+        flowers('cultureConcert')+
         path('M37 281L274 264H300V281Z','paper')+
         line('M37 281L274 264H300M110 281L274 270H300','edge',1.25)
     },
@@ -330,6 +334,7 @@ module.exports = ({flowers, path, rect, group, repeat, line, circle}) => {
           repeat(13,i=>drumRoof(154+i*5.35+i*i*.082,30+i*1.13+i*i*.138,4)))+
         trees([12,245,25],[40,225,28],[67,228,17],[75,267,14],[95,275,6],
           [194,263,12],[211,239,18],[230,229,27],[256,237,22],[285,266,15])+
+        flowers('cultureDrum')+
         path('M0 281V261Q30 253 58 261T103 281ZM160 281Q193 261 230 267T300 263V281Z','side')
     },
     {
@@ -397,6 +402,7 @@ module.exports = ({flowers, path, rect, group, repeat, line, circle}) => {
         path('M59 219H241L228 231H72Z','shade')+
         rect(59,215,182,6,'paper')+
         line(repeat(10,i=>'M'+(76+i*16)+' 226h4'),'light',1.6)+
+        flowers('culturePoly')+
         treads(0,275,300,2)
     },
     {
@@ -429,6 +435,7 @@ module.exports = ({flowers, path, rect, group, repeat, line, circle}) => {
         path('M158 245L188 255V269L158 258Z','mist')+
         line('M158 245L188 255V269M170 249L182 241V251','edge',1.3)+
         path('M0 240L43 232L80 238L121 241L150 255L169 263L188 276L195 271L206 270L221 260L237 242L259 244L300 261V281H0Z','side')+
+        flowers('cultureRidge')+
         path('M0 253L32 244L83 247L132 262L149 281H0ZM219 281L245 251L259 259L300 268V281Z','mist')+
         path('M0 265L28 255L43 254L29 261L49 258L79 268L106 272L113 281H0ZM222 281L245 271L253 273L275 267L300 268V281Z','side')+
         line('M0 243L19 249L46 235L77 232L120 244L148 251L149 259L131 264M217 229L264 233L300 249','paper',2.2)+
@@ -453,6 +460,7 @@ module.exports = ({flowers, path, rect, group, repeat, line, circle}) => {
           path('M40 272Q73 244 113 249L104 277H40Z','flank')+
           band(51,253,51,25,7,'glass','edge',1.5)+
           repeat(13,i=>line(`M34 ${224+i*5}Q118 ${153+i*8} 241 ${147+i*10}`,'paper',1,'opacity=".46"'))+
+          flowers('cultureTerrace')+
           path('M29 238C67 215 187 162 212 189C178 174 66 223 29 243ZM28 248C74 224 195 181 221 205C193 190 74 230 28 254ZM26 259C86 234 222 191 246 221C214 204 92 240 27 267Z','paper')+
           line('M41 216Q147 126 193 155M35 245C66 228 185 173 211 191M33 257C70 237 190 194 223 207M34 268C97 246 221 209 244 222','light',1.65))+
         line(sphere,'side',1.2)+

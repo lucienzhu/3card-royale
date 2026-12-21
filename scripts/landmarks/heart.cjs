@@ -169,6 +169,7 @@ module.exports = ({flowers,path,rect,circle,ellipse,group,repeat,line}) => {
         path('M124 190L213 175V226L124 235Z','mist')+
         repeat(3,i=>at(24-i*6,261+i*5,band(0,0,102+i*6)))+
         crown(28,279,18)+crown(254,281,31)+crown(277,281,16)+
+        flowers('streetBell')+
         // Return wall, polished soffit and recessed tablets.
         path('M91 280L98 159L178 112L246 155L252 269L240 275H207L206 162L171 145L137 162L134 273L124 281Z','shade')+
         path('M91 276L98 159L178 112V124L129 149L124 281Z','side')+
@@ -208,6 +209,7 @@ module.exports = ({flowers,path,rect,circle,ellipse,group,repeat,line}) => {
         row(6,20,228,21,group('scale(.72)',lantern(0,0)+ellipse(0,7,3.5,5,'shade')))+
         at(11,243,balustrade(137,28))+row(7,10,242,22,rect(0,0,3,9,'shade'))+
         band(8,252,142)+row(5,19,253,25,group('scale(.76)',lantern(0,0)))+
+        flowers('streetGankeng')+
         roof(3,213,152,13,10)+
         rect(151,225,34,56,'glass')+path('M150 281L159 250H168L181 281Z','shade')+
         repeat(7,i=>rect(158-i*1.4,254+i*4,12+2.9*i,1.6,'paper'))+
@@ -249,6 +251,7 @@ module.exports = ({flowers,path,rect,circle,ellipse,group,repeat,line}) => {
           repeat(4,i=>rect(106,12+i*3,14,1,'paper'))+
           line('M183 18H218M183 22H209M224 12L235 18L224 24','edge',2.5))+
         rect(16,253,251,28,'shade')+row(16,18,258,16,pane(14,23,'glass'))+
+        flowers('streetDafen')+
         path('M8 236L293 267V281H207L8 258Z','mist')+
         line('M8 236L293 267','light',5)+line('M8 258L207 280','side',2)+
         crown(256,278,21)+crown(280,281,14)
@@ -310,6 +313,7 @@ module.exports = ({flowers,path,rect,circle,ellipse,group,repeat,line}) => {
           path('M77 177L99 143L111 153L191 153V177Z','side')+
           repeat(4,i=>line('M'+(99+4*i)+' 153l-15 22','paper',2))+
           line('M80 176L100 145M78 177H108','edge',2.8))+
+        flowers('streetNantou')+
         // Ridge crest, cloud-shaped brackets and the 公生明 panel (right to left).
         mirror(path('M125 157L123 146L134 149L137 144Q138 150 145 149H150V157Z','shade')+
           path('M116 179Q101 187 95 175Q92 172 92 177Q98 190 116 190Z','glass')+
@@ -360,6 +364,7 @@ module.exports = ({flowers,path,rect,circle,ellipse,group,repeat,line}) => {
         mirror(path('M0 164L29 181V277L16 281H0Z','glass')+
           repeat(11,i=>line('M0 '+(168+i*10)+'L29 '+(185+i*8.5),'paper',1.6))+
           rect(25,257,35,24,'shade')+rect(27,259,31,19,'glass')+band(23,277,39))+
+        flowers('streetDapeng')+
         gateTunnel(150,249,24)+
         path('M140 281V249A11 15 0 0 1 162 249V281Z','paper')+
         repeat(4,i=>rect(137-i*2,266+i*4,28+i*4,2,'shade'))+
@@ -383,6 +388,7 @@ module.exports = ({flowers,path,rect,circle,ellipse,group,repeat,line}) => {
           at(x,250-x*.31,rect(0,-w,w,w,'shade')+rect(-1,-w-1,w+2,2,'paper')+
             path('M0 0h'+w+'l-2 4H0Z','side'))).join('')+
         rect(48,255,10,26,'side')+rect(51,259,5,22,'shade')+band(47,254,12)+
+        flowers('streetDawan')+
         // Double roof above the recessed gateway, left of the long wall.
         group('translate(6 45) scale(.85 .84)',rect(76,199,42,82,'side')+rect(78,204,35,77,'paper')+
         roof(70,176,53,18,10)+roof(66,191,60,16,10)+band(75,211,42)+
@@ -423,6 +429,7 @@ module.exports = ({flowers,path,rect,circle,ellipse,group,repeat,line}) => {
           'M0 0H6V3H4V5H2V7H0V10H6M10 0V10M10 5H16M16 0V10M26 0H20V10H26M20 5H25M30 10V0L36 10V0',
           'shade',2.2,'stroke-linecap="square"'))+
         rect(90,276,204,5,'side')+row(4,107,273,51,rect(0,0,5,4,'shade'))+
+        flowers('streetLoft')+
         crown(12,281,9)+crown(73,281,12)
     },
     {
@@ -444,6 +451,7 @@ module.exports = ({flowers,path,rect,circle,ellipse,group,repeat,line}) => {
         row(3,246,210,12,circle(0,0,4,'shade')+circle(1,0,3,'glass'))+
         rect(237,233,45,48,'paper')+band(234,234,51)+
         row(3,241,239,14,pane(10,42,'side'))+
+        flowers('streetValley')+
         // Sign letters and flags descend gently toward the right.
         repeat(3,i=>at(78+58*i,152+i*5,
           rect(-2,14,5,86-i*5,'shade')+rect(-.6,14,1.4,82-i*5,'light')+
@@ -520,6 +528,7 @@ module.exports = ({flowers,path,rect,circle,ellipse,group,repeat,line}) => {
         background([[8,169,22],[55,168,33],[93,178,23],[126,161,29],[196,178,32],[235,175,16],[258,150,24]])+
         path('M0 187Q32 180 90 204V254H20Z','glass')+
         line('M0 187Q32 180 90 204','paper',3)+
+        flowers('streetMinghua')+
         // Paired stacks on the stepped hotel decks, facing a broad curved bow.
         line('M191 156V189M160 164L191 157L228 171','edge',1.7)+
         row(2,178,163,16,rect(0,0,10,28,'glass')+rect(0,0,3,28,'paper')+band(-1,0,12))+

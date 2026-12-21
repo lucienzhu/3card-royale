@@ -22,6 +22,7 @@
 <rect y="281" width="300" height="59" fill="url(#fade)"/>
 </mask>
 </defs>
+<defs><linearGradient id="blush" x1="0" x2=".14" y1="0" y2="1"><stop stop-color="#da7e8b"/><stop offset=".46" stop-color="#d8949b"/><stop offset="1" stop-color="#d4c8c2"/></linearGradient><linearGradient id="flankRose" x1="0" x2="1" y1=".2" y2=".4"><stop stop-color="#e3c6bf"/><stop offset=".6" stop-color="#d7838d"/><stop offset="1" stop-color="#ce999b"/></linearGradient></defs>
 <g id="profile" stroke-linejoin="round" stroke-linecap="round">
 <rect x="0" y="219" width="24" height="62" fill="url(#mist)"/>
 <rect x="21" y="219" width="3" height="62" fill="url(#side)"/>
@@ -84,6 +85,7 @@
 </g>
 <path d="M18 268C-1 228 56 207 150 207S301 228 282 268H242C237 237 195 220 150 220S63 237 58 268Z" fill="none" stroke="#cac8c2" stroke-width="1.35"/>
 <path d="M0 281V269Q15 259 53 266T100 266Q130 262 164 267T222 266Q257 259 300 268V281Z" fill="url(#side)"/>
+<path fill="#d8d5cf" d="M188 279Q194 273 202 275Q207 269 212 271Q216 267 221 270Q227 266 231 270Q240 268 248 273L252 278Z"/><path fill="#eae8e1" d="M202 275Q206 270 214 272Q218 268 223 271Q231 268 235 272L226 275Z"/><g transform="translate(216 272.1) rotate(-6) scale(0.85)" opacity="0.91"><path fill="url(#flankRose)" opacity="0.89" d="M-7 .7Q-6-1.4-4-1Q-3.1-2.35-1.9-1.7Q.4-3.5 1-1.85Q2.45-2.05 2.8-.95Q4.6-1.1 5.55 .8L.8 2.1Z"/><path fill="#b9475e" opacity="0.58" d="M-4.6-.4Q-3.2-.85-2.1.04Q-1.6-1.42 .26-1.5L1-.8Q2-1.11 2.25-.6L-.58 .82Z"/><path fill="#de8593" opacity="0.8" d="M3.7-.1Q5-1.53 6.43-.79Q5.6 .3 3.7-.1Z"/></g><g transform="translate(225.7 271) rotate(5) scale(0.55)" opacity="0.76"><path fill="url(#blush)" d="M-5 1Q-4.35-1.3-2.5-.47Q-2.5-2 .4-1.53Q1.1-2.39 2.5-2.1Q2.6-1.35 4.5-.86L5 2Z"/><path fill="#b9475e" opacity="0.7" d="M-3.83-.34Q-3.07-1.77-1.67-1.14Q-2.77-.08-3.83-.34ZM.38-.95Q1.56-2.9 2.9-2.04L2-.43Z"/></g><path fill="#c9c6bf" d="M190 279Q199 274 209 276Q212 272 218 274Q224 271 230 273Q242 269 254 279Z"/><path fill="#eae8e1" d="M181 279Q207 275 252 276L255 278L181 280Z"/>
 <g transform="translate(11 266) scale(0.8)">
 <path d="M-10 0Q-12 -6 -5 -7Q-2 -13 4 -9Q10 -9 10 -3Q14 2 8 6Q5 9 0 7Q-7 10 -8 5Q-13 4 -10 0Z" fill="url(#mist)"/>
 <path d="M-9 5Q7 6 8 -8Q11 -6 10 -3Q14 2 8 6Q4 9 0 7Q-6 9 -9 5Z" fill="url(#side)"/>

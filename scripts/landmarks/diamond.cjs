@@ -144,6 +144,7 @@ module.exports=({flowers,path,rect,line,circle,ellipse,group,repeat})=>{
         rect(0,218,300,63,'mist')+
         repeat(10,i=>grove(31*i,230,.84+.17*(i%3)))+
         trees([6,261,1.14],[44,255,.87],[97,258,.72],[173,262,.78],[259,251,.9],[291,247,.94])+
+        flowers('parkLizhi')+
         [40,58,192,215,233,252,268].map((x,i)=>palm(x,264,.73+.08*(i%3))).join('')+
         rail(167,262,133,15,19)+rect(164,276,136,5,'side')+
         rect(89,243,88,38,'mist')+grove(131,276,.87)+rect(97,275,75,6,'side')+
@@ -198,7 +199,7 @@ module.exports=({flowers,path,rect,line,circle,ellipse,group,repeat})=>{
         line('M101 221H222L269 244M101 219L64 241','paper',1.7)+
         line('M221 206L272 231M223 207V219M246 218V231M267 228V241','edge',2.1)+
         trees([12,246,1.43],[51,229,1.16],[89,214,.91],[76,247,.74])+
-        grove(16,250,1.46)+grove(64,244,.97)+grove(295,245,1.08)+
+        grove(16,250,1.46)+grove(64,244,.97)+grove(295,245,1.08,flowers('parkHonghu'))+
         // Distinct folded leaves, with a little space between the flower heads.
         repeat(10,i=>lotusBed(i*32,245+(i%3)*5,.46))+
         repeat(8,i=>lotusBed(i*43,261+(i%3)*3,.62))+
@@ -220,6 +221,7 @@ module.exports=({flowers,path,rect,line,circle,ellipse,group,repeat})=>{
         path('M157 201Q311 197 210 215L218 211Q281 199 157 203Z','shade')+
         line('M229 211v6M239 209v6M247 206v7M265 213h22M253 232h27M228 256h33M270 266h34','side',1.5)+
         trees([35,224,.83],[68,210,.66],[94,207,.47])+
+        flowers('parkPeacock')+
         // A pair in flight, in the clear sky above the binoculars.
         shorebird(244,119,.89,-7)+shorebird(273,100,.58,10)+
         // Figure with binoculars, standing just behind the rail.
@@ -266,6 +268,7 @@ module.exports=({flowers,path,rect,line,circle,ellipse,group,repeat})=>{
         line('M142 236h51M204 238h27M89 254h35M157 267h31M23 239h53M150 251h25M96 261h31','light',2)+
         path('M0 233Q19 239 33 253L115 281H0ZM300 231Q266 244 210 281H300Z','side')+
         repeat(14,i=>circle(147+i*9,266-i*i*.17,1.8,'edge'))+
+        flowers('parkFairyLake')+
         rock(32,262,1.34)+rock(67,271,.64)+rock(99,281,.84)+grove(4,281,1.08)+
         rock(280,259,.72)+rock(255,270,.84)+rock(228,281,1.18)
     },
@@ -293,6 +296,7 @@ module.exports=({flowers,path,rect,line,circle,ellipse,group,repeat})=>{
         path('M165 200L160 218 148 229 137 252 119 259 100 281H65L95 251 134 230 146 218Z','mist')+
         path('M181 214L200 235 213 251 231 263 205 257 189 236Z','mist')+
         beach('M0 258Q51 250 96 270Q142 272 194 258L220 255 253 258 300 249','mist')+
+        flowers('parkWutong')+
         grove(16,281,.68)+grove(258,281,.62)+grove(298,281,.5)
     },
     {
@@ -315,6 +319,7 @@ module.exports=({flowers,path,rect,line,circle,ellipse,group,repeat})=>{
         path('M120 281L300 207V216L150 281Z','paper')+
         path('M185 281L300 217V221L197 281Z','shade')+
         path('M0 213L71 210V215L0 220Z','shade')+
+        flowers('parkBoardwalk')+
         line('M0 206L72 203M0 209L72 206','edge',1.5)+
         repeat(6,i=>rect(i*12,206-i*.5,1.5,10,'shade'))+
         repeat(5,i=>at(10+30*i,225+i*5,1,
@@ -359,6 +364,7 @@ module.exports=({flowers,path,rect,line,circle,ellipse,group,repeat})=>{
         blocks([[136,19,22],[156,18,27],[196,26,21],[233,21,17],[280,21,26]],248)+
         grove(104,252,.57)+grove(151,252,.66)+grove(209,252,.47)+grove(243,250,.72)+grove(284,249,.84)+
         path('M0 244L86 249V275H0Z','glass')+
+        flowers('parkDameisha')+
         beach('M0 267Q64 252 128 252T300 246')+
         // From the west, three poses are visible against the headland.
         // The left figure leans back between two long feathered wings.
@@ -407,6 +413,7 @@ module.exports=({flowers,path,rect,line,circle,ellipse,group,repeat})=>{
         path('M244 164L266 149 284 124 300 117V142L277 171 252 174Z','mist')+
         path('M254 190L300 155V281H211L233 266 255 254 251 232 261 208Z','side')+
         path('M270 196L300 172V200L283 227 287 233 258 261 266 227Z','paper')+
+        flowers('parkLookout')+
         path('M243 281L266 252 274 252 300 223V281Z','shade')+
         path('M0 269L23 265 40 270 65 266 83 271 101 270 144 281H0Z','side')+
         line('M4 210Q32 222 57 207Q75 200 102 217Q122 211 160 222Q193 212 209 215M37 221Q73 196 102 223M112 222Q143 235 171 226M155 263Q192 276 218 267M13 252Q73 233 77 243T111 248Q116 257 138 262M151 233Q178 224 191 228M238 253Q248 241 240 231','light',2.1)+
@@ -415,6 +422,7 @@ module.exports=({flowers,path,rect,line,circle,ellipse,group,repeat})=>{
     },
     {
       face:'diamond-7', zh:'西涌沙滩', en:'Xichong Beach', area:'大鹏新区', district:'Dapeng',
+      foreground:flowers('parkXichong'),
       note:"从西涌沙滩望出去，岸边的礁石伸进浅浪里，海上小岛高出远处的山影。",
       detail:"Beyond the rocks at the water’s edge, a small island rises against the distant hills off Xichong Beach.",
       art:
@@ -464,6 +472,7 @@ module.exports=({flowers,path,rect,line,circle,ellipse,group,repeat})=>{
         repeat(7,i=>line('M0 '+(254+i*4.3)+'L103 '+(254+i*3)+'L300 '+(254+i*4.3),'shade',2.1))+
         path('M230 281L260 215 300 210V281Z','side')+
         path('M246 281L273 220 283 219 260 281Z','mist')+
+        flowers('parkGeopark')+
         palm(38,255,.25)+palm(65,255,.29)+grove(0,256,.53)+grove(91,255,.25)
     }
   ];

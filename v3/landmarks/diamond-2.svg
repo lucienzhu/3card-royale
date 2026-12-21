@@ -21,6 +21,7 @@
 <rect y="281" width="300" height="59" fill="url(#fade)"/>
 </mask>
 </defs>
+<defs><linearGradient id="blush" x1="0" x2=".14" y1="0" y2="1"><stop stop-color="#da7e8b"/><stop offset=".46" stop-color="#d8949b"/><stop offset="1" stop-color="#d4c8c2"/></linearGradient><linearGradient id="flankRose" x1="0" x2="1" y1=".2" y2=".4"><stop stop-color="#e3c6bf"/><stop offset=".6" stop-color="#d7838d"/><stop offset="1" stop-color="#ce999b"/></linearGradient></defs>
 <g id="profile" stroke-linejoin="round" stroke-linecap="round">
 <rect x="54" y="133" width="19" height="64" fill="url(#mist)"/>
 <rect x="68.25" y="133" width="4.75" height="64" fill="#deddd8"/>
@@ -136,6 +137,7 @@
 <path d="M-35-48Q-43-59-25-65Q-22-81-8-76Q1-86 12-75Q17-75 21-73Q6-71 9-64Q-1-67-8-55Q-26-62-35-48Z" fill="url(#paper)"/>
 <path d="M-23-42Q-13-49-7-44Q-1-54 10-49Q22-61 36-56Q40-31 18-40L5-38Q-3-43-23-42Z" fill="url(#shade)"/>
 </g>
+<path fill="#d8d5cf" d="M19 222Q26 209 36 210Q40 204 46 205Q55 200 60 204Q64 200 72 203Q79 200 85 205Q93 203 99 210L45 220Z"/><path fill="#eae8e1" d="M37 211Q41 204 49 206Q53 201 58 205Q65 202 72 207Z"/><g transform="translate(53.5 205.8) rotate(-5) scale(0.86)" opacity="0.91"><path fill="url(#flankRose)" opacity="0.89" d="M-7 .7Q-6-1.4-4-1Q-3.1-2.35-1.9-1.7Q.4-3.5 1-1.85Q2.45-2.05 2.8-.95Q4.6-1.1 5.55 .8L.8 2.1Z"/><path fill="#b9475e" opacity="0.58" d="M-4.6-.4Q-3.2-.85-2.1.04Q-1.6-1.42 .26-1.5L1-.8Q2-1.11 2.25-.6L-.58 .82Z"/><path fill="#de8593" opacity="0.8" d="M3.7-.1Q5-1.53 6.43-.79Q5.6 .3 3.7-.1Z"/></g><g transform="translate(52.4 205.6) rotate(-18) scale(0.86)" opacity="1"><path fill="#de8593" d="M-.1 .42Q-1.58-1.31 .4-2.97Q1.39-.87-.1 .42Z"/><path fill="#b9475e" d="M.03 .3Q.36-1.22 2.45-1.29Q2.06 .5 .03 .3Z"/><path fill="#bf4962" d="M-.22 .51Q-1.95 .54-2.61-1.29Q-.35-1.1-.22 .51Z"/><path fill="#fff7e5" d="M-.39-.43L.16-.26 .02 .23Z"/></g><g transform="translate(62.9 205) rotate(-12) scale(0.46)" opacity="0.88"><path fill="url(#blush)" d="M-5 1Q-4.35-1.3-2.5-.47Q-2.5-2 .4-1.53Q1.1-2.39 2.5-2.1Q2.6-1.35 4.5-.86L5 2Z"/><path fill="#b9475e" opacity="0.7" d="M-3.83-.34Q-3.07-1.77-1.67-1.14Q-2.77-.08-3.83-.34ZM.38-.95Q1.56-2.9 2.9-2.04L2-.43Z"/></g><path fill="#c9c6bf" d="M28 222Q34 209 43 211Q48 206 56 208Q61 205 66 207Q73 205 82 210L41 223Z"/>
 <g transform="translate(244 119) rotate(-7) scale(0.89)">
 <path d="M-22-9Q-10-10-2-1Q9-17 24-15Q13-12 4 1L9 3L1 4Q-5 3-8-2Z" fill="#92938d"/>
 <path d="M-9 1L-3-1L1 0L-4 3Z" fill="url(#shade)"/>

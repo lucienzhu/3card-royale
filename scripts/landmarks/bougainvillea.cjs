@@ -121,6 +121,14 @@ beds.lotusHill =
  bloom(86,206.9,.79,-7,0,.87)+
  path('M37 214Q47 209 56 210Q62 206 67 208Q72 206 78 209Q80 207 84 209Q89 205 100 210Z',cold);
 
+const palette={path,g,put,mist,half,cold,rose,wine,lit,light,bloom,tip};
+Object.assign(beds,
+  require('./flowers-park.cjs')(palette),
+  require('./flowers-street.cjs')(palette),
+  require('./flowers-culture.cjs')(palette),
+  require('./flowers-skyline.cjs')(palette)
+);
+
 // Place each bed between its own background and foreground. Expand after
 // rounding the architecture to preserve the subpixel scales of small bracts.
 function flowers(name){

@@ -102,7 +102,7 @@ for(const [suit,key] of suits.entries()){
   if(only&&only!==key)continue;
   const cards=studies.filter(study=>study.face.startsWith(key+'-'));
   assert.equal(cards.length,13,key);
-  for(const {face,zh,en,area,district,note,detail,art} of cards){
+  for(const {face,zh,en,area,district,note,detail,art,foreground=''} of cards){
     const rank=face.slice(key.length+1);
     const r=Array.from({length:13},(_,i)=>i+2).find(n=>GK.rankLabel(n)===String(rank));
     assert.ok(r&&[zh,en,area,district,note,detail,art].every(s=>typeof s==='string'&&s.trim()),key+rank);
@@ -111,7 +111,8 @@ for(const [suit,key] of suits.entries()){
     assert.ok(!records[id]&&!artworks.has(art)&&!names.has(zh),'Duplicate '+file+' '+zh);
     assert.doesNotMatch(art,/undefined|NaN|Infinity|<image|<script|\[object /,file);
     assert.doesNotMatch(art,/\b(?:width|height|r|rx|ry)="-/,file+' has negative dimensions');
-    const drawing=planting.render(clean(elevation(art,key,rank)).replaceAll('><','>\n<'));
+    // Near-side branches belong to the observer's shore, outside the reflected skyline.
+    const drawing=planting.render(clean(elevation(art,key,rank)+foreground).replaceAll('><','>\n<'));
     write(file,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="xMidYMax meet">
 <title>${zh.replaceAll('&','&amp;')}</title>
 <defs>
