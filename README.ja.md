@@ -2,13 +2,13 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md)
 
-![3Card Royale](assets/repository-cover.svg)
+[![3Card Royale の英語版予告編を見る（60秒）](assets/trailer-cover.jpg)](https://lucienzhu.github.io/3card-royale/assets/3card-royale-trailer.mp4)
 
 **ひと組のトランプ。ふたり。3枚で、花を咲かせよう。**
 
 3Card Royale（別名 **Shenzhen Flower Cards**）は深圳生まれの2人用カードゲームです。手札と公開ダメージカードで役を作り、2からAへ。普通のトランプ52枚で遊ぶことも、ブラウザーでAIに挑むこともできます。
 
-[**プレイ ↗**](https://lucienzhu.github.io/3card-royale/?lang=ja) · [遊び方](https://lucienzhu.github.io/3card-royale/rules.html?lang=ja) · [ビジュアル](https://lucienzhu.github.io/3card-royale/design-system.html?lang=ja#identity) · [AIアリーナ](https://lucienzhu.github.io/3card-royale/arena.html?lang=ja) · [クラシック版](https://lucienzhu.github.io/3card-royale/classic/?lang=ja)
+[**プレイ ↗**](https://lucienzhu.github.io/3card-royale/?lang=ja) · [予告編（英語・60秒）](https://lucienzhu.github.io/3card-royale/assets/3card-royale-trailer.mp4) · [遊び方](https://lucienzhu.github.io/3card-royale/rules.html?lang=ja) · [ビジュアル](https://lucienzhu.github.io/3card-royale/design-system.html?lang=ja#identity) · [AIアリーナ](https://lucienzhu.github.io/3card-royale/arena.html?lang=ja) · [クラシック版](https://lucienzhu.github.io/3card-royale/classic/?lang=ja)
 
 サイト、練習、ルール、共有画像は、日本語・英語・中国語・韓国語・スペイン語に対応しています。
 

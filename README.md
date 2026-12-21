@@ -2,13 +2,13 @@
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)
 
-![3Card Royale](assets/repository-cover.svg)
+[![Watch the 60-second 3Card Royale trailer in English](assets/trailer-cover.jpg)](https://lucienzhu.github.io/3card-royale/assets/3card-royale-trailer.mp4)
 
 **One deck. Two players. Three cards. Make them bloom.**
 
 3Card Royale, aka **Shenzhen Flower Cards**, is a two-player card game from Shenzhen. Build hands, turn wounds into playable options, and race from 2 to Ace. Play with a standard 52-card deck or challenge an AI in your browser.
 
-[**Play ↗**](https://lucienzhu.github.io/3card-royale/?lang=en) · [Learn](https://lucienzhu.github.io/3card-royale/rules.html?lang=en) · [Identity](https://lucienzhu.github.io/3card-royale/design-system.html?lang=en#identity) · [AI Arena](https://lucienzhu.github.io/3card-royale/arena.html?lang=en) · [Classic](https://lucienzhu.github.io/3card-royale/classic/?lang=en)
+[**Play ↗**](https://lucienzhu.github.io/3card-royale/?lang=en) · [Trailer (1 min, English)](https://lucienzhu.github.io/3card-royale/assets/3card-royale-trailer.mp4) · [Learn](https://lucienzhu.github.io/3card-royale/rules.html?lang=en) · [Identity](https://lucienzhu.github.io/3card-royale/design-system.html?lang=en#identity) · [AI Arena](https://lucienzhu.github.io/3card-royale/arena.html?lang=en) · [Classic](https://lucienzhu.github.io/3card-royale/classic/?lang=en)
 
 Play in [English](https://lucienzhu.github.io/3card-royale/?lang=en), [简体中文](https://lucienzhu.github.io/3card-royale/?lang=zh-CN), [日本語](https://lucienzhu.github.io/3card-royale/?lang=ja), [한국어](https://lucienzhu.github.io/3card-royale/?lang=ko) or [Español](https://lucienzhu.github.io/3card-royale/?lang=es). The site, in-game guide, full rules and share cards follow your language.
 
