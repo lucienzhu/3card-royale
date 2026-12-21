@@ -2,13 +2,13 @@
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)
 
-[![观看《深圳花牌》60 秒英文预告片](assets/trailer-cover.jpg)](https://lucienzhu.github.io/3card-royale/assets/3card-royale-trailer.mp4)
+[![观看《深圳花牌》60 秒英文预告片](assets/trailer-cover.jpg?v=c7abfe8f3c9a)](https://lucienzhu.github.io/3card-royale/assets/3card-royale-trailer.mp4?v=257d78aa4474)
 
 **一副牌，两个人，三张牌，打出花。**
 
 深圳花牌（3Card Royale，aka Shenzhen Flower Cards）是一款来自深圳的双人扑克牌游戏。组合牌型，把伤牌变成选择，从 2 打到 A。一副普通 52 张扑克牌就能玩，也可以在浏览器里挑战 AI。
 
-[**开始玩 ↗**](https://lucienzhu.github.io/3card-royale/?lang=zh-CN) · [预告片（英文，60 秒）](https://lucienzhu.github.io/3card-royale/assets/3card-royale-trailer.mp4) · [怎么玩](https://lucienzhu.github.io/3card-royale/rules.html?lang=zh-CN) · [视觉](https://lucienzhu.github.io/3card-royale/design-system.html?lang=zh-CN#identity) · [AI 竞技场](https://lucienzhu.github.io/3card-royale/arena.html?lang=zh-CN) · [经典版](https://lucienzhu.github.io/3card-royale/classic/?lang=zh-CN)
+[**开始玩 ↗**](https://lucienzhu.github.io/3card-royale/?lang=zh-CN) · [预告片（英文，60 秒）](https://lucienzhu.github.io/3card-royale/assets/3card-royale-trailer.mp4?v=257d78aa4474) · [怎么玩](https://lucienzhu.github.io/3card-royale/rules.html?lang=zh-CN) · [视觉](https://lucienzhu.github.io/3card-royale/design-system.html?lang=zh-CN#identity) · [AI 竞技场](https://lucienzhu.github.io/3card-royale/arena.html?lang=zh-CN) · [经典版](https://lucienzhu.github.io/3card-royale/classic/?lang=zh-CN)
 
 网页支持[简体中文](https://lucienzhu.github.io/3card-royale/?lang=zh-CN)、[English](https://lucienzhu.github.io/3card-royale/?lang=en)、[日本語](https://lucienzhu.github.io/3card-royale/?lang=ja)、[한국어](https://lucienzhu.github.io/3card-royale/?lang=ko)和[Español](https://lucienzhu.github.io/3card-royale/?lang=es)。网站、新手引导、完整规则和分享图随语言切换。
 

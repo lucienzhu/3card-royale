@@ -2,13 +2,13 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Español**
 
-[![Ver el tráiler de 3Card Royale en inglés (60 segundos)](assets/trailer-cover.jpg)](https://lucienzhu.github.io/3card-royale/assets/3card-royale-trailer.mp4)
+[![Ver el tráiler de 3Card Royale en inglés (60 segundos)](assets/trailer-cover.jpg?v=c7abfe8f3c9a)](https://lucienzhu.github.io/3card-royale/assets/3card-royale-trailer.mp4?v=257d78aa4474)
 
 **Una baraja. Dos personas. Tres cartas. Hazlas florecer.**
 
 3Card Royale, también llamado **Shenzhen Flower Cards**, es un juego de cartas para dos nacido en Shenzhen. Forma combinaciones con tu mano y tus heridas visibles y avanza del 2 al As. Juega con una baraja normal de 52 cartas o desafía a una IA en el navegador.
 
-[**Jugar ↗**](https://lucienzhu.github.io/3card-royale/?lang=es) · [Tráiler (1 min, en inglés)](https://lucienzhu.github.io/3card-royale/assets/3card-royale-trailer.mp4) · [Aprender](https://lucienzhu.github.io/3card-royale/rules.html?lang=es) · [Identidad](https://lucienzhu.github.io/3card-royale/design-system.html?lang=es#identity) · [Arena de IA](https://lucienzhu.github.io/3card-royale/arena.html?lang=es) · [Versión clásica](https://lucienzhu.github.io/3card-royale/classic/?lang=es)
+[**Jugar ↗**](https://lucienzhu.github.io/3card-royale/?lang=es) · [Tráiler (1 min, en inglés)](https://lucienzhu.github.io/3card-royale/assets/3card-royale-trailer.mp4?v=257d78aa4474) · [Aprender](https://lucienzhu.github.io/3card-royale/rules.html?lang=es) · [Identidad](https://lucienzhu.github.io/3card-royale/design-system.html?lang=es#identity) · [Arena de IA](https://lucienzhu.github.io/3card-royale/arena.html?lang=es) · [Versión clásica](https://lucienzhu.github.io/3card-royale/classic/?lang=es)
 
 El sitio, la práctica, las reglas y las imágenes para compartir están disponibles en español, inglés, chino, japonés y coreano.
 
