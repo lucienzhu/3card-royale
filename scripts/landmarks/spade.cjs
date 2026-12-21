@@ -24,7 +24,7 @@
 // spade-5 https://www.hyd.gov.hk/sc/information_corner/hyd_factsheets/doc/C_Shenzhen_Bay_Bridge.pdf#page=1
 // spade-10 https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf#page=172
 
-module.exports=({path,rect,circle,ellipse,group,repeat,line})=>{
+module.exports=({flowers,path,rect,circle,ellipse,group,repeat,line})=>{
   const areas={坪山:'Pingshan',南山:'Nanshan',福田:'Futian',龙华:'Longhua',罗湖:'Luohu',盐田:'Yantian',宝安:"Bao'an"};
   const place=(face,zh,en,area,note,detail,art)=>({face,zh,en,area,district:areas[area],note,detail,art});
   const at=(x,y,drawing,s=1)=>group(`translate(${x} ${y}) scale(${s})`,drawing);
@@ -236,6 +236,7 @@ module.exports=({path,rect,circle,ellipse,group,repeat,line})=>{
       path('M108 259Q116 259 124 263H176Q184 259 192 259V263Q184 263 177 267H123Q116 263 108 263Z','paper')+
       line('M108 263Q116 263 123 267H177Q184 263 192 263','edge',1.4)+
       rect(123,266,4,11,'flank')+rect(173,266,4,11,'flank')+
+      flowers('byd')+
       path('M126 274H174L181 281H119Z','side')+bands(125,275,50,5,3,'light',1.3)+
       grove(0,8,1.2)+grove(223,8,1.19)+palm(57,29)+palm(239,29)),
     place('spade-5','深圳湾大桥','Shenzhen Bay Bridge','南山','从深圳湾公园日出剧场远眺，大桥的斜塔和拉索像一面扬起的帆。','From the Sunrise Theater lookout in Shenzhen Bay Park, the bridge’s leaning tower and cables resemble a sail.',

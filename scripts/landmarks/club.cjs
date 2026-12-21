@@ -35,7 +35,7 @@
 //    https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf#page=199
 //    https://www.sznews.com/photo/content/2018-05/28/content_19206231.htm
 
-module.exports = ({path, rect, group, repeat, line, circle}) => {
+module.exports = ({flowers, path, rect, group, repeat, line, circle}) => {
   // Where the approach is oblique, match the perspective in the corresponding photo
   // while retaining the same baseline and safe area as the frontal views.
   const band = (x,y,w,h,n,ink='side',bar='light',width=1.5) =>
@@ -125,6 +125,7 @@ module.exports = ({path, rect, group, repeat, line, circle}) => {
           rect(234,254,70,17,'side')+
           line(repeat(14,i=>'M'+(225+i*6)+' 272l14 -15M'+(234+i*6)+' 257l14 15'),'paper',1.2))+
         path('M0 281V278Q70 270 149 274Q224 267 300 271V281Z','side')+
+        flowers('tower')+
         trees([30,274,4],[59,274,5],[130,276,4],[218,274,5],[280,276,4])
     },
     {
@@ -203,6 +204,7 @@ module.exports = ({path, rect, group, repeat, line, circle}) => {
         path('M111 265Q132 266 133 252L142 262Q148 271 112 268Z','shade')+
         line('M114 262Q120 247 130 252','light',1.75)+
         trees([217,227,26],[245,223,19],[254,210,23],[286,217,28],[193,246,12])+
+        flowers('museumSlope')+
         path('M118 281L220 251L300 235V281Z','side')+
         trees([194,268,12],[222,260,17],[251,256,15],[277,250,16],[297,247,18])
     },
@@ -301,6 +303,7 @@ module.exports = ({path, rect, group, repeat, line, circle}) => {
         path('M246 220L298 212V238L246 231Z','side')+
         line('M246 220V240M255 219V234M265 218V235M275 217V236','paper',1.4)+
         trees([9,234,16],[126,214,23],[145,209,26],[164,230,14],[280,240,10],[296,236,9])+
+        flowers('library')+
         path('M0 281L0 270L46 269L176 254L113 281Z','side')+
         line('M48 281L188 253M98 281L246 254M176 281L298 252','mist',3)
     },
@@ -363,6 +366,7 @@ module.exports = ({path, rect, group, repeat, line, circle}) => {
         // The silver wings rise above the hedge to the right of the steps.
         path('M245 266Q244 250 230 246Q217 239 223 215Q229 234 246 237Q261 231 264 214Q274 242 252 248L251 266Z','alloy')+
         line('M223 216Q218 237 244 244M264 215Q265 237 249 243','paper',1.5)+
+        flowers('tongxin')+
         path('M0 281V253H42V267H30V281ZM171 281V256H187V266L300 256V281Z','side')+
         line('M174 269L300 266M174 276L300 274','paper',1.45)
     },
@@ -476,7 +480,9 @@ module.exports = ({path, rect, group, repeat, line, circle}) => {
           line('M91 243H132L140 254M100 244V254M110 244V254M120 244V254M130 244V254','paper',1.5)+
           rect(83,243,11,17,'side')+
           path('M0 281V260Q19 256 43 260T96 259Q117 256 135 260L129 281Z','mist')+
-          trees([4,264,9],[32,266,8],[52,269,9],[71,267,13],[94,264,8],[116,270,12],[131,274,6])))+
+          trees([4,264,9],[32,266,8],[52,269,9],[71,267,13])+
+          (i?flowers('civicCenter'):'')+
+          trees([94,264,8],[116,270,12],[131,274,6])))+
         path(wing+'L290 233C222 255 197 220 150 220S78 255 10 233Z','shade')+
         line('M10 233C78 255 103 220 150 220S222 255 290 233','paper',1.3)+
         line(wing,'paper',2.5)+line(wing,'edge',1.35)+

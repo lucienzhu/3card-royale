@@ -24,11 +24,11 @@
 // diamond-7 https://commons.wikimedia.org/wiki/File:Sunset_on_Xichong.JPG
 //   https://www.dpxq.gov.cn/ztzl/pyxsj/wzdp/zjd/content/post_11584514.html
 // diamond-K https://commons.wikimedia.org/wiki/File:深圳大鹏半岛国家地质公园博物馆_1.jpg
-module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
+module.exports=({flowers,path,rect,line,circle,ellipse,group,repeat})=>{
   const at=(x,y,k,art)=>group(`translate(${x} ${y}) scale(${k})`,art);
-  const grove=(x,y,k)=>at(x,y,k,
+  const grove=(x,y,k,bed='')=>at(x,y,k,
     path('M-34 0V-13Q-34-22-24-23Q-19-36-4-31Q4-46 19-38Q27-35 26-26Q39-26 41-15L45-15V0Z','mist')+
-    path('M-34 0V-9Q-29-17-22-15Q-20-25-11-22Q-4-32 5-24Q15-26 17-18Q35-22 38 0Z','side')+
+    bed+path('M-34 0V-9Q-29-17-22-15Q-20-25-11-22Q-4-32 5-24Q15-26 17-18Q35-22 38 0Z','side')+
     path('M-34 0Q-32-9-20-8Q-17-20-2-16Q-12-9-8 0Z','paper'));
   const tree=(x,y,k)=>at(x,y,k,
     path('M-3 0L-2-29-22-46-2-34 1-57 3-29 21-47 4-24 4 0Z','shade')+
@@ -99,7 +99,8 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
         rect(0,222,130,7,'shade')+rect(0,221,130,2)+
         path('M0 228H122L187 239 122 244 0 265Z','mist')+
         path('M0 229H109L136 236 0 249Z','side')+
-        repeat(7,i=>grove(i*17,235,.26+i%3*.06))+
+        repeat(7,i=>grove(i*17,235,.26+i%3*.06,
+          i===4?flowers('bayEast'):i===5?flowers('bayWest'):''))+
         path('M0 256L160 236 191 241L84 266 56 281H0Z','side')+
         path('M0 249L129 234 190 236 60 256 0 274Z','paper')+
         path('M53 281C69 257 210 250 210 237Q212 230 156 226L157 229Q201 232 201 236C201 245 49 253 22 281Z','shade')+
@@ -115,6 +116,7 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
         // Two kites just above the palm grove and one higher over the lawn.
         repeat(9,i=>grove(38*i,210,.69+i%3*.12))+
         trees([3,223,.72],[66,222,.67],[123,217,.67],[189,217,.66],[262,221,.63],[303,226,.84])+
+        flowers('lotusHill')+
         path('M0 215Q144 201 300 213V281H0Z','mist')+
         path('M0 242Q92 231 171 239L300 222V281H0Z','paper')+
         path('M0 250L101 242 0 256ZM29 278Q155 270 300 258V279Z','mist')+
@@ -344,7 +346,8 @@ module.exports=({path,rect,line,circle,ellipse,group,repeat})=>{
         path('M72 211C17 231 90 224 154 229Q230 233 292 255L288 263Q220 242 149 238C68 234 3 238 72 211Z','paper')+
         line('M73 211C21 227 85 222 152 227Q227 231 292 252','edge',1.6)+
         line('M42 255h32M85 267h58M67 273h15M111 256h43','light',2)+
-        grove(301,263,1.39)+grove(261,279,1.02)+grove(292,281,1.23)+grove(225,281,.91)+grove(188,281,.48)
+        grove(301,263,1.39)+grove(261,279,1.02)+grove(292,281,1.23)+
+        grove(225,281,.91,flowers('bridgeNear'))+grove(188,281,.48,flowers('bridgeFar'))
     },
     {
       face:'diamond-6', zh:'大梅沙海滨公园', en:'Dameisha Beach Park', area:'盐田', district:'Yantian',

@@ -57,6 +57,8 @@
 
 四组矢量图源、地点资料和出处在 `scripts/landmarks/`。按 `node scripts/v3-landmarks.cjs` 重建 52 张 SVG 和以实体牌 ID 索引的中英文图录，添加 `--check` 可以校验生成物。
 
+其中 13 景在花槽、树丛或庭院盆栽中藏有三角梅，另 39 景保留原色。花丛的形状与配色由 `scripts/landmarks/bougainvillea.cjs` 定义，各场景用 `flowers()` 指定前后遮挡位置。修改后可用 `node tests/v3-system.cjs` 检查最终绘制的牌面是否仍能看到花色。
+
 图中建筑取正面或侧面，用平行投影保留外轮廓与主要结构。山海分层压浅，街区和建筑比例根据牌面阅读做了取舍。画布为 300 × 340，左上 138 × 130 留给角标。四组图源均在 y = 281 结束，生成器统一添加地面或水面。临水场景沿岸线翻转原图，湖面倒影保留原高的 92%，海面、滩涂和潮沟为 72%，水纹疏密随之变化。手牌与放大图共用同一宽高比。
 
 运行 `node scripts/v3-atlas-print.cjs` 通过 Chrome 从 [排版源页](atlas.html) 导出单页 [A3 图鉴](atlas.pdf)。用 `node scripts/v3-export.cjs <输出目录>` 单独导出 52 张含角标的牌面和一张牌背，每张 900 × 1260 像素。

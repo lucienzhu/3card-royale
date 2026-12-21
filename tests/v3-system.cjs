@@ -101,6 +101,11 @@ async function checkReliefs(p,deck){
     const canvas=document.createElement('canvas');
     canvas.width=300;canvas.height=340;
     const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    // Check the visible ink, since a foreground path can hide an entire planting.
+    const planted=new Set([
+      'spade-A','spade-6','heart-A','heart-2','heart-8','heart-K',
+      'club-A','club-2','club-4','club-10','diamond-A','diamond-3','diamond-8'
+    ]);
     for(const [key,svg] of plates){
       const img=new Image();
       img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
@@ -108,13 +113,16 @@ async function checkReliefs(p,deck){
       ctx.clearRect(0,0,300,340);
       ctx.drawImage(img,0,0,300,340);
       const alpha=ctx.getImageData(0,0,300,281).data;
-      let ink=false;
+      let ink=false,rose=false;
       for(let y=0;y<281;y++)for(let x=0;x<300;x++){
-        if(!alpha[4*(300*y+x)+3])continue;
+        const i=4*(300*y+x);
+        if(!alpha[i+3])continue;
+        if(alpha[i+3]>128&&alpha[i]-alpha[i+1]>24)rose=true;
         if(x<138&&y<130)throw Error(key+' overlaps index');
         if(y<280)ink=true;
       }
       if(!ink)throw Error(key+' empty skyline');
+      if(rose!==planted.has(key))throw Error(key+' unexpected bougainvillea coverage');
     }
     const fixture=document.createElement('div');
     fixture.style.cssText='position:fixed;top:0;left:0;visibility:hidden';

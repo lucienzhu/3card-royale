@@ -33,7 +33,7 @@
 // https://www.eyeshenzhen.com/content/2021-02/25/content_24169895.htm
 // https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/post_11171158.html
 
-module.exports = ({path,rect,circle,ellipse,group,repeat,line}) => {
+module.exports = ({flowers,path,rect,circle,ellipse,group,repeat,line}) => {
   const at=(x,y,art)=>group('translate('+x+' '+y+')',art);
   const row=(n,x,y,dx,art)=>repeat(n,i=>at(x+i*dx,y,art));
   const mirror=art=>art+group('translate(300 0) scale(-1 1)',art);
@@ -99,6 +99,7 @@ module.exports = ({path,rect,circle,ellipse,group,repeat,line}) => {
         // The promenade bends in from the lower right across a low tree line.
         [[28,18],[51,15],[74,12],[93,17],[117,12],[144,13],[173,11],[192,15],[218,18],[253,13],[278,18]]
           .map(([x,r])=>crown(x,276,r)).join('')+
+        flowers('bayGlory')+
         path('M0 269Q49 252 100 266T190 264Q249 248 300 267V281H0Z','side')+
         path('M0 275Q49 258 100 272T190 270Q249 254 300 273V281H0Z','mist')+
         row(3,207,258,36,rect(0,0,5,20,'glass'))+
@@ -146,6 +147,7 @@ module.exports = ({path,rect,circle,ellipse,group,repeat,line}) => {
         rect(141,244,90,37,'side')+rect(145,251,65,30,'shade')+
         row(6,146,252,12,rect(0,0,3,29,'paper'))+rect(215,248,4,33,'paper')+
         rect(130,248,78,4,'paper')+rect(129,252,79,3,'edge')+
+        flowers('dongmen')+
         crown(89,281,23)+crown(103,278,37)+crown(120,256,31)+crown(131,245,18)+
         crown(132,270,21)+crown(93,270,25)
     },
@@ -281,6 +283,7 @@ module.exports = ({path,rect,circle,ellipse,group,repeat,line}) => {
         at(51,281,path('M-10 -16H10L7 0H-7Z','shade')+
           path('M10 -14H27L25 0H13Z','side')+
           path('M17 -14Q4 -30 11 -34Q15 -33 17 -14Q21 -34 30 -30Q33 -19 17 -14Z','shade')+
+          flowers('guanlan')+
           path('M0 -15Q-17 -25 -14 -39Q-2 -36 0 -15Q-8 -40 0 -48Q10 -33 0 -15Q1 -32 15 -35Q16 -22 0 -15Z','side'))
     },
     {
@@ -494,6 +497,7 @@ module.exports = ({path,rect,circle,ellipse,group,repeat,line}) => {
           path('M103 237L106 226L104 220L111 218L114 221L111 226L113 237Z','glass')+
           circle(108,216,3,'side')))+
         // The central jet rises through a fan of water in front of the stairs.
+        flowers('fountain')+
         group('translate(30 33.72) scale(.8 .88)',
         path('M46 281Q150 126 254 281Z','mist','opacity=".5"')+
         mirror(

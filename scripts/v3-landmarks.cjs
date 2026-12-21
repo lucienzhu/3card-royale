@@ -26,7 +26,9 @@ function defs(art){
 const pen={paper:'#f8f7f5',side:'#cac8c2',shade:'#abaaa3',mist:'#eae9e4',glass:'#d3d3cd'};
 const attr=s=>s?' '+s:'';
 const shape=(name,geometry,color='paper',extra)=>`<${name} ${geometry} fill="${ink(color)}"${attr(extra)}/>`;
+const planting=require('./landmarks/bougainvillea.cjs');
 const tools={
+  flowers:planting.flowers,
   path:(d,c,a)=>shape('path',`d="${d}"`,c,a),
   rect:(x,y,w,h,c,a)=>shape('rect',`x="${x}" y="${y}" width="${w}" height="${h}"`,c,a),
   circle:(x,y,r,c,a)=>shape('circle',`cx="${x}" cy="${y}" r="${r}"`,c,a),
@@ -109,7 +111,7 @@ for(const [suit,key] of suits.entries()){
     assert.ok(!records[id]&&!artworks.has(art)&&!names.has(zh),'Duplicate '+file+' '+zh);
     assert.doesNotMatch(art,/undefined|NaN|Infinity|<image|<script|\[object /,file);
     assert.doesNotMatch(art,/\b(?:width|height|r|rx|ry)="-/,file+' has negative dimensions');
-    const drawing=clean(elevation(art,key,rank)).replaceAll('><','>\n<');
+    const drawing=planting.render(clean(elevation(art,key,rank)).replaceAll('><','>\n<'));
     write(file,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" preserveAspectRatio="xMidYMax meet">
 <title>${zh.replaceAll('&','&amp;')}</title>
 <defs>
