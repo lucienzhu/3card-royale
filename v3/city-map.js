@@ -16,7 +16,8 @@ window.SZCityMap=function(options){
   const directions=draw('M21 3 3 10.5l7.5 3L13.5 21Z');
   const title=t('深圳五十二景','52 places in Shenzhen');
   const groupTitle=t('这一带的地标','Places in this group');
-  const routeLabel=t('高德导航','Directions in Amap');
+  const useGoogleMaps=V3.lang==='en';
+  const routeLabel=useGoogleMaps?'Google Maps':t('高德地图','Directions in Amap');
   const embedded=/MicroMessenger|QQ\//i.test(navigator.userAgent);
   const hint=t('点数字展开地标','Tap a number to expand');
   const name=p=>t(p.art.zh,p.art.en);
@@ -212,6 +213,11 @@ window.SZCityMap=function(options){
   };
 
   function route({to,zh}){
+    // Both links use the visitor entrance, not the landmark's display pin.
+    if(useGoogleMaps){
+      const [lng,lat]=to;
+      return 'https://www.google.com/maps/dir/?api=1&destination='+lat+'%2C'+lng+'&hl=en';
+    }
     const native=/Android|iPhone|iPad/i.test(navigator.userAgent)&&!embedded;
     return 'https://uri.amap.com/navigation?to='+to.join(',')+','+encodeURIComponent(zh)+
       '&mode=car&src=3CardRoyale&callnative='+Number(native);
@@ -327,6 +333,7 @@ window.SZCityMap=function(options){
       for(const button of selection.querySelectorAll('button'))button.onclick=()=>onView(p);
       const link=selection.querySelector('a');
       link.href=route(d);
+      link.setAttribute('aria-label',useGoogleMaps?'Get directions in Google Maps':t('高德地图导航','Directions in Amap'));
       if(embedded)link.target='_self';
       addPhoto(p,selection);
     }

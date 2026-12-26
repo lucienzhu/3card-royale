@@ -1,5 +1,5 @@
 'use strict';
-// Run with --webkit for iOS or --live against Pages. No requests to Amap.
+// Run with --webkit for iOS or --live against Pages. No requests to navigation providers.
 const assert=require('node:assert/strict');
 const path=require('node:path'),{once}=require('node:events');
 const {chromium,webkit,devices}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
@@ -173,6 +173,7 @@ async function check(browser,site){
       if(!active?.matches('.pin-card')||active.title!==SZLandmarks[id].zh||
         +document.querySelector('.map-print .pc').dataset.face!==id||
         !document.querySelector('#map-selection p').textContent.includes(p.zh)||
+        link.textContent!=='高德地图'||link.target!=='_self'||
         url.origin+url.pathname!=='https://uri.amap.com/navigation'||url.searchParams.get('callnative')!=='0'||
         to!==[...p.to,p.zh].join(',')||p.to[0]<113.76||p.to[0]>114.65||p.to[1]<22.43||p.to[1]>22.8)bad.push(id);
       document.getElementById('map-all').click();
@@ -204,7 +205,16 @@ async function check(browser,site){
   for(const lang of ['en','ja','es','ko']){
     await page.setViewportSize({width:320,height:568});
     await open('lang='+lang+'&map=club-8');
-    if(lang!=='en'){
+    const directions=page.locator('#map-selection .map-actions a');
+    const destination=new URL(await directions.getAttribute('href'));
+    assert.equal(await directions.getAttribute('target'),'_self');
+    if(lang==='en'){
+      assert.equal(await directions.textContent(),'Google Maps');
+      assert.equal(destination.origin+destination.pathname,'https://www.google.com/maps/dir/');
+      assert.equal(destination.searchParams.get('api'),'1');
+      assert.equal(destination.searchParams.get('destination'),'22.770793,113.943868');
+    }else{
+      assert.equal(destination.origin,'https://uri.amap.com');
       const missing=await page.evaluate(locale=>SZCityPhotos.filter(p=>p.caption&&
         V3I18n.translate(locale,p.caption[1])===p.caption[1]).map(p=>p.title),lang);
       assert.deepEqual(missing,[],lang+' photo captions');
@@ -237,6 +247,13 @@ async function check(browser,site){
   const route=new URL(await normal.getAttribute('#map-selection a','href'));
   assert.equal(route.searchParams.get('callnative'),'1');
   assert.match(route.searchParams.get('to'),/P7/);
+  // The observatory shuttles leave from P7, not the map pin on the headland.
+  await normal.goto(site+'deck.html?map=club-7&lang=en');
+  const google=normal.locator('#map-selection .map-actions a');
+  assert.equal(await google.getAttribute('target'),'_blank');
+  const googleRoute=new URL(await google.getAttribute('href'));
+  assert.equal(googleRoute.origin,'https://www.google.com');
+  assert.equal(googleRoute.searchParams.get('destination'),route.searchParams.get('to').split(',').slice(0,2).reverse().join(','));
   await normal.goto(site+'deck.html?lang=zh-CN&view=all&card=spade-A');
   const cards=await normal.evaluate(async()=>{
     const ids=new Set(),bad=[],frames=new Set();
