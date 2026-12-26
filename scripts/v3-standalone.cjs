@@ -10,7 +10,8 @@ const shared=[
   'app/godlike-ai.js','app/godlike-worker.js','app/policy-worker.js',
   'sdk','policies','vendor/onnxruntime','models/structured-policy/manifest.json',
   'models/structured-policy/policy.onnx','arena/results/leaderboard.json',
-  'assets/fonts','assets/wordmark-en.svg','assets/wordmark-zh.svg'
+  'assets/fonts','assets/wordmark-en.svg','assets/wordmark-zh.svg',
+  'assets/trailer-still.jpg','assets/3card-royale-trailer.mp4'
 ];
 const classicFiles=[
   'classic','app','assets/brand-mark-dark.svg','arena/arena.css','arena/observation.css',
@@ -70,7 +71,7 @@ function entries(write,withClassic,media){
       .replace(/<meta charset="utf-8">/i,'$&\n<script src="standalone.js"></script>');
     // Embedded browsers can keep individual scripts from the previous release.
     // Version Pages assets by content, leaving the portable file:// build alone.
-    const versioned=media?html.replace(/\b(src|href)="(v3\/(?:[\w.-]+\.(?:js|css|pdf)|favicon\.svg))"/g,(_,attr,file)=>{
+    const versioned=media?html.replace(/\b(src|href)="(v3\/(?:[\w.-]+\.(?:js|css|pdf)|favicon\.svg)|\.\/assets\/[\w.-]+\.(?:jpg|mp4))"/g,(_,attr,file)=>{
       const revision=createHash('sha256').update(fs.readFileSync(from(file))).digest('hex').slice(0,12);
       const extra=file==='v3/ui.js'?' data-plates="'+plateRevision+'" data-pdfs="'+pdfRevision+'"':'';
       return attr+'="'+file+'?v='+revision+'"'+extra;

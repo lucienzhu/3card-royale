@@ -4,6 +4,41 @@
   const $=s=>document.querySelector(s);
   document.title=t('深圳花牌 · 三张牌，打出花。','3Card Royale · A game from Shenzhen');
   const name=t('深圳花牌','3Card Royale');
+  const trailer=$('#trailer'),watch=$('#watch-trailer'),video=trailer.querySelector('video');
+  const playTrailer=t('观看预告片','Watch trailer');
+  watch.querySelector('.film-play').innerHTML=icon('play');
+  watch.querySelector('b').textContent=playTrailer;
+  watch.querySelector('small').textContent=t('英文版 · 1:00','English · 1:00');
+  $('#film-title').textContent=name+' · '+t('英文预告片','English trailer');
+  const close=trailer.querySelector('button'),fallback=trailer.querySelector('.film-error');
+  close.setAttribute('aria-label',t('关闭','Close'));
+  close.innerHTML=icon('close');
+  close.onclick=()=>trailer.close();
+  fallback.firstElementChild.href=watch.getAttribute('href');
+  fallback.firstElementChild.innerHTML=t('直接打开视频','Open video directly')+icon('upRight');
+  // Leave the link usable in older WebViews and request the film only on intent.
+  watch.onclick=e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||!trailer.showModal)return;
+    e.preventDefault();
+    fallback.hidden=true;
+    video.hidden=false;
+    trailer.showModal();
+    video.src=watch.href;
+    video.play()?.catch(()=>{}); // Native controls remain available if playback needs another tap.
+  };
+  video.onerror=()=>{
+    if(!trailer.open)return;
+    video.hidden=true;
+    fallback.hidden=false;
+  };
+  trailer.onclick=e=>{if(e.target===trailer)trailer.close()};
+  trailer.onclose=()=>{
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    watch.focus({preventScroll:true});
+  };
+  window.addEventListener('pagehide',()=>{if(trailer.open)trailer.close()});
   $('#name').setAttribute('aria-label',name);
   $('#name').innerHTML=`<img class="wordmark" src="${V3.shared}assets/wordmark-${en?'en':'zh'}.svg" alt="${name}">`;
   const slogan=t('一副牌，两个人，三张牌，打出花。','Two players. Three cards. One wild twist.');
@@ -117,7 +152,7 @@
   };
   window.addEventListener('keydown',e=>{
     if(e.key==='ArrowUp'&&document.activeElement===fan&&fan.getAttribute('aria-pressed')==='true'){e.preventDefault();flight(true)}
-    if(e.key==='Escape'&&!e.defaultPrevented&&fan.getAttribute('aria-pressed')==='true'){
+    if(e.key==='Escape'&&!e.defaultPrevented&&!trailer.open&&fan.getAttribute('aria-pressed')==='true'){
       if(document.activeElement===$('#practice'))fan.focus({preventScroll:true});
       reset();showFlower(false);
     }

@@ -28,12 +28,22 @@
     </div>
   </section>
   <div class="wrap hero-foot"></div>
+  <a class="wrap" id="watch-trailer" href="../assets/3card-royale-trailer.mp4" aria-haspopup="dialog" aria-controls="trailer">
+    <img src="../assets/trailer-still.jpg" width="1920" height="500" alt="" loading="lazy" decoding="async">
+    <span class="film-play"></span>
+    <span class="film-caption"><b>观看预告片</b><small>英文版 · 1:00</small></span>
+  </a>
   <section id="lesson" class="wrap" aria-labelledby="trial-title">
     <div class="lesson-copy"><div id="modes" class="segment" role="group"></div><div id="intro"></div></div>
     <div class="demo" id="demo"></div>
   </section>
   <section id="explore" class="wrap" aria-labelledby="city-title"></section>
 </main>
+<dialog id="trailer" aria-labelledby="film-title">
+  <div class="film-bar"><span id="film-title"></span><button class="ib" autofocus></button></div>
+  <video controls playsinline preload="none" lang="en" width="1920" height="1080"></video>
+  <div class="film-error" role="status" hidden><a></a></div>
+</dialog>
 <footer id="foot"></footer>
 <script src="../gamecore.js"></script>
 <script src="../app/theme-tokens.js"></script>

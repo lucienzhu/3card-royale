@@ -1,10 +1,12 @@
-# 深圳花牌 · 3Card Royale V3 RC3
+# 深圳花牌 · 3Card Royale 1.3.0
+
+Unzip the folder and open [index.html](index.html) in Chrome to play against Easy or Standard AI. For all opponents, run `node serve.cjs` from this folder and open <http://127.0.0.1:7333/>. Directions and the Tencent Penguin Island photo require an internet connection. The [photo credits](photos/README.md) list the license for each photograph.
 
 **Mac 完整体验**　双击 `Start.command`，会在 Chrome 打开完整的本地站点。需要 Node.js 或 Python 3。使用时保留终端窗口，结束时按 Control+C。
 
 **直接玩**　解压整个文件夹，用 Chrome 打开 [首页](index.html) 或 [牌桌](play.html)。无需账号、构建工具或 V1 文件。Chrome 的本地文件模式限制了 Worker，适合游玩休闲和标准 AI。高级对手在此模式下会提示并切换为可用的 AI。
 
-**其他启动方式**　在这个目录运行 `node serve.cjs`，用 Chrome 打开 <http://127.0.0.1:7333/>。也可以用 `python3 -m http.server 7333 --bind 127.0.0.1`。需要换端口时运行 `node serve.cjs 7334`。按 Control+C 停止。全部 AI、牌面、字体、规则、概率数据和研究示例已在包内。源码和社区贡献链接需要联网。
+**其他启动方式**　在这个目录运行 `node serve.cjs`，用 Chrome 打开 <http://127.0.0.1:7333/>。也可以用 `python3 -m http.server 7333 --bind 127.0.0.1`。需要换端口时运行 `node serve.cjs 7334`。按 Control+C 停止。全部 AI、牌面、字体、规则、概率数据和研究示例已在包内。腾讯企鹅岛的实景图、外部导航、源码和社区贡献链接需要联网。
 
 **部署**　可直接把本目录的文件放到静态站点根目录或子目录。保留相对路径与文件名，正确返回 .mjs 的 JavaScript 和 .wasm 的 application/wasm 类型。首页为 index.html，实战为 play.html。旧的 about.html、brand.html、带种子或策略的 index.html 入口保留。保留固定站点地址，浏览器存档按来源隔离。
 

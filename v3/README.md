@@ -1,16 +1,16 @@
 # 深圳花牌 · V3
 
-## 独立候选版
+## 构建独立版
 
 在仓库根目录运行 `node scripts/v3-standalone.cjs /tmp/3Card-Royale-V3`，目标须为空。将输出目录完整复制到其他位置即可单独使用。Mac 上双击输出目录的 `Start.command`。也可在该目录运行 `node serve.cjs`，访问 <http://127.0.0.1:7333/>。详见[独立版说明](../docs/V3-STANDALONE.md)与[从 V1 切换的提示词](../docs/V1-TO-V3-PROMPT.md)。
 
-要预览 V3 作为默认入口、经典版留在 `classic/` 的过渡版本，运行 `node scripts/v3-standalone.cjs /tmp/3Card-Royale-V3-Classic --with-classic`。直接部署生成目录中的文件即可保留两个入口。
+要同时打包新版和经典版，运行 `node scripts/v3-standalone.cjs /tmp/3Card-Royale-V3-Classic --with-classic`。部署后默认打开新版，经典版位于 `classic/`。
 
 正式站和源码树的默认入口均为 V3，经典版保留在 `classic/`。V1 介绍页的「体验 V3」可关闭，牌桌设置保留手动入口。V3 自由对局使用五种对手，另有[天梯](arena.html)、[概率](probability.html)和[策略实验室](rl.html)。榜单更新时运行 `node tests/v3-research.cjs --sync`。经典版 1.0 或私人备份通过逐手重放核验后进入单独的导入槽。公开日志不包含这些备份所需的私人信息。
 
 ## 在源码目录预览
 
-直接用 Chrome 打开 [首页](index.html)。若在仓库根目录启动静态服务器，访问 `/v3/`。页面共用上层目录的规则引擎、字标、花色和配色，单独复制本目录会缺少这些文件。修改 V3 页面或其直接引用的 JS、CSS 后，运行 `node scripts/v3-standalone.cjs --pages` 并提交生成的根页面。资源链接会带上文件内容摘要，以便内置浏览器刷新缓存。`npm run test:v3` 会检查二者是否一致。经典版在 `/classic/`，通过「体验 V3」进入新版。新版页脚和牌桌设置可返回经典版。
+直接用 Chrome 打开 [首页](index.html)。若在仓库根目录启动静态服务器，访问 `/v3/`。页面共用上层目录的规则引擎、字标、花色和配色，单独复制本目录会缺少这些文件。修改 V3 页面或其直接引用的 JS、CSS 后，运行 `node scripts/v3-standalone.cjs --pages` 并提交生成的根页面。资源链接会带上文件内容摘要，以便内置浏览器刷新缓存。npm run test:v3` 会检查二者是否一致。经典版在 `/classic/`，通过「体验 V3」进入新版。新版页脚和牌桌设置可返回经典版。
 
 ## 更新牌面图鉴
 

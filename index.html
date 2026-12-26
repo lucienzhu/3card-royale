@@ -12,7 +12,7 @@
 <script src="v3/appearance.js?v=9736249e8ba9"></script>
 <link rel="stylesheet" href="v3/base.css?v=6f128c6ed736">
 <link rel="preload" href="v3/petal.svg" as="image">
-<link rel="stylesheet" href="v3/home.css?v=695b8d3c9600">
+<link rel="stylesheet" href="v3/home.css?v=d0aff3a9f0b1">
 </head>
 <body data-page="home">
 <header id="nav"></header>
@@ -29,23 +29,33 @@
     </div>
   </section>
   <div class="wrap hero-foot"></div>
+  <a class="wrap" id="watch-trailer" href="./assets/3card-royale-trailer.mp4?v=4d8a5eb9c16a" aria-haspopup="dialog" aria-controls="trailer">
+    <img src="./assets/trailer-still.jpg?v=b9b6d946f392" width="1920" height="500" alt="" loading="lazy" decoding="async">
+    <span class="film-play"></span>
+    <span class="film-caption"><b>观看预告片</b><small>英文版 · 1:00</small></span>
+  </a>
   <section id="lesson" class="wrap" aria-labelledby="trial-title">
     <div class="lesson-copy"><div id="modes" class="segment" role="group"></div><div id="intro"></div></div>
     <div class="demo" id="demo"></div>
   </section>
   <section id="explore" class="wrap" aria-labelledby="city-title"></section>
 </main>
+<dialog id="trailer" aria-labelledby="film-title">
+  <div class="film-bar"><span id="film-title"></span><button class="ib" autofocus></button></div>
+  <video controls playsinline preload="none" lang="en" width="1920" height="1080"></video>
+  <div class="film-error" role="status" hidden><a></a></div>
+</dialog>
 <footer id="foot"></footer>
 <script src="./gamecore.js"></script>
 <script src="./app/theme-tokens.js"></script>
 <script src="./app/card-face.js"></script>
 <script src="./app/bloom-assets.js"></script>
-<script src="v3/i18n.js?v=29bdab017f40"></script>
+<script src="v3/i18n.js?v=322905509e17"></script>
 <script src="v3/ui.js?v=61aa7ef2e6fb" data-plates="8d13e504fad5" data-pdfs="77352697348e"></script>
 <script src="v3/tactics.js?v=4850c05b2b86"></script>
 <script src="v3/landmarks.js?v=a55d8384f327"></script>
 <script src="v3/shore.js?v=5bef6c40f6d4"></script>
-<script src="v3/home.js?v=5b541a80a46e"></script>
+<script src="v3/home.js?v=e5aee663d983"></script>
 <script src="v3/practice.js?v=ef42feecede0"></script>
 </body>
 </html>

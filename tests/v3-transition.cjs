@@ -6,6 +6,10 @@ const GK=require('../gamecore.js');
 const pages=process.argv.includes('--pages');
 const site=pages?path.resolve(__dirname,'..'):process.env.V3_TRANSITION||build(fs.mkdtempSync(path.join(os.tmpdir(),'v3-transition-')),{withClassic:true});
 const read=name=>fs.readFileSync(path.join(site,name),'utf8');
+for(const file of ['assets/3card-royale-trailer.mp4','assets/trailer-still.jpg']){
+  const hash=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(site,file))).digest('hex').slice(0,12);
+  assert.ok(read('index.html').includes('./'+file+(pages?'?v='+hash:'')+'"'),file);
+}
 const routes={index:'play',about:'index',brand:'design-system',rules:'rules','design-system':'design-system',arena:'arena',probability:'probability'};
 assert.match(read('standalone.js'),/SZ_CLASSIC_ROOT='classic\/'/);
 if(!pages)for(const name of ['.git','tests','training','v3','classic/vendor','classic/policies'])assert.ok(!fs.existsSync(path.join(site,name)),name);

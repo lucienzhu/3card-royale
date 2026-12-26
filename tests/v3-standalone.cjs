@@ -32,6 +32,18 @@ async function main(){
   try{
     await once(server,'listening');
     const http='http://127.0.0.1:'+server.address().port+'/';
+    const film=http+'assets/3card-royale-trailer.mp4';
+    const size=fs.statSync(path.join(standalone,'assets/3card-royale-trailer.mp4')).size;
+    const head=await fetch(film,{method:'HEAD'});
+    assert.equal(head.headers.get('content-type'),'video/mp4');
+    assert.equal(head.headers.get('accept-ranges'),'bytes');
+    for(const [range,start,end] of [['0-1',0,1],['-16',size-16,size-1],[size-8+'-',size-8,size-1]]){
+      const r=await fetch(film,{headers:{Range:'bytes='+range}});
+      assert.equal(r.status,206);
+      assert.equal(r.headers.get('content-range'),'bytes '+start+'-'+end+'/'+size);
+      assert.equal((await r.arrayBuffer()).byteLength,end-start+1);
+    }
+    assert.equal((await fetch(film,{headers:{Range:'bytes='+size+'-'}})).status,416);
     const page=await browser.newPage({viewport:{width:390,height:844},locale:'zh-CN',reducedMotion:'reduce'});
     const errors=[];
     page.on('pageerror',e=>errors.push(page.url()+' '+e.message));
@@ -81,6 +93,27 @@ async function main(){
     assert.equal(await combined.evaluate(()=>V3.store.get('name')),'深圳湾');
     assert.equal(await combined.evaluate(()=>V3Appearance.motion.mode),'off');
     await combined.close();
+    let requested=false;
+    page.on('request',r=>{if(r.url()===film)requested=true});
+    await page.goto(http+'?lang=en');
+    const trigger=page.locator('.hero-foot + #watch-trailer');
+    assert.equal(await trigger.locator('b').textContent(),'Watch trailer');
+    assert.equal(await page.locator('#watch-trailer + #lesson').count(),1);
+    assert.equal(requested,false);
+    await trigger.press('Enter');
+    await page.waitForFunction(()=>document.querySelector('#trailer[open] video')?.currentTime>0);
+    assert.equal(requested,true);
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(()=>!document.querySelector('#trailer video').src&&document.activeElement.id==='watch-trailer');
+    await trigger.click();
+    await page.locator('#trailer button').click();
+    await page.waitForFunction(()=>!document.querySelector('#trailer').open&&document.querySelector('#trailer video').paused);
+    await page.route(film,r=>r.abort());
+    await trigger.click();
+    await page.locator('#trailer .film-error a').waitFor();
+    assert.equal(await page.locator('#trailer .film-error a').evaluate(a=>a.href),film);
+    await page.keyboard.press('Escape');
+    await page.unroute(film);
     page.on('response',r=>{if(r.status()>=400)errors.push(r.url()+' '+r.status())});
     page.on('request',r=>{
       const u=r.url();
