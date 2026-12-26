@@ -526,7 +526,7 @@
       save.className='btn primary';save.download=filename;save.href=src;
       save.innerHTML=icon('download')+t('保存图片','Save image');
       buttons.append(save);
-      message.textContent=t('也可以长按图片保存。','You can also press and hold the image.');
+      message.textContent=t('长按图片可保存。','Press and hold to save the image.');
       // Embedded browsers can expose sharing APIs but reject capability probes.
       // Keep the image and download available even when that happens.
       let file,native=false;
@@ -549,7 +549,7 @@
           if(native)await navigator.share({files:[file]});
           else{
             await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
-            message.textContent=t('图片已复制，可以粘贴分享。','Image copied. Paste it to share.');
+            message.textContent=t('图片已复制，粘贴即可分享。','Image copied. Paste to share.');
           }
         }catch(e){
           if(e.name!=='AbortError')message.textContent=t('请先保存图片，再从相册分享。','Save the image first, then share it from your photos.');

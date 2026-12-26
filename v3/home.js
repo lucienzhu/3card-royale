@@ -7,7 +7,7 @@
   $('#name').setAttribute('aria-label',name);
   $('#name').innerHTML=`<img class="wordmark" src="${V3.shared}assets/wordmark-${en?'en':'zh'}.svg" alt="${name}">`;
   const slogan=t('一副牌，两个人，三张牌，打出花。','Two players. Three cards. One wild twist.');
-  $('#premise').innerHTML=t('赢下进攻，让对手受伤。守住一手，换来新牌。<br>从 2 一路升到 A，赢下自己的 A 局就开花。','Win an attack to deal wounds. Win on defense to swap cards. Climb from 2 to Ace, then win on your own Ace.');
+  $('#premise').innerHTML=t('每受一伤，就多一张能打的明牌。<br>从 2 升到 A，赢下自己的 A 局就开花。','Each wound gives you a face-up card to play. Race from 2 to Ace, then win your own Ace game.');
   function savedGame(key,seed){
     const saved=store.get(key);
     if(saved?.v!==1||saved.game?.version!==GK.VERSION||!Array.isArray(saved.history)||
@@ -21,7 +21,7 @@
     const deal=(progress||new GK.Game(seed,{record:false})).view(0);
     const hand=V3.sorted(deal.hand,deal.flowerLevel);
     const over=progress?.phase==='match_over';
-    const action=over?t('查看结果','View result'):progress?t('继续今日对局','Resume'):t('挑战今日手牌','Play');
+    const action=over?t('查看结果','View result'):progress?t('继续','Resume'):t('挑战','Play');
     const date=new Intl.DateTimeFormat(V3.lang,{month:'short',day:'numeric'}).format(new Date());
     const preview=over?t('今日同局已完成','Daily deal complete'):hand.length?hand.map(id=>
       GK.wild(id,deal.flowerLevel)?'<span class="daily-wild">'+face(id)+'</span>':face(id)).join(''):roundText(progress);
@@ -50,7 +50,7 @@
     fan.setAttribute('aria-pressed',String(open));
     fan.setAttribute('aria-label',open?t('三炸，上滑打出或点按收起','Three aces. Swipe up to play or tap to close'):t('两张 A 和一张红桃 2，点开花牌','Two aces and a two of hearts. Reveal the wild.'));
     label.innerHTML=open?`<span>${face(13)}${t(' 当 ',' as ')}${face(aces.wild.as)}</span><b>${t('三炸','Three aces')} · ${aces.score} ${t('分','pts')}</b>`:'';
-    $('#tagline').textContent=open?t('这局红桃 2 百搭，凑成三张 A。','The wild 2 makes three aces.'):slogan;
+    $('#tagline').textContent=open?t('红桃 2 当 A，正好三张 A。','The wild 2 completes the trio.'):slogan;
     $('#learn').hidden=open;
     $('#practice').hidden=!open;
     $('#free').classList.toggle('primary',!open);
@@ -164,7 +164,7 @@
   const deckUrl=returning?V3.tableLink('deck.html')+'&view=all':'deck.html?view=all';
   $('#explore').innerHTML=`<div class="section-heading"><h2 id="city-title">${t('牌上的深圳','Shenzhen in the cards')}</h2>
     <a class="text-link" href="${deckUrl}">${t('看全部 52 张','See all 52')}${icon('arrow')}</a></div>
-    <p class="story">${t('三张牌，三角梅。深圳的市花长在牌背上，翻过来，是这座城市的 52 处风景。','Three cards echo the three petals of Shenzhen’s bougainvillea. Turn them over to find 52 places around the city.')}</p>
+    <p class="story">${t('每张牌的风景里，都藏着深圳的市花三角梅。','Look for Shenzhen’s city flower, the bougainvillea, in every scene.')}</p>
     <div class="coast">${cities.map(id=>{
       const scene=SZLandmarks[id],title=en?scene.en:scene.zh;
       const key=['spade','heart','club','diamond'][GK.suit(id)]+'-'+GK.rankLabel(GK.rank(id));

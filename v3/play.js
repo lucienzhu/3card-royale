@@ -340,9 +340,9 @@
       const selectText=t(def?'选 3 张牌防守':'选 3 张牌进攻','Pick 3 cards.');
       if(sel.size)sub=t(`再选 ${need} 张牌`,`Select ${need} more`);
       else if(!showTips())sub=selectText;
-      else if(g.players[0].table.length)sub=t('打出伤牌，伤势不减。','Playing a wound card won’t heal it.');
+      else if(g.players[0].table.length)sub=t('伤牌也能打，伤势不减。','Playing wound cards won’t heal you.');
       else if(def)sub=t('选 3 张防守，赢几分换几次牌。','Pick 3 cards. <span class="point-tip">1 swap per point.</span>');
-      else if(g.battleIndex)sub=t('用余牌进攻，打完补到 8 张。','Play 3 cards, then refill to 8.');
+      else if(g.battleIndex)sub=t('用余牌反攻，轮末补到 8 张。','Refill to 8 after both attacks.');
       else sub=t('选 3 张牌，赢几分对手受几伤。','Pick 3 cards. <span class="point-tip">1 wound per point.</span>');
       if(m){
         const result=def?GK.outcome(g.active[1],m):null;
@@ -357,7 +357,7 @@
         }
         const alias=wildAs(m);
         if(!survives){
-          sub=t('这手会让你受满 5 伤，输掉本局。','This would lose the game.');
+          sub=t('这手会让你满 5 伤，输掉本局。','This would lose the game.');
         }else if(keep){
           const pinned=match.reserve&&sameSelection(match.reserve.draft);
           sub=(alias?`<span class="reserve-alias">${alias} · </span>`:'')+reserveLink(keep.eval,!!pinned);
@@ -365,7 +365,7 @@
           sub=(alias?alias+' · ':'')+reserveLink(m,true);
         }else{
           const reason=result?.reason.startsWith('rank')?t('同型比点','Rank tiebreak'):null;
-          sub=[alias,reason].filter(Boolean).join(' · ')||t('已选好，可以出牌。','Ready to play.');
+          sub=[alias,reason].filter(Boolean).join(' · ')||t('可以出牌了。','Ready to play.');
         }
       }else if(sel.size>2)sub=sel.size===4?t('四张必须同点。','Four ranks must match.'):t('五炸需要四张同点牌和花牌。','Four equal ranks and the wild required.');
       if(g.battleIndex===1&&match.reserve&&!sel.size){
@@ -386,7 +386,7 @@
       const leftLabel=t(`还可换 ${left} 次`,`${left} swap${left===1?'':'s'} left`)+
         `<span class="swap-count" aria-label="${t('共 '+total+' 次',total+' total')}">${dots}</span>`;
       title=sel.size?t('交出 ','Give ')+face(source())+' · '+leftLabel:leftLabel;
-      sub=showTips()?t('先选要换出的牌，再选目标。','Pick a card to give, then a target.'):t('选择要换出的牌。','Choose a card to give.');
+      sub=showTips()?t('先选要换出的牌。','Pick a card to swap out.'):t('选择要换出的牌。','Choose a card to give.');
       if(sel.size){
         const targets=destinations(),blind=targets.has('opponent');
         const lit=targets.size>(blind?2:1);
@@ -412,7 +412,7 @@
         sub=t(`防守赢得 ${total} 次换牌机会。`,`Defense earned ${total} swap${total===1?'':'s'}.`);
       }else{
         title=g.phase==='attack'?t('等待对手进攻','Rival is attacking'):t('等待对手防守','Rival is defending');
-        sub=g.phase==='attack'?t('可以先看看手里的牌。','Check your hand while you wait.'):t('你出了','You played ')+points(g.active[0]);
+        sub=g.phase==='attack'?t('先看看手牌。','Check your hand.'):t('你出了','You played ')+points(g.active[0]);
       }
       controls=action('rules',help);
     }
@@ -426,7 +426,7 @@
         ${lc.moves.map((m,i)=>wildAs(m)?`<p>${who(i)} · ${wildAs(m)}</p>`:'').join('')}
         ${swapping()?`<p>${t('可以换对手的随机手牌、公开伤牌、自己的另一个牌区，或从牌库摸新牌。换牌不减伤。','Trade for a blind hand card, a public wound, your other zone or a deck draw. Wounds stay.')}</p>`:''}
         ${action('last',reviewLabel)}</div>`;
-      return `<div class="note"><h3>${t('本局花牌','Wild card')} ${face(wild())}</h3><p>${t('手牌和伤牌里的花牌都能百搭。系统自动选最强牌型。','The wild card works in your hand or wounds and takes its best legal value.')}</p>${reference(g.flowerLevel)}</div>`;
+      return `<div class="note"><h3>${t('本局花牌','Wild card')} ${face(wild())}</h3><p>${t('花牌在手牌或伤牌中都能百搭，自动配出最强牌型。','The wild makes the best hand, even as a wound card.')}</p>${reference(g.flowerLevel)}</div>`;
     }
     return `<div class="advice">${suggestions().map((p,i)=>{
       const chosen=hint?i===0:sameSelection(p.cards);
@@ -457,8 +457,7 @@
       <span class="wild-level"><span>${wildName}</span>${face(wild())}</span></button>
       <b class="turn-name ${actor===0?'mine':actor===1?'theirs':''}">${state}</b>`;
   }
-  const aceRule=t('双方各有三次冲 A 机会。只有打自己的 A 才计数。赢一次通关，累计失手三次回到 2。',
-    'Each player gets three tries at Ace. Only your own Ace games count. Win once to finish. Three losses send you back to 2.');
+  const aceRule=t('只算自己冲 A 的局。赢 1 局通关，累计输 3 局退回 2。','Only your own Ace games count. One win takes the match. Three losses send you back to 2.');
   function levelChange(r,compact=false){
     if(r.match_won)return t('通关',compact?'Won':'Match won');
     if(r.from===r.to)return compact?rank(r.to):t('下局冲 A','Ace next');
@@ -544,7 +543,7 @@
       <p class="wound-total">${t('伤势','Wounds')}${g.players.map((player,i)=>
         `<span class="${i?'theirs':'mine'}">${levelDot}${!i&&nickname()?'<bdi>'+displayName()+'</bdi>':who(i)} ${player.table.length}/5</span>`).join('')}</p>
       <div class="level-line">${levelLine({full:true})}</div>
-      <p>${t('每轮双方各攻一次，再补到 8 张。满 5 伤输掉小局，赢家按伤势差升级。','Attack once each, then refill to eight. Five wounds end a game. Advance by the wound gap.')}</p>
+      <p>${t('每轮各攻一次，再补到 8 张。满 5 伤输掉本局，赢家按伤势差升级。','Attack once each, then refill to eight. Five wounds end a game. Advance by the wound gap.')}</p>
       <p class="ace-rule">${aceRule}</p>
       <div class="ace-legend" aria-hidden="true">
         <span><i></i>${t('未用','Unused')}</span><span><i class="current"></i>${t('本局','In play')}</span>
@@ -634,7 +633,7 @@
     if(first)html+=action('earlier',t('更早的记录','Earlier plays'),'earlier');
     else if(entries.length<g.stats.battles)html+=eventLine(t('仅保留了最近的记录。','Only recent plays were saved.'));
     if(!entries.length&&showTips())html+=`<p class="empty-log">${g.attacker===0
-      ?t('进攻赢几分，对手就受几伤。先受满 5 伤的一方输掉这一局。','Win an attack by 2 points to deal 2 wounds. At 5 wounds, you lose the game.')
+      ?t('进攻每赢 1 分，对手受 1 伤。先满 5 伤的一方输。','Each point won on attack deals 1 wound. First to 5 wounds loses.')
       :t('防守赢几分，就能换几次牌。同型比点数，胜方得 1 分。','Each point won on defense earns a swap. A rank tiebreak is worth one.')}</p>`;
     return `<div class="logs">${html}</div>`;
   }
@@ -866,7 +865,7 @@
       ${swapDetail(m)?`<p>${swapDetail(m)}</p>`:''}
       <p>${t('结算伤势','Wounds')} · ${who(0)} ${m.after[0]} / ${who(1)} ${m.after[1]}</p>
       <div class="what"><h3>${t('换个出法？','What if?')}</h3>
-      <p>${a?t('用当时的牌重新防守，结果只在这里预览。','Try another defense without changing the game.'):t('对手可能改出其他牌。这里只比较出牌和余牌。','Compare your opening and reserves. The rival may respond differently.')}</p>
+      <p>${a?t('试试其他防守出法，不影响原局。','Try another defense without changing the game.'):t('只比较出牌和余牌，对手可能换打法。','Compare plays and cards left. The rival may respond differently.')}</p>
       <div class="picker">${[...V3.sorted(m.hand,m.level),...m.table.map(x=>x.card)].map(id=>`<button data-alt="${id}" aria-pressed="${m.moves[0].cards.includes(id)}" aria-label="${GK.label(id)}">${card(id,{level:m.level})}</button>`).join('')}</div><div id="alternative" aria-live="polite"></div></div>
       <div class="pair-actions">${action('prev',t('上一手','Prev'),'',!i)}${demo?action('records',logLabel):action('backToLog',t('全部记录','All plays'))}${action('next',t('下一手','Next'),'',i===count-1)}</div></div>`,'review');
     alternative();
@@ -911,9 +910,9 @@
   }
   function rules(){
     const level=rank(g.flowerLevel);
-    open(help,`<div class="rule-wild">${card(wild(),{level:g.flowerLevel})}<div><h3>${t('本局花牌','Wild card')} ${face(wild())}</h3><p>${t('可代替任意一张牌。出牌后，桌面显示替代的点数和花色。','It can be any card. Its rank and suit change only on the table.')}</p></div></div><p>${t('进攻赢，分差变成伤牌。防守赢，分差变成换牌次数。同型比点，赢 1 分。完全相同则平手。','Win by points to deal wounds on attack or earn swaps on defense. A tiebreak is worth one. Exact ties have no effect.')}</p>
-      ${reference(g.flowerLevel)}<p>${t('每张伤牌算一伤，可以和手牌一起打。打出后原位显示「待补」，结算时补上新牌，伤势不减。双方各进攻一次后，手牌补到 8 张。','Each wound card counts as one wound and can be played alongside your hand. Slots marked “Out” refill after defense without healing. Hands refill to eight after both attacks.')}</p>
-      <p>${t('满 5 伤输掉小局。赢家按总伤差升级，最高到 A。','Five wounds lose the game. The winner advances by the wound gap, up to Ace.')} ${aceRule}</p>
+    open(help,`<div class="rule-wild">${card(wild(),{level:g.flowerLevel})}<div><h3>${t('本局花牌','Wild card')} ${face(wild())}</h3><p>${t('可代替任意牌，出牌时自动变换点数和花色。','It can be any card. Its rank and suit change when played.')}</p></div></div><p>${t('每赢 1 分，进攻让对手受 1 伤，防守可换 1 次牌。同型比点，胜者得 1 分。平手无效果。','Each point won deals 1 wound on attack or earns 1 swap on defense. Rank tiebreaks count as 1. Exact ties do nothing.')}</p>
+      ${reference(g.flowerLevel)}<p>${t('每张伤牌算 1 伤，可和手牌一起打。结算时补齐伤牌，伤势不减。双方各攻一次后，手牌补到 8 张。','Each wound card counts as 1 wound. Play it with your hand. It refills after defense without healing. Refill your hand to 8 after both attacks.')}</p>
+      <p>${t('满 5 伤输掉本局。赢家按伤势差升级，最高到 A。','At 5 wounds you lose the game. The winner climbs by the wound gap, up to Ace.')} ${aceRule}</p>
       <div class="pair-actions"><a class="btn" href="${V3.tableLink('deck.html')}&amp;rank=${level}&amp;wild=${level}">${t('牌面图鉴','Deck')}</a><a class="btn primary" href="${V3.tableLink('rules.html')}">${t('完整规则','Full rules')}${icon('arrow')}</a></div>`);
   }
   function settings(){
@@ -929,7 +928,7 @@
       <label class="field">${t('电路板彩蛋','Circuit board')}<span class="auto-toggle"><input type="checkbox" id="circuit" ${store.get('circuit')?'checked':''}><span class="switch"></span></span></label>
       <div class="key-guide">${[['1–9',t('选牌','Pick')],['Enter',t('确认','Confirm')],['Esc',t('取消','Cancel')],
         ['H',t('建议','Hint')],['S',t('排序','Sort')],['L',logLabel]].map(([key,label])=>`<span><kbd>${key}</kbd> ${label}</span>`).join('')}</div>
-      <p class="touch-guide">${t('点按或横滑选牌，上滑已选牌打出。<br>松手前滑回原位即可取消。','Tap or swipe across cards to select. Swipe up on a selected card to play, or slide back before releasing to cancel.')}</p>
+      <p class="touch-guide">${t('点按或横滑选牌，上滑已选牌打出。<br>松手前滑回可取消。','Tap or swipe across to select. Swipe a selected card up to play. Slide back before releasing to cancel.')}</p>
       <p>${names[match.slot]} · #${g.seed}</p>
       ${action('share',icon('share')+t('复制同局开局链接','Copy opening link'))}
       <div class="pair-actions">${match.slot!=='match'?`<a class="btn" href="play.html">${names.match}</a>`:''}${action('reset',match.slot==='match'?t('新开一场','New match'):t('重打本局','Restart'),'primary')}</div>
@@ -957,16 +956,16 @@
         <label class="field">${t('首局先攻','First attack')}<span class="select-field"><select id="first-player">
           <option value="">${t('随机','Random')}</option><option value="0">${who(0)}</option><option value="1">${who(1)}</option>
         </select>${icon('chevron')}</span></label>
-        <p>${t('相同的种子与先攻设置能重现开局。新开局仅替换同局挑战。','Repeat the seed and first attack setting to reproduce a deal. This replaces the shared deal only.')}</p>
+        <p>${t('相同种子和先攻可重现开局。仅替换同局挑战。','Repeat the seed and first attack setting to reproduce a deal. This replaces the shared deal only.')}</p>
         <button type="submit" class="btn primary">${t('开始同局挑战','Start shared deal')}</button>
       </form>
       <h3>${logLabel}</h3>
       ${action('sample',sampleLabel)}
       ${action('exportLog',icon('download')+t('导出公开记录','Export public log'))}
       ${action('backup',t('下载私人备份','Download private backup'))}
-      <p>${t('私人备份包含双方手牌，只供自己换设备时使用。','Private backups include both hands. Keep them to yourself.')}</p>
+      <p>${t('备份含双方手牌，请勿公开。','Private backups include both hands. Keep them to yourself.')}</p>
       <h3>${names.classic}</h3>
-      <p>${t('可导入 V3 私人备份或经典版 1.0 导出的记录。文件仅在本机读取。','Open a V3 backup or a Classic 1.0 export. Files stay on this device.')}</p>
+      <p>${t('支持 V3 备份和经典版 1.0 记录。文件仅在本机读取。','Open a V3 backup or a Classic 1.0 export. Files stay on this device.')}</p>
       ${error?`<p role="alert">${error}</p>`:''}
       ${store.get('classic')?`<a class="btn" href="play.html?classic=1&lang=${V3.lang}">${t('继续副本','Resume copy')}</a>`:''}
       ${localClassic()?action('importLocal',t('复制本机经典版进度','Copy local Classic save')):''}

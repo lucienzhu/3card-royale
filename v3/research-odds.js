@@ -53,7 +53,7 @@
   const approx=(i,p)=>(i<4&&p!=null?'≈':'')+format(p);
   const handTitle=t('随机取牌','Random draw');
   $('#main').innerHTML=heading(t('牌型概率','Hand odds'),
-    t('从一副 52 张牌中随机取牌。多一张牌，能多多少机会？','How does one extra card change your chances? Try a random draw from a 52-card deck.'),
+    t('多抽一张，凑成好牌的机会有多大？','How much does one extra card improve your odds?'),
     link('rules.html#rule-3',t('牌型与分值','Hand rankings')))+`
     <section>
       <div class="section-heading">
@@ -103,7 +103,7 @@
     const combos=n*(n-1)*(n-2)/6;
     $('#scope').textContent=t(`${count(n)}中有 ${combos} 种三张组合。`,`${combos} triples in ${count(n)}. `)+
       (version===GK.VERSION?t('另计四炸和五炸。','Four and five of a kind are counted separately. '):version==='0.3.1b'?t('只计三张，同花顺最高。','Triples only. A straight flush ranks first. '):t('只计三张，三炸最高。','Triples only. Three of a kind ranks first. '))+
-      t('这里模拟一次抽取，不考虑实际牌局的换牌和受伤过程。','One draw only. Swaps and wounds are excluded.');
+      t('仅模拟一次抽牌，不计换牌和受伤。','One draw only. Swaps and wounds are excluded.');
     $('#context').innerHTML=count(n)+' · '+(level?t('花牌 ','Wild ')+face(level+11):t('无花牌','No wild'));
     $('#rates').innerHTML=`<div class="rate-row note"><span>${t('牌型','Hand')}</span><span></span><span>${best}</span><span>${can}</span></div>`+
       order.map(i=>`<div class="rate-row" data-kind="${i}"><strong>${kind(i)}</strong>

@@ -12,7 +12,7 @@
   const heads=[t('策略','Policy'),'ONNX','p95','vs Code AI','vs SDK Code AI'];
   const results=baselines.map(({id,bytes,ms,code,sdk})=>`<tr ${id==='godlike'?'id="godlike"':''}>
     <th scope="row">${policyName(id)}</th>${[bytes?(bytes/1e6).toFixed(2)+' MB':'—',ms.toFixed(2)+' ms',compact(code),compact(sdk)].map((v,i)=>`<td data-label="${heads[i+1]}">${v}</td>`).join('')}</tr>`).join('');
-  $('#main').innerHTML=heading(lab,t('看一手牌如何变成模型能读懂的数字，再比较不同策略的实战表现。','See how a model reads a hand, then compare the results of different strategies.'),
+  $('#main').innerHTML=heading(lab,t('看 AI 如何读牌、选牌，比较不同策略的胜率。','See how AI chooses a move and compare win rates.'),
     link('arena.html',t('AI 竞技场','AI Arena'))+link('#structured-results',benchmark))+
     `<section id="spaces">
       ${section(t('观察与动作','Observations and actions'),buttons('examples',t('示例局面','Example position'),phaseNames.slice(0,3)))}

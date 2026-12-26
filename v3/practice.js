@@ -8,21 +8,21 @@
   const topics={
     attack:{
       name:t('进攻','Attack'),title:t('这一手，怎么攻？','What would you lead?'),
-      rule:t('选三张牌进攻。赢几分，对手就受几伤。先满五伤的人输掉这局。','Lead with three cards. Each point you win deals one wound. Five wounds lose the game.'),
-      tip:t(`用 ${face(13)} 补成三张 A，或是打出黑桃同花，把花牌留在手里。`,`Use the wild ${face(13)} to make three aces, or lead with spades and keep your wild.`),
+      rule:t('选三张进攻。每赢 1 分，对手受 1 伤。先满 5 伤输掉本局。','Attack with three cards. Each point deals a wound. Five wounds cost you the game.'),
+      tip:t(`用 ${face(13)} 凑三张 A，还是打黑桃同花留住花牌？`,`Use the wild ${face(13)} to make three aces, or save it and play a spade flush.`),
       choices:[t('三张 A','Three aces'),t('黑桃同花','Spade flush')],
       cards:[V3.coverHand,[12,7,2]]
     },
     defense:{
-      name:t('防守','Defend'),title:t('这手，你怎么守？','How would you defend?'),
-      rule:t('对手出了同花顺。防守赢几分，就能换几次牌。','Beat the straight flush. Each point you win earns a swap.'),
-      tip:t(`用 ${face(13)} 凑四炸能多换一次。也可以用同花顺赢下这手，留三张 3 反攻。`,`Use the wild ${face(13)} for four of a kind and two swaps. Or win with a straight flush and keep three 3s for your next turn.`),
-      choices:[t('试试四炸','Four of a kind'),t('留住三炸','Keep three 3s')]
+      name:t('防守','Defend'),title:t('这手怎么守？','How would you defend?'),
+      rule:t('防守每赢 1 分，就能换一次牌。','Beat the straight flush to earn one swap per point.'),
+      tip:t(`用 ${face(13)} 凑四炸换两次，或出同花顺留三炸。`,`Use the wild ${face(13)} for four of a kind and two swaps. A straight flush saves your three 3s.`),
+      choices:[t('四炸','Four of a kind'),t('留住三炸','Keep three 3s')]
     },
     wounds:{
       name:t('伤牌','Wounds'),title:t('受了伤，照样反攻。','Play your wounds.'),
-      rule:t('三张伤牌都能和手牌一起出。用掉的伤牌会原位补回，伤数不变。','You can play any of your three wound cards. Each one is replaced after the hand. You still have three wounds.'),
-      tip:t(`用伤牌 ${face(11)} 接上手里的 ${face(48)} 和 ${face(49)}，或拿两张黑桃伤牌配花牌。`,`Play ${face(11)} with ${face(48)} and ${face(49)} for a straight, or use both spades from your wounds with the wild.`),
+      rule:t('伤牌能和手牌一起打。打完会补回，伤势不减。','Play wound cards with your hand. Used wounds are replaced, so you don’t heal.'),
+      tip:t(`用 ${face(11)} 配 ${face(48)}、${face(49)} 凑顺子，或用两张黑桃伤牌配花牌。`,`Play ${face(11)} with ${face(48)} and ${face(49)} for a straight, or pair both spade wounds with the wild.`),
       choices:[t('借 K 凑顺子','Straight'),t('凑黑桃同花','Spade flush')],
       cards:[[11,48,49],[11,3,13]]
     }
@@ -90,7 +90,10 @@
       b.setAttribute('aria-pressed',choices[i].length===selected.size&&choices[i].every(id=>selected.has(id)));
     }
     const cards=[...selected];
-    let msg=cards.length?t(`再选 ${3-cards.length} 张牌`,`Pick ${3-cards.length} more`):t('选 3 张牌'+(mode==='wounds'?'反攻':topics[mode].name),'Pick 3 cards');
+    let msg=cards.length
+      ?t(`再选 ${3-cards.length} 张牌`,`Pick ${3-cards.length} more`)
+      :defending?t('选 3 张，或出四炸','Pick 3 or play four of a kind')
+      :t('选 3 张牌'+(mode==='wounds'?'反攻':topics[mode].name),'Pick 3 cards');
     let sub=mode==='wounds'?t('伤牌和手牌可以一起选。','Mix wound cards and hand cards.'):t('点牌，也可以试试推荐组合。','Tap a card or try a suggested play.');
     let value;
     if(cards.length>=3){

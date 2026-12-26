@@ -29,9 +29,9 @@
     ['petal',t('标志','Mark')],
     ['app-icon',t('应用图标','App icon')]
   ].map(([file,name])=>`<a ${local?'target="_blank" rel="noopener"':'download'} href="${V3.media}${file}.svg"><span><img src="${V3.media}${file}.svg" alt=""></span>${name} <small>SVG ${icon(local?'upRight':'download')}</small></a>`).join('');
-  byId('usage').textContent=t('三片苞片代表一手三张牌，花心沿用牌上的红桃轮廓。牌桌顶栏用无底花标搭配当前语言的字标，浏览器标签页单用花标，手机主屏用金底方形图标。小图标用纯金色 #F2CD5D，放大后加一层浅金高光。',
-    'Three petals stand for three cards. The center echoes the heart suit. Pair the flower with the wordmark in the header. Use the flower alone in browser tabs and on a gold tile for the app icon. Use solid gold (#F2CD5D) for the heart at small sizes and a soft highlight at larger sizes.');
-  byId('usage').textContent+=' '+t('深浅主题下，标志的花瓣都用品牌玫红 #C5416B。','The petals stay rose (#C5416B) in both themes.');
+  byId('usage').textContent=t('三片苞片代表三张牌，花心是一枚红桃。小图标用纯金色 #F2CD5D，大图标加浅金高光。',
+    'Three petals for three cards, with a heart at the center. Use solid gold (#F2CD5D) for small hearts and a soft highlight at larger sizes.');
+  byId('usage').textContent+=' '+t('花瓣始终用玫红 #C5416B。','Petals stay rose (#C5416B) in both themes.');
   byId('formats').innerHTML=[
     [V3.media+'mono.svg',t('单色 SVG','Monochrome SVG')],
     [document.querySelector('link[rel=icon]').getAttribute('href'),t('标签页 SVG','Favicon SVG')],
@@ -66,10 +66,10 @@
     const control=e.target.closest('button');
     if(control)showStage(control.hasAttribute('data-stage')?+control.dataset.stage:stage===1?2:1);
   };
-  byId('paper').innerHTML=t('每张牌画一处深圳风景，52 幅浮雕共用一条地平线。点按上方任意一张 A，放大看细节。','The 52 reliefs share a single horizon. Tap any ace above to explore its landmark.')+` <a href="${deck}">${t('牌面图鉴','Deck')} ${icon('next')}</a>`;
+  byId('paper').innerHTML=t('52 幅浮雕共用一条地平线。点任意一张 A 看细节。','All 52 scenes share a horizon. Tap an ace for a closer look.')+` <a href="${deck}">${t('牌面图鉴','Deck')} ${icon('next')}</a>`;
   byId('atlas').innerHTML=t('图鉴 PDF','Atlas PDF')+icon('upRight');
   byId('lesson').innerHTML=t('试打这手','Try this hand')+icon('next');
-  byId('corners').textContent=t('手牌显示原牌，桌面显示这手用到的点数和花色。金底和三角梅始终保留。五炸只补点数。点下方的三炸、四炸或五炸，可以重看落牌效果。','The wild card keeps its gold face and flower. Its rank and suit change when played. In five of a kind, it takes only a rank. Choose a hand below to replay the bloom.');
+  byId('corners').textContent=t('花牌打出后变换点数和花色，保留金底和花标。五炸只变点数。点牌型重看落牌。','The wild changes rank and suit but keeps its gold face and flower. In five of a kind, only the rank changes. Tap a hand to replay.');
   byId('index').setAttribute('aria-label',t('本页目录','On this page'));
   sections.forEach(([id,label,heading])=>{
     if(id==='details')byId('index').insertAdjacentHTML('beforeend',`<a class="text-link" href="#ds-wild">${t('花牌','Wild')}</a>`);

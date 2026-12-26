@@ -7,8 +7,8 @@
   const level = 2;
   document.title = t('玩法规则 · 深圳花牌', 'How to play · 3Card Royale');
   $('#rb-title').textContent = t('玩法规则', 'How to play');
-  $('#rb-intro').textContent = t('每人 8 张，每轮一攻一守。满 5 伤输掉小局。打自己的 A 时，赢一次通关，累计输三次回到 2。',
-    'Start with 8 cards. Attack and defend once each round. At 5 wounds, you lose the game. Win your own Ace game to take the match. Lose three of them and you return to 2.');
+  $('#rb-intro').textContent = t('每人 8 张，每轮一攻一守。满 5 伤输掉小局，赢家升级。赢下自己的 A 局就通关。',
+    'Start with 8 cards. Attack and defend once per round. At 5 wounds you lose the game. The winner levels up. Win your own Ace game to take the match.');
   $('#rb-ranks').innerHTML = icon('cards') + t('牌型与分数', 'Hand ranks');
   $('#rb-pdf').innerHTML = icon('download') + t('规则卡 PDF', 'Rules PDF');
   $('#rb-pdf').setAttribute('aria-label', t('查看 A4 规则卡 PDF', 'Open the A4 rules PDF'));
@@ -16,7 +16,7 @@
   $('#rb-play').innerHTML = V3.playLabel + icon('arrow');
   $('#rb-try').textContent = t('攻防演示', 'Compare hands');
   $('#rb-all').textContent = t('完整规则', 'Full rules');
-  $('#rb-hint').textContent = t('进攻赢，让对手受伤。防守赢，可以换牌。', 'Win on attack to deal wounds. Win on defense to earn swaps.');
+  $('#rb-hint').textContent = t('每赢 1 分，进攻让对手受 1 伤，防守可换牌 1 次。', 'Each point you win deals a wound on attack or earns a swap on defense.');
   $('#rb-switch').title = t('对调攻守', 'Switch attack and defense');
   $('#rb-switch').setAttribute('aria-label', $('#rb-switch').title);
 
@@ -83,7 +83,7 @@
       details.push(t('同为' + kind(a.kind) + '，' + lead + ' 大于 ' + trail + '，按 1 分算',
         'Same hand type. ' + lead + ' beats ' + trail + ' for one point'));
     } else {
-      details.push(t('两边都是一对 9 带 K，花色不分大小', 'Both have a pair of nines with a king. Suits do not break ties'));
+      details.push(t('点数相同，花色不分大小', 'Suits do not break ties'));
     }
     $('#rb-outcome').innerHTML = '<strong>' + summary + '</strong><span>' + details.join(' · ') + '</span>';
   }

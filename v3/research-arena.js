@@ -12,7 +12,7 @@
     return;
   }
   $('#main').innerHTML=heading(t('AI 竞技场','AI Arena'),
-    t('同一副牌，不同的打法。挑一个对手，在牌桌上试试它的策略。','Pick a policy from the ladder and try it at the table.'),
+    t('从天梯选一个 AI，直接挑战。','Challenge an AI from the leaderboard.'),
     link('rl.html',lab)+link('#submit',submit))+
     `<section id="ladder">
     ${section(t('策略天梯','Policy ladder'),buttons('filter',t('策略类型','Policy type'),[t('全部','All'),'JavaScript','ONNX']))}
